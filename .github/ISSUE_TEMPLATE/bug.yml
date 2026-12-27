@@ -1,0 +1,28 @@
+name: Something is wrong
+description: A beast, a building or a window does not do what it should.
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: Beastmaster 1.37.3, Kiln 0.2.0-dev.33.39
+    validations:
+      required: true
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where did you play?
+      options: [Alone, I hosted, I joined a friend, Dedicated server]
+  - type: textarea
+    id: log
+    attributes:
+      label: kiln.log
+      description: The lines around it from kiln\logs\kiln.log. Take out names, addresses and passwords first.
+      render: text

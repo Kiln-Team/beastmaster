@@ -1,0 +1,42 @@
+{
+  "notes": [
+   "The Stable on the game's own materials (blender/game_materials.py). The model's own albedo only sorts straw (bright) from wood; straw only above 55 % of the height, as its floor planks are as bright as its thatch.",
+   "Slot 0: the thatch of the game's straw roof (Material_buildings_roof_straw_01_parts), its large straw patch (pixels 40..600 x 30..315 of 1024) at twice the roof pieces' density (2.54 m per texture: 1.39 x 0.705 m). Slot 1: the shed planks (Material_buildings_set_Nation01_shed_Wall_beans), the large weathered board (pixels 430..990 x 60..730) at twice the shed beams' density (2.09 m per texture: 1.15 x 1.37 m). Smooth shading below 40 degrees."
+  ],
+  "rules": [
+    {
+      "material": 0,
+      "min_saturation": 0.45,
+      "min_value": 0.5,
+      "min_height": 0.55
+    }
+  ],
+  "default": 1,
+  "materials": {
+    "0": {
+      "repeat": [
+        1.39,
+        0.705
+      ],
+      "region": [
+        0.0391,
+        0.0293,
+        0.5859,
+        0.3076
+      ]
+    },
+    "1": {
+      "repeat": [
+        1.15,
+        1.37
+      ],
+      "region": [
+        0.4199,
+        0.0586,
+        0.9668,
+        0.7129
+      ]
+    }
+  },
+  "smooth_angle": 40
+}

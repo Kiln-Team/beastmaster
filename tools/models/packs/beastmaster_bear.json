@@ -1,0 +1,57 @@
+{
+ "id": "emf_beastmaster_bear",
+ "title": "Beastmaster: the bear",
+ "version": "3.1.0",
+ "empty_version": "4.0.0",
+ "binary": true,
+ "out": "../../../analysis/models/mods/emf_beastmaster_bear",
+ "description": "The bear for the Beastmaster mod: a big brown bear in the game's style, heavy and tough. It stands on the game sabretooth's skeleton and moves with its clips: two swipes and a roar. Wild bears appear now and then when Beastmaster is installed; tame one and call it.",
+ "authors": [
+  "EMF contributors"
+ ],
+ "notes": [
+  "The models, textures and the game's data named below are not in the repository (README.md): the paths point to a local folder, analysis/. The GUIDs are fixed for ever: the mod and players' saves refer to them.",
+  "Since 2.0.0 of the wilds pack this is a part of that pack (its \"packs\").",
+  "The brown bear: made with Meshy in the game sabretooth's rest pose, fitted straight onto the sabretooth with blender/fit_to_game_skeleton.py --keep-uvs --material 1 --width 2.0 (a heavy animal: wider than the fitted width). The template is a copy of Enemy_Wildbeast_Sabertooth at 1.4 times its size. The same model is the wilds pack's brown bear at 1.0.",
+  "Its front paws are made from its own hind paws and bound to forearm, hand and toes; own_proportions gives it the game's clips with paw_motion.py's paws on a skeleton copy with the game's joints, and a graph copy (97446fcf-0bb9-4767-b4e9-c26dcf0b8d62).",
+  "Retired with pack 2, never to be used again: skeleton b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f04 and graph b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f05."
+ ],
+ "creatures": [
+  {
+   "name": "beastmaster_bear",
+   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "sidecar": "game",
+    "skeleton_guid": "22fab741-e630-47f9-a0e5-7ea7810eacb4",
+    "reference_clip": "../../../analysis/models/anim/export_2026-11-01b/clips/sabretooth_05a3f6c9-774f-4309-bb8b-6b7d9fa3570c.json",
+    "clips": "../../../analysis/models/anim/export_2026-11-01b/clips/sabretooth_*.json",
+    "graph": "9c1b120e-4901-495c-9cc0-5de134fbe140",
+    "graph_guid": "97446fcf-0bb9-4767-b4e9-c26dcf0b8d62",
+    "paws": {"sole": [[-0.05, -0.1], [0.12, -0.108], [0.2, -0.105], [0.225, -0.05]]}
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Beastmaster_Bear",
+   "model_guid": "b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f01",
+   "template_guid": "b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f02",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/bear3/tex",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f03"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.4
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+[submodule "external/emf"]
+	path = external/emf
+	url = https://github.com/matenm/emf-enshrouded.git
+	shallow = true

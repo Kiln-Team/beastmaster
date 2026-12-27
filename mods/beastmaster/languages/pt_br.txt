@@ -1,0 +1,3350 @@
+# Beastmaster em português do Brasil. "en:" é o texto em inglês; "to:" (ou "one:" e "many:") é o que aparece no jogo.
+# MODDING.md ("Translating") explica a forma do arquivo.
+
+# ---- a beast's card: its ability and what it does ----
+
+en: Hamstring
+to: Corte de tendão
+
+en: the enemy is slowed, {n} s
+to: o inimigo fica mais lento, {n} s
+
+en: Pin
+to: Agarrão
+
+en: no walking, {n} s; no bosses
+to: não consegue andar, {n} s; não afeta chefes
+
+en: Rend
+to: Dilaceração
+
+en: the enemy bleeds, {n} s
+to: o inimigo sangra, {n} s
+
+en: Venom
+to: Peçonha
+
+en: the enemy is poisoned, {n} s
+to: o inimigo fica envenenado, {n} s
+
+en: Sunder
+to: Quebra-couraça
+
+en: +20 % damage from beasts, {n} s
+to: +20% de dano das feras, {n} s
+
+en: Frost Breath
+to: Sopro gélido
+
+en: enemies slowed, {n} s
+to: inimigos mais lentos, {n} s
+
+en: Fire Breath
+to: Sopro de fogo
+
+en: enemies burn, {n} s
+to: os inimigos queimam, {n} s
+
+en: Poison Breath
+to: Sopro venenoso
+
+en: enemies poisoned, {n} s
+to: inimigos envenenados, {n} s
+
+en: {ability}, from loyalty {n}
+to: {ability}, a partir de lealdade {n}
+
+# ---- a message at the pack beast's bag ----
+
+en: Only {name} opens this bag.
+to: Só {name} pode abrir este alforje.
+
+en: Only its owner opens this bag.
+to: Só quem é dono pode abrir este alforje.
+
+en: Your bag is full: some gear stays in the pack bag. Your next pack beast brings it.
+to: Sua mochila está cheia: parte do equipamento fica no alforje. Seu próximo animal de carga vai trazê-la.
+
+# ---- the line of your beasts at the bottom left of the screen ----
+
+en: aside, building
+to: de lado, você constrói
+
+en: aside, a player builds near
+to: de lado, um jogador constrói perto
+
+en: aside, in the air
+to: de lado, no ar
+
+en: stays
+to: espera
+
+en: guards
+to: vigia
+
+en: quiet
+to: em silêncio
+
+en: Beasts ({mode}):
+to: Feras ({mode}):
+
+en: Beasts:
+to: Feras:
+
+en: (rests {time})
+to: (descansa {time})
+
+en: aside
+to: de lado
+
+en: on its way
+to: a caminho
+
+en: out
+to: em campo
+
+en: happy
+to: feliz
+
+# ---- the Beasts window ----
+
+en: Stable
+to: Estábulo
+
+en: Journal
+to: Diário
+
+en: Guide
+to: Guia
+
+en: Make active
+to: Ativar
+
+en: Store
+to: Guardar
+
+en: End training
+to: Parar treino
+
+en: It stops training and comes back to the stable
+to: Para de treinar e volta ao estábulo
+
+en: Train
+to: Treinar
+
+en: It trains at the nearest Training Grounds and earns loyalty by the game's clock
+to: Treina no Campo de treinamento mais próximo e ganha lealdade pelo relógio do jogo
+
+en: Release
+to: Libertar
+
+en: Let the beast go for good (click twice)
+to: Deixa a fera ir embora para sempre (clique duas vezes)
+
+en: End pair
+to: Separar
+
+en: Ends the pair: the treats are gone (click twice)
+to: Separa o par: os petiscos se perdem (clique duas vezes)
+
+en: Pair
+to: Formar par
+
+en: It needs another beast of its family, also at loyalty {n}
+to: Precisa de outra fera da mesma família, também com lealdade {n}
+
+en: Pick a partner: a young one, for {n} treats each
+to: Escolha o par: um filhote, por {n} petiscos de cada fera
+
+en: {name}, {kind}, loyalty {n}
+to: {name}, {kind}, lealdade {n}
+
+en: Cancel
+to: Cancelar
+
+en: {kind}, level {n}
+to: {kind}, nível {n}
+
+en: Loyalty {n} (the highest)
+to: Lealdade {n} (a máxima)
+
+en: Loyalty {a}: {n} kill to loyalty {b}
+en: Loyalty {a}: {n} kills to loyalty {b}
+one: Lealdade {a}: {n} abate para lealdade {b}
+many: Lealdade {a}: {n} abates para lealdade {b}
+
+en: A kill counts when an enemy it hit dies within 30 s
+to: Um abate conta se o inimigo que ela acertou morrer em até 30 s
+
+en: Health x{health}, damage x{damage}, speed x{speed}
+to: Saúde x{health}, dano x{damage}, velocidade x{speed}
+
+en: Its role, loyalty, talents and nature together, with the Beast health and Beast damage settings
+to: Seu papel, lealdade, talentos e temperamento juntos, com as configurações Beast health e Beast damage
+
+en: Draws no monsters (Beasts draw monsters is off)
+to: Não atrai monstros (Beasts draw monsters está desativado)
+
+en: Draws no monsters (passive mode)
+to: Não atrai monstros (modo passivo)
+
+en: Draws {n} % of the monsters in a fight
+to: Atrai {n}% dos monstros em combate
+
+en: All your beasts together at most {n} %, of a boss at most {m} %
+to: Todas as suas feras juntas, no máximo {n}%; de um chefe, no máximo {m}%
+
+en: {state}, at the Breeding Den
+to: {state}, na Toca de criação
+
+en: {state}, active
+to: {state}, ativa
+
+en: {state}, in the stable
+to: {state}, no estábulo
+
+en: Retrain
+to: Reeducar
+
+en: From loyalty 2: a new nature for one loyalty level
+to: A partir de lealdade 2: um novo temperamento em troca de um nível de lealdade
+
+en: Once a day: it was retrained less than a day ago
+to: Uma vez por dia: faz menos de um dia que você a reeducou
+
+en: A new nature; it goes back to loyalty {n} (click twice)
+to: Um novo temperamento; volta à lealdade {n} (clique duas vezes)
+
+en: Talents: {talents}
+to: Talentos: {talents}
+
+en: (again in {time})
+to: (de novo em {time})
+
+en: (ready)
+to: (pronto)
+
+en: Spend a point on {talent}
+to: Gaste um ponto em {talent}
+
+en: {talent}: {effect} (at most {n})
+to: {talent}: {effect} (máximo {n})
+
+en: Ability: {ability}
+to: Habilidade: {ability}
+
+en: It works by itself when the beast bites, then rests {n} s
+to: Funciona sozinha quando a fera morde; depois descansa {n} s
+
+en: Its nature
+to: Seu temperamento
+
+en: A quirk
+to: Um traço
+
+en: Origin: {text}
+to: Origem: {text}
+
+en: Deeds: {text}
+to: Façanhas: {text}
+
+en: Parents: {names}
+to: Pais: {names}
+
+en: Its mood
+to: Seu humor
+
+en: Armour: {text}
+to: Armadura: {text}
+
+en: Reset talents
+to: Redefinir talentos
+
+en: Every point back, free
+to: Todos os pontos de volta, grátis
+
+en: Your {item} makes {kind}.
+to: Com {item} na mochila, você consegue: {kind}.
+
+en: Active {n}/{m}
+to: Ativas {n}/{m}
+
+en: {kind}, loyalty {n}, {state}
+to: {kind}, lealdade {n}, {state}
+
+en: Empty
+to: Vazia
+
+en: Select a beast and Make active
+to: Escolha uma fera e clique em Ativar
+
+en: Level {n}
+to: Nível {n}
+
+en: Opens at character level {n}
+to: Abre no nível {n} do personagem
+
+en: Pack beast
+to: Animal de carga
+
+en: Dismiss
+to: Dispensar
+
+en: Call
+to: Chamar
+
+en: Stable {n}/{m}
+to: Estábulo {n}/{m}
+
+en: No beasts yet: tame one (beat it down, or feed it its bait).
+to: Você ainda não tem feras: dome uma (enfraqueça-a com golpes ou dê a isca dela).
+
+en: {name} ({kind}, loyalty {n}, {state})
+to: {name} ({kind}, lealdade {n}, {state})
+
+en: Beasts
+to: Feras
+
+en: {kind}, loyalty {n}
+to: {kind}, lealdade {n}
+
+en: Empty slot
+to: Vaga livre
+
+en: Active
+to: Ativa
+
+en: Locked slot
+to: Vaga bloqueada
+
+en: Active {n}/{m}, stable {k}/{l}
+to: Ativas {n}/{m}, estábulo {k}/{l}
+
+en: Loyalty
+to: Lealdade
+
+en: Strength
+to: Força
+
+en: Monsters
+to: Monstros
+
+en: State
+to: Estado
+
+en: Ability
+to: Habilidade
+
+en: Team
+to: Equipe
+
+en: Nature
+to: Temperamento
+
+en: Quirk
+to: Traço
+
+en: Origin
+to: Origem
+
+en: Deeds
+to: Façanhas
+
+en: Parents
+to: Pais
+
+en: Mood
+to: Humor
+
+en: Armour
+to: Armadura
+
+en: Click Release again within {n} s to let {name} go for good.
+to: Clique em Libertar de novo em até {n} s para deixar {name} ir embora para sempre.
+
+en: Click Retrain again within {n} s: {name} gets a new nature and goes back to loyalty {m}.
+to: Clique em Reeducar de novo em até {n} s: {name} ganha um novo temperamento e volta à lealdade {m}.
+
+en: Click End pair again within {n} s: the pair ends, its treats are gone.
+to: Clique em Separar de novo em até {n} s: o par se desfaz e os petiscos se perdem.
+
+en: Pick a partner for {name}: point at one to see what their young one can be.
+to: Escolha um par para {name}: aponte para uma fera e veja como o filhote pode ser.
+
+# ---- messages about pairs and young ones, and their state on a card ----
+
+en: {a} and {b}
+to: {a} e {b}
+
+en: (of {a} and {b})
+to: (de {a} e {b})
+
+en: 1 game hour
+en: {n} game hours
+one: 1 hora de jogo
+many: {n} horas de jogo
+
+en: paired, {n} h
+to: em par, {n} h
+
+en: waits for a free place
+to: espera uma vaga
+
+en: young, {n} h
+to: filhote, {n} h
+
+en: {name} is young: it is grown in {time}.
+to: {name} ainda é filhote: vai crescer em {time}.
+
+en: {a} is paired with {b} at the Breeding Den: end the pair first.
+to: {a} forma par com {b} na Toca de criação: separe o par antes.
+
+en: A pack beast does not breed.
+to: Um animal de carga não tem filhotes.
+
+en: {name} needs loyalty {n} or more: fight together, or train it.
+to: {name} precisa de lealdade {n} ou mais: lute ao lado dela ou use Treinar.
+
+en: {name} rests from pairing: again in {time}.
+to: {name} descansa depois de formar par: de novo em {time}.
+
+en: {name} is out: dismiss it first.
+to: {name} está em campo: use Dispensar antes.
+
+en: {name} is training: end its training first.
+to: {name} está treinando: use Parar treino antes.
+
+en: {name} rests after its fall: wait until it is well.
+to: {name} descansa depois da queda: espere a recuperação.
+
+en: Breeding is off (the setting Beasts can breed).
+to: A criação está desativada (configuração Beasts can breed).
+
+en: It takes two beasts.
+to: São necessárias duas feras.
+
+en: {a} and {b} are not of one family.
+to: {a} e {b} não são da mesma família.
+
+en: No Breeding Den in this world yet: build one in your base (the wilds pack's, crafted at the Workbench).
+to: Ainda não há Toca de criação neste mundo: construa uma na sua base (Breeding Den, do pacote de fauna, na Bancada).
+
+en: Your place is not known yet.
+to: Ainda não se sabe onde você está.
+
+en: No Breeding Den within {n} m of you: go to one first.
+to: Não há Toca de criação a menos de {n} m de você: vá até uma antes.
+
+en: The Breeding Den at {place} is taken: its pair or its young ones need it now.
+to: A Toca de criação em {place} está ocupada: o par ou os filhotes de lá precisam dela agora.
+
+en: Your stable is full, and the young one needs a place: release a beast first.
+to: Seu estábulo está cheio e o filhote precisa de um lugar: liberte uma fera antes.
+
+en: One moment: your bag is being checked.
+to: Um momento: sua mochila está sendo verificada.
+
+en: They are not both yours any more.
+to: As duas já não são suas.
+
+en: {a} and {b} are paired: a young one in {time}.
+to: {a} e {b} formaram um par: um filhote em {time}.
+
+en: {a} and {b}'s young one waits: the pack with their kind is not switched on.
+to: O filhote de {a} e {b} espera: o pacote com essa espécie não está ativado.
+
+en: {a} and {b} have a young one: {name}, {kind}. It is grown in {time}.
+to: {a} e {b} têm um filhote: {name}, {kind}. Vai crescer em {time}.
+
+en: {name} is grown: loyalty {n}.
+to: {name} já cresceu: lealdade {n}.
+
+en: {a} and {b}'s young one waits: your stable is full. Release a beast to make room.
+to: O filhote de {a} e {b} espera: seu estábulo está cheio. Liberte uma fera para abrir espaço.
+
+en: The Breeding Den is gone: {a} and {b} went back to the stable, and you get their treats back.
+to: A Toca de criação não existe mais: {a} e {b} voltaram ao estábulo e você recebe os petiscos de volta.
+
+en: {a} and {b} are paired at {place}: a young one in {time}
+to: {a} e {b} formam par em {place}: um filhote em {time}
+
+en: {a} and {b} are paired at {place}: the young one waits for a free place in your stable
+to: {a} e {b} formam par em {place}: o filhote espera uma vaga no seu estábulo
+
+en: {name} is young: grown in {time}
+to: {name} ainda é filhote: vai crescer em {time}
+
+en: None of your beasts is paired or young.
+to: Nenhuma das suas feras tem par ou é filhote.
+
+# ---- a card's treats and armour: buttons, their tooltips, and messages ----
+
+en: Hide
+to: Couro
+
+en: hide
+to: couro
+
+en: Dried Fur
+to: Pelo Seco
+
+en: Bone
+to: Osso
+
+en: bone
+to: osso
+
+en: Bones
+to: Ossos
+
+en: Metal
+to: Metal
+
+en: metal
+to: metal
+
+en: Iron Bars
+to: Barras de Ferro
+
+en: Lean Meat
+to: Carne magra
+
+en: Dog Bait
+to: Isca Para Cães
+
+en: Cat Bait
+to: Isca Para Gatos
+
+en: Goat Bait
+to: Isca Para Cabras
+
+en: Turkey Bait
+to: Isca Para Aves
+
+en: Yak Bait
+to: Isca Para Iaque
+
+en: Game
+to: Carne de Caça
+
+en: Red Berries
+to: Amoras Vermelhas
+
+en: Wolf Meat
+to: Carne de Lobo
+
+en: Animal Fur
+to: Pelo de Animal
+
+en: Honey
+to: Mel
+
+en: Brown Mushrooms
+to: Cogumelos Marrons
+
+en: Twigs
+to: Galhos
+
+en: Resin
+to: Resina
+
+en: Wood Logs
+to: Troncos de Madeira
+
+en: Content (a treat makes it happy)
+to: Tranquila (um petisco a deixa feliz)
+
+en: Happy, {m} min: +{n} % damage and health
+to: Feliz, {m} min: +{n}% de dano e saúde
+
+en: None
+to: Nenhuma
+
+en: {armour}, broken
+to: {armour}, quebrada
+
+en: {armour}, {n} % left
+to: {armour}, restam {n}%
+
+en: Costs 1 {item}: heals it {n} % and makes it happy for {m} min. After a fall it halves the rest left, {times} times
+to: Custa 1 x {item}: cura {n}% e a deixa feliz por {m} min. Depois de uma queda, reduz pela metade o descanso restante, {times} vezes
+
+en: Treat
+to: Petisco
+
+en: Repair
+to: Reparar
+
+en: Its armour is whole
+to: A armadura está intacta
+
+en: Costs {n} {item}
+to: Custa {n} x {item}
+
+en: Armour: {armour}
+to: Armadura: {armour}
+
+en: {armour} armour, for {n} {item}: takes hits up to {m} % of its health, then needs a repair
+to: Armadura de {armour}, por {n} x {item}: absorve golpes até {m}% da saúde; depois precisa de reparo
+
+en: You need {n} {item} in your bag.
+to: Você precisa de {n} x {item} na mochila.
+
+en: Your bag could not be checked just now; try again.
+to: Não foi possível verificar sua mochila agora; tente de novo.
+
+en: The game has no item called {item}.
+to: O jogo não tem nenhum item chamado {item}.
+
+en: Treats are off (the setting Beasts can be happy).
+to: Os petiscos estão desativados (configuração Beasts can be happy).
+
+en: A pack beast takes no treats.
+to: Um animal de carga não come petiscos.
+
+en: {name} had {n} treats since it fell: let it rest now.
+to: {name} já comeu {n} petiscos desde a queda: agora precisa descansar.
+
+en: {name} just had a treat.
+to: {name} acabou de comer um petisco.
+
+en: {name} liked that: it rests only {time} more.
+to: {name} gostou: vai descansar só mais {time}.
+
+en: {name} liked that: happy for {n} min.
+to: {name} gostou: felicidade por {n} min.
+
+en: Armour is off (the setting Beasts can wear armour).
+to: As armaduras estão desativadas (configuração Beasts can wear armour).
+
+en: A pack beast wears no armour.
+to: Um animal de carga não usa armadura.
+
+en: Armour is hide, bone or metal.
+to: A armadura é de couro, osso ou metal.
+
+en: {name} wears {armour} armour already.
+to: {name} já usa armadura de {armour}.
+
+en: {name} wears {armour} armour now.
+to: {name} agora usa armadura de {armour}.
+
+en: {name} wears no armour.
+to: {name} não usa armadura.
+
+en: {name}'s armour is whole.
+to: A armadura de {name} está intacta.
+
+en: {name}'s armour is whole again.
+to: A armadura de {name} está intacta de novo.
+
+en: {name}'s armour is broken: repair it on its card at a stable.
+to: A armadura de {name} quebrou: repare-a na ficha, em um estábulo.
+
+# ---- a message on the screen of a player who joined ----
+
+en: The Beasts window could not open just now: press E at a stable to open it.
+to: A janela Feras não abriu agora: aperte E em um estábulo para abri-la.
+
+en: No Beastmaster answers on this server: your beasts wait in your own world. (An old version answers to /beastmaster in the chat.)
+to: O Beastmaster não responde neste servidor: suas feras esperam no seu próprio mundo. (Uma versão antiga responde a /beastmaster no chat.)
+
+en: The server's Beastmaster has no Orders page (it needs 1.35 or newer).
+to: O Beastmaster do servidor não tem a página Ordens (precisa da 1.35 ou mais nova).
+
+en: The Orders page did not open: try again in a moment.
+to: A página Ordens não abriu: tente de novo em um instante.
+
+en: The Orders page was not shown: press its key, or try again in a minute.
+to: A página Ordens não apareceu: aperte a tecla dela ou tente de novo em um minuto.
+
+# ---- a beast's card and /beastmaster title: what it did and its titles ----
+
+en: the Champion
+to: Coração de Campeão
+
+en: win the Champion trial and still stand
+to: vencer a prova de Campeão e continuar de pé
+
+en: the Elder
+to: de Nobre Linhagem
+
+en: have 3 young ones
+to: ter 3 filhotes
+
+en: the Slayer
+to: Mata-gigantes
+
+en: help to beat 5 bosses
+to: ajudar a derrotar 5 chefes
+
+en: the Guardian
+to: Anjo da Guarda
+
+en: beat 10 foes beside you while you are under a quarter of your health
+to: derrotar 10 inimigos ao seu lado quando você tiver menos de um quarto da saúde
+
+en: the Unfallen
+to: Invencível
+
+en: help to beat 100 foes without a fall
+to: ajudar a derrotar 100 inimigos sem cair
+
+en: the Mighty
+to: Formidável
+
+en: help to beat 500 foes
+to: ajudar a derrotar 500 inimigos
+
+en: the Renowned
+to: Ilustre
+
+en: earn 4 of the other titles
+to: ganhar 4 dos outros títulos
+
+en: {name} {title}
+to: {name} {title}
+
+en: {names} and {last}
+to: {names} e {last}
+
+en: {name} earned a title: {titles}.
+to: {name} ganhou um título: {titles}.
+
+en: It is {name} now.
+to: Agora é {name}.
+
+en: Choose it on its card.
+to: Escolha-o na ficha.
+
+en: {name} is not {title} yet: {goal} ({n}/{m}).
+to: {name} ainda não tem o título {title}: {goal} ({n}/{m}).
+
+en: {name} goes without a title.
+to: {name} fica sem título.
+
+en: Title: {title}
+to: Título: {title}
+
+en: Title: none
+to: Título: nenhum
+
+en: Click for the next title it earned, or none
+to: Clique para o próximo título ganho, ou nenhum
+
+en: {n} foe
+en: {n} foes
+one: {n} inimigo
+many: {n} inimigos
+
+en: {n} boss
+en: {n} bosses
+one: {n} chefe
+many: {n} chefes
+
+en: {n} fall
+en: {n} falls
+one: {n} queda
+many: {n} quedas
+
+en: {name} never fights: it earns no titles.
+to: {name} nunca luta: não ganha títulos.
+
+en: Together for at least {n} day
+en: Together for at least {n} days
+one: Com você há pelo menos {n} dia
+many: Com você há pelo menos {n} dias
+
+en: Together for {n} day
+en: Together for {n} days
+one: Com você há {n} dia
+many: Com você há {n} dias
+
+en: Beaten: {foes}, {bosses}
+to: Derrotados: {foes}, {bosses}
+
+en: Falls: {n} ({foes} since the last)
+to: Quedas: {n} ({foes} desde a última)
+
+en: Trials won: {n}, young ones: {m}
+to: Provas vencidas: {n}, filhotes: {m}
+
+# ---- a message in a fight ----
+
+en: {name} gets up again: Second Wind ({n} min before it works again).
+to: {name} se levanta de novo: Segundo fôlego (volta a funcionar em {n} min).
+
+# ---- what beasts at home find: a card's button, and messages ----
+
+en: meat and hides
+to: carne e peles
+
+en: berries and honey
+to: amoras e mel
+
+en: wood and resin
+to: madeira e resina
+
+en: Beasts at home find nothing (the setting is off).
+to: As feras em casa não encontram nada (a configuração está desativada).
+
+en: {name} is young: it brings something once it is grown.
+to: {name} ainda é filhote: vai trazer algo quando crescer.
+
+en: {name} brings {things} now, what it is best at.
+to: {name} agora traz {things}, o que faz de melhor.
+
+en: {name} brings {things} now: one less a find than what it is best at ({best}).
+to: {name} agora traz {things}: um a menos por achado do que no que faz de melhor ({best}).
+
+en: {name} brings {things}, its own choice. Others: {others}.
+to: {name} traz {things}, por escolha própria. Outros: {others}.
+
+en: {name} brings {things} (best at: {best}). Others: {others}.
+to: {name} traz {things} (o que faz de melhor: {best}). Outros: {others}.
+
+en: Brings {things}
+to: Traz {things}
+
+en: At home, for you to pick up at the Large Stable. Click for something else; this is what it is best at
+to: Em casa, para você pegar no Estábulo grande. Clique para outra coisa; é isto que faz de melhor
+
+en: At home, for you to pick up at the Large Stable. Click for something else; it is best at {things}, and brings one less of this
+to: Em casa, para você pegar no Estábulo grande. Clique para outra coisa; o que faz de melhor é {things}, e disto traz um a menos
+
+en: Go to your Large Stable (within {n} m): what your beasts at home find waits there.
+to: Vá ao seu Estábulo grande (a menos de {n} m): lá espera o que suas feras em casa encontram.
+
+en: Your beasts at home found {things} for you.
+to: Suas feras em casa encontraram para você: {things}.
+
+en: Your beasts at home have nothing for you yet: they find something each morning.
+to: Suas feras em casa ainda não têm nada para você: elas encontram algo toda manhã.
+
+en: One of your beasts at home found something: pet a beast of yours at the Large Stable to get it.
+en: {n} of your beasts at home found something: pet a beast of yours at the Large Stable to get it.
+one: Uma das suas feras em casa encontrou algo: faça carinho em uma fera sua no Estábulo grande para pegar.
+many: {n} das suas feras em casa encontraram algo: faça carinho em uma fera sua no Estábulo grande para pegar.
+
+en: One of your beasts at home found something: type /beastmaster finds to get it.
+en: {n} of your beasts at home found something: type /beastmaster finds to get it.
+one: Uma das suas feras em casa encontrou algo: digite /beastmaster finds para pegar.
+many: {n} das suas feras em casa encontraram algo: digite /beastmaster finds para pegar.
+
+# ---- a message at the first wild beast beaten down ----
+
+en: The {kind} is beaten: stop hitting it, hold {key} and choose Tame. For {n} s it cannot fall.
+to: {kind} sem forças: pare de bater, segure {key} e escolha Domar. Por {n} s, não pode cair.
+
+en: The {kind} is beaten: stop hitting it, open the beast wheel and choose Tame. For {n} s it cannot fall.
+to: {kind} sem forças: pare de bater, abra a roda das feras e escolha Domar. Por {n} s, não pode cair.
+
+# ---- the chances of a young one: a partner's tooltip, and /beastmaster pair ... odds ----
+
+en: under 1 %
+to: menos de 1%
+
+en: another coat {chance} ({names})
+to: outra pelagem {chance} ({names})
+
+en: Kind: {kinds}
+to: Espécie: {kinds}
+
+en: Only born, never met in the wild: {kinds}
+to: Só por criação, nunca na natureza: {kinds}
+
+en: Two parents in different coats can also have a coat that is only born.
+to: Pais com pelagens diferentes também podem dar uma pelagem que só existe por criação.
+
+en: A legend is never born: from {name} it is {kind}.
+to: Uma lenda nunca nasce: de {name} nasce {kind}.
+
+en: another {chance}
+to: outro {chance}
+
+en: Nature: {natures}
+to: Temperamento: {natures}
+
+en: Quirks: none (its parents have none)
+to: Traços: nenhum (os pais não têm)
+
+en: none {chance}
+to: nenhum {chance}
+
+en: Quirks: {quirks}
+to: Traços: {quirks}
+
+en: Their young one can be:
+to: O filhote pode ser:
+
+en: A young one of {a} and {b} can be:
+to: Um filhote de {a} e {b} pode ser:
+
+en: Not now: {why}
+to: Agora não: {why}
+
+# ---- the Beasts window in the game's look ----
+
+en: Pack beast: {button}
+to: Animal de carga: {button}
+
+en: How it works
+to: Como funciona
+
+en: Orders
+to: Ordens
+
+en: Talents
+to: Talentos
+
+en: Name
+to: Nome
+
+en: A new name, then Enter
+to: Um novo nome e depois Enter
+
+en: No beast selected
+to: Nenhuma fera escolhida
+
+en: Select a beast in the list.
+to: Escolha uma fera na lista.
+
+# ---- the Guide page and /beastmaster guide ----
+
+en: once
+en: {n} times
+one: uma vez
+many: {n} vezes
+
+en: {n} s
+to: {n} s
+
+en: {n} min
+to: {n} min
+
+en: Tame
+to: Domar
+
+en: Beat a wild beast below {n} % health and stay within {m} m.
+to: Deixe uma fera selvagem com menos de {n}% de saúde e fique a menos de {m} m.
+
+en: Hold {key} and choose Tame.
+to: Segure {key} e escolha Domar.
+
+en: Open the beast wheel and choose Tame.
+to: Abra a roda das feras e escolha Domar.
+
+en: Or choose Feed {times}, with its bait in your bag.
+to: Ou escolha Alimentar {times}, com a isca dela na mochila.
+
+en: Call on the wheel: {n} % of your mana, {s} s between calls.
+to: Chamar na roda: {n}% da sua mana, {s} s entre chamadas.
+
+en: A higher character level gives more active slots, up to {n}.
+to: Com mais nível de personagem, você ganha mais vagas ativas, até {n}.
+
+en: You have one active slot.
+to: Você tem uma vaga ativa.
+
+en: A beast that falls rests {time}. You never lose it.
+to: Uma fera que cai descansa {time}. Você nunca a perde.
+
+en: A beast that falls is never lost.
+to: Uma fera que cai nunca se perde.
+
+en: Fight
+to: Combate
+
+en: They guard you by themselves. Attack sends them at what you look at, Whistle calls them back.
+to: Elas protegem você sozinhas. Atacar as manda contra o que você olha; Assobiar as traz de volta.
+
+en: Mode: Defending, Passive, Assist (they wait for your first hit), Aggressive.
+to: Modo: Defensivo, Passivo, Apoio (esperam o seu primeiro golpe), Agressivo.
+
+en: Look at one of your beasts and choose Stay, Guard here or Follow: only that one does it.
+to: Olhe para uma das suas feras e escolha Esperar, Vigiar aqui ou Seguir: só ela obedece.
+
+en: Mode on its card gives one beast a mode of its own.
+to: Modo, na ficha, dá a uma fera um modo próprio.
+
+en: Teams
+to: Equipes
+
+en: It grows with every enemy a beast helps to beat.
+to: Cresce com cada inimigo que uma fera ajuda a derrotar.
+
+en: Each new level gives a talent point: spend it on the beast's card.
+to: Cada novo nível dá um ponto de talento: gaste-o na ficha da fera.
+
+en: What it does beside you earns it titles: point at Deeds on its card.
+to: O que ela faz ao seu lado rende títulos: aponte para Façanhas na ficha.
+
+en: Press E at a Stable for the Beasts window: choose who is active.
+to: Aperte E em um estábulo para abrir a janela Feras: escolha quais ficam ativas.
+
+en: Store puts a beast into the stable: then it cannot be called.
+to: Guardar deixa uma fera no estábulo: aí não dá para chamá-la.
+
+en: In a Large Stable the beasts at home walk about and can be petted.
+to: Em um Estábulo grande, as feras em casa passeiam e aceitam carinho.
+
+en: Or give one its own place in your base: stand there and choose Live here on the wheel.
+to: Ou dê a uma delas um lugar só dela na sua base: vá até lá e escolha Morar aqui na roda.
+
+en: A treat heals a beast and makes it happy: it hits a little harder.
+to: Um petisco cura uma fera e a deixa feliz: ela bate um pouco mais forte.
+
+en: Armour from hide, bone or metal takes hits for it until it is worn through.
+to: Uma armadura de couro, osso ou metal recebe os golpes por ela até se gastar.
+
+en: Care
+to: Cuidados
+
+en: Training
+to: Treinamento
+
+en: Train on its card, near a Training Grounds: a beast at home learns while you are out.
+to: Treinar, na ficha, perto de um Campo de treinamento: uma fera em casa aprende enquanto você está fora.
+
+en: Trials: stand there with your beasts out and choose Trial on the wheel.
+to: Provas: vá até lá com suas feras em campo e escolha Prova na roda.
+
+en: Breeding
+to: Criação
+
+en: Two beasts of one family, at loyalty {n}, at home, near a Breeding Den: Pair on a card.
+to: Duas feras de uma família, com lealdade {n}, em casa, perto de uma Toca de criação: Formar par, em uma ficha.
+
+en: The young one comes after {n} game hours and grows for {m}.
+to: O filhote chega depois de {n} horas de jogo e leva {m} para crescer.
+
+en: Pack beasts
+to: Animais de carga
+
+en: A llama, camel or mule carries a bag of 16 slots. It never fights and takes no active slot.
+to: Uma lhama, um camelo ou uma mula leva um alforje de 16 espaços. Nunca luta e não ocupa vaga ativa.
+
+en: Craft a Llama Harness, Camel Saddle or Mule Harness at the Workbench (the wilds pack's).
+to: Crie um arreio ou uma sela na Bancada (Llama Harness, Camel Saddle ou Mule Harness, do pacote de fauna).
+
+en: With it in your bag choose Call in the Beasts window, or type /beastmaster pack.
+to: Com isso na mochila, escolha Chamar na janela Feras ou digite /beastmaster pack.
+
+en: Every kind you have had, and what you can still find.
+to: Todas as espécies que você já teve e as que ainda pode encontrar.
+
+en: No such topic. /beastmaster guide and one of: {topics}.
+to: Esse tema não existe. /beastmaster guide e um destes: {topics}.
+
+en: /beastmaster guide and one of: {topics}.
+to: /beastmaster guide e um destes: {topics}.
+
+# ---- messages about beasts at home ----
+
+en: Your beasts at home defend your base.
+to: Suas feras em casa defendem sua base.
+
+en: Your beasts at home defend the stable.
+to: Suas feras em casa defendem o estábulo.
+
+en: Your beasts at home found {items} for you.
+to: Suas feras em casa encontraram para você: {items}.
+
+en: {name} enjoys it.
+to: {name} gosta disso.
+
+en: {name} enjoys it: a loyalty point.
+to: {name} gosta disso: um ponto de lealdade.
+
+en: {name} enjoys it (a pet earns a loyalty point once a game day: again tomorrow).
+to: {name} gosta disso (o carinho dá um ponto de lealdade por dia de jogo: amanhã tem mais).
+
+# ---- the Journal page and /beastmaster journal ----
+
+en: New in your journal: {n} of {all} kinds (/beastmaster journal).
+to: Novidade no seu diário: {n} de {all} espécies (/beastmaster journal).
+
+en: New in your journal: {n} of {all} kinds.
+to: Novidade no seu diário: {n} de {all} espécies.
+
+en: Your journal: {n} of {all} kinds. /beastmaster journal <kind> shows its coats.
+to: Seu diário: {n} de {all} espécies. /beastmaster journal <espécie> mostra as pelagens.
+
+en: Not yet: {kinds}
+to: Ainda não: {kinds}
+
+en: {kind} (only born at a Breeding Den)
+to: {kind} (só nasce em uma Toca de criação)
+
+en: {kind} (legendary)
+to: {kind} (lenda)
+
+en: Journal: {n} of {all} kinds
+to: Diário: {n} de {all} espécies
+
+en: {n} of {all} kinds
+to: {n} de {all} espécies
+
+en: No kind of beast is called {word}.
+to: Nenhuma espécie de fera se chama {word}.
+
+# ---- messages about the world's limits on beasts out ----
+
+en: this server allows 1 beast out per player
+en: this server allows {n} beasts out per player
+one: este servidor permite 1 fera em campo por jogador
+many: este servidor permite {n} feras em campo por jogador
+
+en: this server allows 1 beast out in all
+en: this server allows {n} beasts out in all
+one: este servidor permite 1 fera em campo no total
+many: este servidor permite {n} feras em campo no total
+
+en: {limit}, and they are out
+to: {limit}, e já estão em campo
+
+en: 1 beast out per player
+en: {n} beasts out per player
+one: 1 fera em campo por jogador
+many: {n} feras em campo por jogador
+
+en: 1 beast out in all ({now} now)
+en: {n} beasts out in all ({now} now)
+one: 1 fera em campo no total ({now} agora)
+many: {n} feras em campo no total ({now} agora)
+
+en: This server allows {beasts}.
+to: Este servidor permite {beasts}.
+
+en: {name} goes home: {why}.
+to: {name} vai para casa: {why}.
+
+# ---- messages about a beast's own place at home ----
+
+en: Beasts at home are not shown in this world (the setting is off).
+to: As feras em casa não aparecem neste mundo (a configuração está desativada).
+
+en: {name} carries your things: a pack beast has no place at home.
+to: {name} carrega suas coisas: um animal de carga não tem lugar em casa.
+
+en: Stand on the ground where it shall live.
+to: Fique no chão, onde ela deve morar.
+
+en: Stand in your base (within {n} m of its flame altar).
+to: Fique na sua base (a menos de {n} m do Altar da Chama).
+
+en: {name} lives here: go a step aside.
+to: {name} mora aqui: dê um passo para o lado.
+
+en: It would block the way here: choose a place with room to walk past.
+to: Aqui ela bloquearia o caminho: escolha um lugar com espaço para passar.
+
+en: {name} lives here now: it comes when you dismiss it.
+to: {name} agora mora aqui: vem quando você usar Dispensar.
+
+en: {name} lives here now: it comes when it leaves {place}.
+to: {name} agora mora aqui: vem quando sair de {place}.
+
+en: {name} lives here now.
+to: {name} agora mora aqui.
+
+en: {name} has no place of its own.
+to: {name} não tem lugar próprio.
+
+en: {name} lives in the stable again.
+to: {name} volta a morar no estábulo.
+
+en: Your account is not known yet.
+to: Sua conta ainda não é conhecida.
+
+en: No such beast (/beastmaster list shows yours).
+to: Essa fera não existe (/beastmaster list mostra as suas).
+
+en: {name} has its place at {spot} ({n} m from you)
+to: {name} tem seu lugar em {spot} (a {n} m de você)
+
+en: {name} has its place at {spot}
+to: {name} tem seu lugar em {spot}
+
+en: None of your beasts has a place of its own: stand where one shall live and type /beastmaster live and its name.
+to: Nenhuma das suas feras tem lugar próprio: fique onde uma deve morar e digite /beastmaster live e o nome dela.
+
+en: Back to the stable
+to: Voltar ao estábulo
+
+en: It has a place of its own in your base. Click: it lives in the stable again
+to: Tem um lugar próprio na sua base. Clique: volta a morar no estábulo
+
+en: {n} more
+to: mais {n}
+
+en: The base {names} lived in is gone: it lives in the stable again.
+en: The base {names} lived in is gone: they live in the stable again.
+one: A base onde {names} morava não existe mais: volta a morar no estábulo.
+many: A base onde {names} moravam não existe mais: voltam a morar no estábulo.
+
+# ---- a message, or the answer to a command ----
+
+en: you can have {n} active beast
+en: you can have {n} active beasts
+one: você pode ter {n} fera ativa
+many: você pode ter {n} feras ativas
+
+en: you can have {n} beast out
+en: you can have {n} beasts out
+one: você pode ter {n} fera em campo
+many: você pode ter {n} feras em campo
+
+en: {room}, {n} from level {level}
+to: {room}, {n} a partir do nível {level}
+
+en: the Breeding Den
+to: a Toca de criação
+
+en: the Training Grounds
+to: o Campo de treinamento
+
+en: {name} is near, {n} m to the {way}: {kind}. Only food wins it over ({item}).
+to: {name} está por perto, a {n} m ao {way}: {kind}. Só comida ganha a confiança dela ({item}).
+
+en: An alpha {kind} is near, {n} m to the {way}: bigger and tougher than its kind. Tamed, it stays big and has a good quirk.
+to: Há um alfa por perto, a {n} m ao {way}: {kind}. É maior e mais resistente que os outros. Se você o domar, ele continua grande e ganha um bom traço.
+
+en: Your beast has a nature now: see it on its card at a stable.
+en: Your {n} beasts have a nature now: see it on its card at a stable.
+one: Sua fera agora tem um temperamento: veja na ficha, em um estábulo.
+many: Suas {n} feras agora têm um temperamento: veja na ficha, em um estábulo.
+
+en: rests {time}, then comes back
+to: descansa {time} e depois volta
+
+en: out, stays
+to: em campo, espera
+
+en: out, guards
+to: em campo, vigia
+
+en: rests {time}, training
+to: descansa {time}, treinando
+
+en: training
+to: treinando
+
+en: rests {time}
+to: descansa {time}
+
+en: at home
+to: em casa
+
+en: Your stable is full ({n} beasts): release one at a stable first.
+to: Seu estábulo está cheio ({n} feras): liberte uma em um estábulo antes.
+
+en: You have {n} beasts, the most without a stable: build one for more room.
+to: Você tem {n} feras, o máximo sem estábulo: construa um para ter mais espaço.
+
+en: {name} has a slot of its own: call it any time.
+to: {name} tem uma vaga própria: chame quando quiser.
+
+en: {name} is active already.
+to: {name} já é fera ativa.
+
+en: No free active slot: store a beast first.
+to: Não há vaga ativa livre: guarde uma fera antes.
+
+en: {name} is active.
+to: {name} agora é fera ativa.
+
+en: Out together: {tactics}.
+to: Juntas em campo: {tactics}.
+
+en: {name} is in the stable already.
+to: {name} já está no estábulo.
+
+en: Your stable is full ({n} beasts): release one first.
+to: Seu estábulo está cheio ({n} feras): liberte uma antes.
+
+en: {name} goes to the stable.
+to: {name} vai para o estábulo.
+
+en: {name} is gone: you let it go.
+to: {name} foi embora para sempre.
+
+en: {name} has no talent points spent.
+to: {name} não tem pontos de talento gastos.
+
+en: {name}'s talents are reset: {n} point to spend.
+en: {name}'s talents are reset: {n} points to spend.
+one: Talentos de {name} redefinidos: {n} ponto para gastar.
+many: Talentos de {name} redefinidos: {n} pontos para gastar.
+
+en: {name} and {other} are not paired any more.
+to: {name} e {other} não formam mais um par.
+
+en: {name} is not paired.
+to: {name} não tem par.
+
+en: {name} has no nature.
+to: {name} não tem temperamento.
+
+en: {name} needs loyalty 2 or more: retraining costs one.
+to: {name} precisa de lealdade 2 ou mais: reeducar custa um nível.
+
+en: {name} was retrained lately: again in {n} h.
+to: Você reeducou {name} há pouco: de novo em {n} h.
+
+en: {name} is at loyalty {n} now.
+to: {name} agora tem lealdade {n}.
+
+en: {old} is now called {name}.
+to: {old} agora se chama {name}.
+
+en: At a stable: /beastmaster active <name or number> (it can be called), /beastmaster store <name or number>, /beastmaster release <name or number> (twice), /beastmaster talents <name or number> [reset], /beastmaster talent <name or number> <talent>. /beastmaster list shows your beasts.
+to: Em um estábulo: /beastmaster active <nome ou número> (para poder chamá-la), /beastmaster store <nome ou número>, /beastmaster release <nome ou número> (duas vezes), /beastmaster talents <nome ou número> [reset], /beastmaster talent <nome ou número> <talento>. /beastmaster list mostra suas feras.
+
+en: You have no beasts yet. Tame one: beat a wild wolf, boar, sabretooth, hound, rat, bear, aurochs or snake down, or feed it its bait.
+to: Você ainda não tem feras. Dome uma: enfraqueça com golpes um lobo, javali, dentes-de-sabre, cão de caça, rato, urso, auroque ou serpente selvagem, ou dê a isca dela.
+
+en: Your beasts ({n}/{max}):
+to: Suas feras ({n}/{max}):
+
+en: Your beasts ({active} active, {n}/{max} in the stable):
+to: Suas feras (ativas: {active}, {n}/{max} no estábulo):
+
+en: {name} - {kind}, loyalty {n}, {state}
+to: {name} - {kind}, lealdade {n}, {state}
+
+en: ({n} m from its spot)
+to: (a {n} m do posto)
+
+en: active
+to: ativa
+
+en: shared
+to: compartilhada
+
+en: They stepped aside: Come back on the wheel or /beastmaster aside brings them back.
+to: Elas saíram de lado: use Trazer de volta na roda ou /beastmaster aside.
+
+en: The {kind} follows you until it falls.
+to: {kind} segue você até cair.
+
+en: You won over {name}, {kind}
+to: Você ganhou a confiança de {name}, {kind}
+
+en: You tamed {kind}: {name}
+to: Você domou uma fera: {name} ({kind})
+
+en: an alpha {kind}
+to: {kind} alfa
+
+en: It goes to your stable: {why}.
+to: Vai para o seu estábulo: {why}.
+
+en: It goes home: {why}.
+to: Vai para casa: {why}.
+
+en: It is {nature}.
+to: Temperamento: {nature}.
+
+en: Your world has a stable now: only active beasts can be called, as many as you have slots. Press E at the stable to choose them.
+to: Seu mundo agora tem um estábulo: só dá para chamar as feras ativas, tantas quantas forem suas vagas. Aperte E no estábulo para escolhê-las.
+
+en: You look for a treat.
+to: Você procura um petisco.
+
+en: You have no pack beast: craft a Llama Harness, a Camel Saddle or a Mule Harness at the Workbench (the wilds pack ("Beastmaster: wilds" in the launcher)), then call it in the Beasts window or with /beastmaster pack.
+to: Você não tem animal de carga: crie um arreio ou uma sela na Bancada (Llama Harness, Camel Saddle ou Mule Harness, do pacote de fauna, "Beastmaster: wilds" no launcher) e use Chamar na janela Feras ou /beastmaster pack.
+
+en: No room for a pack beast.
+to: Não há espaço para um animal de carga.
+
+en: You put the {item} on {kind}.
+to: Você coloca {item}: {kind}.
+
+en: Call it in the Beasts window or with /beastmaster pack.
+to: Chame seu animal de carga na janela Feras ou com /beastmaster pack.
+
+en: Pack beasts come with the wilds pack ("Beastmaster: wilds" in the launcher): install it, then craft a Llama Harness, a Camel Saddle or a Mule Harness at the Workbench.
+to: Os animais de carga vêm com o pacote de fauna ("Beastmaster: wilds" no launcher): instale-o e crie um arreio ou uma sela na Bancada (Llama Harness, Camel Saddle ou Mule Harness).
+
+en: You look in your bag for a harness or a saddle.
+to: Você procura um arreio ou uma sela na mochila.
+
+en: No beast of yours is out.
+to: Nenhuma fera sua está em campo.
+
+en: {name} carries your things: it does not train.
+to: {name} carrega suas coisas: não treina.
+
+en: {name} is training already (/beastmaster untrain ends that).
+to: {name} já está treinando (/beastmaster untrain encerra o treino).
+
+en: No Training Grounds in this world yet: build one in your base (the wilds pack's, crafted at the Workbench).
+to: Ainda não há Campo de treinamento neste mundo: construa um na sua base (Training Grounds, do pacote de fauna, na Bancada).
+
+en: No Training Grounds within {n} m of you: send it from one (or from a stable near one).
+to: Não há Campo de treinamento a menos de {n} m de você: faça isso em um deles (ou em um estábulo perto de um).
+
+en: The Training Grounds at {place} is full ({n} of {max}): end the training of one there first, or build another.
+to: O Campo de treinamento em {place} está cheio ({n} de {max}): encerre antes o treino de uma fera ou construa outro.
+
+en: {name} cannot train now ({why}).
+to: {name} não pode treinar agora ({why}).
+
+en: {name} goes to the Training Grounds at {place}: it trains there and earns loyalty by the game's clock while you are in the world.
+to: {name} vai para o Campo de treinamento em {place}: treina lá e ganha lealdade pelo relógio do jogo enquanto você está no mundo.
+
+en: {name} is not training.
+to: {name} não está treinando.
+
+en: {name} is back in the stable.
+to: {name} voltou ao estábulo.
+
+en: Your world's stables are gone: build {what} in your base, and press E at it to choose your active beasts.
+to: Seu mundo ficou sem estábulos: construa {what} na sua base e aperte E ali para escolher suas feras ativas.
+
+en: Press E at your {place} to use it as a stable: you choose your active beasts there, and from then on only those can be called.
+to: Aperte E aqui: {place}. Vira um estábulo, onde você escolhe suas feras ativas; a partir daí, só dá para chamar essas.
+
+en: Build {what} in your base: press E at it to choose your active beasts. Until your world has one, you can call any beast, as many at once as your active slots.
+to: Construa {what} na sua base: aperte E ali para escolher suas feras ativas. Até seu mundo ter um, você pode chamar qualquer fera, tantas ao mesmo tempo quantas forem suas vagas ativas.
+
+en: No monster where you look (within 40 m): look at the creature to attack.
+to: Não há monstro para onde você olha (a menos de 40 m): olhe para a criatura que quer atacar.
+
+en: Your beasts attack ({n}).
+to: Suas feras atacam ({n}).
+
+en: Your beasts keep their spots (Stay or Guard here): tell them to Follow first.
+to: Suas feras mantêm o posto (Esperar ou Vigiar aqui): use Seguir antes.
+
+en: No beast of yours is out: call one first.
+to: Nenhuma fera sua está em campo: chame uma antes.
+
+en: An order is stay, guard or follow.
+to: As ordens são stay, guard ou follow.
+
+en: Your beasts stepped aside: give the order when they are back.
+to: Suas feras saíram de lado: dê a ordem quando voltarem.
+
+en: {name} follows you already.
+to: {name} já segue você.
+
+en: Your beasts follow you already.
+to: Suas feras já seguem você.
+
+en: That did not work: {why}.
+to: Não funcionou: {why}.
+
+en: {name} follows you again.
+to: {name} segue você de novo.
+
+en: {name} goes there and stays.
+to: {name} vai até lá e espera.
+
+en: {name} goes there and guards the spot.
+to: {name} vai até lá e vigia o lugar.
+
+en: {name} stays here. Follow on the wheel (or /beastmaster follow) brings it along again.
+to: {name} espera aqui. Com Seguir na roda (ou /beastmaster follow), volta a acompanhar você.
+
+en: {name} guards this spot: it goes at monsters within {n} m of it.
+to: {name} vigia este lugar: ataca os monstros que chegarem a menos de {n} m.
+
+en: Your beasts follow you again ({n}).
+to: Suas feras seguem você de novo ({n}).
+
+en: Your beasts stay where they are ({n}).
+to: Suas feras esperam onde estão ({n}).
+
+en: Your beasts go there and guard the spot ({n}).
+to: Suas feras vão até lá e vigiam o lugar ({n}).
+
+en: Your beasts guard where they stand ({n}).
+to: Suas feras vigiam onde estão ({n}).
+
+en: Go there needs a newer mod loader.
+to: Ir até lá precisa de um carregador de mods mais novo.
+
+en: Look at the ground where they should go (within {n} m).
+to: Olhe para o chão, para onde elas devem ir (a menos de {n} m).
+
+en: They cannot go there.
+to: Elas não podem ir até lá.
+
+en: Go!
+to: Vão!
+
+# ---- a choice on the beast wheel, or a heading of its rings: keep it short ----
+
+# ---- a message, or the answer to a command ----
+
+en: You whistled a moment ago.
+to: Você assobiou há um instante.
+
+en: Tame a beast first: it does the tracking.
+to: Dome uma fera antes: é ela quem rastreia.
+
+en: Look at a creature (within 40 m) to inspect it.
+to: Olhe para uma criatura (a menos de 40 m) para inspecioná-la.
+
+en: Health {n} %.
+to: Saúde: {n}%.
+
+en: {name}: another player's {kind}.
+to: {name}: {kind} de outro jogador.
+
+en: Another player's {kind}.
+to: {kind} de outro jogador.
+
+en: It is shared: you may tell it to stay.
+to: É compartilhada: você pode mandá-la esperar.
+
+en: stays here
+to: espera aqui
+
+en: guards this spot
+to: vigia este lugar
+
+en: follows you
+to: segue você
+
+en: {name}: your {kind}, loyalty {n}, {does}.
+to: {name}: sua fera, {kind}, lealdade {n}, {does}.
+
+en: A tamed creature (not one of Beastmaster's beasts out).
+to: Uma criatura domada (não é uma das feras do Beastmaster em campo).
+
+en: This creature cannot be tamed.
+to: Esta criatura não pode ser domada.
+
+en: {name}: {kind}. Only food wins it over: Feed it {item} ({n} times).
+to: {name}: {kind}. Só comida ganha a confiança dela: use Alimentar com {item} ({n} vezes).
+
+en: Alpha {kind}
+to: {kind} alfa
+
+en: {name}: can be tamed. Beat it below {pct} % health and Tame it, or Feed it {item} ({n} times).
+to: {name}: pode ser domada. Deixe-a com menos de {pct}% de saúde e use Domar, ou Alimentar com {item} ({n} vezes).
+
+en: {name}: can be tamed. Beat it below {pct} % health and Tame it (it takes no bait).
+to: {name}: pode ser domada. Deixe-a com menos de {pct}% de saúde e use Domar (não aceita isca).
+
+en: Say which two: /beastmaster pair Rex with Luna (/beastmaster list shows yours).
+to: Diga quais duas: /beastmaster pair Rex with Luna (/beastmaster list mostra as suas).
+
+en: You look for treats in your bag.
+to: Você procura petiscos na mochila.
+
+en: Its own mode: {modes}.
+to: O modo próprio dela: {modes}.
+
+en: A mode is {modes}; for one beast: its name first (then pack: as the others again).
+to: Os modos são {modes}; para uma só fera, o nome dela antes (e pack: de novo como as outras).
+
+en: Active slots: {n} (slot {next} at level {level})
+to: Vagas ativas: {n} (vaga {next} no nível {level})
+
+en: Active slots: {n}
+to: Vagas ativas: {n}
+
+en: Go to a stable {what} within {n} m to do that.
+to: Para isso, vá a um estábulo {what} a menos de {n} m.
+
+en: Go to a stable (within {n} m) to do that.
+to: Para isso, vá a um estábulo (a menos de {n} m).
+
+en: Type the same command again within {n} s to let {name} go for good.
+to: Digite o mesmo comando de novo em até {n} s para deixar {name} ir embora para sempre.
+
+en: {name} carries your things: a pack beast cannot be given away.
+to: {name} carrega suas coisas: um animal de carga não pode ser dado.
+
+en: {name} rests: give it away when it is well again.
+to: {name} descansa: você pode dar esta fera quando ela se recuperar.
+
+en: {name} is at a Breeding Den: end the pair first, or wait until it has grown up.
+to: {name} está em uma Toca de criação: separe o par antes ou espere até crescer.
+
+en: Stand within {n} m of the player who should get {name}.
+to: Fique a menos de {n} m do jogador que vai receber {name}.
+
+en: The player beside you offers you {name} ({kind}, loyalty {level}): type /beastmaster accept within {n} s to take it.
+to: O jogador ao seu lado oferece {name} ({kind}, lealdade {level}): digite /beastmaster accept em até {n} s para aceitar.
+
+en: You offer {name} to the player beside you: it is theirs when they accept.
+to: Você oferece {name} ao jogador ao seu lado: será dele se ele aceitar.
+
+en: Nobody offers you a beast now.
+to: Ninguém oferece uma fera a você agora.
+
+en: That beast is not to be had any more.
+to: Essa fera não está mais disponível.
+
+en: Stand within {n} m of the player who offers it.
+to: Fique a menos de {n} m do jogador que a oferece.
+
+en: {name} has a new owner: they accepted.
+to: Oferta aceita: {name} agora tem outro dono.
+
+en: {name} is yours now and waits in your stable.
+to: {name} agora é sua fera e espera no seu estábulo.
+
+en: {name} is yours now: call it.
+to: {name} agora é sua fera: use Chamar.
+
+en: You look whether there is room.
+to: Você verifica se há espaço.
+
+en: Say which beast (/beastmaster list shows yours), and a title it earned if you like.
+to: Diga qual fera (/beastmaster list mostra as suas) e, se quiser, um título que ela ganhou.
+
+en: A beast can hunt, forage or gather: {word} is none of them.
+to: Uma fera pode fazer hunt, forage ou gather: {word} não é nenhum deles.
+
+en: You look in your bag.
+to: Você procura na mochila.
+
+en: Type the same command again within {n} s: {name} gets a new nature and goes back to loyalty {level}.
+to: Digite o mesmo comando de novo em até {n} s: {name} ganha um novo temperamento e volta à lealdade {level}.
+
+en: {name}'s talents: {talents}
+to: Talentos de {name}: {talents}
+
+en: A talent is {talents} or {last}: /beastmaster talent <name or number> <talent>
+to: Os talentos são {talents} ou {last}: /beastmaster talent <nome ou número> <talento>
+
+# ---- a choice on the beast wheel, or a heading of its rings: keep it short ----
+
+en: Tame (weakened)
+to: Domar (enfraquecida)
+
+en: Feed (bait)
+to: Alimentar (isca)
+
+en: Attack
+to: Atacar
+
+en: Inspect
+to: Inspecionar
+
+en: Track
+to: Rastrear
+
+en: Mode: {mode}
+to: Modo: {mode}
+
+en: Stable: Workbench
+to: Estábulo: Bancada
+
+en: Stable: animal bed
+to: Estábulo: almofada
+
+en: Come back
+to: Trazer de volta
+
+en: Guard here
+to: Vigiar aqui
+
+en: Follow
+to: Seguir
+
+en: Stay
+to: Esperar
+
+en: Whistle
+to: Assobiar
+
+en: End the trial
+to: Encerrar a prova
+
+en: Trial: {name}
+to: Prova: {name}
+
+en: Dismiss {name}
+to: Dispensar {name}
+
+en: Dismiss all
+to: Dispensar todas
+
+en: Call all
+to: Chamar todas
+
+en: Call {name}
+to: Chamar {name}
+
+en: {name} lives here
+to: {name} mora aqui
+
+en: {name}'s mode ({mode})
+to: Modo de {name} ({mode})
+
+en: as the others
+to: como as outras
+
+en: Mode ({mode})
+to: Modo ({mode})
+
+en: As the others: {name}
+to: Como as outras: {name}
+
+en: {choice} (now)
+to: {choice} (agora)
+
+en: Go there
+to: Ir até lá
+
+en: Trial
+to: Prova
+
+en: Call ({n} at home)
+to: Chamar ({n} em casa)
+
+en: All
+to: Todas
+
+en: Live here
+to: Morar aqui
+
+en: Dismiss ({n} out)
+to: Dispensar ({n} em campo)
+
+en: Summons
+to: Invocações
+
+en: The Orders page did not open: close the other window, or try again in a moment.
+to: A página Ordens não abriu: feche a outra janela ou tente de novo em um instante.
+
+# ---- a message, or the answer to a command ----
+
+en: Your own game needs Beastmaster 1.35 or newer for the Orders page (just joined: try again in half a minute). Every order works in the chat too: /beastmaster shows them.
+to: Seu jogo precisa do Beastmaster 1.35 ou mais novo para a página Ordens (se você acabou de entrar, tente de novo em meio minuto). Todas as ordens também funcionam no chat: /beastmaster mostra quais são.
+
+en: This world's data is not loaded yet; try again in a moment.
+to: Os dados deste mundo ainda não foram carregados; tente de novo em um instante.
+
+# ---- a marker's name, and the answer to /beastmaster markers ----
+
+en: (now on)
+to: (agora sim)
+
+en: (now off)
+to: (agora não)
+
+en: Your choice could not be kept (this world's data is not loaded yet); try again in a moment.
+to: Não foi possível guardar sua escolha (os dados deste mundo ainda não foram carregados); tente de novo em um instante.
+
+en: Markers over your beasts are on for you.
+to: Agora você vê marcadores sobre suas feras.
+
+en: Markers over your beasts are off for you.
+to: Você não vê mais marcadores sobre suas feras.
+
+en: Stable markers are on for you.
+to: Agora você vê os marcadores dos estábulos.
+
+en: Stable markers are off for you.
+to: Você não vê mais os marcadores dos estábulos.
+
+# ---- the Milestones page, and a message when one is reached ----
+
+en: Beast Friend
+to: Amigo das Feras
+
+en: Have had 5 kinds of beast
+to: Ter tido 5 espécies de fera
+
+en: Alpha Tamer
+to: Domador de Alfas
+
+en: Tame an alpha
+to: Domar um alfa
+
+en: Collector
+to: Colecionador
+
+en: Have had 15 kinds of beast
+to: Ter tido 15 espécies de fera
+
+en: Breeder
+to: Criador
+
+en: Breed a young one
+to: Conseguir um filhote
+
+en: Sworn Friend
+to: Amigo do Peito
+
+en: Bring a beast of your own to loyalty 10
+to: Levar uma fera sua à lealdade 10
+
+en: Beast Keeper
+to: Guardião das Feras
+
+en: Have had 30 kinds of beast
+to: Ter tido 30 espécies de fera
+
+en: Legend Seeker
+to: Caçador de Lendas
+
+en: Have had a legendary beast
+to: Ter tido uma fera lendária
+
+en: Bloodline
+to: Linhagem
+
+en: Have had every coat of one family
+to: Ter tido todas as pelagens de uma família
+
+en: Trial Champion
+to: Campeão das Provas
+
+en: Win every trial at a Training Grounds
+to: Vencer todas as provas de um Campo de treinamento
+
+en: Beastmaster
+to: Mestre das Feras
+
+en: Have had every kind of beast
+to: Ter tido todas as espécies de fera
+
+en: 1 more place in your stable
+en: {n} more places in your stable
+one: mais 1 lugar no seu estábulo
+many: mais {n} lugares no seu estábulo
+
+en: a treat's happy time is 1 min longer
+en: a treat's happy time is {n} min longer
+one: a felicidade de um petisco dura mais 1 min
+many: a felicidade de um petisco dura mais {n} min
+
+en: parents rest 1 game hour less from pairing
+en: parents rest {n} game hours less from pairing
+one: os pais descansam 1 hora de jogo a menos depois de formar par
+many: os pais descansam {n} horas de jogo a menos depois de formar par
+
+en: done
+to: feito
+
+en: {goal} (nearest: {family}).
+to: {goal} (a mais próxima: {family}).
+
+en: Reward: {reward}.
+to: Recompensa: {reward}.
+
+en: {n} of {all}
+to: {n} de {all}
+
+en: Milestones: {n}, your title: {title}. /beastmaster journal milestones shows them.
+to: Marcos: {n}, seu título: {title}. /beastmaster journal milestones mostra todos.
+
+en: Milestones: {n}. /beastmaster journal milestones shows them.
+to: Marcos: {n}. /beastmaster journal milestones mostra todos.
+
+en: To reach: {milestones}
+to: A alcançar: {milestones}
+
+en: Milestones: {n}, your title: {title}
+to: Marcos: {n}, seu título: {title}
+
+en: Milestones: {n}
+to: Marcos: {n}
+
+en: Yours so far: {rewards}.
+to: Você já tem: {rewards}.
+
+en: Milestones
+to: Marcos
+
+en: Your title
+to: Seu título
+
+en: Kinds
+to: Espécies
+
+en: Milestone reached: {milestone}.
+to: Marco alcançado: {milestone}.
+
+en: Your reward: {reward}.
+to: Sua recompensa: {reward}.
+
+en: You reached {n} milestones with what you did so far: {names}.
+to: Com o que já fez, você alcançou {n} marcos: {names}.
+
+en: Your rewards: {rewards}.
+to: Suas recompensas: {rewards}.
+
+en: See your Journal.
+to: Veja seu Diário.
+
+# ---- a message to the host: parts of the mod that are not installed ----
+
+en: the wilds pack (the wild animals and pack beasts, and a Stable, Training Grounds and Breeding Den to build)
+to: o pacote de fauna (os animais selvagens e de carga, e um estábulo, um Campo de treinamento e uma Toca de criação para construir)
+
+en: Not installed or switched off: {parts}. It is in Beastmaster's download; the rest works without it.
+to: Não instalado ou desativado: {parts}. Vem no download do Beastmaster; o resto funciona sem isso.
+
+# ---- how beasts fight: the wheel, a card's button and messages ----
+
+en: passive
+to: passivo
+
+en: assist
+to: apoio
+
+en: defending
+to: defensivo
+
+en: aggressive
+to: agressivo
+
+en: Your beasts are passive: they ignore fights, take half the damage and follow you (Attack still sends them).
+to: Modo passivo: suas feras ignoram os combates, recebem metade do dano e seguem você (Atacar ainda as manda à luta).
+
+en: Your beasts are on assist: they hold back until you hit something, then all go for it.
+to: Modo de apoio: suas feras esperam você acertar algo e então todas partem para cima.
+
+en: Your beasts are defending: they fight what attacks you or them.
+to: Modo defensivo: suas feras lutam contra o que ataca você ou elas.
+
+en: Your beasts are aggressive: they also go after enemies near you.
+to: Modo agressivo: suas feras também perseguem os inimigos por perto.
+
+en: {name} is passive: it ignores fights, takes half the damage and follows you (Attack still sends it).
+to: {name}, modo passivo: ignora os combates, recebe metade do dano e segue você (Atacar ainda funciona).
+
+en: {name} is on assist: it holds back until you hit something, then goes for it.
+to: {name}, modo de apoio: espera você acertar algo e então parte para cima.
+
+en: {name} is defending: it fights what attacks you or your beasts.
+to: {name}, modo defensivo: luta contra o que ataca você ou suas feras.
+
+en: {name} is aggressive: it also goes after enemies near you.
+to: {name}, modo agressivo: também persegue os inimigos por perto.
+
+en: {names} and {n} more
+to: {names} e mais {n}
+
+en: Not {names}.
+to: Exceto {names}.
+
+en: {name} never fights: it carries your things.
+to: {name} nunca luta: carrega suas coisas.
+
+en: {name} fights as the others ({mode}).
+to: {name} luta como as outras ({mode}).
+
+en: Mode: {mode} (its own)
+to: Modo: {mode} (próprio)
+
+en: Mode: as the others ({mode})
+to: Modo: como as outras ({mode})
+
+en: How it fights. Click for a mode of its own, whatever the Mode on the wheel says
+to: Como ela luta. Clique para dar um modo próprio, não importa o Modo da roda
+
+# ---- a beast's card: its nature and quirks ----
+
+en: Fierce
+to: Feroz
+
+en: Reckless
+to: Imprudente
+
+en: Sturdy
+to: Robusta
+
+en: Stubborn
+to: Teimosa
+
+en: Swift
+to: Veloz
+
+en: Skittish
+to: Arisca
+
+en: Calm
+to: Calma
+
+en: Loyal
+to: Leal
+
+en: Curious
+to: Curiosa
+
+en: Brave
+to: Bravura
+
+en: draws 10 % more of the monsters
+to: atrai 10% mais monstros
+
+en: Night-eyed
+to: Visão noturna
+
+en: +10 % damage at night
+to: +10% de dano à noite
+
+en: Quick learner
+to: Aprende rápido
+
+en: loyalty grows 15 % faster
+to: a lealdade cresce 15% mais rápido
+
+en: Hardy
+to: Casca-grossa
+
+en: rests 25 % shorter after a fall
+to: descansa 25% menos depois de uma queda
+
+en: Hunter
+to: Instinto caçador
+
+en: +10 % damage to wild animals that can be tamed
+to: +10% de dano a animais selvagens que podem ser domados
+
+en: Lazy
+to: Preguiça
+
+en: trains 15 % slower
+to: treina 15% mais devagar
+
+en: Timid
+to: Timidez
+
+en: draws 10 % fewer of the monsters
+to: atrai 10% menos monstros
+
+en: Glutton
+to: Gula
+
+en: rests 25 % longer after a fall
+to: descansa 25% mais depois de uma queda
+
+en: damage
+to: dano
+
+en: health
+to: saúde
+
+en: speed
+to: velocidade
+
+en: {nature}: no stat up or down
+to: {nature}: nenhum atributo sobe ou desce
+
+en: {nature}: +{n} % {up}, -{n} % {down}
+to: {nature}: +{n}% de {up}, -{n}% de {down}
+
+# ---- the Orders page ----
+
+en: You look at no creature.
+to: Você não está olhando para nenhuma criatura.
+
+en: You look at another player's {kind}.
+to: Você olha para {kind} de outro jogador.
+
+en: You look at {name}.
+to: Você olha para {name}.
+
+en: a creature
+to: uma criatura
+
+en: You look at {name} ({n} % health).
+to: Você olha para {name} ({n}% de saúde).
+
+en: Back
+to: Voltar
+
+en: {n} choices
+to: {n} opções
+
+en: Orders: {name}
+to: Ordens: {name}
+
+# ---- messages about beasts out ----
+
+en: {n} active slot
+en: {n} active slots
+one: {n} vaga ativa
+many: {n} vagas ativas
+
+en: {kinds} come with Beastmaster's creature packs (in its download)
+to: {kinds}: vêm com os pacotes de criaturas do Beastmaster (no download dele)
+
+en: {name} is at home: it lost its way to you. Call it again.
+to: {name} está em casa: perdeu o caminho até você. Use Chamar de novo.
+
+en: this version of Beastmaster does not know its kind ({kind})
+to: esta versão do Beastmaster não conhece a espécie dela ({kind})
+
+en: the world is still loading; try again in a moment
+to: o mundo ainda está carregando; tente de novo em um instante
+
+en: no beast can stand here; go a few steps and try again
+to: nenhuma fera cabe aqui; ande alguns passos e tente de novo
+
+en: Your beasts wait while you are in the air: call again once you land.
+to: Suas feras esperam enquanto você está no ar: chame de novo quando pousar.
+
+en: Your beasts wait while a player builds near you: call again a few seconds after that.
+to: Suas feras esperam enquanto um jogador constrói perto de você: chame de novo alguns segundos depois.
+
+en: Your beasts wait while you build: call again a few seconds after you stop building.
+to: Suas feras esperam enquanto você constrói: chame de novo alguns segundos depois de parar.
+
+en: You have {beasts} out ({slots}): dismiss one first.
+to: Você tem {beasts} em campo ({slots}): dispense uma antes.
+
+en: 1 beast
+en: {n} beasts
+one: 1 fera
+many: {n} feras
+
+en: {name} rests for {time}, then comes back by itself.
+to: {name} descansa {time} e depois volta por conta própria.
+
+en: {name} is out already: Whistle brings it to you.
+to: {name} já está em campo: Assobiar traz de volta para perto de você.
+
+en: {name} is with you already.
+to: {name} já está com você.
+
+en: {name} is training: make it active at a stable {what}.
+to: {name} está treinando: use Ativar em um estábulo {what}.
+
+en: {name} is in the stable: make it active at a stable {what}.
+to: {name} está no estábulo: use Ativar em um estábulo {what}.
+
+en: {name} rests for {time}.
+to: {name} descansa {time}.
+
+en: ({name} rests and comes back by itself.)
+to: ({name} descansa e volta por conta própria.)
+
+en: {name} cannot come: {why}.
+to: {name} não pode vir: {why}.
+
+en: Calling again needs a moment: wait {n} s.
+to: Para chamar de novo é preciso um momento: espere {n} s.
+
+en: Not enough mana: calling costs {n}.
+to: Mana insuficiente: chamar custa {n}.
+
+en: The call failed: {why}. Install Beastmaster's download with Kiln, leave its creature packs switched on and restart the game.
+to: A chamada falhou: {why}. Instale o download do Beastmaster com o Kiln, deixe os pacotes de criaturas ativados e reinicie o jogo.
+
+en: The call failed: {why}
+to: A chamada falhou: {why}
+
+en: {name} the {kind} comes.
+to: {name} ({kind}) atende ao seu chamado.
+
+en: None can come: {why}.
+to: Nenhuma pode vir: {why}.
+
+en: You have no beast at home that can come now.
+to: Você não tem em casa nenhuma fera que possa vir agora.
+
+en: Your beasts come back.
+to: Suas feras voltam.
+
+en: Your beasts come back once you land.
+to: Suas feras voltam quando você pousar.
+
+en: Your beasts come back a few seconds after the player near you stops building.
+to: Suas feras voltam alguns segundos depois que o jogador perto de você parar de construir.
+
+en: Your beasts come back a few seconds after you stop building.
+to: Suas feras voltam alguns segundos depois que você parar de construir.
+
+en: Your beasts step aside. Choose Come back on the wheel, type /beastmaster aside again, or call one, to bring them back.
+to: Suas feras saem de lado. Para que voltem, escolha Trazer de volta na roda, digite /beastmaster aside de novo ou chame uma.
+
+en: Your beasts are not aside.
+to: Suas feras não saíram de lado.
+
+en: {name} is not out.
+to: {name} não está em campo.
+
+en: {name} goes home.
+to: {name} vai para casa.
+
+en: it is in the stable
+to: está no estábulo
+
+en: Build {what} in your base for one.
+to: Construa {what} na sua base para ter um.
+
+en: That is the highest. Its card shows the titles it can earn.
+to: É a máxima. A ficha mostra os títulos que ela pode ganhar.
+
+en: {name} reached loyalty {n}: a talent point to spend at a stable.
+to: {name} chegou à lealdade {n}: um ponto de talento para gastar em um estábulo.
+
+en: {name} fell; it comes back in {time}.
+to: {name} caiu; volta em {time}.
+
+en: {name} fell; it rests for {time}. Call it again then.
+to: {name} caiu; vai descansar {time}. Depois, use Chamar de novo.
+
+en: an order is stay, guard or follow
+to: as ordens são stay, guard ou follow
+
+en: {name} is not out
+to: {name} não está em campo
+
+en: no beast can stand there; try a few steps from it
+to: nenhuma fera cabe ali; tente a alguns passos de distância
+
+en: {name} stays home after its rest: call it again then.
+to: {name} fica em casa depois do descanso: então use Chamar de novo.
+
+en: {name} comes back to you.
+to: {name} volta para você.
+
+en: {name} goes home: you left it more than {n} m behind.
+to: {name} vai para casa: você se afastou mais de {n} m.
+
+en: {name} goes home: it could not stay at its spot. Call it again.
+to: {name} vai para casa: não podia continuar no posto. Use Chamar de novo.
+
+en: {name} stays home: it cannot stay with you here. Call it again somewhere else.
+to: {name} fica em casa: não pode ficar com você aqui. Use Chamar de novo em outro lugar.
+
+en: {name} follows you again: it cannot stay at that spot.
+to: {name} segue você de novo: não pode ficar naquele lugar.
+
+en: {name} is back.
+to: {name} voltou.
+
+en: {name} stays home: {why}.
+to: {name} fica em casa: {why}.
+
+en: {name} cannot come to you here. It keeps trying while you walk on.
+to: {name} não consegue chegar até você aqui. Vai continuar tentando enquanto você anda.
+
+en: Your beasts step aside while you build, so they are not in the way. They come back a few seconds after you stop.
+to: Suas feras saem de lado enquanto você constrói, para não atrapalhar. Voltam alguns segundos depois que você parar.
+
+en: Your beasts step aside while a player builds near them. They come back a few seconds after that.
+to: Suas feras saem de lado enquanto um jogador constrói perto delas. Voltam alguns segundos depois.
+
+en: Your beasts step aside while you are in the air. They come back beside you once you land.
+to: Suas feras saem de lado enquanto você está no ar. Voltam para o seu lado quando você pousar.
+
+# ---- why a new name is refused, and where a beast comes from (its card) ----
+
+en: the collection is full ({n} beasts)
+to: a coleção está cheia ({n} feras)
+
+en: A name is 1-20 characters.
+to: Um nome tem de 1 a 20 caracteres.
+
+en: A name cannot be a number or "all".
+to: Um nome não pode ser um número nem "all".
+
+en: The name {name} is taken.
+to: O nome {name} já está em uso.
+
+en: A gift, bred by a friend
+to: Presente, criada por um amigo
+
+en: A gift, tamed by a friend
+to: Presente, domada por um amigo
+
+en: Bred by you
+to: Criada por você
+
+en: Tamed by you
+to: Domada por você
+
+# ---- a card's button and messages about beasts shared with other players ----
+
+en: Shared: yes
+to: Compartilhada: sim
+
+en: Shared: no
+to: Compartilhada: não
+
+en: Shared: other players may tell it to Stay or Follow. It stays yours
+to: Compartilhada: outros jogadores podem usar Esperar ou Seguir. Ela continua sendo sua
+
+en: {name} is shared: other players may tell it to Stay or Follow.
+to: Agora você compartilha {name}: outros jogadores podem usar Esperar ou Seguir.
+
+en: {name} is yours alone again.
+to: {name} volta a obedecer só a você.
+
+en: {name}'s owner is not here.
+to: O dono de {name} não está aqui.
+
+en: {name} goes back to its owner.
+to: {name} volta para o dono.
+
+en: {name} follows its owner already.
+to: {name} já segue o dono.
+
+en: {name} stays here. Follow sends it back to its owner.
+to: {name} espera aqui. Com Seguir, volta para o dono.
+
+# ---- the names of the kinds; they also stand inside sentences ----
+
+en: Wolf
+to: Lobo
+
+en: wolves
+to: lobos
+
+en: Boar
+to: Javali
+
+en: boars
+to: javalis
+
+en: Sabretooth
+to: Dentes-de-sabre
+
+en: sabretooths
+to: dentes-de-sabre
+
+en: Hound
+to: Cão de caça
+
+en: hounds
+to: cães de caça
+
+en: Rat
+to: Rato
+
+en: rats
+to: ratos
+
+en: Bear
+to: Urso
+
+en: bears
+to: ursos
+
+en: Aurochs
+to: Auroque
+
+en: aurochs
+to: auroques
+
+en: Snake
+to: Serpente
+
+en: snakes
+to: serpentes
+
+en: Crimson snake
+to: Serpente carmesim
+
+en: crimson snakes
+to: serpentes carmesins
+
+en: Golden king snake
+to: Serpente-rei
+
+en: golden king snakes
+to: serpentes-rei
+
+en: Albino snake
+to: Serpente albina
+
+en: albino snakes
+to: serpentes albinas
+
+en: Pack llama
+to: Lhama de carga
+
+en: pack llamas
+to: lhamas de carga
+
+en: harness
+to: arreio
+
+en: Pack camel
+to: Camelo de carga
+
+en: pack camels
+to: camelos de carga
+
+en: saddle
+to: sela
+
+en: Pack mule
+to: Mula de carga
+
+en: pack mules
+to: mulas de carga
+
+en: legendary {kind}
+to: {kind} das lendas
+
+en: the {kind}
+to: {kind}
+
+en: an {kind}
+to: {kind}
+
+en: a {kind}
+to: {kind}
+
+en: Fox
+to: Raposa
+
+en: foxes
+to: raposas
+
+en: Arctic fox
+to: Raposa-do-ártico
+
+en: arctic foxes
+to: raposas-do-ártico
+
+en: Silver fox
+to: Raposa prateada
+
+en: silver foxes
+to: raposas prateadas
+
+en: Sand fox
+to: Raposa-da-areia
+
+en: sand foxes
+to: raposas-da-areia
+
+en: White wolf
+to: Lobo branco
+
+en: white wolves
+to: lobos brancos
+
+en: Black wolf
+to: Lobo negro
+
+en: black wolves
+to: lobos negros
+
+en: Red wolf
+to: Lobo vermelho
+
+en: red wolves
+to: lobos vermelhos
+
+en: Brown bear
+to: Urso-pardo
+
+en: brown bears
+to: ursos-pardos
+
+en: Black bear
+to: Urso-negro
+
+en: black bears
+to: ursos-negros
+
+en: Snow bear
+to: Urso-das-neves
+
+en: snow bears
+to: ursos-das-neves
+
+en: Cinnamon bear
+to: Urso canela
+
+en: cinnamon bears
+to: ursos canela
+
+en: Panther
+to: Pantera
+
+en: panthers
+to: panteras
+
+en: Black panther
+to: Pantera negra
+
+en: black panthers
+to: panteras negras
+
+en: Jaguar
+to: Onça-pintada
+
+en: jaguars
+to: onças-pintadas
+
+en: Snow leopard
+to: Leopardo-das-neves
+
+en: snow leopards
+to: leopardos-das-neves
+
+en: Tiger
+to: Tigre
+
+en: tigers
+to: tigres
+
+en: Lynx
+to: Lince
+
+en: lynxes
+to: linces
+
+en: Snow lynx
+to: Lince-das-neves
+
+en: snow lynxes
+to: linces-das-neves
+
+en: Dark lynx
+to: Lince escuro
+
+en: dark lynxes
+to: linces escuros
+
+en: Red lynx
+to: Lince vermelho
+
+en: red lynxes
+to: linces vermelhos
+
+en: Hyena
+to: Hiena
+
+en: hyenas
+to: hienas
+
+en: Brown hyena
+to: Hiena parda
+
+en: brown hyenas
+to: hienas pardas
+
+en: Pale hyena
+to: Hiena pálida
+
+en: pale hyenas
+to: hienas pálidas
+
+en: Jackal
+to: Chacal
+
+en: jackals
+to: chacais
+
+en: Dark jackal
+to: Chacal escuro
+
+en: dark jackals
+to: chacais escuros
+
+en: Silver jackal
+to: Chacal prateado
+
+en: silver jackals
+to: chacais prateados
+
+en: Lion
+to: Leão
+
+en: lions
+to: leões
+
+en: White lion
+to: Leão branco
+
+en: white lions
+to: leões brancos
+
+en: Dark lion
+to: Leão escuro
+
+en: dark lions
+to: leões escuros
+
+en: Lioness
+to: Leoa
+
+en: lionesses
+to: leoas
+
+en: White lioness
+to: Leoa branca
+
+en: white lionesses
+to: leoas brancas
+
+en: Dark lioness
+to: Leoa escura
+
+en: dark lionesses
+to: leoas escuras
+
+en: Frost wolf
+to: Lobo gélido
+
+en: frost wolves
+to: lobos gélidos
+
+en: Shadow fox
+to: Raposa sombria
+
+en: shadow foxes
+to: raposas sombrias
+
+en: Honey bear
+to: Urso de mel
+
+en: honey bears
+to: ursos de mel
+
+en: Smoke panther
+to: Pantera de fumaça
+
+en: smoke panthers
+to: panteras de fumaça
+
+en: Gold lynx
+to: Lince dourado
+
+en: gold lynxes
+to: linces dourados
+
+en: Ink hyena
+to: Hiena de tinta
+
+en: ink hyenas
+to: hienas de tinta
+
+en: Copper jackal
+to: Chacal acobreado
+
+en: copper jackals
+to: chacais acobreados
+
+en: Silver lion
+to: Leão prateado
+
+en: silver lions
+to: leões prateados
+
+en: Silver lioness
+to: Leoa prateada
+
+en: silver lionesses
+to: leoas prateadas
+
+en: Stormcrest
+to: Crista da Tormenta
+
+en: stormcrests
+to: cristas da tormenta
+
+en: Mossback
+to: Dorso de Musgo
+
+en: mossbacks
+to: dorsos de musgo
+
+en: Sunmane
+to: Juba do Sol
+
+en: sunmanes
+to: jubas do sol
+
+en: Thornveil
+to: Véu de Espinhos
+
+en: thornveils
+to: véus de espinhos
+
+# ---- messages about stables, and what to build ----
+
+en: Animal bed
+to: Almofada para animal
+
+en: Large animal bed
+to: Almofada grande para animal
+
+en: Large Stable
+to: Estábulo grande
+
+en: Training Grounds
+to: Campo de treinamento
+
+en: Breeding Den
+to: Toca de criação
+
+en: a Stable or a Large Stable (crafted at the Workbench) or an animal bed
+to: um estábulo (Stable ou Large Stable, na Bancada) ou uma almofada para animal da fazenda
+
+en: an animal bed (the straw bed for farm animals)
+to: uma almofada para animal da fazenda
+
+en: (a Stable, a Large Stable or an animal bed in your base)
+to: (um estábulo, um Estábulo grande ou uma almofada para animal na sua base)
+
+en: (an animal bed in your base)
+to: (uma almofada para animal na sua base)
+
+en: Mark a stable from the chat in the game (no player here).
+to: Marque um estábulo pelo chat dentro do jogo (não há jogador aqui).
+
+en: Look at a prop within 8 m (a post, a trough, a fence), or stand next to one, and try again.
+to: Olhe para um objeto a menos de 8 m (um poste, um cocho, uma cerca) ou fique ao lado de um e tente de novo.
+
+en: That is a stable already.
+to: Isso já é um estábulo.
+
+en: Marked: your {place} is a stable now.
+to: Marcado, agora é um estábulo: {place}.
+
+en: Marked: the prop nearest to you (at {x}, {y}, {z}) is a stable now.
+to: Marcado: o objeto mais perto de você (em {x}, {y}, {z}) agora é um estábulo.
+
+en: Marked: this prop is a stable now (at {x}, {y}, {z}).
+to: Marcado: este objeto agora é um estábulo (em {x}, {y}, {z}).
+
+en: Unmark a stable from the chat in the game (no player here).
+to: Desmarque um estábulo pelo chat dentro do jogo (não há jogador aqui).
+
+en: No marked stable within 8 m.
+to: Não há estábulo marcado a menos de 8 m.
+
+en: Unmarked: the prop at {x}, {y}, {z} is no stable now.
+to: Desmarcado: o objeto em {x}, {y}, {z} não é mais um estábulo.
+
+en: No stable in this world now (there was one: only active beasts can be called): build {what} in your base, or mark a prop with beastmaster.stable mark.
+to: Agora não há estábulo neste mundo (já houve um: só dá para chamar as feras ativas): construa {what} na sua base ou marque um objeto com beastmaster.stable mark.
+
+en: No stable in this world yet: build {what} in your base, or mark a prop with beastmaster.stable mark.
+to: Ainda não há estábulo neste mundo: construa {what} na sua base ou marque um objeto com beastmaster.stable mark.
+
+en: {place} at {x}, {y}, {z}
+to: {place} em {x}, {y}, {z}
+
+en: marked prop
+to: objeto marcado
+
+en: seen by a player's game
+to: visto pelo jogo de um jogador
+
+en: ({n} m from you)
+to: (a {n} m de você)
+
+en: None is used as a stable yet: press E at one, and from then on only active beasts can be called.
+to: Nenhum é usado como estábulo ainda: aperte E em um e, a partir daí, só dá para chamar as feras ativas.
+
+# ---- a beast's card: the pack tactics ----
+
+en: Pack hunt
+to: Caça em matilha
+
+en: Wolves, hounds, foxes, hyenas and jackals, out together near you: {effect}
+to: Lobos, cães de caça, raposas, hienas e chacais, juntos em campo e perto de você: {effect}
+
+en: {tactic} (two wolves, hounds, foxes, hyenas or jackals): {effect}.
+to: {tactic} (dois entre lobos, cães de caça, raposas, hienas ou chacais): {effect}.
+
+en: an enemy that one of them bites takes {n} % more from the others for {s} s
+to: o inimigo que um deles morde recebe {n}% a mais dos outros por {s} s
+
+en: Side by side
+to: Lado a lado
+
+en: Boars and aurochs, out together near you: {effect}
+to: Javalis e auroques, juntos em campo e perto de você: {effect}
+
+en: {tactic} (two boars or aurochs): {effect}.
+to: {tactic} (dois entre javalis ou auroques): {effect}.
+
+en: each takes {n} % less damage while another is within {m} m of it
+to: cada um recebe {n}% menos dano com outro a menos de {m} m
+
+en: Pounce
+to: Bote felino
+
+en: Sabretooths, panthers, lynxes and lions, out together near you: {effect}
+to: Dentes-de-sabre, panteras, linces e leões, juntos em campo e perto de você: {effect}
+
+en: {tactic} (two sabretooths, panthers, lynxes or lions): {effect}.
+to: {tactic} (dois entre dentes-de-sabre, panteras, linces ou leões): {effect}.
+
+en: an enemy that goes for another of your beasts takes {n} % more from a cat for {s} s from its first bite
+to: o inimigo que ataca outra das suas feras recebe {n}% a mais de um felino por {s} s desde a primeira mordida
+
+en: Shared rage
+to: Fúria partilhada
+
+en: Bears, out together near you: {effect}
+to: Ursos, juntos em campo e perto de você: {effect}
+
+en: {tactic} (two bears): {effect}.
+to: {tactic} (dois ursos): {effect}.
+
+en: when one is hit, the others hit {n} % harder for {s} s
+to: quando um é atingido, os outros batem {n}% mais forte por {s} s
+
+en: Slow poison
+to: Peçonha lenta
+
+en: Snakes and rats, out together near you: {effect}
+to: Serpentes e ratos, juntos em campo e perto de você: {effect}
+
+en: {tactic} (two snakes or rats): {effect}.
+to: {tactic} (dois entre serpentes ou ratos): {effect}.
+
+en: their poison lasts {s} s longer
+to: a peçonha deles dura mais {s} s
+
+en: Hold and bite
+to: Segurar e morder
+
+en: A boar, aurochs or bear, and any other fighter, out together near you: {effect}
+to: Um javali, auroque ou urso e qualquer outra fera de combate, juntos em campo e perto de você: {effect}
+
+en: an enemy your boar, aurochs or bear bites takes {n} % more from your beasts that are none of these for {s} s
+to: o inimigo que seu javali, auroque ou urso morde recebe {n}% a mais das suas outras feras por {s} s
+
+en: {tactic}: with {names}
+to: {tactic}: com {names}
+
+en: {tactic}: when out with {names}
+to: {tactic}: se sair com {names}
+
+en: {tactic}: needs another of its kind
+to: {tactic}: falta um parceiro
+
+en: {tactic} with {names}
+to: {tactic} com {names}
+
+en: Beasts out together within {m} m of you help each other, by themselves.
+to: As feras juntas em campo a menos de {m} m de você se ajudam sozinhas.
+
+en: Together they add at most {n} % to a bite.
+to: Juntas, somam no máximo {n}% a uma mordida.
+
+# ---- a beast's card and /beastmaster talents: the talents ----
+
+en: Toughness
+to: Dureza
+
+en: Swiftness
+to: Rapidez
+
+en: Second Wind
+to: Segundo fôlego
+
+en: Ambush
+to: Emboscada
+
+en: Guard
+to: Guarda
+
+en: Menace
+to: Ameaça
+
+en: Taunt
+to: Provocação
+
+en: {n} point
+en: {n} points
+one: {n} ponto
+many: {n} pontos
+
+en: +{n} % damage a point
+to: +{n}% de dano por ponto
+
+en: +{n} % damage
+to: +{n}% de dano
+
+en: +{n} % health a point
+to: +{n}% de saúde por ponto
+
+en: +{n} % health
+to: +{n}% de saúde
+
+en: +{n} % speed a point
+to: +{n}% de velocidade por ponto
+
+en: +{n} % speed
+to: +{n}% de velocidade
+
+en: a killing blow leaves it at {n} % health, then {m} min before it works again
+to: um golpe mortal a deixa com {n}% de saúde; volta a funcionar após {m} min
+
+en: +{n} % damage a point on its first hit in a fight
+to: +{n}% de dano por ponto no primeiro golpe de um combate
+
+en: +{n} % damage on its first hit in a fight
+to: +{n}% de dano no primeiro golpe de um combate
+
+en: draws {n} % more of the monsters a point
+to: atrai {n}% mais monstros por ponto
+
+en: draws {n} % more of the monsters
+to: atrai {n}% mais monstros
+
+en: roars when a monster near it hits you: the monsters within {m} m turn on it for {hold} s, every {s} s ({less} s with {points} points)
+to: ruge quando um monstro perto dela acerta você: os monstros a menos de {m} m se voltam contra ela por {hold} s, a cada {s} s ({less} s com {points} pontos)
+
+en: roars when a monster near it hits you: the monsters within {m} m turn on it for {hold} s, every {s} s
+to: ruge quando um monstro perto dela acerta você: os monstros a menos de {m} m se voltam contra ela por {hold} s, a cada {s} s
+
+en: no damage for the first {s} s of a fight ({more} s with {points} points)
+to: sem dano nos primeiros {s} s de um combate ({more} s com {points} pontos)
+
+en: no damage for the first {s} s of a fight
+to: sem dano nos primeiros {s} s de um combate
+
+en: {text}, once every {s} s
+to: {text}, uma vez a cada {s} s
+
+en: no points yet (one for each loyalty above 1)
+to: nenhum ponto ainda (um por nível de lealdade a partir do 2)
+
+en: {points} ({n} too many: reset to choose again)
+to: {points} ({n} a mais: redefina para escolher de novo)
+
+en: {points} ({n} left)
+to: {points} (restam {n})
+
+en: {name}'s {talent} is full ({n}/{m}).
+to: {talent} de {name} está no máximo ({n}/{m}).
+
+en: {name} has {n} talent point spent too many: reset to choose again.
+en: {name} has {n} talent points spent too many: reset to choose again.
+one: {name} tem {n} ponto de talento gasto a mais: redefina para escolher de novo.
+many: {name} tem {n} pontos de talento gastos a mais: redefina para escolher de novo.
+
+en: {name} has no talent point left ({n} of {m} spent).
+to: {name} não tem mais pontos de talento ({n} de {m} gastos).
+
+en: {name}: {talent}, {effect} ({points} left).
+to: {name}: {talent}, {effect} (para gastar: {points}).
+
+# ---- messages while you tame or feed a wild beast ----
+
+en: {names} or {last}
+to: {names} ou {last}
+
+en: There is no beast to tame near you ({kinds}, within {n} m).
+to: Não há por perto nenhuma fera para domar ({kinds}, a menos de {n} m).
+
+en: Someone else is taming {beast}.
+to: Outro jogador já está domando esta fera: {beast}.
+
+en: {beast} is a legend: only food wins it over. Choose Feed with {item} in your bag ({n} times).
+to: {beast} é uma lenda: só comida ganha a confiança dela. Escolha Alimentar com {item} na mochila ({n} vezes).
+
+en: {beast} is too strong: beat it below {n} % health.
+to: {beast} ainda tem força demais: deixe com menos de {n}% de saúde.
+
+en: {beast} is too strong: beat it below {n} % health, or feed it: choose Feed with {item} in your bag.
+to: {beast} ainda tem força demais: deixe com menos de {n}% de saúde ou escolha Alimentar com {item} na mochila.
+
+en: Taming {beast}... stay within {m} m for {n} s.
+to: Domando: {beast}... fique a menos de {m} m por {n} s.
+
+en: There is no beast to feed near you: look at one and go closer.
+to: Não há por perto nenhuma fera para alimentar: olhe para uma e chegue mais perto.
+
+en: {beast} takes no bait: beat it below {n} % health to tame it.
+to: {beast} não aceita isca: deixe com menos de {n}% de saúde para domar.
+
+en: You have no {item} to feed {beast}.
+to: Você não tem {item} para alimentar esta fera: {beast}.
+
+en: {beast} eats ({n}/{m}).
+to: {beast} come ({n}/{m}).
+
+en: The game has no item named {item}: check its bait in species_extra.lua.
+to: O jogo não tem nenhum item chamado {item}: confira a isca em species_extra.lua.
+
+en: The game has no item named {item}: check the setting {setting}.
+to: O jogo não tem nenhum item chamado {item}: confira a configuração {setting}.
+
+en: Feeding did not work just now: try again.
+to: Não foi possível alimentar a fera agora: tente de novo.
+
+en: You offer {beast} some {item}.
+to: Você oferece {item} a esta fera: {beast}.
+
+en: {beast} died: taming stopped.
+to: {beast} morreu: não dá mais para domar.
+
+en: You went too far from {beast}: taming stopped.
+to: Você se afastou demais e parou de domar: {beast}.
+
+en: {beast} lost interest: feed it faster.
+to: {beast} perdeu o interesse: alimente mais rápido.
+
+# ---- a message in a fight ----
+
+en: {name} roars: the monsters turn on it.
+to: {name} ruge: os monstros se voltam contra ela.
+
+# ---- a tip for a new player ----
+
+en: the beast wheel ({key})
+to: a roda das feras ({key})
+
+en: the beast wheel
+to: a roda das feras
+
+en: The {kind} near you can be yours. Beat it below {n} % health and choose Tame on {wheel}, or choose Feed {times} with {bait} in your bag.
+to: Há uma fera por perto que pode ser sua: {kind}. Deixe-a com menos de {n}% de saúde e escolha Domar em: {wheel}. Ou escolha Alimentar {times} com {bait} na mochila.
+
+en: The {kind} near you can be yours. Beat it below {n} % health and choose Tame on {wheel}.
+to: Há uma fera por perto que pode ser sua: {kind}. Deixe-a com menos de {n}% de saúde e escolha Domar em: {wheel}.
+
+en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
+to: {name} segue você e luta por você. Abra {wheel} para chamar ou dispensar sua fera e escolher como ela luta. Em um estábulo, você dá talentos a ela.
+
+# ---- the answer to Track ----
+
+en: north
+to: norte
+
+en: north-east
+to: nordeste
+
+en: east
+to: leste
+
+en: south-east
+to: sudeste
+
+en: south
+to: sul
+
+en: south-west
+to: sudoeste
+
+en: west
+to: oeste
+
+en: north-west
+to: noroeste
+
+en: Tracking is off (the setting Beasts can track).
+to: O rastreio está desativado (configuração Beasts can track).
+
+en: You are not in the world yet.
+to: Você ainda não está no mundo.
+
+en: Call a beast first: it does the tracking.
+to: Chame uma fera antes: é ela quem rastreia.
+
+en: {name} needs a moment before it can track again ({n} s).
+to: {name} precisa de um momento antes de rastrear de novo ({n} s).
+
+en: {name} smells no {kind} within {n} m.
+to: {name} não fareja esse rastro a menos de {n} m: {kind}.
+
+en: {name} smells nothing you could tame within {n} m.
+to: {name} não fareja nada que você possa domar a menos de {n} m.
+
+en: {name} has a scent: {kind}, {n} m to the {way}.
+to: {name} encontrou um rastro: {kind}, a {n} m ao {way}.
+
+en: {name} lost the scent.
+to: {name} perdeu o rastro.
+
+# ---- messages about Training Grounds ----
+
+en: {name}'s Training Grounds is gone: it went back to the stable.
+to: O Campo de treinamento de {name} não existe mais: sua fera voltou ao estábulo.
+
+en: {name} trains at the Training Grounds at {place} (loyalty {n}, {part} % of a point)
+to: {name} treina no Campo de treinamento em {place} (lealdade {n}, {part}% de um ponto)
+
+en: {name} trains at the Training Grounds at {place} (loyalty {n}, the most)
+to: {name} treina no Campo de treinamento em {place} (lealdade {n}, a máxima)
+
+en: that Training Grounds is not found yet
+to: esse Campo de treinamento ainda não foi encontrado
+
+en: None of your beasts is training.
+to: Nenhuma das suas feras está treinando.
+
+# ---- the daily trial: its name and rule ----
+
+en: Wolf pack
+to: Matilha de lobos
+
+en: only wolves come
+to: só vêm lobos
+
+en: Giants
+to: Gigantes
+
+en: half as many, but huge and tough
+to: metade, mas enormes e resistentes
+
+en: One alone
+to: Duelo a sós
+
+en: one beast against one animal at a time, each tougher than the last
+to: uma fera contra um animal por vez, cada um mais resistente que o anterior
+
+en: No rest
+to: Sem descanso
+
+en: the waves come right after each other
+to: as ondas vêm uma atrás da outra
+
+en: Boar herd
+to: Vara de javalis
+
+en: only boars come
+to: só vêm javalis
+
+en: Hands off
+to: De braços cruzados
+
+en: you do not strike, your beasts do it all
+to: você não bate, suas feras fazem tudo
+
+en: You struck
+to: Você bateu
+
+en: {name} joined in
+to: {name} entrou na luta
+
+# ---- the trials: messages, and /beastmaster trial ----
+
+en: Novice
+to: Novato
+
+en: Veteran
+to: Veterano
+
+en: Champion
+to: Campeão
+
+en: Today's trial, {trial}
+to: Prova de hoje, {trial}
+
+en: {trial} trial
+to: Prova de {trial}
+
+en: Trials, at a Training Grounds with your beasts out (/beastmaster trial <1-{n}> or day, stop ends one):
+to: Provas, em um Campo de treinamento com suas feras em campo (/beastmaster trial <1-{n}> ou day; stop encerra uma):
+
+en: Win {trial} first.
+to: Vença antes a de {trial}.
+
+en: {i}. {trial}: {n} waves, {time}.
+to: {i}. {trial}: {n} ondas, {time}.
+
+en: Won, your best time is {time}.
+to: Vencida, seu melhor tempo é {time}.
+
+en: Open.
+to: Aberta.
+
+en: day. Today: {trial}: {rule}.
+to: day. Hoje: {trial}: {rule}.
+
+en: At your {trial} strength, a third more points.
+to: Com a sua força de {trial}, um terço a mais de pontos.
+
+en: {name} in {n} h
+to: {name} em {n} h
+
+en: A trial's reward again (game hours): {beasts}.
+to: Recompensa de prova de novo (horas de jogo): {beasts}.
+
+en: {trial} (today)
+to: {trial} (hoje)
+
+en: No trial here: the animals need open, level ground round the Training Grounds. No roof, water or steep slope.
+to: Aqui não pode haver prova: os animais precisam de terreno aberto e plano em volta do Campo de treinamento. Sem teto, água ou ladeira íngreme.
+
+en: {trial}: {n} waves in {time}. The first comes in {s} s.
+to: {trial}: {n} ondas em {time}. A primeira chega em {s} s.
+
+en: You may help your beasts.
+to: Você pode ajudar suas feras.
+
+en: Trials are off on this world.
+to: As provas estão desativadas neste mundo.
+
+en: Trials are 1 to {n} and day: /beastmaster trial shows them.
+to: As provas vão de 1 a {n}, mais day: /beastmaster trial mostra todas.
+
+en: Your trial is under way (/beastmaster trial stop ends it).
+to: Sua prova está em andamento (/beastmaster trial stop a encerra).
+
+en: Win the {trial} trial first.
+to: Vença antes a prova de {trial}.
+
+en: Trials are at a Training Grounds: go within {n} m of one.
+to: As provas são em um Campo de treinamento: chegue a menos de {n} m de um.
+
+en: Another player's trial is under way at this Training Grounds.
+to: A prova de outro jogador está em andamento neste Campo de treinamento.
+
+en: Your level is not known yet: try again in a moment.
+to: Seu nível ainda não é conhecido: tente de novo em um instante.
+
+en: Your beasts here are told to stay: tell them to follow you first.
+to: Suas feras aqui têm ordem de esperar: use Seguir antes.
+
+en: Your beasts are not here yet: wait until they are at the Training Grounds.
+to: Suas feras ainda não chegaram: espere até estarem no Campo de treinamento.
+
+en: Call your beasts first: a trial is for the ones that are out beside you.
+to: Chame suas feras antes: participam da prova as que estão em campo ao seu lado.
+
+en: Another player waits here with their beasts: it is their turn for {n} s.
+to: Outro jogador espera aqui com as feras dele: é a vez dele por {n} s.
+
+en: Today one beast fights alone: send the others home or tell them to stay.
+to: Hoje uma só fera luta: mande as outras para casa ou mande-as esperar.
+
+en: Trials need a newer mod loader.
+to: As provas precisam de um carregador de mods mais novo.
+
+en: Today's trial for {names}: a look at the ground, then it begins.
+to: Prova de hoje para {names}: uma olhada no terreno e ela começa.
+
+en: {trial} trial for {names}: a look at the ground, then it begins.
+to: Prova de {trial} para {names}: uma olhada no terreno e ela começa.
+
+en: No trial of yours is under way.
+to: Nenhuma prova sua está em andamento.
+
+en: You ended the trial.
+to: Você encerrou a prova.
+
+en: The trial ends: no animals can come here. Try another Training Grounds.
+to: A prova termina: nenhum animal pode vir aqui. Tente em outro Campo de treinamento.
+
+en: a huge {kind}
+to: {kind} gigante
+
+en: {n} huge {kinds}
+to: {n} {kinds} gigantes
+
+en: {n} {kinds}
+to: {n} {kinds}
+
+en: Wave {n} of {m}: {foes}. {time} left.
+to: Onda {n} de {m}: {foes}. Restam {time}.
+
+en: {why}: no extra from this trial.
+to: {why}: esta prova não dá nada extra.
+
+en: {names}: {n} loyalty point each.
+en: {names}: {n} loyalty points each.
+one: {names}: {n} ponto de lealdade para cada fera.
+many: {names}: {n} pontos de lealdade para cada fera.
+
+en: {names}: {n} loyalty point.
+en: {names}: {n} loyalty points.
+one: {names}: {n} ponto de lealdade.
+many: {names}: {n} pontos de lealdade.
+
+en: {names} had a reward today.
+to: Já com recompensa hoje: {names}.
+
+en: {trial}, won in {time}.
+to: {trial}, vencida em {time}.
+
+en: {trial} trial won in {time}, your best time.
+to: Prova de {trial} vencida em {time}, seu melhor tempo.
+
+en: {trial} trial won in {time}.
+to: Prova de {trial} vencida em {time}.
+
+en: {trial} trial won in {time} (your best: {best}).
+to: Prova de {trial} vencida em {time} (seu melhor tempo: {best}).
+
+en: The {trial} trial is open now.
+to: A prova de {trial} agora está aberta.
+
+en: The trial ends: trials were turned off.
+to: A prova termina: as provas foram desativadas.
+
+en: The trial ends: its Training Grounds is gone.
+to: A prova termina: o Campo de treinamento dela não existe mais.
+
+en: Trial lost: you fell.
+to: Prova perdida: você caiu.
+
+en: Trial lost: none of its beasts is left. They are not harmed for good.
+to: Prova perdida: não sobrou nenhuma das feras. Elas não sofrem nenhum dano duradouro.
+
+en: Trial lost: the time is up.
+to: Prova perdida: o tempo acabou.
+
+en: Go back to the Training Grounds: the trial ends in {n} s.
+to: Volte ao Campo de treinamento: a prova termina em {n} s.
+
+en: Trial lost: you left it.
+to: Prova perdida: você a abandonou.
+
+en: Wave {n} is beaten. The next comes in {s} s.
+to: Onda {n} vencida. A próxima chega em {s} s.
+
+# ---- a message some seconds after you came into the world ----
+
+en: one of your beasts has finds for you at the Large Stable
+en: {n} of your beasts have finds for you at the Large Stable
+one: uma das suas feras tem achados para você no Estábulo grande
+many: {n} das suas feras têm achados para você no Estábulo grande
+
+en: {a} and {b} have a young one in {time}
+to: {a} e {b} terão um filhote em {time}
+
+en: the young one of {a} and {b} waits for a free place
+to: o filhote de {a} e {b} espera uma vaga
+
+en: {name} is grown in {time}
+to: {name} vai crescer em {time}
+
+en: {n} more at the Breeding Den
+to: mais {n} na Toca de criação
+
+en: {names} is training
+en: {names} are training
+one: {names} está treinando
+many: {names} estão treinando
+
+en: At home: {news}.
+to: Em casa: {news}.
+
+en: All is quiet at home.
+to: Tudo tranquilo em casa.
+
+en: While you were away: {news}
+to: Enquanto você estava fora: {news}
+
+en: Welcome back. At home: {news}.
+to: Boas-vindas! Em casa: {news}.
+
+# ---- the answer to Whistle ----
+
+en: {names} keeps its spot (Stay or Guard): tell it to Follow first.
+en: {names} keep their spots (Stay or Guard): tell them to Follow first.
+one: {names} mantém o posto (Esperar ou Vigiar aqui): use Seguir antes.
+many: {names} mantêm o posto (Esperar ou Vigiar aqui): use Seguir antes.
+
+en: Your beasts out cannot come now: they rest.
+to: Suas feras em campo não podem vir agora: estão descansando.
+
+en: You whistle: {names} comes to you.
+en: You whistle: {names} come to you.
+one: Você assobia: {names} vem até você.
+many: Você assobia: {names} vêm até você.
+
+en: {names} keeps its spot (Stay or Guard).
+en: {names} keep their spots (Stay or Guard).
+one: {names} mantém o posto (Esperar ou Vigiar aqui).
+many: {names} mantêm o posto (Esperar ou Vigiar aqui).

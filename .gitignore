@@ -1,0 +1,33 @@
+# words check_repo.py refuses, for this PC only
+.private-words
+
+# build output
+build/
+bin/
+obj/
+.nuget-packages/
+__pycache__/
+.pytest_cache/
+*.log
+# never here: the game's data and what is made from it, model sources, built packs, pictures of a player's game
+*.kfc
+*.dat
+*.dll
+*.exe
+*.pdb
+*.glb
+*.gltf
+*.blend
+*.blend1
+*.png
+*.jpg
+*.webp
+*.dds
+*.zip
+*.emf.json
+types.json
+analysis/
+# keys and own settings
+.env
+*.key
+*.local

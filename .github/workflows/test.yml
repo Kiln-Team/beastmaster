@@ -1,0 +1,48 @@
+# The tests of the mod, of the model tools and of the packaging on every push. Nothing here needs the game.
+# Actions are pinned to commits (the tag in the comment).
+name: test
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mod:
+    runs-on: windows-2022
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          submodules: true  # EMF at the pinned commit, for its Lua host
+      - uses: ilammy/msvc-dev-cmd@0b201ec74fa43914dc39ae48a89fd1d8cb592756 # v1
+        with:
+          arch: x64
+      - uses: seanmiddleditch/gha-setup-ninja@3b1f8f94a2f8254bd26914c4ab9474d4f0015f67 # v6
+      - name: Build the tests
+        run: cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Release && cmake --build build
+        shell: cmd
+      - name: Mod tests
+        run: bash scripts/test.sh 4
+      - name: Packaging tests
+        shell: cmd
+        run: powershell -NoProfile -ExecutionPolicy Bypass -File scripts/test_package.ps1
+
+  tools:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Lua and the Python packages of the tools
+        run: |
+          sudo apt-get update && sudo apt-get install -y lua5.4
+          sudo ln -sf "$(command -v lua5.4)" /usr/local/bin/lua
+          sudo ln -sf "$(command -v luac5.4)" /usr/local/bin/luac
+          python3 -m pip install --break-system-packages pytest numpy pillow
+      - name: Tests of the tools
+        run: python3 -m pytest -q tests/tools
+      - name: Every Lua file parses
+        run: git ls-files '*.lua' | xargs -n1 luac -p

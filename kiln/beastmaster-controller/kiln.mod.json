@@ -1,0 +1,8 @@
+{
+  "id": "beastmaster-controller",
+  "name": "Beastmaster Controller",
+  "version": "0.1.1",
+  "apiVersion": "0.2",
+  "side": "client",
+  "description": "Controller buttons for Beastmaster: LB + Back opens its Orders page, and the whistle can have a button of its own (Kiln's menu, Keys, the Controller column). Only for your own game: nobody else needs it."
+}

@@ -1,0 +1,4606 @@
+{
+ "id": "emf_beastmaster_wilds",
+ "title": "Beastmaster: wilds",
+ "version": "2.0.0",
+ "packs": [
+  "beastmaster_bear.json",
+  "beastmaster_beasts.json"
+ ],
+ "binary": true,
+ "out": "../../../analysis/models/mods/emf_beastmaster_wilds",
+ "description": "The animals and buildings of the Beastmaster mod, in one pack since 2.0.0: the bear, the aurochs, the snake and its rare colours, and fox, wolf, panther, lynx, goat, ram, deer, elk, wild ox, lion, lioness, hyena, jackal, ibex, bison, musk ox, antelope, mule, monitor lizard, a pack llama, a pack camel and a pack mule, most in several coats. Every animal stands on a game animal's skeleton and moves with that animal's own clips; the snakes' and the mules' are our own. The buildings, crafted at the Workbench: the Stable and the Large Stable for your tamed beasts, the Training Grounds and the Breeding Den.",
+ "authors": [
+  "EMF contributors"
+ ],
+ "notes": [
+  "The models, textures and the game's data named below are not in the repository (README.md): the paths point to a local folder, analysis/. The GUIDs are fixed for ever: the mod and players' saves refer to them.",
+  "The animals: made with Meshy from pictures of the game animal's body in its rest pose, then fitted straight onto that animal's skeleton (blender/fit_to_game_skeleton.py --keep-uvs --material <slot>), so the game's own clips and graph play. Fox, wolf, hyena and jackal stand on the wolf; bear, panther, lynx, lion and lioness on the sabretooth; goat, ram, deer, elk, ibex and llama on the goat; wild ox, bison and musk ox on the yak; antelope and mule on the wild cat-deer; the pack camel and the pack mule on the cat-deer companion; the monitor lizard on the crocodile.",
+  "Coats: a coat is the same model with another texture, 1024 px. The coats that are only born are recoloured from the pack's own.",
+  "The young: the grown model reshaped by blender/young.py with every joint left in place, so it plays the same clips and wears the same texture (texture_of). Bear, panther, lynx and lioness: paw=1.15 leg=1.3 muzzle=0.6; the others the script's defaults. Beastmaster sets their size as they grow.",
+  "Front paws (bears, cats, their young and the three legends on the sabretooth): made anew from the animal's own hind paws, because the sabretooth's front toes hang at rest, and bound to forearm, hand and toes. paw_motion.py makes them roll. One skeleton copy, set of clips and graph for all cats (the first panther owns it), one for all bears (the brown bear).",
+  "Mouths: mouth.py cuts the lips open and builds lips, gums, palate, tongue and teeth; mouth_texture.py paints them, one 256 px picture shared by all (more_textures). The jaw of a short muzzle turns with a part of its bone only, or the teeth come through the snout.",
+  "Pace: a small body on a bigger animal's skeleton slides over its steps, a big one treads on the spot. So Movement (2, 3, 6, 8 walk; 4, 5, 9 run) meets the feet halfway, and clip_speeds plays the walk and the run of the small ones faster in a graph copy (GUIDs b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1 to a7; species_wilds.lua names those of the fighting ones as `also`).",
+  "The mules have a build of their own: a copy of the cat-deer's skeleton with the joints moved, and clips made anew from the game's (own_proportions with \"motion\": own_motion.py). The four mules share both (\"of\"). The wild ones wear no gear. \"closed\" keeps a body with a hole out of the pack (holes.py).",
+  "The content script beastmaster_harness.lua adds the Llama Harness, the Camel Saddle and the Mule Harness."
+ ],
+ "content_scripts": [
+  "beastmaster_harness.lua",
+  "beastmaster_breaths.lua"
+ ],
+ "creatures": [
+  {
+   "name": "wilds_fox",
+   "glb": "../../../analysis/models/mouths2/fox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox",
+   "model_guid": "7323ea6f-b993-45be-a369-d8f52c7f7f8e",
+   "template_guid": "2e377d42-ff1e-4e6e-b77a-1596e9404afd",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/fox",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "744ba414-f277-4879-a304-2b678339a118"
+   },
+   "more_textures": [
+    {
+     "albedo_dir": "../../../analysis/models/mouths/tex/mouth",
+     "blocks": true,
+     "slot": 1,
+     "flat_size": 64,
+     "material_guid": "6b4974a0-c589-4550-8351-8d5e8f5e5223"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.65
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_fox_arctic",
+   "glb": "../../../analysis/models/mouths2/fox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Arctic",
+   "model_guid": "6782a2d9-cb61-4164-89e5-57a54dbef944",
+   "template_guid": "9c54a6f2-8075-4688-8668-533b44fddd8c",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/fox_arctic",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "d9df1150-badf-4ce7-bbe6-51a797b1154e"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_fox_silver",
+   "glb": "../../../analysis/models/mouths2/fox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Silver",
+   "model_guid": "350367ce-504f-4065-8a1e-680ff1bdaedd",
+   "template_guid": "f08e4f1f-ac91-455b-b2a3-5fee230cbd39",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/fox_silver",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "59d2223c-bd12-446d-a37c-8f6d8e42becd"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_fox_sand",
+   "glb": "../../../analysis/models/mouths2/fox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Sand",
+   "model_guid": "7238ed03-d2a1-429c-874f-c0c621a60acd",
+   "template_guid": "4ecf0cd1-ffe3-4416-b95c-71f20f4ea3da",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/fox_sand",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "5941309c-6662-40e1-8c22-786f18a7dffd"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_wolf",
+   "glb": "../../../analysis/models/mouths/wolf.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf",
+   "model_guid": "f011a875-9a60-4bae-b9f3-f7c092d68ed9",
+   "template_guid": "3b56fae6-fc92-4a13-bedb-207c52973c07",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/wolf",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "31846248-78fa-400c-8385-0b47e9ffc9c5"
+   },
+   "more_textures": [
+    {
+     "albedo_dir": "../../../analysis/models/mouths/tex/mouth",
+     "blocks": true,
+     "slot": 1,
+     "flat_size": 64,
+     "material_guid": "d2557662-7b41-45f4-a70a-b6357083d2dc"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_white",
+   "glb": "../../../analysis/models/mouths/wolf.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_White",
+   "model_guid": "e9e5f173-9ea6-492d-b711-6b48385336c5",
+   "template_guid": "856d751b-f604-4237-b14d-06833ad90ea2",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_white", "size": 1024,
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "9f379d82-e862-4884-bb12-6cd1478520de"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_black",
+   "glb": "../../../analysis/models/mouths/wolf.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_Black",
+   "model_guid": "43645e3b-7c17-4395-a183-faa07bb5f1d9",
+   "template_guid": "53ae5a6f-8cbc-4294-813c-155894104aec",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_black",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "1b1b1022-781f-4da4-8515-f1168389a132"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_red",
+   "glb": "../../../analysis/models/mouths/wolf.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_Red",
+   "model_guid": "bde9dec5-ec62-430b-aa49-87fcf53a2318",
+   "template_guid": "54f4bc35-24fe-4a9f-8456-98e5d1f60587",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_red",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "9e86a9ba-2f4d-4b0b-9174-c5f3911f387c"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear",
+   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "sidecar": "game",
+    "skeleton_guid": "4751405d-aa69-4b58-95eb-007912522328",
+    "reference_clip": "../../../analysis/models/anim/export_2026-11-01b/clips/sabretooth_05a3f6c9-774f-4309-bb8b-6b7d9fa3570c.json",
+    "clips": "../../../analysis/models/anim/export_2026-11-01b/clips/sabretooth_*.json",
+    "graph": "9c1b120e-4901-495c-9cc0-5de134fbe140",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159",
+    "paws": {"sole": [[-0.05, -0.1], [0.12, -0.108], [0.2, -0.105], [0.225, -0.05]]}
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear",
+   "model_guid": "cc614235-c979-4abc-8a95-520900197e80",
+   "template_guid": "ebb758bf-64b9-4b77-ad45-931e2dcfa78c",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/bear",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "281a3d94-d10a-4d94-a873-25a9fc1bc974"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear_black",
+   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Black",
+   "model_guid": "3dd313a9-b12f-4a6e-b294-52cbb8c36e8e",
+   "template_guid": "797eac81-cf61-413b-8ae4-81297aac0ae6",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/bear_black",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "b3138076-b486-432a-b322-a4465d899bb0"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear_snow",
+   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Snow",
+   "model_guid": "f6fb2cac-4a40-487f-944d-ff3470100a83",
+   "template_guid": "8027e2cc-db55-4242-9977-a0dcf5fabbb6",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/bear_snow",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "5d051c6e-737e-46a6-b903-7747aaf350ff"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear_cinnamon",
+   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Cinnamon",
+   "model_guid": "b7e4fe8a-64b7-4d4f-aa64-8fa4698412ff",
+   "template_guid": "ffa09987-f202-43c0-915c-cbcee5fe02c8",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/bear_cinnamon",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "a093d16f-de12-47ef-adba-80de95160eb0"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther",
+   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "sidecar": "game",
+    "skeleton_guid": "6d617a7a-7e84-40ea-8dcb-917d5fe96161",
+    "reference_clip": "../../../analysis/models/anim/export_2026-11-01b/clips/sabretooth_05a3f6c9-774f-4309-bb8b-6b7d9fa3570c.json",
+    "clips": "../../../analysis/models/anim/export_2026-11-01b/clips/sabretooth_*.json",
+    "graph": "9c1b120e-4901-495c-9cc0-5de134fbe140",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092",
+    "paws": {"open": -60, "folded": -50, "curl": 25}
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther",
+   "model_guid": "8dd7c62f-0bed-415f-b0c7-6df9127cebdb",
+   "template_guid": "e7503d65-67fc-4bc6-a61e-9c3330a96c67",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/panther",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "87ae73f6-87bb-4eca-9720-3f44e70025d1"
+   },
+   "more_textures": [
+    {
+     "albedo_dir": "../../../analysis/models/mouths/tex/mouth",
+     "blocks": true,
+     "slot": 0,
+     "flat_size": 64,
+     "material_guid": "485ee37c-2b71-435d-bb4e-967a7923d664"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_black",
+   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Black",
+   "model_guid": "4e55501f-582f-44d0-944a-c7df3e97a098",
+   "template_guid": "96ae9a28-0684-4a01-b7fc-37be9c05622e",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_black",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "bda6e8a3-1c49-4101-a39a-94b9625b418e"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_golden",
+   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Golden",
+   "model_guid": "fa195384-6f29-4645-9d9e-bd29f2d264d7",
+   "template_guid": "faadafd6-add1-4fb2-963d-63918576e805",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_golden",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "b950175c-f6f9-4674-a130-8bc7663c0db5"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_snow",
+   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Snow",
+   "model_guid": "91b086f0-07ff-4d67-ad6a-053666888b02",
+   "template_guid": "a5bb5bae-429d-43f7-9e0f-4cf2a4c066a9",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_snow",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "784e96af-0b16-4dca-9e95-4571f8a7e0ab"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_tiger",
+   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Tiger",
+   "model_guid": "23eaa9de-c4de-438d-a50f-ab503c187834",
+   "template_guid": "741654d6-1e0f-43f2-8c7f-c03c721be9fc",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/cat_paws/tex/panther_tiger",
+     "size": 1024,
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "eb723fb2-e214-466b-aa04-1dda78f86271"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lynx",
+   "glb": "../../../analysis/models/cat_paws/lynx.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx",
+   "model_guid": "6eeb03c4-658d-44e0-ae99-b40f15c810f4",
+   "template_guid": "7e1aac14-7949-4c89-8463-a8a58b57e029",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/mouths2/tex/lynx",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "510c4fb9-0579-4abf-9350-38deb4b4ee96"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.6
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_lynx_snow",
+   "glb": "../../../analysis/models/cat_paws/lynx.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Snow",
+   "model_guid": "dec2269f-af84-4a43-b283-d165a0024e5e",
+   "template_guid": "b810787c-a8c5-4aab-8b4f-03ed113fbd66",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lynx_snow",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "cc7d5c81-24b7-40d2-a3b0-5dc3824aaf62"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_lynx_dark",
+   "glb": "../../../analysis/models/cat_paws/lynx.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Dark",
+   "model_guid": "e9f9f101-36e6-4d41-89bc-38bd7e392d5e",
+   "template_guid": "112dbfc5-a3a6-4238-ad04-3bf0a4a79a56",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lynx_dark",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "5813f340-2399-495f-9651-e15ad4de5a3c"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_lynx_red",
+   "glb": "../../../analysis/models/cat_paws/lynx.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Red",
+   "model_guid": "b44a66b2-eed8-4091-9c9c-b044e5af1f73",
+   "template_guid": "f268e168-2086-4425-aa0f-03f1145a7413",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lynx_red",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "b877228f-2e9b-401d-be56-918ce7659bc8"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_goat",
+   "glb": "../../../analysis/models/wilds/goat.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Goat",
+   "model_guid": "9aaf675c-2e15-4c34-81bd-71a87dae4b33",
+   "template_guid": "2d1e9269-b64b-44b5-94c5-7543f5be2ae6",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/goat",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "c4fc7daa-69ff-4233-949d-43d92a79d9ab"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_goat_black",
+   "glb": "../../../analysis/models/wilds/goat.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Goat_Black",
+   "model_guid": "7f8b3368-8dd5-4389-822c-a36b608c5dd5",
+   "template_guid": "9fd8da53-63c1-4a0a-ab8f-2c096089d876",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/goat_black",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "a61920ef-cb0b-4cce-9c76-bade8eefb505"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_goat_piebald",
+   "glb": "../../../analysis/models/wilds/goat.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Goat_Piebald",
+   "model_guid": "d44b68ea-8b59-46cb-a97e-9f2b3b08b185",
+   "template_guid": "918db95d-e945-40b3-8382-bfc9d3a70f78",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/goat_piebald",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "aa1a843b-3479-4269-b2a8-d9f1458e652c"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_goat_chamois",
+   "glb": "../../../analysis/models/wilds/goat.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Goat_Chamois",
+   "model_guid": "31923f62-da9d-4768-9017-c77aa1d67ce6",
+   "template_guid": "621380f8-caab-4234-be8b-3f64ac8180a1",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/goat_chamois",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "5aaa7284-cc31-4053-b7e8-d1b88dadbf61"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ram",
+   "glb": "../../../analysis/models/wilds/ram.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Ram",
+   "model_guid": "66088f82-6c29-4e46-bc59-49981c2193a4",
+   "template_guid": "c13b1c2f-ba75-47b0-b0ba-bf92ffc759b7",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/ram",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "9a3af707-4a85-45f0-bfc0-0253c0b4e559"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ram_black",
+   "glb": "../../../analysis/models/wilds/ram.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Ram_Black",
+   "model_guid": "883c2e29-9b8f-4b48-a6cb-afca77cc9caa",
+   "template_guid": "0605d235-d7e2-46c4-ba3f-e0e0c475b576",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ram_black",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "d8258d47-d647-4391-890b-022053b1a2e9"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ram_golden",
+   "glb": "../../../analysis/models/wilds/ram.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Ram_Golden",
+   "model_guid": "63e65084-4990-4393-aca5-e25b4f8971e0",
+   "template_guid": "ffb8bdb0-c9c1-43ac-b96b-d58125602c97",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ram_golden",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "d5611d52-cd63-492c-bd2a-248c490fb2c3"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ram_mouflon",
+   "glb": "../../../analysis/models/wilds/ram.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Ram_Mouflon",
+   "model_guid": "823dc61c-5888-4704-a4f8-b9be7a80309e",
+   "template_guid": "83c3422f-63bb-4b37-9164-a4837f6f7241",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ram_mouflon",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "50062204-2191-44c8-8630-fd3f4023dfca"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_deer",
+   "glb": "../../../analysis/models/wilds/deer.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Deer",
+   "model_guid": "a3ed763b-d898-447c-b36f-1dc6a5202beb",
+   "template_guid": "50173bb8-9057-45f8-8269-d2049469f9fb",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/deer",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "1cb8507d-a544-4a6e-8418-b2488283744a"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_deer_white",
+   "glb": "../../../analysis/models/wilds/deer.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Deer_White",
+   "model_guid": "2d46b51e-4ab8-484d-ae1d-959c7839bcc7",
+   "template_guid": "2f439967-180c-4156-8ded-ccf31e055c00",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/deer_white",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "0fbe70c0-d764-4ae8-9b62-bcc3cb3c7269"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.32
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_deer_dark",
+   "glb": "../../../analysis/models/wilds/deer.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Deer_Dark",
+   "model_guid": "cce12ef2-0d88-46be-bc52-ec700748d4a0",
+   "template_guid": "a5e4052a-f4f7-4872-9124-3c7e862fa925",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/deer_dark",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "a68830ee-af02-4918-80ed-c03f73cd19ed"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.32
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_deer_fallow",
+   "glb": "../../../analysis/models/wilds/deer.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Deer_Fallow",
+   "model_guid": "848c4f28-a016-47aa-95d6-60d03765b01d",
+   "template_guid": "4e6c70fb-52ae-4e3f-a8d3-efe6214a982a",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/deer_fallow",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "58c8b023-442c-42cb-b887-4a81a252dec0"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.32
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_elk",
+   "glb": "../../../analysis/models/wilds/elk.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Elk",
+   "model_guid": "e56c0176-0f2b-416b-9465-158b2029a774",
+   "template_guid": "a04ae5ce-7ce9-4daa-b128-d96da02411c6",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/elk",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "f0238b34-fa71-4a42-a807-d91cda11976e"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.5
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.3},
+     "dataStorage[3]": {"mul": 1.3},
+     "dataStorage[4]": {"mul": 1.15},
+     "dataStorage[5]": {"mul": 1.15},
+     "dataStorage[6]": {"mul": 1.3},
+     "dataStorage[8]": {"mul": 1.3},
+     "dataStorage[9]": {"mul": 1.15}
+    }
+   }
+  },
+  {
+   "name": "wilds_elk_white",
+   "glb": "../../../analysis/models/wilds/elk.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Elk_White",
+   "model_guid": "1efc5ba2-ae06-42bc-a76b-5076aefe7a4a",
+   "template_guid": "0632d636-df6d-4f91-b1c6-9c0b1986978e",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/elk_white",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "00e6ef33-5249-4f6a-8488-651418853e4d"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.65
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.45},
+     "dataStorage[3]": {"mul": 1.45},
+     "dataStorage[4]": {"mul": 1.27},
+     "dataStorage[5]": {"mul": 1.27},
+     "dataStorage[6]": {"mul": 1.45},
+     "dataStorage[8]": {"mul": 1.45},
+     "dataStorage[9]": {"mul": 1.27}
+    }
+   }
+  },
+  {
+   "name": "wilds_elk_dark",
+   "glb": "../../../analysis/models/wilds/elk.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Elk_Dark",
+   "model_guid": "f35384f1-48e6-4bfa-87b8-dbdb6729e9d7",
+   "template_guid": "c87dcfeb-7073-4cac-ad06-04509bb82346",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/elk_dark",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "62d4bcb9-4bff-491e-876f-e9f4721c0f61"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.65
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.45},
+     "dataStorage[3]": {"mul": 1.45},
+     "dataStorage[4]": {"mul": 1.27},
+     "dataStorage[5]": {"mul": 1.27},
+     "dataStorage[6]": {"mul": 1.45},
+     "dataStorage[8]": {"mul": 1.45},
+     "dataStorage[9]": {"mul": 1.27}
+    }
+   }
+  },
+  {
+   "name": "wilds_elk_grey",
+   "glb": "../../../analysis/models/wilds/elk.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Elk_Grey",
+   "model_guid": "a75cc309-5552-4c16-b5d6-a53d57f7bc50",
+   "template_guid": "e7fcf30a-5f3d-48d0-8a33-3d3114731aae",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/elk_grey",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "cfe19d91-f443-4354-b869-0302329f3b9c"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.65
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.45},
+     "dataStorage[3]": {"mul": 1.45},
+     "dataStorage[4]": {"mul": 1.27},
+     "dataStorage[5]": {"mul": 1.27},
+     "dataStorage[6]": {"mul": 1.45},
+     "dataStorage[8]": {"mul": 1.45},
+     "dataStorage[9]": {"mul": 1.27}
+    }
+   }
+  },
+  {
+   "name": "wilds_ox",
+   "glb": "../../../analysis/models/wilds/ox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Ox",
+   "model_guid": "e6334aeb-f590-4ea2-b637-188ffd86b400",
+   "template_guid": "12454bfc-06a3-402b-a332-d3cf40a5db16",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/ox",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "573f55ba-138a-4397-89e3-d1b9b84f2630"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ox_white",
+   "glb": "../../../analysis/models/wilds/ox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Ox_White",
+   "model_guid": "0f555fb1-23ff-48ff-8ac4-698c392f8cae",
+   "template_guid": "9678a7cc-74f3-4864-b215-232b3df29321",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ox_white",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "9718d68f-462c-4f1e-a7ae-9ee3f7d4cb38"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ox_black",
+   "glb": "../../../analysis/models/wilds/ox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Ox_Black",
+   "model_guid": "fbe03dca-e93f-428b-9bef-9b2dd72d67f6",
+   "template_guid": "d6793ae5-58cc-4c29-9625-1a1927c8c055",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ox_black",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "6f71bafa-dbe7-4251-a149-910966d90d18"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ox_red",
+   "glb": "../../../analysis/models/wilds/ox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Ox_Red",
+   "model_guid": "502e9a8a-05f5-4d41-a389-1e3e41f524e4",
+   "template_guid": "e0ecf31d-0ede-49d0-b5a6-6feb1c87b261",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ox_red",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "a0e4161c-8b41-422e-b0b2-50d940df794d"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_llama",
+   "glb": "../../../analysis/models/bodies_fix/llama_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Llama",
+   "model_guid": "8655d53d-2e0e-4fab-ba5f-623af84a12e9",
+   "template_guid": "53770260-cd3e-4517-8773-0ef84170e831",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/llama",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "2b6169a8-197f-42ea-aac2-66cc07f5d2d0"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.25
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lion",
+   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lion",
+   "model_guid": "a4d67d50-7277-487f-80bf-9e41845bbcfc",
+   "template_guid": "50004771-332b-42c1-a130-76aee596e821",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/lion",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "958fe361-c77a-4e8f-b129-38c83803e24a"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.85
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lion_white",
+   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lion_White",
+   "model_guid": "c6571a8b-fc43-4d95-b577-47c9ca9f88fa",
+   "template_guid": "56c94c24-6ebb-4aa8-976c-76ecd340533e",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lion_white",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "2c8771a9-c173-42b3-aa82-5dc99e091ee3"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.935
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lion_dark",
+   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lion_Dark",
+   "model_guid": "b2642dd5-0d26-498e-ad9c-cf6febaa2329",
+   "template_guid": "5039b748-2ed9-42c0-abed-a23e2ca49791",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lion_dark",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "0c32dfd2-657e-4c5e-8f8b-d237391d182a"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.935
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lioness",
+   "glb": "../../../analysis/models/cat_paws/lioness.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness",
+   "model_guid": "d70514ce-cc95-421c-8f47-1fe40a2a52ea",
+   "template_guid": "8c80ab00-2569-4462-adf2-bbeb937eefdc",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/hind_paws/tex/lioness",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "fd5682d1-39c9-4777-9764-f9fdef3b61ac"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.82
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lioness_white",
+   "glb": "../../../analysis/models/cat_paws/lioness.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness_White",
+   "model_guid": "65c5e1e0-04d5-42da-9255-d7afee9cabbf",
+   "template_guid": "49f2aaa6-437d-4e06-a792-2ff9872c55b1",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lioness_white",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "4774ff86-d3eb-4959-96b8-855f7540447c"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lioness_dark",
+   "glb": "../../../analysis/models/cat_paws/lioness.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness_Dark",
+   "model_guid": "cb9c759d-f89f-4852-920e-c5a402f76343",
+   "template_guid": "77914bf9-e046-47a7-a5bd-135049b8d5d3",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lioness_dark",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "8f67f4d2-221a-4403-b192-3364805288d8"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_hyena",
+   "glb": "../../../analysis/models/mouths/hyena.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena",
+   "model_guid": "242fd742-db83-4aca-81af-eb75a0ed3d02",
+   "template_guid": "46a0ad95-af5c-4331-895d-79c8aa55083a",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/hyena",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "3d7b6b07-87f9-44ce-a099-e652806fe043"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_hyena_brown",
+   "glb": "../../../analysis/models/mouths/hyena.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena_Brown",
+   "model_guid": "b147b017-e5d5-456a-8c61-fcede1c4f20b",
+   "template_guid": "afe92584-517d-48d6-a6f5-1cac320cc77e",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/hyena_brown",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "2a605ccf-dc1e-4296-a2fe-5bae969b5501"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.99
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_hyena_pale",
+   "glb": "../../../analysis/models/mouths/hyena.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena_Pale",
+   "model_guid": "cac7c874-0727-4521-82d6-cffb806f5e24",
+   "template_guid": "c182acd1-07e9-48dd-b6ec-19e06cd85de8",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/hyena_pale",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "d6cba37a-ed70-44ff-836c-63437d96cf20"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.99
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_jackal",
+   "glb": "../../../analysis/models/mouths/jackal.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal",
+   "model_guid": "e7de2c4c-3b70-4b72-a92a-83039d8a5d8d",
+   "template_guid": "40375c39-dcff-4cab-96c5-1dd4e99bd693",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/jackal",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "7452229b-76d5-42bd-acb3-0233956cd97e"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.6
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_jackal_dark",
+   "glb": "../../../analysis/models/mouths/jackal.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal_Dark",
+   "model_guid": "6d61b0a7-1406-4fa6-aa83-1a92d607f28c",
+   "template_guid": "d240e3ac-2105-42d7-b447-320b0b01c74a",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/jackal_dark",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "43bdf8d8-0f67-45d0-b6d6-f8e5e6fce2a9"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_jackal_silver",
+   "glb": "../../../analysis/models/mouths/jackal.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal_Silver",
+   "model_guid": "b12ef81b-c93e-44b1-83ea-d2f8357270cc",
+   "template_guid": "ee8f4c63-e5d9-4c66-a305-03ceda2a04fd",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/jackal_silver",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "80889d23-c2b9-4867-aede-86703bf12c01"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_ibex",
+   "glb": "../../../analysis/models/bodies_fix/ibex_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Ibex",
+   "model_guid": "dc659fe3-9361-42fa-9464-30dfcf782178",
+   "template_guid": "968a2b5d-5185-41bb-815a-8125bfd4eb20",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/ibex",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "f2debf27-69ce-4d0a-8cd8-ee138ad617bb"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.2
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ibex_white",
+   "glb": "../../../analysis/models/bodies_fix/ibex_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Ibex_White",
+   "model_guid": "fe628ad9-a6d2-477a-9498-9b17e7aae3d6",
+   "template_guid": "4bcb9596-3fc8-426c-86a6-1b35a0249687",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ibex_white",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "8663694e-2eaa-4cc9-a187-f594487e2f4b"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.32
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_ibex_dark",
+   "glb": "../../../analysis/models/bodies_fix/ibex_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/enemy_goat.hierarchy.json",
+   "source_model_guid": "64c9c247-ac76-4b72-a632-5cafda86caa2",
+   "source_model_json": "../../../analysis/model_survey/dump/enemy_goat.json",
+   "source_template": "Animal_Wildlife_T1_Goat_AG2",
+   "template_name": "Wilds_Ibex_Dark",
+   "model_guid": "acc5543f-d572-456f-86f8-9a0927ea449b",
+   "template_guid": "771575e7-e1fd-4692-980c-8afee8332e69",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/ibex_dark",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "738783eb-020e-4c70-978c-17128ec660b0"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.32
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bison",
+   "glb": "../../../analysis/models/wilds/bison.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Bison",
+   "model_guid": "d94f06fb-7897-4efc-861d-c7e158c65e94",
+   "template_guid": "5bdc9808-e08d-419e-81c9-7b9f37507135",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/bison",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "f603a20b-a525-400d-a4cb-11c12ddd2108"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bison_white",
+   "glb": "../../../analysis/models/wilds/bison.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Bison_White",
+   "model_guid": "191a7746-cf5b-4903-b6d3-de1d00f301b3",
+   "template_guid": "2854fd7c-225f-4050-8136-7eb893a1fcd1",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/bison_white",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "f609db01-6d21-4d28-8991-53d157b7def8"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bison_black",
+   "glb": "../../../analysis/models/wilds/bison.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Bison_Black",
+   "model_guid": "e72ac7c6-4af0-40cf-91cb-b024320482ec",
+   "template_guid": "66621bdc-0ea0-4b95-882c-cc9fa501ee10",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/bison_black",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "f143900e-5549-4dcf-bb7c-a8baa77b04f5"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_muskox",
+   "glb": "../../../analysis/models/wilds/muskox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Muskox",
+   "model_guid": "4aaf979f-e342-40fd-b4e5-567566014a6f",
+   "template_guid": "80998139-d86b-4945-bf7c-d3e9c2c3d9c3",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/muskox",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "2d185541-36cc-4645-8ef5-235622138b07"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.85
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_muskox_white",
+   "glb": "../../../analysis/models/wilds/muskox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Muskox_White",
+   "model_guid": "c7da1c5f-a7e0-4b72-8e18-19f4ead52145",
+   "template_guid": "d165becc-b1ef-4a56-ac13-4df2fafb7c85",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/muskox_white",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "d1c82aba-27c8-4c34-abee-4576eefb1d75"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.935
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_muskox_dark",
+   "glb": "../../../analysis/models/wilds/muskox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
+   "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
+   "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
+   "source_template": "Animal_Wildlife_T5_Yak_AG2",
+   "template_name": "Wilds_Muskox_Dark",
+   "model_guid": "ba6a1e9a-3b40-4271-91d7-3a4b20305d3d",
+   "template_guid": "d66cdcd1-d982-4d59-a3e6-a83e86c9d5c1",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/muskox_dark",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "f44ebafe-dfdf-463b-b30d-6ee743ac96d9"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.935
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_antelope",
+   "glb": "../../../analysis/models/wilds/antelope.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Animal_Wildlife_T2_Catdeer_AG2",
+   "template_name": "Wilds_Antelope",
+   "model_guid": "5d3fabe0-1829-46a9-816a-fb3762dce384",
+   "template_guid": "feaf66ab-ba50-4277-8fc2-530ff5f0cdca",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/antelope",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "1b2fee69-2bac-4e39-ae33-da3ef106b62f"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.2
+     }
+    }
+   ],
+   "clip_speeds": {
+    "graph": "73702659-8c8c-4fd9-a6fc-f715545c24c3",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a7",
+    "speeds": {"52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.3}
+   }
+  },
+  {
+   "name": "wilds_antelope_sable",
+   "glb": "../../../analysis/models/wilds/antelope.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Animal_Wildlife_T2_Catdeer_AG2",
+   "template_name": "Wilds_Antelope_Sable",
+   "model_guid": "4283714b-20e4-4709-a40c-365bbe43c580",
+   "template_guid": "c8feb2d4-9d17-4406-b7f0-1e2c7eae5fc4",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/antelope_sable",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "7cdc9677-0dbe-484d-b0a9-f3f5d02caeb6"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.32
+     }
+    }
+   ],
+   "clip_speeds": {
+    "graph": "73702659-8c8c-4fd9-a6fc-f715545c24c3",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a7",
+    "speeds": {"52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.3}
+   }
+  },
+  {
+   "name": "wilds_antelope_white",
+   "glb": "../../../analysis/models/wilds/antelope.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Animal_Wildlife_T2_Catdeer_AG2",
+   "template_name": "Wilds_Antelope_White",
+   "model_guid": "3c6e6941-88f0-4c44-8112-57766999dd15",
+   "template_guid": "db1ac0ed-92f4-45db-b031-d23bde6f79b4",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/antelope_white",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "7bc274c8-238f-49d0-bee9-dfb1fd18c85e"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.32
+     }
+    }
+   ],
+   "clip_speeds": {
+    "graph": "73702659-8c8c-4fd9-a6fc-f715545c24c3",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a7",
+    "speeds": {"52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.3}
+   }
+  },
+  {
+   "name": "wilds_mule",
+   "glb": "../../../analysis/models/mule4/mule_bare.glb",
+   "closed": 1.0,
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Animal_Wildlife_T2_Catdeer_AG2",
+   "template_name": "Wilds_Mule",
+   "model_guid": "53c0b4f3-186d-45d2-9080-8e9154ca9fa5",
+   "template_guid": "cd406bca-9dc0-4959-847f-986696d6a7df",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/mule4/tex/wild_mule",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "375396c5-d3a1-4eb4-aa33-dde3456fedc1"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.3
+     }
+    }
+   ],
+   "own_proportions": {
+    "sidecar": "../../../analysis/models/mule3/own.json",
+    "skeleton_guid": "6d0c2b57-3f1e-4c8a-b9a4-71e5d20c8f36",
+    "reference_clip": "rest",
+    "stand_clip": "../../../analysis/models/anim/export_2026-11-23/clips/catdeer_ad15f9f4-437a-49ef-9716-36be66289b27.json",
+    "clips": "../../../analysis/models/anim/export_2026-11-23/clips/catdeer_*.json",
+    "graph": "73702659-8c8c-4fd9-a6fc-f715545c24c3",
+    "graph_guid": "6d0c2b57-3f1e-4c8a-b9a4-71e5d20c8f37",
+    "speeds": {"52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.3}
+   }
+  },
+  {
+   "name": "wilds_mule_grey",
+   "glb": "../../../analysis/models/mule4/mule_bare.glb",
+   "closed": 1.0,
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Animal_Wildlife_T2_Catdeer_AG2",
+   "template_name": "Wilds_Mule_Grey",
+   "model_guid": "ef237565-0078-486e-bd46-90ceda5033ae",
+   "template_guid": "e9b400b1-ddb8-4d47-a210-8ced9b92547f",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/wild_mule_grey",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "7df6884c-9ba5-4e76-9af1-e1eb0243fdda"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.43
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.15},
+     "dataStorage[3]": {"mul": 1.15},
+     "dataStorage[6]": {"mul": 1.15},
+     "dataStorage[8]": {"mul": 1.15}
+    }
+   },
+   "own_proportions": {
+    "of": "wilds_mule",
+    "speeds": {"52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.3}
+   }
+  },
+  {
+   "name": "wilds_mule_black",
+   "glb": "../../../analysis/models/mule4/mule_bare.glb",
+   "closed": 1.0,
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Animal_Wildlife_T2_Catdeer_AG2",
+   "template_name": "Wilds_Mule_Black",
+   "model_guid": "16c269cf-1f0e-4713-ab34-79d410ee2e26",
+   "template_guid": "7c2ce935-828f-4f51-b129-0fe4f17404c9",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/wild_mule_black",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "89d69581-c0d6-4afd-aea5-678c4c3ca35e"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.43
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.15},
+     "dataStorage[3]": {"mul": 1.15},
+     "dataStorage[6]": {"mul": 1.15},
+     "dataStorage[8]": {"mul": 1.15}
+    }
+   },
+   "own_proportions": {
+    "of": "wilds_mule",
+    "speeds": {"52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.3}
+   }
+  },
+  {
+   "name": "wilds_lizard",
+   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
+   "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
+   "source_template": "Enemy_Wildbeast_Crocodile_Amphibious",
+   "template_name": "Wilds_Lizard",
+   "model_guid": "9aca81d0-dab6-49c8-83f8-6028e07bff80",
+   "template_guid": "a6f39587-810c-4902-8acb-ef03944cddb8",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/mouths2/tex/lizard",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "4153bf50-3f3d-4a96-afab-4d5610435500"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.6
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "a9bcf982-1eef-4fbb-be4a-4a1f20b84b28",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a4",
+    "speeds": {"a6b40dbe-6aa8-49da-addd-8b3d08a0d759": 1.3, "6f8b7717-ce8b-4d2d-a622-2ef550f4c410": 1.45}
+   }
+  },
+  {
+   "name": "wilds_lizard_green",
+   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
+   "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
+   "source_template": "Enemy_Wildbeast_Crocodile_Amphibious",
+   "template_name": "Wilds_Lizard_Green",
+   "model_guid": "ad46b6cc-f26e-423d-85d4-063921feec87",
+   "template_guid": "0d281f55-f8f7-43df-b963-47fb8654edaa",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lizard_green",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "77d3130e-be6f-434f-8894-0ab2cfc548d5"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "a9bcf982-1eef-4fbb-be4a-4a1f20b84b28",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a4",
+    "speeds": {"a6b40dbe-6aa8-49da-addd-8b3d08a0d759": 1.3, "6f8b7717-ce8b-4d2d-a622-2ef550f4c410": 1.45}
+   }
+  },
+  {
+   "name": "wilds_lizard_sand",
+   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
+   "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
+   "source_template": "Enemy_Wildbeast_Crocodile_Amphibious",
+   "template_name": "Wilds_Lizard_Sand",
+   "model_guid": "1b8ffcf4-72e9-4b5f-bfce-7b37ddffaf2c",
+   "template_guid": "e01ad44c-6f8e-4f84-b3cd-81a7bf04d244",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lizard_sand",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "481050ce-5814-4e52-bd6f-2f8e5223e391"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "a9bcf982-1eef-4fbb-be4a-4a1f20b84b28",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a4",
+    "speeds": {"a6b40dbe-6aa8-49da-addd-8b3d08a0d759": 1.3, "6f8b7717-ce8b-4d2d-a622-2ef550f4c410": 1.45}
+   }
+  },
+  {
+   "name": "wilds_lizard_black",
+   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
+   "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
+   "source_template": "Enemy_Wildbeast_Crocodile_Amphibious",
+   "template_name": "Wilds_Lizard_Black",
+   "model_guid": "06b60c4d-12e7-42c5-a11f-aabf6ce24b86",
+   "template_guid": "d0330944-2224-4e5e-8aae-6312412a5ceb",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lizard_black",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "573f2d3c-e9d5-4b44-bd7f-cd97e3bf9faa"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "a9bcf982-1eef-4fbb-be4a-4a1f20b84b28",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a4",
+    "speeds": {"a6b40dbe-6aa8-49da-addd-8b3d08a0d759": 1.3, "6f8b7717-ce8b-4d2d-a622-2ef550f4c410": 1.45}
+   }
+  },
+  {
+   "name": "wilds_camel",
+   "glb": "../../../analysis/models/mouths3/camel_4.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Enemy_Companion_Catdeer",
+   "template_name": "Wilds_Camel",
+   "model_guid": "0fbee1de-3576-4a82-bf43-feb9c007b4b1",
+   "template_guid": "c692014d-0902-47b2-b885-dd2a8727b32d",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/camel",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "b2fc418e-d855-4498-bb86-44aaee09acf0"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.3
+     }
+    },
+    {
+     "type": "InventorySetup",
+     "value": {
+      "linksEntities": [
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       }
+      ],
+      "linksCategories": [
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid"
+      ],
+      "inventoryFlags": [],
+      "genericSlotCount": 16,
+      "availableSlotCount": 16,
+      "isInitialized": false
+     }
+    },
+    {
+     "type": "InventorySetupInit",
+     "value": {}
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.8},
+     "dataStorage[3]": {"mul": 0.8},
+     "dataStorage[6]": {"mul": 0.8},
+     "dataStorage[8]": {"mul": 0.8}
+    }
+   },
+   "clip_speeds": {
+    "graph": "73702659-8c8c-4fd9-a6fc-f715545c24c3",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a5",
+    "speeds": {"23ec5bfd-ecbf-4fb1-bceb-db0f6bca9aee": 1.15, "52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.2}
+   }
+  },
+  {
+   "name": "wilds_packmule",
+   "glb": "../../../analysis/models/mule3/mule_3.glb",
+   "closed": 1.0,
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Enemy_Companion_Catdeer",
+   "template_name": "Wilds_Packmule",
+   "model_guid": "4eb407c2-8b8f-4ace-910d-3052a90843f1",
+   "template_guid": "05b4e00f-ad29-4826-859f-ac8b8ec270cf",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/mule3/tex/mule",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "2d79721b-c02e-48b6-875a-f074d5e2dd67"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.3
+     }
+    },
+    {
+     "type": "InventorySetup",
+     "value": {
+      "linksEntities": [
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       }
+      ],
+      "linksCategories": [
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid"
+      ],
+      "inventoryFlags": [],
+      "genericSlotCount": 16,
+      "availableSlotCount": 16,
+      "isInitialized": false
+     }
+    },
+    {
+     "type": "InventorySetupInit",
+     "value": {}
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.8},
+     "dataStorage[3]": {"mul": 0.8},
+     "dataStorage[6]": {"mul": 0.8},
+     "dataStorage[8]": {"mul": 0.8}
+    }
+   },
+   "own_proportions": {
+    "of": "wilds_mule",
+    "graph_guid": "6d0c2b57-3f1e-4c8a-b9a4-71e5d20c8f38",
+    "speeds": {"23ec5bfd-ecbf-4fb1-bceb-db0f6bca9aee": 1.15, "52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.2}
+   }
+  },
+  {
+   "name": "wilds_packllama",
+   "glb": "../../../analysis/models/wilds/packllama.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
+   "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
+   "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
+   "source_template": "Enemy_Companion_Catdeer",
+   "template_name": "Wilds_Packllama",
+   "model_guid": "ebb344e5-9619-471d-a7dd-ee75ddc7ec65",
+   "template_guid": "d9da8d97-981f-4e72-86ac-ec81ff70b6d2",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/packllama",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "620a8528-ed47-4ef6-9617-23d4e9011234"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.5
+     }
+    },
+    {
+     "type": "InventorySetup",
+     "value": {
+      "linksEntities": [
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       },
+       {
+        "id": 0
+       }
+      ],
+      "linksCategories": [
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid",
+       "Invalid"
+      ],
+      "inventoryFlags": [],
+      "genericSlotCount": 16,
+      "availableSlotCount": 16,
+      "isInitialized": false
+     }
+    },
+    {
+     "type": "InventorySetupInit",
+     "value": {}
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "73702659-8c8c-4fd9-a6fc-f715545c24c3",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a6",
+    "speeds": {"23ec5bfd-ecbf-4fb1-bceb-db0f6bca9aee": 1.05, "52eec4b6-3c5e-4600-93e4-9b81a44db65d": 1.05}
+   }
+  },
+  {
+   "name": "wilds_fox_young",
+   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Young",
+   "model_guid": "b908960c-57a8-4ebf-82be-8e515b7f46b8",
+   "template_guid": "c3fcebcf-645b-4894-acb9-36f82c9a5829",
+   "texture_of": "wilds_fox",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.65
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_fox_young_arctic",
+   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Arctic_Young",
+   "model_guid": "8cde5a5d-946e-48c7-a1df-7d23102ac830",
+   "template_guid": "ce3d2355-6ca9-4e3b-9de0-a0b30604917d",
+   "texture_of": "wilds_fox_arctic",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_fox_young_silver",
+   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Silver_Young",
+   "model_guid": "49c35e51-853b-47ab-8a4a-88fcd4bfbf10",
+   "template_guid": "a91c5d97-a738-4d5f-8736-e2e0543ea503",
+   "texture_of": "wilds_fox_silver",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_fox_young_sand",
+   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Sand_Young",
+   "model_guid": "3e139a1f-727e-4f23-a991-dcc274ef19fe",
+   "template_guid": "1fa9407c-6975-4c29-9e45-5e8cbf958bb5",
+   "texture_of": "wilds_fox_sand",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_wolf_young",
+   "glb": "../../../analysis/models/mouths/wolf_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_Young",
+   "model_guid": "a3f0f7f6-e7b0-4a69-bed7-64987393e3e3",
+   "template_guid": "2a1ff4a4-f1c7-4fab-88a6-5461806c9151",
+   "texture_of": "wilds_wolf",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_young_white",
+   "glb": "../../../analysis/models/mouths/wolf_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_White_Young",
+   "model_guid": "944e2591-22d1-4904-a631-6cf4854dcad8",
+   "template_guid": "74948d75-ef5e-4357-ab48-99b600cea61f",
+   "texture_of": "wilds_wolf_white",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_young_black",
+   "glb": "../../../analysis/models/mouths/wolf_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_Black_Young",
+   "model_guid": "8185b286-5b0b-48fd-810e-3789e4026bbb",
+   "template_guid": "cf14fda7-1f7c-45fa-b3c2-ee0820d991de",
+   "texture_of": "wilds_wolf_black",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_young_red",
+   "glb": "../../../analysis/models/mouths/wolf_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_Red_Young",
+   "model_guid": "f7a43c5f-8893-4560-a267-fd53a3876ff2",
+   "template_guid": "08c1ecb6-2622-4a50-a8cb-2cd5b1334296",
+   "texture_of": "wilds_wolf_red",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear_young",
+   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Young",
+   "model_guid": "730fd362-ec35-49e7-a05e-fb68504c619f",
+   "template_guid": "653309d8-f976-498a-b37b-d8defb107fea",
+   "texture_of": "wilds_bear",
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.0
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear_young_black",
+   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Black_Young",
+   "model_guid": "cab3ca08-445f-4765-9a03-7b976fef271b",
+   "template_guid": "c3c46b87-d24d-4c85-ac14-a63806dcfdb6",
+   "texture_of": "wilds_bear_black",
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear_young_snow",
+   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Snow_Young",
+   "model_guid": "e775538e-fcf8-4e29-bfa2-ac0e37f47a4e",
+   "template_guid": "58c0288a-cfed-4204-8e90-8967139c0065",
+   "texture_of": "wilds_bear_snow",
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_bear_young_cinnamon",
+   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Cinnamon_Young",
+   "model_guid": "1012a31d-6497-4603-93d5-b8cfd59d8e39",
+   "template_guid": "509862cc-527f-448c-a08b-1cd994cc2b94",
+   "texture_of": "wilds_bear_cinnamon",
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_young",
+   "glb": "../../../analysis/models/cat_paws/panther_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Young",
+   "model_guid": "e68ed194-1b4c-49da-b7b2-a271d3bf85af",
+   "template_guid": "dab34e06-c8f0-4885-9a7c-cb881465ddda",
+   "texture_of": "wilds_panther",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.8
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_young_black",
+   "glb": "../../../analysis/models/cat_paws/panther_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Black_Young",
+   "model_guid": "867b8098-ea83-4050-a0c6-77119a90716f",
+   "template_guid": "9efb8577-b686-4d73-90ed-692a4e39a25c",
+   "texture_of": "wilds_panther_black",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_young_golden",
+   "glb": "../../../analysis/models/cat_paws/panther_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Golden_Young",
+   "model_guid": "9a930cde-6c25-4908-843a-c8b91f907cb4",
+   "template_guid": "1dc6a88f-b2b4-4fd5-aca9-d3c49556bf47",
+   "texture_of": "wilds_panther_golden",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_young_snow",
+   "glb": "../../../analysis/models/cat_paws/panther_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Snow_Young",
+   "model_guid": "42ec282e-0312-4a0f-9e0c-4e0f4054d87b",
+   "template_guid": "38b58229-f389-41ad-b3cc-18b05cbcc18b",
+   "texture_of": "wilds_panther_snow",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_young_tiger",
+   "glb": "../../../analysis/models/cat_paws/panther_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Tiger_Young",
+   "model_guid": "93f3e4eb-be78-4ed2-9e6d-931d556da7d5",
+   "template_guid": "8d6238fb-4f3f-48f9-ae07-5cdc5f414f2b",
+   "texture_of": "wilds_panther_tiger",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lynx_young",
+   "glb": "../../../analysis/models/cat_paws/lynx_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Young",
+   "model_guid": "e132fbd8-c15b-4ef4-a509-6d1b5c8bd642",
+   "template_guid": "a0cab662-0d9e-4ddf-9340-ca2662bbd75b",
+   "texture_of": "wilds_lynx",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.6
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_lynx_young_snow",
+   "glb": "../../../analysis/models/cat_paws/lynx_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Snow_Young",
+   "model_guid": "92e733e2-4296-4619-8cc3-3fe54bf51d5c",
+   "template_guid": "45f196a5-5165-49de-a098-58f0b8a35f73",
+   "texture_of": "wilds_lynx_snow",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_lynx_young_dark",
+   "glb": "../../../analysis/models/cat_paws/lynx_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Dark_Young",
+   "model_guid": "ca40a6cf-0935-4c47-90a3-95e94a7b3750",
+   "template_guid": "23db6c83-af94-4439-95c3-01e159e77409",
+   "texture_of": "wilds_lynx_dark",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_lynx_young_red",
+   "glb": "../../../analysis/models/cat_paws/lynx_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Red_Young",
+   "model_guid": "67c5062c-ca3e-446d-aa9c-22bfd527f275",
+   "template_guid": "c22d0d9b-ed81-49cc-8084-3bd7657592db",
+   "texture_of": "wilds_lynx_red",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_hyena_young",
+   "glb": "../../../analysis/models/mouths/hyena_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena_Young",
+   "model_guid": "b5df5bc5-9ac9-4163-bc93-55ff928565a5",
+   "template_guid": "1c36316b-a473-4c25-9a32-ee1d47bd68f3",
+   "texture_of": "wilds_hyena",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.9
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_hyena_young_brown",
+   "glb": "../../../analysis/models/mouths/hyena_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena_Brown_Young",
+   "model_guid": "19dfc373-03ff-4a5b-a8d2-b2001344e220",
+   "template_guid": "082992d4-fdcc-4741-b9de-591ed331fcf7",
+   "texture_of": "wilds_hyena_brown",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.99
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_hyena_young_pale",
+   "glb": "../../../analysis/models/mouths/hyena_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena_Pale_Young",
+   "model_guid": "67b37c98-fac8-4db1-ab78-d6e6f13d760c",
+   "template_guid": "fbe106d0-3fd9-4a45-a3d5-5b9802e68b1f",
+   "texture_of": "wilds_hyena_pale",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.99
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_jackal_young",
+   "glb": "../../../analysis/models/mouths/jackal_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal_Young",
+   "model_guid": "42c193e1-4f2e-4507-9f59-1e0d2f5d365f",
+   "template_guid": "84b88e66-c9fb-4d51-8f11-6429288db726",
+   "texture_of": "wilds_jackal",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.6
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_jackal_young_dark",
+   "glb": "../../../analysis/models/mouths/jackal_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal_Dark_Young",
+   "model_guid": "4fc16dcd-ed28-472c-8bcc-a3cf6e968574",
+   "template_guid": "f762b5b8-f129-4c1b-9320-8c5487e806cb",
+   "texture_of": "wilds_jackal_dark",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_jackal_young_silver",
+   "glb": "../../../analysis/models/mouths/jackal_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal_Silver_Young",
+   "model_guid": "bdccf29e-bbe2-44a5-873a-faba7efcf8da",
+   "template_guid": "0edef089-4b29-4ae3-8957-55b818274027",
+   "texture_of": "wilds_jackal_silver",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_lioness_young",
+   "glb": "../../../analysis/models/cat_paws/lioness_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness_Young",
+   "model_guid": "b7b7f6b7-7e90-4e3f-8eb1-44e66b47ac38",
+   "template_guid": "e8d0c034-1e4d-4b7b-833c-7d179e83bfb3",
+   "texture_of": "wilds_lioness",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.82
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lioness_young_white",
+   "glb": "../../../analysis/models/cat_paws/lioness_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness_White_Young",
+   "model_guid": "de2495bd-b974-45ce-957a-a937e52e1cf3",
+   "template_guid": "dde40571-302f-4dd6-99d5-e5629cb13ac3",
+   "texture_of": "wilds_lioness_white",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lioness_young_dark",
+   "glb": "../../../analysis/models/cat_paws/lioness_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness_Dark_Young",
+   "model_guid": "12125099-aff0-4393-b3f5-84227e4e4aed",
+   "template_guid": "ffec7ca9-3ef8-4daf-b0eb-d1da16bee866",
+   "texture_of": "wilds_lioness_dark",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_frost",
+   "glb": "../../../analysis/models/mouths/wolf.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_Frost",
+   "model_guid": "8845c049-bd35-49fb-8554-9b7da68bfbd9",
+   "template_guid": "35abf1cd-df97-4df5-a502-530a81d107dc",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_frost",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "15b242aa-cc52-45d9-8173-00a830e45339"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_fox_shadow",
+   "glb": "../../../analysis/models/mouths2/fox.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Shadow",
+   "model_guid": "e0694809-daf7-4576-bbaa-bdc1a88f33df",
+   "template_guid": "d3fc2e6e-c841-40de-8d26-a6b161c8babd",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/fox_shadow",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "8fc26a30-a60d-44d6-9e87-ab219781d42e"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_bear_honey",
+   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Honey",
+   "model_guid": "da766e07-91d5-402a-8d55-29e4de9355b3",
+   "template_guid": "7773ad89-5e94-4f3e-ad0e-5aa124c91a1a",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/bear_honey",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "5cfdc849-1b1b-4473-8153-0396fffbe652"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_smoke",
+   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Smoke",
+   "model_guid": "3ebb3708-0160-41b9-a92f-341625122af7",
+   "template_guid": "9c718f24-ece8-4f71-a729-f58b7e8b094d",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_smoke",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "008925ad-54bd-4606-ac49-644a920893a3"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lynx_gold",
+   "glb": "../../../analysis/models/cat_paws/lynx.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Gold",
+   "model_guid": "ab935608-ebf4-4229-87b7-639117e353bb",
+   "template_guid": "28ef0c89-1d05-429a-960b-9624b098a606",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lynx_gold",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "ab4b0d78-820c-49d0-a0c6-f2b988317e5e"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_hyena_ink",
+   "glb": "../../../analysis/models/mouths/hyena.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena_Ink",
+   "model_guid": "3c20f065-65bd-41a7-aa0d-99ab9ae60307",
+   "template_guid": "fceefc0d-e2f9-4249-8e9d-31d9bf0f1d25",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/hyena_ink",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "4092bc6a-f54a-48e4-ad60-9d7fecbced9f"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.99
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_jackal_copper",
+   "glb": "../../../analysis/models/mouths/jackal.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal_Copper",
+   "model_guid": "1d3beacd-6548-4850-b997-b83876e2a9af",
+   "template_guid": "0f6bc1fc-14d2-49b3-bc23-93f4a6d09e28",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/jackal_copper",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "2d84c05c-8eaa-462f-bca4-68173f82739a"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_lion_silver",
+   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lion_Silver",
+   "model_guid": "2c0df20a-1837-4b49-854b-76ec0751c98e",
+   "template_guid": "de33d295-71bc-4e74-a27d-c658065cdedc",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lion_silver",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "71bfaa5a-2771-41a9-955a-0fc77ea489ec"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.935
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lioness_silver",
+   "glb": "../../../analysis/models/cat_paws/lioness.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness_Silver",
+   "model_guid": "6ae2b5d7-ec18-4341-974a-64bc120aa034",
+   "template_guid": "4eee2074-3af9-470e-b602-841c6d6de7df",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/lioness_silver",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "eae4f08d-5071-4993-b227-2bdf06ad33d4"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_wolf_young_frost",
+   "glb": "../../../analysis/models/mouths/wolf_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Wolf_Frost_Young",
+   "model_guid": "14dcde57-addb-4e29-aebd-1336f4a508cb",
+   "template_guid": "cad103e1-700b-41e5-8365-9f60d640c7e4",
+   "texture_of": "wilds_wolf_frost",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_fox_young_shadow",
+   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Fox_Shadow_Young",
+   "model_guid": "da484061-a317-456f-b4c0-ee3e77de6a56",
+   "template_guid": "4b87ad6e-7b9c-45f4-bf00-139ac1489029",
+   "texture_of": "wilds_fox_shadow",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_fox"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.715
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a2",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.2, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.4}
+   }
+  },
+  {
+   "name": "wilds_bear_young_honey",
+   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Bear_Honey_Young",
+   "model_guid": "a87215a8-cbe8-494a-aeb3-3c219438aed7",
+   "template_guid": "1f2f7dd8-faf6-4597-8b5a-db293555f3e3",
+   "texture_of": "wilds_bear_honey",
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.1
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_panther_young_smoke",
+   "glb": "../../../analysis/models/cat_paws/panther_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Panther_Smoke_Young",
+   "model_guid": "58647034-f055-4376-bfc5-15ba56c70995",
+   "template_guid": "8fbae879-e512-49f7-8218-ebccbf1b4ed0",
+   "texture_of": "wilds_panther_smoke",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.88
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_lynx_young_gold",
+   "glb": "../../../analysis/models/cat_paws/lynx_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a3",
+    "speeds": {
+     "cbd1c7cb-54c6-4264-ae3e-3127232ccad3": 1.05,
+     "409e2e10-e5d7-4b92-b7d6-08e59c714e52": 1.3
+    }
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lynx_Gold_Young",
+   "model_guid": "9db5f5e8-86fa-4f60-b06c-1a83c1f7cac1",
+   "template_guid": "5e4a73e8-c6c0-4394-b88d-77b72f3e66f6",
+   "texture_of": "wilds_lynx_gold",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.9},
+     "dataStorage[3]": {"mul": 0.9},
+     "dataStorage[6]": {"mul": 0.9},
+     "dataStorage[8]": {"mul": 0.9}
+    }
+   }
+  },
+  {
+   "name": "wilds_hyena_young_ink",
+   "glb": "../../../analysis/models/mouths/hyena_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Hyena_Ink_Young",
+   "model_guid": "026ddd7a-d78b-4292-ab55-f887de802edb",
+   "template_guid": "15095333-9a74-4948-ae25-ccf099bad88c",
+   "texture_of": "wilds_hyena_ink",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.99
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_jackal_young_copper",
+   "glb": "../../../analysis/models/mouths/jackal_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Jackal_Copper_Young",
+   "model_guid": "e4d048ab-668c-43d5-ac19-d466b61944eb",
+   "template_guid": "05f7a053-7fe9-400c-8076-7a2058fd36e7",
+   "texture_of": "wilds_jackal_copper",
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.66
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 0.85},
+     "dataStorage[3]": {"mul": 0.85},
+     "dataStorage[6]": {"mul": 0.85},
+     "dataStorage[8]": {"mul": 0.85}
+    }
+   },
+   "clip_speeds": {
+    "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
+    "graph_guid": "b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1",
+    "speeds": {"f5647a41-acdf-4ce0-9ec2-f05c9b985d52": 1.3, "103898ac-6f12-4d8a-b2cd-2b7c8623e4f9": 1.5}
+   }
+  },
+  {
+   "name": "wilds_lioness_young_silver",
+   "glb": "../../../analysis/models/cat_paws/lioness_cub.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "closed": 1.0,
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Lioness_Silver_Young",
+   "model_guid": "b299f040-63cf-4603-aa23-d132ac736acf",
+   "template_guid": "eb1c90a9-15aa-46ef-ae39-224437734493",
+   "texture_of": "wilds_lioness_silver",
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 0.902
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_legend_stormcrest",
+   "glb": "../../../analysis/models/mouths/legend_stormcrest.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
+   "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
+   "source_template": "Enemy_Wildbeast_wolf_earlygame",
+   "template_name": "Wilds_Legend_Stormcrest",
+   "model_guid": "f2e05c9a-1f0d-48c1-af44-8c2b3c38e8bb",
+   "template_guid": "1fd9169d-3877-4526-9144-9a0e97260dbc",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/legend_stormcrest",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "09a8057c-1863-486d-b4ac-2ef5db053079"
+   },
+   "more_textures": [
+    {
+     "slot": 1,
+     "texture_of": "wilds_wolf"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.23
+     }
+    }
+   ]
+  },
+  {
+   "name": "wilds_legend_mossback",
+   "glb": "../../../analysis/models/cat_paws/mossback.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_bear",
+    "graph_guid": "11d10196-667c-45d3-a938-54c04ad47159"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Legend_Mossback",
+   "model_guid": "5a52025e-9711-4ccb-a2b9-50aad260cc95",
+   "template_guid": "1f7ded1e-f064-41c3-a804-d61093513d13",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/legend_mossback",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "d32f1fb6-d894-4d03-a092-bf03bf750bf1"
+   },
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.28
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.4},
+     "dataStorage[3]": {"mul": 1.4},
+     "dataStorage[4]": {"mul": 1.15},
+     "dataStorage[5]": {"mul": 1.15},
+     "dataStorage[6]": {"mul": 1.4},
+     "dataStorage[8]": {"mul": 1.4},
+     "dataStorage[9]": {"mul": 1.15}
+    }
+   }
+  },
+  {
+   "name": "wilds_legend_sunmane",
+   "glb": "../../../analysis/models/cat_paws/sunmane.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Legend_Sunmane",
+   "model_guid": "ee681830-cace-40f1-8680-cfc471738871",
+   "template_guid": "b2f62933-f28c-477c-953c-8cbfd96a679d",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/legend_sunmane",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "a708072e-0921-4866-bb5e-0a95d751330e"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.07
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.2},
+     "dataStorage[3]": {"mul": 1.2},
+     "dataStorage[4]": {"mul": 1.05},
+     "dataStorage[5]": {"mul": 1.05},
+     "dataStorage[6]": {"mul": 1.2},
+     "dataStorage[8]": {"mul": 1.2},
+     "dataStorage[9]": {"mul": 1.05}
+    }
+   }
+  },
+  {
+   "name": "wilds_legend_thornveil",
+   "glb": "../../../analysis/models/cat_paws/thornveil.glb",
+   "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
+   "own_proportions": {
+    "of": "wilds_panther",
+    "graph_guid": "308d3292-b5f1-493a-b324-778ed8deb092"
+   },
+   "source_model_guid": "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+   "source_model_json": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.json",
+   "source_template": "Enemy_Wildbeast_Sabertooth",
+   "template_name": "Wilds_Legend_Thornveil",
+   "model_guid": "72354284-3843-4591-8e61-6fae52503472",
+   "template_guid": "2e82e304-71d6-4e6a-b5c3-05c8bfd51c4f",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/legend_thornveil",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "9beb2752-bdd7-41e7-80ed-5cfe5d3f557d"
+   },
+   "more_textures": [
+    {
+     "slot": 0,
+     "texture_of": "wilds_panther"
+    }
+   ],
+   "template_add": [
+    {
+     "type": "ScaleComponent",
+     "value": {
+      "uniformScale": 1.02
+     }
+    }
+   ],
+   "template_set": {
+    "Movement": {
+     "dataStorage[2]": {"mul": 1.15},
+     "dataStorage[3]": {"mul": 1.15},
+     "dataStorage[6]": {"mul": 1.15},
+     "dataStorage[8]": {"mul": 1.15}
+    }
+   }
+  }
+ ]
+}
