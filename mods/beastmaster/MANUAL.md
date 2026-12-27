@@ -715,7 +715,7 @@ A round wooden platform with a training dummy. Open the Beasts window at it, sel
 - A Training Grounds holds **2 beasts**, all players together. One more is refused until a beast comes back or you build
   another.
 - Within 50 m you see them on the platform: they swing at the dummy, rest, sniff about, or settle by the hay, the bowl, the
-  rope or the bones. At night they rest. Nothing breaks.
+  rope or the bones. They take turns: one is up, the others wait on their spots. At night they rest. Nothing breaks.
 - Calling a beast ends its training. When a Training Grounds is taken down its beasts go back to the stable.
 - `/beastmaster train` alone says where your beasts train and how far they are to the next point.
 

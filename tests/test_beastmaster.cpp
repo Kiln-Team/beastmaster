@@ -9910,17 +9910,14 @@ TEST_CASE("training: the first scene is an attack: an enemy order (allies) on th
     REQUIRE(b.r.fake.spawns.size() == 3);
     CHECK(spawned_as(b.r.fake.spawns[2], kDummyTarget));
     CHECK(std::hypot(b.r.fake.spawns[2].x - 10, b.r.fake.spawns[2].z) < 0.01);  // at the dummy
-    for (uint32_t id : {1234u, 1235u}) {
-        CAPTURE(id);
-        const auto o = orders_of(b, id);
-        REQUIRE_FALSE(o.empty());
-        CHECK(o.back().target == 1236);
-        CHECK((o.back().flags & EMF_ORDER_ALLIES) != 0);
-        CHECK(o.back().seconds == doctest::Approx(4.0));
-    }
-    const size_t before = orders_of(b, 1234).size();
+    REQUIRE(orders_of(b, 1234).empty() != orders_of(b, 1235).empty());  // one of the two; the other waits for its turn
+    const uint32_t first = orders_of(b, 1234).empty() ? 1235 : 1234;
+    const auto o = orders_of(b, first);
+    CHECK(o.back().target == 1236);
+    CHECK((o.back().flags & EMF_ORDER_ALLIES) != 0);
+    CHECK(o.back().seconds == doctest::Approx(4.0));
     b.seconds(4);
-    CHECK(orders_of(b, 1234).size() > before);  // renewed while the attack lasts
+    CHECK(orders_of(b, first).size() > o.size());  // renewed while the attack lasts
     CHECK(b.r.fake.spawns.size() == 3);         // one target for the Training Grounds
 }
 
@@ -9942,6 +9939,93 @@ TEST_CASE("training: an attack is followed by another scene, then attacks again;
     CHECK(destroyed(b, 1234));
     CHECK(destroyed(b, 1235));
     CHECK(destroyed(b, 1236));  // the target too
+}
+
+namespace {
+// Player 1's four beasts in training at one Training Grounds at (10, 10, 0) that holds four: shown as 1234 to 1237.
+void four_training(BeastRig& b) {
+    b.r.fake.settings["beastmaster.training_room"] = "4";
+    write(b.data, "b 0x00000000000000aa bear 0 0 Bruno\nb 0x00000000000000aa bear 0 0 Berta\n"
+                  "b 0x00000000000000aa aurochs 0 0 Ox\nb 0x00000000000000aa wolf 0 0 Fang\ns 1\n");
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(1);
+    training_grounds(b, 960, 10, 0);
+    homes_ready(b, 5);
+    b.seconds(32);
+    for (const char* name : {"Bruno", "Berta", "Ox", "Fang"})
+        REQUIRE(says(b.reply(std::string("beastmaster.train ") + name), "goes to the Training Grounds"));
+    b.seconds(2);
+    REQUIRE(b.r.fake.spawns.size() == 4);
+}
+bool lies(BeastRig& b, uint32_t id) {
+    return now_of<ecs::DynamicEnemy01BehaviorState>(b, id).state == emf::gen::enemy01::State::Sleep;
+}
+// Which of the four is up (attacks or strolls).
+std::vector<uint32_t> up_of_four(BeastRig& b) {
+    std::vector<uint32_t> out;
+    for (uint32_t id = 1234; id < 1238; ++id)
+        if (!lies(b, id)) out.push_back(id);
+    return out;
+}
+}  // namespace
+
+TEST_CASE("training: four beasts take turns: one at a time is up, the others lie on their spots, and each one gets to the dummy") {
+    for (double roll : {0.0, 0.3, 0.99}) {
+        CAPTURE(roll);
+        RollRig b;
+        b.roll(roll);
+        four_training(b);
+        b.seconds(2);
+        size_t most = 0, seconds_up = 0;
+        std::map<uint32_t, int> longest, waits;
+        for (int s = 0; s < 240; ++s) {
+            b.seconds(1);
+            const auto up = up_of_four(b);
+            most = (std::max)(most, up.size());
+            seconds_up += up.empty() ? 0 : 1;
+            for (uint32_t id = 1234; id < 1238; ++id) {
+                waits[id] = std::count(up.begin(), up.end(), id) ? 0 : waits[id] + 1;
+                longest[id] = (std::max)(longest[id], waits[id]);
+            }
+        }
+        CHECK(most == 1);
+        CHECK(seconds_up > 120);  // there is something to see
+        for (uint32_t id = 1234; id < 1238; ++id) {
+            CAPTURE(id);
+            CHECK_FALSE(orders_of(b, id).empty());
+            CHECK(longest[id] < 110);  // nobody waits for ever
+        }
+    }
+}
+
+TEST_CASE("training: a beast that ends its attack away from its spot goes back to it, so nobody stays in the middle") {
+    RollRig b;
+    b.roll(0.0);
+    two_training(b);
+    b.seconds(6);
+    const uint32_t id = orders_of(b, 1234).empty() ? 1235 : 1234;
+    REQUIRE_FALSE(orders_of(b, id).empty());
+    const auto spot = b.r.fake.spawns[id - 1234];
+    place(b.r.fake, id, 10.1, 10.32, 0.1);  // it pushed up to the dummy
+    b.r.fake.teleports.clear();
+    b.seconds(9);  // the attack is over
+    REQUIRE(teleports_of(b.r.fake, id) >= 1);
+    for (const auto& t : b.r.fake.teleports)
+        if (t.entity == id) CHECK(std::hypot(t.x - spot.x, t.z - spot.z) < 0.1);
+    CHECK(lies(b, id));
+}
+
+TEST_CASE("training: a beast the game wakes on its spot lies down again and does not stroll into the others") {
+    RollRig b;
+    b.roll(0.99);
+    two_training(b);
+    b.seconds(14);
+    const uint32_t id = orders_of(b, 1234).empty() ? 1234 : 1235;  // the one that waits
+    REQUIRE(lies(b, id));
+    live_of<ecs::DynamicEnemy01BehaviorState>(b, id).state = emf::gen::enemy01::State::Combat;
+    b.seconds(7);
+    CHECK(lies(b, id));
 }
 
 TEST_CASE("training: a beast is shown only at its own Training Grounds, and only while its owner is within 50 m of it") {
@@ -17723,6 +17807,68 @@ TEST_CASE("trial: a foe cannot be tamed; one that runs off is put back, one nobo
     REQUIRE(teleports_of(b.r.fake, foes[1]) >= 1);
     const auto& t = b.r.fake.teleports.back();
     CHECK(std::hypot(t.x - 10, t.z) == doctest::Approx(4.5));
+}
+
+TEST_CASE("trial: an animal another mod makes bigger, changes sides or gives more health stays the trial's: beaten it is gone, never tamed") {
+    TrialRig b;
+    b.begin();
+    b.play(1);
+    REQUIRE(b.foes().size() == 2);
+    const size_t spawned = b.r.fake.spawns.size();
+    live_of<ecs::ScaleComponent>(b, 1236).uniformScale *= 1.3f;  // a Champion
+    b.r.fake.attrs[{1236, EMF_ATTR_HEALTH}] = b.r.fake.attrs[{1236, EMF_ATTR_MAX_HEALTH}] = 500;
+    b.play(3);
+    CHECK(b.r.fake.spawns.size() == spawned);  // no other one in its place
+    CHECK_FALSE(destroyed(b, 1236));
+    place(b.r.fake, 1236, 0, 10, 4);
+    CHECK(says(b.reply("beastmaster.tame"), "There is no beast to tame near you"));
+    deliver(b.r.fake, "HitEvent", hit_event(1234, 1237));
+    b.r.fake.attrs[{1237, EMF_ATTR_HEALTH}] = 1;
+    b.play(2);
+    CHECK(destroyed(b, 1237));
+    CHECK_FALSE(b.noted("Wave 1 is beaten"));  // the bigger one still stands
+    deliver(b.r.fake, "HitEvent", hit_event(1234, 1236));
+    b.r.fake.attrs[{1236, EMF_ATTR_HEALTH}] = 1;
+    b.play(2);
+    CHECK(destroyed(b, 1236));
+    CHECK(b.noted("Wave 1 is beaten"));
+}
+
+TEST_CASE("trial: an animal another mod changed leaves the world when the trial ends, also after a reload") {
+    for (bool reload : {false, true}) {
+        CAPTURE(reload);
+        TrialRig b;
+        b.begin();
+        b.play(1);
+        const std::string saved = b.saved();
+        live_of<ecs::ScaleComponent>(b, 1236).uniformScale *= 1.3f;
+        live_of<ecs::Faction>(b, 1237).faction = static_cast<emf::gen::FactionType>(kPlayerAlly);
+        b.play(1);
+        CHECK_FALSE(destroyed(b, 1236));
+        CHECK_FALSE(destroyed(b, 1237));
+        if (reload) {
+            b.r.fake.session = 3;
+            write(b.data, saved);
+            fire_load(1);
+            b.seconds(2);
+        } else {
+            b.reply("beastmaster.trial stop");
+            b.play(1);
+        }
+        CHECK(destroyed(b, 1236));
+        CHECK(destroyed(b, 1237));
+        CHECK_FALSE(says(b.saved(), "\ntf "));
+    }
+}
+
+TEST_CASE("trial: an animal made bigger in its very first moment is the trial's too") {
+    TrialRig b;
+    b.begin();
+    for (uint32_t id : b.foes()) live_of<ecs::ScaleComponent>(b, id).uniformScale = 2.0f;
+    const size_t spawned = b.r.fake.spawns.size();
+    b.play(3);
+    CHECK(b.r.fake.spawns.size() == spawned);
+    CHECK(b.foes().size() == 2);
 }
 
 TEST_CASE("trial: an animal goes at a beast 2 s after it came, again every 3 s until the first hit, then after 10 s without one") {

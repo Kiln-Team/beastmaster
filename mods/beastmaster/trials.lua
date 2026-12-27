@@ -63,7 +63,7 @@ local ORDER_S, ORDER_AFTER_S, CALM_S, AGAIN_S = 15, 2, 3, 10
 local MOVE_AFTER_S = 2  -- the game does not teleport a creature in its first moments
 local FRESH_S = 5    -- s the game has to set a foe up
 local FLOOR = 1      -- health
-local MARK = 1.013   -- a foe's size against its kind's: no creature of the game or of our packs has it
+local MARK = 1.013   -- a foe's size against its kind's: no creature of the game or of our packs has it (another mod may change it)
 local SAVE_S = 300   -- s: the hours to the next reward are saved this often
 local TURN_S = 30    -- s after a trial for another player who waits at that Training Grounds
 local PLAYER_ALLY = 11
@@ -362,20 +362,26 @@ end
 
 -- ---- the foes ----
 
--- Whether creature `id` is still the foe `f` put there (the game gives ids out again); nil: not set up yet.
+-- When the game spawned creature `id`; 0: not known (yet).
+local function stamp_of(world, id)
+	local s = world:get("SpawnTime", id)
+	return s and s.spawnTime or 0
+end
+
+-- Whether creature `id` is still the foe `f` put there (the game gives ids out again); nil: not set up yet. Its SpawnTime
+-- tells: another mod may change its size, side and health (a "champion"), and it stays the trial's: one taken for another
+-- creature stood in the world with the minimum health below, could not die, and could be tamed. Only a foe of a save
+-- without its SpawnTime goes by its size and side.
 local function still(world, id, f, now)
-	local x, _, z = world:position(id)
-	local sc = world:get("ScaleComponent", id)
-	if not x or not sc then
+	if not world:position(id) then
 		if f.at and now - f.at < FRESH_S and not f.seen then return nil end
 		return false
 	end
-	if math.abs(sc.uniformScale - f.size) > 0.002 then return false end
-	local faction = world:get("Faction", id)
-	if faction and faction.faction == PLAYER_ALLY then return false end
-	local s = world:get("SpawnTime", id)
-	local stamp = s and s.spawnTime or 0
-	return (f.stamp or 0) == 0 or stamp == 0 or stamp == f.stamp
+	local stamp = stamp_of(world, id)
+	if (f.stamp or 0) ~= 0 and stamp ~= 0 then return stamp == f.stamp end
+	if f.at then return true end
+	local sc, faction = world:get("ScaleComponent", id), world:get("Faction", id)
+	return sc ~= nil and math.abs(sc.uniformScale - f.size) <= 0.002 and not (faction and faction.faction == PLAYER_ALLY)
 end
 
 local function remove(self, world, id, f, now)
@@ -482,10 +488,17 @@ local function nearest(world, x, z, ids)
 end
 
 -- Every step: a foe's minimum health. Whether it is beaten or gone, and whether it is gone.
-local function beaten(world, id, f, now)
+local function beaten(self, world, id, f, now)
 	local ours = still(world, id, f, now)
 	if ours == nil then return false end
 	if not ours or f.dead then return true, true end
+	if not f.stamp then
+		local stamp = stamp_of(world, id)
+		if stamp > 0 then
+			f.stamp = stamp
+			self.env.save()
+		end
+	end
 	local cur = emf.health(world, id)
 	if cur and cur > FLOOR then
 		f.seen = true
@@ -498,13 +511,6 @@ end
 
 -- Once a second: a foe is kept in the ring, full of health until its first hit, and goes at the beasts.
 local function tend(self, world, t, id, f, now)
-	if not f.stamp then
-		local s = world:get("SpawnTime", id)
-		if s and s.spawnTime > 0 then
-			f.stamp = s.spawnTime
-			self.env.save()
-		end
-	end
 	local x, _, z = world:position(id)
 	if not x or not f.seen then return end
 	if not f.fought then
@@ -720,7 +726,7 @@ function T:step(world, now)
 	end
 	local again = {}
 	for id, f in pairs(self.foes) do
-		local done, gone = beaten(world, id, f, now)
+		local done, gone = beaten(self, world, id, f, now)
 		if done then
 			if not gone then self.env.show(world, "beaten", id) end
 			remove(self, world, id, f, now)
