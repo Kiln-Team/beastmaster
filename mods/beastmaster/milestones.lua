@@ -2,7 +2,8 @@
 -- the save proves (the journal's kinds, the beasts they have now), so a player of an older version gets theirs a moment
 -- after they come, in one message. Most give a small reward, never a stronger beast: more places in the stable, a longer
 -- happy time from a treat, a shorter rest from pairing for parents. Each reward's size is a setting (REWARDS); the
--- setting milestone_rewards off: none of them counts, the goals stay. The last one reached in the list is their title.
+-- setting milestone_rewards off: none of them counts, the goals stay, and every place says so. The last one reached in the
+-- list is their title.
 -- Kept with the world in lines of its own: "ms <account> <milestone,...>".
 -- M.new(env) where env has: setting(key), now(world), beasts() (the roster), present() (account -> player entity),
 -- ready(world, player) (their character is loaded), tell(world, player, text), save(), trials(account) (how many they won:
@@ -172,12 +173,22 @@ local function how_far(say, m, done, facts)
 	return string.format("%d/%d", math.min(have, need), need)
 end
 
-local function tip(self, say, m, done, facts)
+local function goal_text(say, m, done, facts)
 	local _, _, note = progress(m, facts)
-	local reward = reward_words(say, m.reward, size(self, m.reward))
 	local goal = say.known(m.goal)
-	return (note and not done[m.id] and say("{goal} (nearest: {family}).", { goal = goal, family = say.known(note) }) or goal .. ".") ..
-		(reward and " " .. say("Reward: {reward}.", { reward = reward }) or "")
+	return note and not done[m.id] and say("{goal} (nearest: {family}).", { goal = goal, family = say.known(note) }) or goal .. "."
+end
+
+local function none_given(self, say)
+	return self.env.setting("milestone_rewards") == false and say("Milestones give no rewards on this world.") or nil
+end
+
+-- What milestone `m` gives, and whether it is given; nil with all rewards off (none_given says that once, for all).
+local function reward_line(self, say, m, done)
+	if none_given(self, say) then return nil end
+	local reward = reward_words(say, m.reward, size(self, m.reward))
+	if not reward then return say("Its reward is off on this world.") end
+	return done[m.id] and say("Reward, given: {reward}.", { reward = reward }) or say("Reward: {reward}.", { reward = reward })
 end
 
 local function head(self, say, account)
@@ -203,10 +214,12 @@ function G:page(say, account)
 	local done, facts = done_of(self, account), self:facts(account)
 	local rewards = self:rewards_text(say, account)
 	local lines = { title and say("Milestones: {n}, your title: {title}", { n = n, title = title }) or say("Milestones: {n}", { n = n }) }
-	if rewards then lines[1] = lines[1] .. ". " .. say("Yours so far: {rewards}.", { rewards = rewards }) end
+	local more = none_given(self, say) or rewards and say("Yours so far: {rewards}.", { rewards = rewards })
+	if more then lines[1] = lines[1] .. ". " .. more end
 	for _, m in ipairs(M.LIST) do
+		local reward = reward_line(self, say, m, done)
 		lines[#lines + 1] = string.format("%s %s%s: %s", done[m.id] and "[x]" or "[ ]", say.known(m.name),
-			done[m.id] and "" or " " .. how_far(say, m, done, facts), tip(self, say, m, done, facts))
+			done[m.id] and "" or " " .. how_far(say, m, done, facts), goal_text(say, m, done, facts) .. (reward and " " .. reward or ""))
 	end
 	return table.concat(lines, "\n")
 end
@@ -216,8 +229,12 @@ function G:rows(say, account)
 	local n, title = head(self, say, account)
 	local done, facts = done_of(self, account), self:facts(account)
 	local rows = { { heading = say("Milestones: {n}", { n = n }) .. (title and " (" .. title .. ")" or "") } }
+	local none = none_given(self, say)
+	if none then rows[2] = { text = none } end
 	for _, m in ipairs(M.LIST) do
-		rows[#rows + 1] = { text = say.known(m.name) .. " " .. how_far(say, m, done, facts), tooltip = tip(self, say, m, done, facts), dim = not done[m.id] or nil }
+		local reward = reward_line(self, say, m, done)
+		rows[#rows + 1] = { text = say.known(m.name) .. " " .. how_far(say, m, done, facts) .. (reward and ". " .. reward or ""),
+			tooltip = goal_text(say, m, done, facts), dim = not done[m.id] or nil }
 	end
 	rows[#rows + 1] = { separator = true }
 	return rows
@@ -229,8 +246,12 @@ function G:lines(say, account)
 	local done, facts = done_of(self, account), self:facts(account)
 	local lines = { { k = say("Milestones"), v = n, head = true } }
 	if title then lines[2] = { k = say("Your title"), v = title, tip = self:rewards_text(say, account) } end
+	local none = none_given(self, say)
+	if none then lines[#lines + 1] = { k = none } end
 	for _, m in ipairs(M.LIST) do
-		lines[#lines + 1] = { k = say.known(m.name), v = how_far(say, m, done, facts), tip = tip(self, say, m, done, facts) }
+		lines[#lines + 1] = { k = say.known(m.name), v = how_far(say, m, done, facts), tip = goal_text(say, m, done, facts) }
+		local reward = reward_line(self, say, m, done)
+		if reward then lines[#lines + 1] = { k = reward } end
 	end
 	lines[#lines + 1] = { k = say("Kinds"), v = journal.short(say, self.env.beasts():kinds(account)), head = true }
 	return lines
@@ -242,15 +263,15 @@ end
 function G:told(say, account, new)
 	if #new == 1 then
 		local reward = reward_words(say, new[1].reward, size(self, new[1].reward))
-		return say("Milestone reached: {milestone}.", { milestone = say.known(new[1].name) }) ..
-			(reward and " " .. say("Your reward: {reward}.", { reward = reward }) or "")
+		return say("Milestone reached: {milestone}.", { milestone = say.known(new[1].name) }) .. " " ..
+			(reward and say("Your reward: {reward}.", { reward = reward }) or none_given(self, say) or say("Its reward is off on this world."))
 	end
 	local names = {}
 	for i = 1, math.min(M.NAMED, #new) do names[i] = say.known(new[i].name) end
 	if #new > #names then names[#names + 1] = say("{n} more", { n = #new - #names }) end
-	local rewards = self:rewards_text(say, account)
+	local rewards, none = self:rewards_text(say, account), none_given(self, say)
 	return say("You reached {n} milestones with what you did so far: {names}.", { n = #new, names = say.list(names) }) .. " " ..
-		(rewards and say("Your rewards: {rewards}.", { rewards = rewards }) .. " " or "") .. say("See your Journal.")
+		(none and none .. " " or rewards and say("Your rewards: {rewards}.", { rewards = rewards }) .. " " or "") .. say("See your Journal.")
 end
 
 -- Every step of the server world; every EVERY_S for the players in it.

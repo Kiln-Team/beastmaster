@@ -2292,7 +2292,7 @@ TEST_CASE("milestones: they stay when the beast is gone, a gift proves none, and
     const std::string page = b.page();
     CAPTURE(page);
     CHECK(says(page, "Milestones: 1 of 10, your title: Breeder"));
-    CHECK(says(page, "\n[x] Breeder: Breed a young one. Reward: parents rest 12 game hours less from pairing."));
+    CHECK(says(page, "\n[x] Breeder: Breed a young one. Reward, given: parents rest 12 game hours less from pairing."));
     CHECK(says(page, "\n[ ] Beast Friend 1/5: Have had 5 kinds of beast."));
     CHECK(says(page, "\n[ ] Alpha Tamer 0/1: "));
     CHECK(says(page, "\n[ ] Sworn Friend 0/10: "));
@@ -2335,16 +2335,42 @@ TEST_CASE("milestones: places in the stable: more beasts fit, on every screen; o
     GoalRig off(text, {{"milestone_rewards", "0"}});
     CHECK(says(off.reply("beastmaster.list"), "9/8 in the stable"));
     CHECK(says(off.reply("beastmaster.give wolf"), "your stable is full (8 beasts)"));
-    CHECK_FALSE(says(off.page(), "eward"));
+    CHECK(says(off.page(), "Milestones: 2 of 10, your title: Legend Seeker. Milestones give no rewards on this world.\n"));
+    CHECK_FALSE(says(off.page(), "Reward"));
     CHECK(says(off.page(), "[x] Collector: Have had 15 kinds of beast.\n"));
     GoalRig none(text, {{"milestone_places", "0"}});
     CHECK(says(none.reply("beastmaster.give wolf"), "your stable is full (8 beasts)"));
 }
 
-TEST_CASE("milestones: with the rewards off they are still reached and told, without a reward") {
+TEST_CASE("milestones: with the rewards off they are still reached and told, and it is said that they give none") {
     GoalRig b(kinds_line(kFive), {{"happiness", "1"}, {"milestone_rewards", "0"}});
     b.seconds(20);
-    CHECK(b.noted("Milestone reached: Beast Friend."));
+    CHECK(b.noted("Milestone reached: Beast Friend. Milestones give no rewards on this world."));
+    GoalRig many(kinds_line(kFive + ",stormcrest"), {{"milestone_rewards", "0"}});
+    many.seconds(20);
+    CHECK(many.noted("Beast Friend and Legend Seeker. Milestones give no rewards on this world. See your Journal."));
+    GoalRig one(kinds_line(kFive), {{"happiness", "0"}});  // only this reward has nothing to give: treats make nobody happy here
+    one.seconds(20);
+    CHECK(one.noted("Milestone reached: Beast Friend. Its reward is off on this world."));
+    CHECK(says(one.page(), "Have had 5 kinds of beast. Its reward is off on this world.\n"));
+    CHECK_FALSE(says(one.page(), "Milestones give no rewards"));
+}
+
+TEST_CASE("milestones: the window's Journal names each reward and whether it is given; with the rewards off it says so") {
+    const std::string text = "s 1\nms " + kMine + " collector\n" + kinds_line("wolf,boar");
+    GoalRig b(text, {{"happiness", "1"}});
+    at_stable(b);
+    press(b, kE);
+    click(b, "tab.journal");
+    CHECK(shows(shown(b), "Collector done. Reward, given: 1 more place in your stable."));
+    CHECK(shows(shown(b), "Beast Friend 2/5. Reward: a treat's happy time is 10 min longer."));
+    CHECK_FALSE(shows(shown(b), "Milestones give no rewards on this world."));
+    GoalRig off(text, {{"milestone_rewards", "0"}});
+    at_stable(off);
+    press(off, kE);
+    click(off, "tab.journal");
+    CHECK(shows(shown(off), "Milestones give no rewards on this world."));
+    CHECK(shows(shown(off), "Collector done"));
 }
 
 TEST_CASE("milestones: every coat of a family, and every kind") {
@@ -12240,6 +12266,8 @@ struct LookRig : BeastRig {
                   "      local last = {}\n"
                   "      for i = math.max(1, #d.detail - 3), #d.detail do last[#last + 1] = d.detail[i] end\n"
                   "      d = { rows = {}, detail = last, actions = d.actions }\n"
+                  "    elseif a[1] == 'at' then  -- six rows of the detail, from this one on\n"
+                  "      d = { rows = {}, detail = { table.unpack(d.detail, tonumber(a[2]), tonumber(a[2]) + 5) }, actions = {} }\n"
                   "    end\n"
                   "    local function list(t)\n"
                   "      local out = {}\n"
@@ -12320,10 +12348,11 @@ TEST_CASE("game look: the journal is a row of the list; its page has a line for 
     std::string s = b.look();
     CAPTURE(s);
     CHECK(kiln_has(s, "tab.journal=Journal*,tab.guide=Guide|"));
-    CHECK(kiln_has(s, "|detail H=Journal,S=Milestones,-=Beast Friend,-=Alpha Tamer,"));
-    CHECK(kiln_has(s, "-=Beastmaster,S=Kinds,-=Wolf,-=Boar,"));
+    CHECK(kiln_has(s, "|detail H=Journal,S=Milestones,-=Beast Friend,-=Its reward is off on this world.,-=Alpha Tamer,"));
+    CHECK(kiln_has(s, "-=Collector,-=Reward: 1 more place in your stable.,-=Breeder,"));
+    CHECK(kiln_has(b.look("at 21"), "|detail -=Beastmaster,-=Reward: 1 more place in your stable.,S=Kinds,-=Wolf,-=Boar,"));
     CHECK(!kiln_has(s, "Talents"));
-    CHECK(kiln_has(s, "actions make_active=Make active~,"));
+    CHECK(kiln_has(b.look("end"), "actions make_active=Make active~,"));
     b.look("ev click beast.Tusk");
     CHECK(kiln_has(b.look(), "|detail H=Tusk,"));
 }
@@ -17638,7 +17667,7 @@ TEST_CASE("trial: a beast has one reward in 24 game hours, also over a save; the
     CHECK(says(b.reply("beastmaster.trial"), "game hours): Fang in 5 h."));
     b.begin("1");
     b.win();
-    CHECK(b.noted("(your best: 0:09). Fang had a reward today."));
+    CHECK(b.noted("(your best: 0:09). Paid once today already: Fang. Bit nothing, so no points: Tusk."));
     CHECK_FALSE(says(b.saved(), "y " + kMine));
     set_daytime(b.r.fake, 14.0);
     b.play(2);
@@ -17668,6 +17697,47 @@ TEST_CASE("trial: the Champion trial ends with a leader; all three won are a mil
     CHECK(b.noted("Fang: 9 loyalty points."));
     b.play(10);
     CHECK(b.noted("Milestone reached: Trial Champion."));
+}
+
+TEST_CASE("trial: its end says of every beast what it earned, or why it earned nothing") {
+    {
+        TrialRig b;  // Tusk only watches
+        b.begin();
+        b.win();
+        CHECK(b.noted("Fang: 3 loyalty points. The Veteran trial is open now. Bit nothing, so no points: Tusk."));
+    }
+    {
+        TrialRig b;  // Tusk bites and falls
+        b.begin();
+        deliver(b.r.fake, "HitEvent", hit_event(1235, b.foes()[0]));
+        b.r.fake.attrs[{1235, EMF_ATTR_HEALTH}] = 0;
+        deliver(b.r.fake, "EntityDiedEvent", died_event(1235));
+        b.play(1);
+        b.win();
+        CHECK(b.noted("Fell, so no points: Tusk."));
+        CHECK_FALSE(b.noted("Bit nothing"));
+    }
+    {
+        TrialRig b("y " + kMine + " 450 Fang\n");  // as loyal as it can be
+        b.begin();
+        b.win();
+        CHECK(b.noted("At loyalty 10 already: Fang."));
+        CHECK_FALSE(b.noted("Fang: 3 loyalty points"));
+    }
+    {
+        TrialRig b;
+        b.r.fake.settings["beastmaster.trial_points"] = "0";
+        b.begin();
+        b.win();
+        CHECK(b.noted("Trials give no loyalty points on this world."));
+        CHECK_FALSE(b.noted("Bit nothing"));
+    }
+    {
+        TrialRig b;  // lost
+        b.begin();
+        b.play(185);
+        CHECK(b.noted("Trial lost: the time is up. Your beasts earned nothing."));
+    }
 }
 
 TEST_CASE("trial: refused away from a Training Grounds, without a beast out, under roofs, with the setting off; one at a time there") {
@@ -18198,7 +18268,7 @@ TEST_CASE("trial of the day: at the strength of the highest trial won, a third m
     CHECK(says(b.saved(), "\ntb " + kMine + " 24.00 Fang"));
     b.begin("1");
     b.win();
-    CHECK(b.noted("Fang had a reward today."));
+    CHECK(b.noted("Paid once today already: Fang."));
 }
 
 TEST_CASE("trial of the day: Giants are half as many, huge and twice as tough; a lone one that was one anyway a little less") {

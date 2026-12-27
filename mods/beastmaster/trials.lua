@@ -567,16 +567,16 @@ end
 
 -- ---- the end ----
 
--- The reward of a won trial. What to say of it.
+-- The reward of a won trial. What to say of it, who got nothing and why (said last), and what gives the points.
 local function reward(say, self, world, t)
 	local points = math.floor((tonumber(self.env.setting("trial_points")) or 3) * t.level.share)
 	if t.rule and not t.spoiled then points = points + day_mod.extra(points) end
 	local pace = self.env.setting("loyalty_pace")
-	local earned, waits = {}, {}
+	local earned, waits, full, idle, down = {}, {}, {}, {}, {}
 	for _, b in ipairs(points > 0 and t.list or {}) do
-		if t.hit[b] and not t.down[b] and loyalty.level(b.points, pace) < loyalty.MAX then
-			if self.had[b] then waits[#waits + 1] = b else earned[#earned + 1] = b end
-		end
+		local to = t.down[b] and down or not t.hit[b] and idle or loyalty.level(b.points, pace) >= loyalty.MAX and full or self.had[b] and waits
+			or earned
+		to[#to + 1] = b
 	end
 	local said = ""
 	if #earned > 0 then
@@ -584,8 +584,13 @@ local function reward(say, self, world, t)
 		said = " " .. (#earned > 1 and say.n(points, "{names}: {n} loyalty point each.", "{names}: {n} loyalty points each.", many)
 			or say.n(points, "{names}: {n} loyalty point.", "{names}: {n} loyalty points.", many))
 	end
-	if #waits > 0 then said = said .. " " .. say("{names} had a reward today.", { names = names(say, waits) }) end
-	return said, function()
+	if #waits > 0 then said = said .. " " .. say("Paid once today already: {names}.", { names = names(say, waits) }) end
+	if points <= 0 then said = " " .. say("Trials give no loyalty points on this world.") end
+	local rest = ""
+	if #full > 0 then rest = rest .. " " .. say("At loyalty {n} already: {names}.", { n = loyalty.MAX, names = names(say, full) }) end
+	if #idle > 0 then rest = rest .. " " .. say("Bit nothing, so no points: {names}.", { names = names(say, idle) }) end
+	if #down > 0 then rest = rest .. " " .. say("Fell, so no points: {names}.", { names = names(say, down) }) end
+	return said, rest, function()
 		for _, b in ipairs(earned) do
 			self.had[b] = M.REST_H
 			for _ = 1, points do self.env.gain(world, t.account, b) end
@@ -614,27 +619,27 @@ function T:finish(world, t, won, text)
 	self.env.save()
 	local player = (self.env.present() or {})[t.account]
 	if not won then
-		if text and player then self.env.tell(world, player, text) end
+		if text and player then self.env.tell(world, player, text .. " " .. words.of(player, t.account)("Your beasts earned nothing.")) end
 		return
 	end
 	local took = math.max(1, math.floor(now - t.began + 0.5))
 	local say = words.of(player, t.account)
 	if t.rule then
-		local said, pay = reward(say, self, world, t)
-		if player then self.env.tell(world, player, say("{trial}, won in {time}.", { trial = trial_name(say, t), time = clock(took) }) .. said) end
+		local said, rest, pay = reward(say, self, world, t)
+		if player then self.env.tell(world, player, say("{trial}, won in {time}.", { trial = trial_name(say, t), time = clock(took) }) .. said .. rest) end
 		return pay()
 	end
 	local best = self.best[t.account] or {}
 	self.best[t.account] = best
 	local first, better = best[t.i] == nil, best[t.i] ~= nil and took < best[t.i]
 	if first or better then best[t.i] = took end
-	local said, pay = reward(say, self, world, t)
+	local said, rest, pay = reward(say, self, world, t)
 	local up = first and M.LEVELS[t.i + 1]
 	if player then
 		local v = { trial = say.known(t.level.name), time = clock(took), best = clock(best[t.i]) }
 		self.env.tell(world, player, (better and say("{trial} trial won in {time}, your best time.", v)
 			or first and say("{trial} trial won in {time}.", v) or say("{trial} trial won in {time} (your best: {best}).", v)) .. said
-			.. (up and " " .. say("The {trial} trial is open now.", { trial = say.known(up.name) }) or ""))
+			.. (up and " " .. say("The {trial} trial is open now.", { trial = say.known(up.name) }) or "") .. rest)
 	end
 	pay()
 end

@@ -1826,6 +1826,15 @@ to:
 en: {goal} (nearest: {family}).
 to:
 
+en: Milestones give no rewards on this world.
+to:
+
+en: Its reward is off on this world.
+to:
+
+en: Reward, given: {reward}.
+to:
+
 en: Reward: {reward}.
 to:
 
@@ -3248,7 +3257,22 @@ en: {names}: {n} loyalty points.
 one:
 many:
 
-en: {names} had a reward today.
+en: Paid once today already: {names}.
+to:
+
+en: Trials give no loyalty points on this world.
+to:
+
+en: At loyalty {n} already: {names}.
+to:
+
+en: Bit nothing, so no points: {names}.
+to:
+
+en: Fell, so no points: {names}.
+to:
+
+en: Your beasts earned nothing.
 to:
 
 en: {trial}, won in {time}.

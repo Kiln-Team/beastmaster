@@ -605,7 +605,9 @@ a little easier; none makes a beast stronger. The last one you reached in this l
   beast you let go before counts only as a kind.
 - Each player has their own, kept with the world, also on a server.
 
-The setting **Milestones give rewards** turns the rewards off, and three more set their sizes. With fewer places than beasts
+The Journal names the reward beside each milestone and says whether it is given; the message when you reach one names it too.
+
+The setting **Milestones give rewards** turns the rewards off (the Journal and the message say so), and three more set their sizes. With fewer places than beasts
 nothing is lost: the stable only takes no more.
 
 ## Active slots and the stable
@@ -738,9 +740,11 @@ A fight for the beasts you have out, at a Training Grounds. Stand within 20 m of
 - Your beasts fight by themselves, whatever their mode. Those on Stay or Guard when it begins keep their spots and are not
   part of it. You and your friends may help. Beasts at home stay out of it, unless one of the animals bites them.
 - **Won:** every wave is beaten. Each beast that began it, bit something and still stands earns its points, once in 24 game
-  hours. Your best time is kept: `/beastmaster trial` shows it. Winning all three is a [milestone](#journal-and-milestones).
+  hours. The message at the end says what each beast earned, or why not: paid once today already, at loyalty 10,
+  bit nothing, or fell. Your best time is kept: `/beastmaster trial` shows it. Winning all three is a
+  [milestone](#journal-and-milestones).
 - **Lost:** all the beasts that began it have fallen or gone home, you fall, you stay more than 40 m away, or the time is up.
-  A fallen beast rests as always; nothing else is lost.
+  A fallen beast rests as always; nothing else is lost, and nothing is earned.
 - The animals are only there for the trial: beaten ones are gone at once, with a burst of blood (unless the setting **Show effects** is off), no loot and no experience, and none can be
   tamed.
 - They need open, level ground 14 m from the platform. With roofs, water or steep slopes all round there is no trial; build

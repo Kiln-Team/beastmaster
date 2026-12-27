@@ -1831,6 +1831,15 @@ to: geschafft
 en: {goal} (nearest: {family}).
 to: {goal} (am weitesten: {family}).
 
+en: Milestones give no rewards on this world.
+to: Meilensteine geben in dieser Welt keine Belohnungen.
+
+en: Its reward is off on this world.
+to: Die Belohnung dafür ist in dieser Welt aus.
+
+en: Reward, given: {reward}.
+to: Belohnung, schon erhalten: {reward}.
+
 en: Reward: {reward}.
 to: Belohnung: {reward}.
 
@@ -3253,8 +3262,23 @@ en: {names}: {n} loyalty points.
 one: {names}: {n} Treuepunkt.
 many: {names}: {n} Treuepunkte.
 
-en: {names} had a reward today.
+en: Paid once today already: {names}.
 to: Heute schon belohnt: {names}.
+
+en: Trials give no loyalty points on this world.
+to: Prüfungen geben in dieser Welt keine Treuepunkte.
+
+en: At loyalty {n} already: {names}.
+to: Schon auf Treue {n}: {names}.
+
+en: Bit nothing, so no points: {names}.
+to: Nichts gebissen, darum keine Punkte: {names}.
+
+en: Fell, so no points: {names}.
+to: Zu Boden gegangen, darum keine Punkte: {names}.
+
+en: Your beasts earned nothing.
+to: Deine Tiere haben nichts verdient.
 
 en: {trial}, won in {time}.
 to: {trial}, gewonnen in {time}.

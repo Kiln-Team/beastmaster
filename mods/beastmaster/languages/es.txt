@@ -1829,6 +1829,15 @@ to: hecho
 en: {goal} (nearest: {family}).
 to: {goal} (la más cercana: {family}).
 
+en: Milestones give no rewards on this world.
+to: Los hitos no dan recompensas en este mundo.
+
+en: Its reward is off on this world.
+to: Su recompensa está desactivada en este mundo.
+
+en: Reward, given: {reward}.
+to: Recompensa, ya recibida: {reward}.
+
 en: Reward: {reward}.
 to: Recompensa: {reward}.
 
@@ -3251,8 +3260,23 @@ en: {names}: {n} loyalty points.
 one: {names}: {n} punto de lealtad.
 many: {names}: {n} puntos de lealtad.
 
-en: {names} had a reward today.
+en: Paid once today already: {names}.
 to: Ya con recompensa hoy: {names}.
+
+en: Trials give no loyalty points on this world.
+to: Las pruebas no dan puntos de lealtad en este mundo.
+
+en: At loyalty {n} already: {names}.
+to: Ya con lealtad {n}: {names}.
+
+en: Bit nothing, so no points: {names}.
+to: Sin puntos por no morder nada: {names}.
+
+en: Fell, so no points: {names}.
+to: Sin puntos por haber caído: {names}.
+
+en: Your beasts earned nothing.
+to: Tus bestias no ganaron nada.
 
 en: {trial}, won in {time}.
 to: {trial}, superada en {time}.
