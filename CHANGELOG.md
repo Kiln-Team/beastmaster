@@ -3,6 +3,17 @@
 What every version changed for players is on the [Nexus page](https://www.nexusmods.com/enshrouded/mods/412); what older versions
 did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-changed-when).
 
+## 1.39.0
+
+- Beasts in training take turns at the dummy: one attacks while the others wait beside it. Before, they all went for it at once
+  and pushed each other around.
+- The end of a trial says what each of your beasts earned, or why it earned nothing: paid once today already, at loyalty 10, bit
+  nothing, or fell.
+- The Journal names the reward beside each milestone and says whether you have it. The message when you reach one names it too. If
+  the rewards are switched off in your world, both say so.
+- Fixed: an animal of a trial that another mod had made bigger or changed counted as beaten, stayed behind, could not be killed
+  and could be tamed.
+
 ## 1.38.1
 
 - Fixed: long pauses on a PC or server with a slow or busy disk, above all in fights and while exploring. The game waits while
