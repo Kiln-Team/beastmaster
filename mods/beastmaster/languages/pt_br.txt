@@ -263,6 +263,36 @@ to: Redefinir talentos
 en: Every point back, free
 to: Todos os pontos de volta, grátis
 
+en: Change to: {kind}
+to: Mudar para: {kind}
+
+en: Click again within {n} s to change {name} to: {kind}. It takes this from your bag: {item}.
+to: Clique de novo em até {n} s para mudar {name} para: {kind}. Isto sai da sua mochila: {item}.
+
+en: Send {name} home first.
+to: Primeiro mande {name} para casa.
+
+en: {name} rests: wait until it can come again.
+to: {name} está descansando: espere até poder vir de novo.
+
+en: You need this in your bag: {item}.
+to: Você precisa disto na mochila: {item}.
+
+en: It takes this from your bag: {item}. The old one does not come back. Name, loyalty and bag stay.
+to: Isto sai da sua mochila: {item}. O antigo não volta. O nome, a lealdade e o alforje ficam.
+
+en: Your pack beast is being changed already.
+to: Seu animal de carga já está mudando.
+
+en: {name} did not change. You get this back: {item}.
+to: {name} não mudou. Isto volta para você: {item}.
+
+en: {kind} is your pack beast now. Its loyalty and its bag are as they were.
+to: Seu animal de carga agora é: {kind}. A lealdade e o alforje continuam iguais.
+
+en: {name} changed to: {kind}. Its loyalty and its bag are as they were.
+to: {name} agora é: {kind}. A lealdade e o alforje continuam iguais.
+
 en: Your {item} makes {kind}.
 to: Com {item} na mochila, você consegue: {kind}.
 
@@ -1029,6 +1059,9 @@ to: Crie um arreio ou uma sela na Bancada (Llama Harness, Camel Saddle ou Mule H
 
 en: With it in your bag choose Call in the Beasts window, or type /beastmaster pack.
 to: Com isso na mochila, escolha Chamar na janela Feras ou digite /beastmaster pack.
+
+en: Another kind later: craft its harness or saddle and choose Change to in the Beasts window. The bag stays.
+to: Outra espécie depois: crie o arreio ou a sela dela e escolha Mudar para na janela Feras. O alforje fica.
 
 en: Every kind you have had, and what you can still find.
 to: Todas as espécies que você já teve e as que ainda pode encontrar.

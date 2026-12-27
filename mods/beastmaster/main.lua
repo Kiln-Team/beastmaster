@@ -187,6 +187,8 @@ bag = require("bag").new({
 	tell = tell,
 	save = function() save() end,
 })
+stable_do.pack_kind = require("pack_kind").new({ now = now, beasts = function() return beasts end, bag = bag, tell = tell,
+	save = function() save() end })
 -- the game's own effects at a creature: blood, poison, a gain
 local effects = effects_mod.new({ setting = setting, log = function(text) emf.log(text) end })
 local function show(world, what, id) effects:show(world, what, id) end
@@ -556,6 +558,7 @@ emf.on_world_data(function(world, text)
 	saving.left:load(text)
 	breeding:load(text)
 	bag:load(text)
+	stable_do.pack_kind:reset()
 	milestones:load(text)
 	newcomer.parts:load(text)
 	newcomer.first:reset()
@@ -869,6 +872,7 @@ local window_env = {
 	can_train = function() return #training:grounds() > 0 end,
 	pack = function(world, player, account) return actions.pack(world, player, account) end,
 	harness = function(world, player) return bag:harness(world, player) end,
+	pack_kinds = stable_do.pack_kind,
 	train = function(world, account, player, b) return actions.train(world, player, account, b.name) end,
 	untrain = function(world, account, b) return actions.untrain(world, pack:owner(world, account), account, b.name) end,
 	rename = function(world, account, b, name)

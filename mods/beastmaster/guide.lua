@@ -72,6 +72,7 @@ function M.topics(say, setting, host)
 		say("A llama, camel or mule carries a bag of 16 slots. It never fights and takes no active slot."),
 		say("Craft a Llama Harness, Camel Saddle or Mule Harness at the Workbench (the wilds pack's)."),
 		say("With it in your bag choose Call in the Beasts window, or type /beastmaster pack."),
+		say("Another kind later: craft its harness or saddle and choose Change to in the Beasts window. The bag stays."),
 	})
 	topic("journal", say("Journal"), { say("Every kind you have had, and what you can still find.") })
 	return out

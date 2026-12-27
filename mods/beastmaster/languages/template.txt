@@ -366,6 +366,9 @@ to:
 en: Click Retrain again within {n} s: {name} gets a new nature and goes back to loyalty {m}.
 to:
 
+en: Click again within {n} s to change {name} to: {kind}. It takes this from your bag: {item}.
+to:
+
 en: Click End pair again within {n} s: the pair ends, its treats are gone.
 to:
 
@@ -1029,6 +1032,9 @@ en: Craft a Llama Harness, Camel Saddle or Mule Harness at the Workbench (the wi
 to:
 
 en: With it in your bag choose Call in the Beasts window, or type /beastmaster pack.
+to:
+
+en: Another kind later: craft its harness or saddle and choose Change to in the Beasts window. The bag stays.
 to:
 
 en: Every kind you have had, and what you can still find.
@@ -2237,6 +2243,35 @@ en: Your beasts step aside while a player builds near them. They come back a few
 to:
 
 en: Your beasts step aside while you are in the air. They come back beside you once you land.
+to:
+
+# ---- the Beasts window: the buttons that change the pack beast's kind, their tooltips, and messages ----
+
+en: Send {name} home first.
+to:
+
+en: {name} rests: wait until it can come again.
+to:
+
+en: You need this in your bag: {item}.
+to:
+
+en: Change to: {kind}
+to:
+
+en: It takes this from your bag: {item}. The old one does not come back. Name, loyalty and bag stay.
+to:
+
+en: Your pack beast is being changed already.
+to:
+
+en: {name} did not change. You get this back: {item}.
+to:
+
+en: {kind} is your pack beast now. Its loyalty and its bag are as they were.
+to:
+
+en: {name} changed to: {kind}. Its loyalty and its bag are as they were.
 to:
 
 # ---- why a new name is refused, and where a beast comes from (its card) ----

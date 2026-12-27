@@ -52,7 +52,7 @@ local GUID = { guid, "must be a GUID" }
 
 local FIELDS = {
 	id = TEXT, name = TEXT, plural = TEXT, pack = TEXT, bait = TEXT, family = TEXT, ability = TEXT, creature = TEXT,
-	colour_of = TEXT, rare_of = TEXT, like = TEXT, harness = TEXT, harness_word = TEXT,
+	colour_of = TEXT, rare_of = TEXT, like = TEXT, harness = TEXT, harness_name = TEXT, harness_word = TEXT,
 	template = GUID, graph = GUID, also = GUID, young = GUID, model = GUID,
 	scale = NUMBER, min_scale = NUMBER, max_scale = NUMBER, health_mul = NUMBER, role_health = NUMBER,
 	role_damage = NUMBER, chance = NUMBER,

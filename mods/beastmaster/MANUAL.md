@@ -832,7 +832,10 @@ items the first in this list is taken.
   offered while another player stands within 8 m, because the game would open it for them too.
 - **Nothing is lost:** what is in the bag is kept with the world and is there when the beast comes again. Gear keeps its level
   and rarity, and its wear is mended.
-- **Let it go** with Release at a stable, for example to get another kind. What it carried goes into your inventory, the rest
+- **Another kind:** craft the harness or saddle of the kind you want. With it in your bag and the pack beast at home, choose
+  **Change to** under **Pack beast** in the Beasts window, twice. It takes the new harness or saddle; the old one does not come
+  back. Its bag, its loyalty and a name you gave it stay. Without the wilds pack's item for a kind there is no button for it.
+- **Let it go** with Release at a stable. What it carried goes into your inventory, the rest
   drops at your feet.
 - **If the game ends without saving** (a crash, Alt+F4) right after you put things into the bag, they may be both in the bag
   and in your inventory. The bag is kept at once, your character only when the game saves.

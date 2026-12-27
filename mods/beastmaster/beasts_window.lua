@@ -13,7 +13,7 @@
 -- train(world, account, player, beast) and untrain(world, account, beast), and milestones (milestones.lua's: the
 -- Journal tab shows them, and they add places to the stable), pack(world, player, account) (calls or dismisses the pack
 -- beast; a second result true: the answer comes later, as a message) and harness(world, player) (the kind of pack beast
--- whose harness they carry, or nil).
+-- whose harness they carry, or nil), pack_kinds (optional: pack_kind.lua's, the buttons that change its kind).
 -- M.new(env, screen): where the window is drawn (nil: M.host_screen(), EMF's overlay in this game); a screen has
 -- open(world, def, on_event) -> bool, update(world, def) -> bool (false: it is closed) and picture(sp) -> the fields a
 -- picture row of kind `sp` gets, or nil (none). def = {title, width, place, rows}. A screen with counts_down = true
@@ -38,6 +38,7 @@ local talents = require("talents")
 local deeds = require("deeds")
 local threat = require("threat")
 local pack_mod = require("pack")
+local pack_kind = require("pack_kind")
 local kiln_screen = require("kiln_screen")
 local game_screen = require("game_screen")
 local countdown = require("countdown")
@@ -458,6 +459,9 @@ function W:rows(world)
 		rows[#rows + 1] = { text = makes or string.format("%s (%s)", carrier.name, env.state(carrier, self.account, say)) }
 		rows[#rows + 1] = { button = "pack", text = carrier and carrier.out and say("Dismiss") or say("Call"), same_line = true,
 			disabled = env.pack == nil }
+		for _, k in ipairs(carrier and env.pack_kinds and env.pack_kinds:buttons(world, self.player, carrier, say) or {}) do
+			rows[#rows + 1] = { button = k.key, text = k.text, disabled = k.off, tooltip = k.tip }
+		end
 	end
 	rows[#rows + 1] = { separator = true }
 	-- the stable: the beasts not in a slot (it holds W:places() of them besides the active ones)
@@ -484,7 +488,7 @@ end
 -- `key`; `off`: not clickable; `counter`: how full the slots and the stable are) and the selected beast's
 -- card on the right (`card`: `name`, `caption`, `pic`, `fps`, `loyalty` 0..1 to the next loyalty, `lines` of {k, v, tip},
 -- `talents_head`, `talents_sum` (the same without "Talents:"), `talents` of {key, text, off, tip}, `reset_off`), the `actions` ({key, text, off, tip}), the pack
--- beast's button (`pack`: {text, off}), the `journal` ({sub, sel, lines = {k, v, tip} while it is open}) and the `note`. A click sends the key back, as a row's or a button's does.
+-- beast's button (`pack`: {text, off, kinds = {key, text, off, tip} of the buttons that change its kind}), the `journal` ({sub, sel, lines = {k, v, tip} while it is open}) and the `note`. A click sends the key back, as a row's or a button's does.
 function W:model(world)
 	local env, say = self.env, self:say()
 	local pace = env.setting("loyalty_pace")
@@ -524,6 +528,7 @@ function W:model(world)
 		rows[#rows + 1] = { title = species.name(first, say), sub = makes, badge = say("Pack beast"), pic = "beastmaster." .. first.id, off = true }
 	end
 	if b or first then m.pack = { text = b and b.out and say("Dismiss") or say("Call"), off = env.pack == nil } end
+	if b and env.pack_kinds then m.pack.kinds = env.pack_kinds:buttons(world, self.player, b, say) end
 	local stored = {}
 	for _, b in ipairs(list) do
 		if not b.active and not species.is_carrier(b.species) then stored[#stored + 1] = b end
@@ -674,7 +679,7 @@ end
 function W:release(world, b)
 	local now = self.env.now(world)
 	local c = self.confirm
-	if c and not c.retrain and not c.part and c.name == b.name and now - c.at <= CONFIRM_S then
+	if c and not c.retrain and not c.part and not c.kind and c.name == b.name and now - c.at <= CONFIRM_S then
 		self.selected, self.confirm, self.tab = nil, nil, "stable"
 		self.note = self.env.release(world, self.account, b, self.player)
 		return
@@ -696,6 +701,22 @@ function W:retrain(world, b)
 	self.confirm = not why and { name = b.name, at = now, retrain = true } or nil
 	self.note = why or self:say()("Click Retrain again within {n} s: {name} gets a new nature and goes back to loyalty {m}.",
 		{ n = CONFIRM_S, name = b.name, m = self:loyalty_of(b) - 1 })
+end
+
+-- Another kind of pack beast (pack_kind.lua; two clicks: it costs a harness or a saddle).
+function W:change_pack(world, id)
+	local say, kinds, b = self:say(), self.env.pack_kinds, self:pack_slot(world)
+	local now, c = self.env.now(world), self.confirm
+	self.confirm = nil
+	if not b then return end
+	if c and c.kind == id and c.name == b.name and now - c.at <= CONFIRM_S then
+		self.note = kinds:change(world, self.player, self.account, b, id, say)
+		return
+	end
+	local to, why = kinds:check(world, self.player, self.account, b, id, say)
+	self.confirm = to and { name = b.name, at = now, kind = id } or nil
+	self.note = to and say("Click again within {n} s to change {name} to: {kind}. It takes this from your bag: {item}.",
+		{ n = CONFIRM_S, name = b.name, kind = species.name(to, say), item = pack_kind.item(say, to) }) or why
 end
 
 -- Ends the pair of `b` (two clicks: its treats are gone).
@@ -766,6 +787,8 @@ function W:on_event(world, ev)
 		self.confirm = nil
 		local text, later = self.env.pack(world, self.player, self.account)
 		self.note = not later and text or nil
+	elseif key:sub(1, #pack_kind.KEY) == pack_kind.KEY and self.env.pack_kinds then
+		self:change_pack(world, key:sub(#pack_kind.KEY + 1))
 	elseif sel and key == "make_active" then
 		self.confirm = nil
 		self.note = self.env.make_active(world, self.account, self.player, sel)

@@ -263,6 +263,36 @@ to: Reiniciar talentos
 en: Every point back, free
 to: Todos los puntos de vuelta, gratis
 
+en: Change to: {kind}
+to: Cambiar a: {kind}
+
+en: Click again within {n} s to change {name} to: {kind}. It takes this from your bag: {item}.
+to: Haz clic otra vez antes de {n} s para cambiar a {name} a: {kind}. Se toma de tu mochila: {item}.
+
+en: Send {name} home first.
+to: Primero manda a {name} a casa.
+
+en: {name} rests: wait until it can come again.
+to: {name} descansa: espera a que pueda volver a venir.
+
+en: You need this in your bag: {item}.
+to: Necesitas esto en la mochila: {item}.
+
+en: It takes this from your bag: {item}. The old one does not come back. Name, loyalty and bag stay.
+to: Se toma de tu mochila: {item}. Lo anterior no se devuelve. El nombre, la lealtad y las alforjas se quedan.
+
+en: Your pack beast is being changed already.
+to: Tu bestia de carga ya está cambiando.
+
+en: {name} did not change. You get this back: {item}.
+to: {name} no ha cambiado. Se te devuelve: {item}.
+
+en: {kind} is your pack beast now. Its loyalty and its bag are as they were.
+to: Tu bestia de carga es ahora: {kind}. Su lealtad y sus alforjas siguen igual.
+
+en: {name} changed to: {kind}. Its loyalty and its bag are as they were.
+to: {name} es ahora: {kind}. Su lealtad y sus alforjas siguen igual.
+
 en: Your {item} makes {kind}.
 to: Con tu {item} consigues: {kind}.
 
@@ -1029,6 +1059,9 @@ to: Fabrica un arnés o una silla en la Mesa de trabajo (Llama Harness, Camel Sa
 
 en: With it in your bag choose Call in the Beasts window, or type /beastmaster pack.
 to: Con eso en la mochila, elige Llamar en la ventana Bestias o escribe /beastmaster pack.
+
+en: Another kind later: craft its harness or saddle and choose Change to in the Beasts window. The bag stays.
+to: Otra especie más adelante: fabrica su arnés o silla y elige Cambiar a en la ventana Bestias. Las alforjas se quedan.
 
 en: Every kind you have had, and what you can still find.
 to: Todas las especies que has tenido y las que aún puedes encontrar.

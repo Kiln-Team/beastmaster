@@ -10984,6 +10984,230 @@ TEST_CASE("first pack beast net: a joined player's window offers Call for the ha
     CHECK_FALSE(has(b.reply("beastmaster.list"), "Pack llama"));
 }
 
+// ---- another kind of pack beast from the Beasts window (1.39) ----
+namespace {
+// Player 1's pack llama at home, the Beasts window open; `item` in their bag.
+void llama_window(BeastRig& b, uint32_t item) {
+    b.reply("beastmaster.give packllama");
+    carries(b, 1, item);
+    at_stable(b);
+    press(b, kE);
+    REQUIRE(b.r.fake.windows.size() == 1u);
+}
+bool off_at(BeastRig& b, const char* key) { return (flags_at(shown(b), key) & EMF_UI_DISABLED) != 0u; }
+const std::string kMyBeast = "b 0x00000000000000aa ";
+}  // namespace
+
+TEST_CASE("another pack beast: the window has a button for each other kind the game knows; without its harness or saddle it is off") {
+    BeastRig b;
+    llama_window(b, 0);
+    CHECK(text_at(shown(b), "pack.to.packcamel") == "Change to: Pack camel");
+    CHECK(off_at(b, "pack.to.packcamel"));
+    CHECK(row_at(shown(b), "pack.to.packllama") == -1);  // it is one
+    CHECK(row_at(shown(b), "pack.to.packmule") == -1);   // the wilds pack here has no Mule Harness
+    click(b, "pack.to.packcamel");                       // an old window, or a changed game
+    CHECK(shows(shown(b), "You need this in your bag: Camel Saddle."));
+    in_bag(b, 5001, 3, kCamelSaddle, 1);  // crafted meanwhile
+    b.seconds(2);
+    CHECK_FALSE(off_at(b, "pack.to.packcamel"));
+    click(b, "pack.to.packmule");
+    click(b, "pack.to.packmule");
+    click(b, "pack.to.wolf");
+    click(b, "pack.to.wolf");
+    CHECK(b.r.fake.takes.empty());
+
+    BeastRig none;  // no wilds pack: no such items
+    none.reply("beastmaster.give packllama");
+    at_stable(none);
+    press(none, kE);
+    CHECK(text_at(shown(none), "pack") == "Call");
+    CHECK(row_at(shown(none), "pack.to.packcamel") == -1);
+
+    BeastRig no_beast;  // the first one is made as before
+    carries(no_beast, 1, kCamelSaddle);
+    at_stable(no_beast);
+    press(no_beast, kE);
+    CHECK(row_at(shown(no_beast), "pack.to.packcamel") == -1);
+}
+
+TEST_CASE("another pack beast: two clicks and the saddle; its loyalty, sharing and bag stay, the old harness does not come back") {
+    GoalRig b(kMyBeast + "packllama 0 0 Pack llama\ny 0x00000000000000aa 7 Pack llama\nsh 0x00000000000000aa Pack llama\n" +
+               "c 0x00000000000000aa 273 7 0 0\n", {{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
+    carries(b, 1, kCamelSaddle);
+    b.spawnable(1);
+    at_stable(b);
+    press(b, kE);
+    click(b, "pack.to.packcamel");
+    CHECK(b.r.fake.takes.empty());
+    CHECK(shows(shown(b), "Click again within 5 s to change Pack llama to: Pack camel. It takes this from your bag: Camel Saddle."));
+    click(b, "pack.to.packcamel");
+    REQUIRE(b.r.fake.takes.size() == 1u);
+    CHECK(b.r.fake.takes[0].item == kCamelSaddle);
+    CHECK(b.r.fake.takes[0].count == 1u);
+    CHECK(b.r.fake.takes[0].entity == 1u);
+    CHECK(has(b.reply("beastmaster.list"), "Pack llama"));  // not before the saddle is taken
+    in_bag(b, 5001, 3, 0, 0);
+    answer_take(b, 1);
+    b.seconds(1);
+    CHECK(b.noted("Pack camel is your pack beast now. Its loyalty and its bag are as they were."));
+    const std::string saved = b.saved();
+    CAPTURE(saved);
+    CHECK(has(saved, kMyBeast + "packcamel 0 0 Pack camel"));
+    CHECK_FALSE(has(saved, "packllama 0 0"));
+    CHECK(has(saved, "y 0x00000000000000aa 7 Pack camel"));
+    CHECK(has(saved, "sh 0x00000000000000aa Pack camel"));
+    CHECK(has(saved, "c 0x00000000000000aa 273 7 0 0"));
+    CHECK(b.r.fake.gives.empty());
+    CHECK(text_at(shown(b), "pack.to.packllama") == "Change to: Pack llama");
+    click(b, "pack");
+    REQUIRE(b.r.fake.spawns.size() == 1u);
+    CHECK(guid_text(b.r.fake.spawns[0].guid) == "c692014d-0902-47b2-b885-dd2a8727b32d");
+    const size_t before = b.r.fake.puts.size();
+    bag_of(b, 1234, 5010);
+    b.seconds(1);
+    REQUIRE(b.r.fake.puts.size() == before + 1);  // what it carried is in the camel's bag
+    CHECK(b.r.fake.puts[before].item == 0x111u);
+    CHECK(b.r.fake.puts[before].count == 7u);
+}
+
+TEST_CASE("another pack beast: a name you gave stays; a default name never becomes one that another beast has") {
+    GoalRig b(kMyBeast + "packllama 0 0 Dolly\n");
+    carries(b, 1, kCamelSaddle);
+    at_stable(b);
+    press(b, kE);
+    click(b, "pack.to.packcamel");
+    click(b, "pack.to.packcamel");
+    REQUIRE(b.r.fake.takes.size() == 1u);
+    answer_take(b, 1);
+    b.seconds(1);
+    CHECK(has(b.saved(), kMyBeast + "packcamel 0 0 Dolly"));
+
+    GoalRig c(kMyBeast + "wolf 0 0 pack camel\n" + kMyBeast + "packllama 0 0 Pack llama 2\n");
+    carries(c, 1, kCamelSaddle);
+    at_stable(c);
+    press(c, kE);
+    click(c, "pack.to.packcamel");
+    click(c, "pack.to.packcamel");
+    REQUIRE(c.r.fake.takes.size() == 1u);
+    answer_take(c, 1);
+    CHECK(has(c.saved(), kMyBeast + "packcamel 0 0 Pack camel 2"));
+}
+
+TEST_CASE("another pack beast: not while it is out or rests; the second click comes in time") {
+    BeastRig b({{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
+    llama_window(b, kCamelSaddle);
+    b.spawnable(1);
+    click(b, "pack.to.packcamel");
+    b.seconds(7);
+    click(b, "pack.to.packcamel");  // too late: asked again
+    CHECK(b.r.fake.takes.empty());
+    click(b, "pack");  // it comes
+    CHECK(off_at(b, "pack.to.packcamel"));
+    click(b, "pack.to.packcamel");
+    click(b, "pack.to.packcamel");
+    CHECK(shows(shown(b), "Send Pack llama home first."));
+    CHECK(b.r.fake.takes.empty());
+
+    GoalRig r(kMyBeast + "packllama 300 0 Pack llama\n");
+    carries(r, 1, kCamelSaddle);
+    at_stable(r);
+    press(r, kE);
+    CHECK(off_at(r, "pack.to.packcamel"));
+    click(r, "pack.to.packcamel");
+    CHECK(shows(shown(r), "Pack llama rests: wait until it can come again."));
+}
+
+TEST_CASE("another pack beast: one change at a time; no saddle taken changes nothing, one taken too late comes back") {
+    BeastRig b({{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
+    llama_window(b, kCamelSaddle);
+    b.spawnable(1);
+    const auto twice = [&] { click(b, "pack.to.packcamel"); click(b, "pack.to.packcamel"); };
+    twice();
+    REQUIRE(b.r.fake.takes.size() == 1u);
+    twice();
+    CHECK(b.r.fake.takes.size() == 1u);
+    CHECK(shows(shown(b), "Your pack beast is being changed already."));
+    answer_take(b, 0);  // it was gone from the bag
+    b.seconds(1);
+    CHECK(b.noted("You need this in your bag: Camel Saddle."));
+    CHECK(has(b.saved(), "packllama 0 0 Pack llama"));
+    twice();  // free again
+    REQUIRE(b.r.fake.takes.size() == 2u);
+    b.reply("beastmaster.pack");  // called while the saddle is taken
+    answer_take(b, 1);
+    b.seconds(1);
+    CHECK(has(b.saved(), "packllama 0 1 Pack llama"));
+    REQUIRE(b.r.fake.gives.size() == 1u);
+    CHECK(b.r.fake.gives[0].item == kCamelSaddle);
+    CHECK(b.noted("Pack llama did not change. You get this back: Camel Saddle."));
+    b.reply("beastmaster.pack");
+    b.r.fake.take_refused = true;
+    twice();
+    CHECK(shows(shown(b), "Your bag could not be checked just now; try again."));
+    b.r.fake.take_refused = false;
+    const size_t asked = b.r.fake.takes.size();
+    twice();  // a refused one does not block the next
+    CHECK(b.r.fake.takes.size() == asked + 1);
+}
+
+TEST_CASE("another pack beast: a world loaded or the beast let go while the saddle is taken: the saddle comes back, nothing else changes") {
+    for (const bool load : {true, false}) {
+        CAPTURE(load);
+        GoalRig b(kMyBeast + "packllama 0 0 Dolly\n");
+        carries(b, 1, kCamelSaddle);
+        at_stable(b);
+        press(b, kE);
+        click(b, "pack.to.packcamel");
+        click(b, "pack.to.packcamel");
+        REQUIRE(b.r.fake.takes.size() == 1u);
+        if (load) {
+            b.r.fake.session = 3;
+            fire_load(1);
+            b.seconds(1);
+        } else {
+            b.reply("beastmaster.release Dolly");
+            b.reply("beastmaster.release Dolly");
+            REQUIRE_FALSE(has(b.reply("beastmaster.list"), "Dolly"));
+        }
+        answer_take(b, 1);
+        b.seconds(1);
+        REQUIRE(b.r.fake.gives.size() == 1u);
+        CHECK(b.r.fake.gives[0].item == kCamelSaddle);
+        CHECK_FALSE(has(b.reply("beastmaster.list"), "camel"));
+        CHECK(has(b.reply("beastmaster.list"), "Dolly") == load);
+        CHECK(b.host->status(b.id) == "running");
+    }
+}
+
+TEST_CASE("another pack beast net: a joined player changes their own with the saddle in their own bag") {
+    BeastRig b({}, true);
+    carries(b, 1, kCamelSaddle);
+    carries(b, 2, 0);
+    joined_at_stable(b);
+    b.reply("beastmaster.give packllama");
+    b.reply("beastmaster.as #2 give packllama");
+    b.seconds(2);
+    REQUIRE(!sent_to(b, 2).empty());
+    relay_down(b, 2);
+    REQUIRE(!b.r.fake.window_updates.empty());
+    CHECK((flags_at(b.r.fake.window_updates.back(), "pack.to.packcamel") & EMF_UI_DISABLED) != 0u);
+    client_click(b, "pack.to.packcamel");
+    client_click(b, "pack.to.packcamel");
+    relay_up(b, 2, 0xBB);
+    CHECK(b.r.fake.takes.empty());  // the host's saddle is not theirs
+    in_bag(b, 5002, 3, kCamelSaddle, 1);
+    b.seconds(2);
+    relay_down(b, 2);
+    client_click(b, "pack.to.packcamel");
+    client_click(b, "pack.to.packcamel");
+    relay_up(b, 2, 0xBB);
+    REQUIRE(b.r.fake.takes.size() == 1u);
+    CHECK(b.r.fake.takes[0].entity == 2u);
+    answer_take(b, 1);
+    CHECK(has(b.reply("beastmaster.list", 2, 0xBB), "Pack camel"));
+    CHECK(has(b.reply("beastmaster.list"), "Pack llama"));
+}
+
 // census.lua: a big world (more entities than its SLICE of 3000 a step) is looked at a slice per step; the rig's
 // seconds() is one step each.
 namespace {
@@ -12336,6 +12560,28 @@ TEST_CASE("first pack beast: the window in the game's look has the row and the b
     b.look("ev click pack");
     REQUIRE(b.r.fake.takes.size() == 1u);
     CHECK(b.r.fake.takes[0].item == kLlamaHarness);
+}
+
+TEST_CASE("another pack beast: the window in the game's look has the buttons under the pack beast's") {
+    LookRig b;
+    three_beasts(b);
+    b.reply("beastmaster.give packllama");
+    carries(b, 1, 0);
+    at_stable(b);
+    press(b, kE);
+    std::string s = b.look();
+    CAPTURE(s);
+    CHECK(kiln_has(s, "pack=Pack beast: Call,pack.to.packcamel=Change to: Pack camel~,"));
+    in_bag(b, 5001, 3, kCamelSaddle, 1);
+    b.seconds(2);
+    s = b.look();
+    CAPTURE(s);
+    CHECK(kiln_has(s, "pack.to.packcamel=Change to: Pack camel,"));
+    b.look("ev click pack.to.packcamel");
+    CHECK(kiln_has(b.look("at 1"), "Click again within 5 s to change Pack llama to: Pack camel."));
+    b.look("ev click pack.to.packcamel");
+    REQUIRE(b.r.fake.takes.size() == 1u);
+    CHECK(b.r.fake.takes[0].item == kCamelSaddle);
 }
 
 TEST_CASE("game look: the journal is a row of the list; its page has a line for each family") {

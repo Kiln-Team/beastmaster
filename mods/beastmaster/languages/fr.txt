@@ -264,6 +264,36 @@ to: Talents à zéro
 en: Every point back, free
 to: Tous les points rendus, sans frais
 
+en: Change to: {kind}
+to: Changer pour : {kind}
+
+en: Click again within {n} s to change {name} to: {kind}. It takes this from your bag: {item}.
+to: Cliquez encore dans les {n} s pour changer {name} en : {kind}. Pris dans votre sac à dos : {item}.
+
+en: Send {name} home first.
+to: Renvoyez d'abord {name} à la maison.
+
+en: {name} rests: wait until it can come again.
+to: {name} se repose : attendez de pouvoir l'appeler de nouveau.
+
+en: You need this in your bag: {item}.
+to: Il vous faut ceci dans votre sac à dos : {item}.
+
+en: It takes this from your bag: {item}. The old one does not come back. Name, loyalty and bag stay.
+to: Pris dans votre sac à dos : {item}. L'ancien n'est pas rendu. Le nom, la loyauté et la sacoche restent.
+
+en: Your pack beast is being changed already.
+to: Votre bête de somme est déjà en train de changer.
+
+en: {name} did not change. You get this back: {item}.
+to: {name} n'a pas changé. Ceci vous est rendu : {item}.
+
+en: {kind} is your pack beast now. Its loyalty and its bag are as they were.
+to: Votre bête de somme est maintenant : {kind}. Sa loyauté et sa sacoche n'ont pas changé.
+
+en: {name} changed to: {kind}. Its loyalty and its bag are as they were.
+to: {name} est maintenant : {kind}. Sa loyauté et sa sacoche n'ont pas changé.
+
 en: Your {item} makes {kind}.
 to: Avec cet objet ({item}), vous obtenez : {kind}.
 
@@ -1030,6 +1060,9 @@ to: Fabriquez à l'établi « Llama Harness », « Camel Saddle » ou « Mule Ha
 
 en: With it in your bag choose Call in the Beasts window, or type /beastmaster pack.
 to: Avec cet objet dans le sac à dos, choisissez Appeler dans la fenêtre des bêtes, ou tapez /beastmaster pack.
+
+en: Another kind later: craft its harness or saddle and choose Change to in the Beasts window. The bag stays.
+to: Une autre espèce plus tard : fabriquez son harnais ou sa selle et choisissez Changer pour dans la fenêtre des bêtes. La sacoche reste.
 
 en: Every kind you have had, and what you can still find.
 to: Chaque espèce que vous avez eue, et ce qu'il vous reste à trouver.

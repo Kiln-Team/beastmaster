@@ -79,6 +79,16 @@ local function taken(list, name)
 	return false
 end
 
+-- `base`, or "base 2", "base 3"... when a beast of the list has it already.
+local function free_name(list, base)
+	local name, n = base, 1
+	while taken(list, name) do
+		n = n + 1
+		name = base .. " " .. n
+	end
+	return name
+end
+
 -- `account` has a beast of `kind` now; true when it is their first of it.
 function R:met(account, kind)
 	local had = self.had[account] or {}
@@ -97,16 +107,23 @@ end
 function R:add(account, species_id, base_name, max, say)
 	local list = self.by[account] or {}
 	if #list >= max then return nil, (say or words.speaker())("the collection is full ({n} beasts)", { n = max }) end
-	local name, n = base_name, 1
-	while taken(list, name) do
-		n = n + 1
-		name = base_name .. " " .. n
-	end
-	local beast = { species = species_id, name = name, rest = 0, out = false, points = 0,
+	local beast = { species = species_id, name = free_name(list, base_name), rest = 0, out = false, points = 0,
 		first = self:met(account, species_id) }
 	list[#list + 1] = beast
 	self.by[account] = list
 	return beast
+end
+
+-- `beast` is of `kind` from now on (pack_kind.lua). With the name it got from its old kind (`old`, or "old 2") it gets the
+-- new kind's (`new`); a name its owner gave it stays.
+function R:change_kind(account, beast, kind, old, new)
+	local rest = beast.name:sub(1, #old) == old and beast.name:sub(#old + 1)
+	if rest and (rest == "" or rest:find("^ %d+$")) then
+		beast.name = ""
+		beast.name = free_name(self.by[account] or {}, new)
+	end
+	beast.species = kind
+	self:met(account, kind)
 end
 
 -- By position in the list (1..n) or by name (any case).

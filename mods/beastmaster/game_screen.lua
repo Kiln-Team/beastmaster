@@ -27,6 +27,7 @@ function M.def(m, image)
 	end
 	if m.empty then def.rows[#def.rows + 1] = { text = m.empty, dim = true } end
 	if m.pack then def.rows[#def.rows + 1] = button("pack", say("Pack beast: {button}", { button = m.pack.text }), m.pack.off) end
+	for _, k in ipairs(m.pack and m.pack.kinds or {}) do def.rows[#def.rows + 1] = button(k.key, k.text, k.off, k.tip) end
 	if m.journal then
 		def.rows[#def.rows + 1] = { row = "tab.journal", text = say("Journal"), subtitle = m.journal.sub, selected = m.journal.sel }
 	end

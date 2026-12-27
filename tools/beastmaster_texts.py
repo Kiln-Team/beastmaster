@@ -50,6 +50,7 @@ SHOWN = {
     "nature": "a beast's card: its nature and quirks",
     "orders": "the Orders page",
     "pack": "messages about beasts out",
+    "pack_kind": "the Beasts window: the buttons that change the pack beast's kind, their tooltips, and messages",
     "roster": "why a new name is refused, and where a beast comes from (its card)",
     "sharing": "a card's button and messages about beasts shared with other players",
     "species": "the names of the kinds; they also stand inside sentences",

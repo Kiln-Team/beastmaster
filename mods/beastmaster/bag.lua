@@ -37,9 +37,8 @@ function B:reset()
 	self.ask_after = nil
 end
 
--- The kind of pack beast `player` carries the harness or saddle of (the first in species.lua's order, as
--- /beastmaster pack takes them), or nil.
-function B:harness(world, player)
+-- The kinds of pack beast whose harness or saddle the game knows (the wilds pack's items), in species.lua's order.
+function B:kinds(world)
 	local t = self.env.now(world)
 	local ask = not self.ask_after or t >= self.ask_after
 	if ask then self.ask_after = t + ASK_AGAIN_S end
@@ -53,11 +52,23 @@ function B:harness(world, player)
 			if self.harnesses[sp.harness] then kinds[#kinds + 1] = sp end
 		end
 	end
-	if #kinds == 0 then return nil end
-	local has = {}
+	return kinds
+end
+
+-- Whose harness or saddle `player` carries: kind id -> true.
+function B:carried(world, player)
+	local kinds, has, out = self:kinds(world), {}, {}
+	if #kinds == 0 then return out end
 	for _, st in ipairs(M.read(world, player) or {}) do has[st.item] = true end
-	for _, sp in ipairs(kinds) do
-		if has[self.harnesses[sp.harness]] then return sp end
+	for _, sp in ipairs(kinds) do out[sp.id] = has[self.harnesses[sp.harness]] end
+	return out
+end
+
+-- The first kind in species.lua's order (as /beastmaster pack takes them) that `player` can make, or nil.
+function B:harness(world, player)
+	local carried = self:carried(world, player)
+	for _, sp in ipairs(self:kinds(world)) do
+		if carried[sp.id] then return sp end
 	end
 	return nil
 end

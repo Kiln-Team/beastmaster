@@ -7,6 +7,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 
 - Beasts in training take turns at the dummy: one attacks while the others wait beside it. Before, they all went for it at once
   and pushed each other around.
+- Change your pack beast into another kind: craft the harness or saddle of a llama, camel or mule and choose **Change to** in the
+  Beasts window while the beast is at home. Its bag, its loyalty and the name you gave it stay. The old harness does not come back.
 - The end of a trial says what each of your beasts earned, or why it earned nothing: paid once today already, at loyalty 10, bit
   nothing, or fell.
 - The Journal names the reward beside each milestone and says whether you have it. The message when you reach one names it too. If

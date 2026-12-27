@@ -265,6 +265,36 @@ to: Talente zurücksetzen
 en: Every point back, free
 to: Alle Punkte zurück, kostenlos
 
+en: Change to: {kind}
+to: Wechseln zu: {kind}
+
+en: Click again within {n} s to change {name} to: {kind}. It takes this from your bag: {item}.
+to: Klicke innerhalb von {n} s noch einmal. {name} wechselt dann zu: {kind}. Dafür wird das aus deinem Rucksack genommen: {item}.
+
+en: Send {name} home first.
+to: Schicke {name} zuerst nach Hause.
+
+en: {name} rests: wait until it can come again.
+to: {name} ruht: Warte, bis du es wieder rufen kannst.
+
+en: You need this in your bag: {item}.
+to: Das brauchst du im Rucksack: {item}.
+
+en: It takes this from your bag: {item}. The old one does not come back. Name, loyalty and bag stay.
+to: Das wird aus deinem Rucksack genommen: {item}. Das alte kommt nicht zurück. Name, Treue und Packtasche bleiben.
+
+en: Your pack beast is being changed already.
+to: Dein Lasttier wechselt schon.
+
+en: {name} did not change. You get this back: {item}.
+to: {name} hat nicht gewechselt. Das bekommst du zurück: {item}.
+
+en: {kind} is your pack beast now. Its loyalty and its bag are as they were.
+to: Dein Lasttier ist jetzt: {kind}. Treue und Packtasche sind wie vorher.
+
+en: {name} changed to: {kind}. Its loyalty and its bag are as they were.
+to: {name} ist jetzt: {kind}. Treue und Packtasche sind wie vorher.
+
 en: Your {item} makes {kind}.
 to: {item} im Rucksack, das ergibt: {kind}.
 
@@ -1031,6 +1061,9 @@ to: Stelle an der Werkbank »Llama Harness«, »Camel Saddle« oder »Mule Harne
 
 en: With it in your bag choose Call in the Beasts window, or type /beastmaster pack.
 to: Hast du es im Rucksack, wähle Rufen im Tierfenster oder gib /beastmaster pack ein.
+
+en: Another kind later: craft its harness or saddle and choose Change to in the Beasts window. The bag stays.
+to: Später eine andere Art: Stelle ihr Geschirr oder ihren Sattel her und wähle »Wechseln zu« im Tierfenster. Die Packtasche bleibt.
 
 en: Every kind you have had, and what you can still find.
 to: Jede Art, die du schon hattest, und was du noch finden kannst.
