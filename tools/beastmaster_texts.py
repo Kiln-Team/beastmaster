@@ -59,6 +59,7 @@ SHOWN = {
     "tactics": "a beast's card: the pack tactics",
     "talents": "a beast's card and /beastmaster talents: the talents",
     "tame": "messages while you tame or feed a wild beast",
+    "teams": "saved teams: the Beasts window, and the answer to /beastmaster team",
     "threat": "a message in a fight",
     "tips": "a tip for a new player",
     "track": "the answer to Track",

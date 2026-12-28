@@ -47,6 +47,8 @@ Most numbers can be changed in Kiln's settings (Settings, Beastmaster).
   it and choose on the wheel.
 - **[Modes](MANUAL.md#modes):** passive, assist, defending or aggressive, for all your beasts or for one of them. While you sneak
   they start no fight.
+- **[Teams](MANUAL.md#active-slots-and-the-stable):** save the beasts you take along as a team, and change teams at a stable in
+  one click.
 - **[Whistle](MANUAL.md#following-you)** (NumpadMultiply, or on the wheel): your beasts stop fighting and come to your side.
 - **[Pack tactics](MANUAL.md#pack-tactics):** two wolves, two cats or a boar with a wolf do more together than alone.
 - **[With a controller](MANUAL.md#playing-with-a-controller):** the Orders page (Page Down, or LB + Back with the extra mod) has

@@ -170,6 +170,21 @@ to: {name}, {kind}, Treue {n}
 en: Cancel
 to: Abbrechen
 
+en: Teams
+to: Teams
+
+en: Save
+to: Speichern
+
+en: Save the active beasts
+to: Aktive Tiere speichern
+
+en: {n} of {m} saved
+to: {n} von {m} gespeichert
+
+en: Click again within {s} s: your active beasts become team {n}, in place of the ones in it.
+to: Klicke innerhalb von {s} s noch einmal: Deine aktiven Tiere werden Team {n}, statt der jetzigen.
+
 en: {kind}, level {n}
 to: {kind}, Stufe {n}
 
@@ -947,6 +962,9 @@ to: Kein Tier ausgewählt
 en: Select a beast in the list.
 to: Wähle ein Tier aus der Liste.
 
+en: Make active changes your active beasts to the team in one go. Then call them as always.
+to: Aktivieren wechselt deine aktiven Tiere auf einmal zum Team. Rufe sie dann wie immer.
+
 # ---- the Guide page and /beastmaster guide ----
 
 en: once
@@ -1022,6 +1040,15 @@ to: Drücke an einem Stall E für das Tierfenster: Wähle, wer aktiv ist.
 
 en: Store puts a beast into the stable: then it cannot be called.
 to: Einstallen schickt ein Tier in den Stall: Dann kann es nicht gerufen werden.
+
+en: Who rests, trains or is paired just then is left out.
+to: Wer dann gerade ruht, trainiert oder verpaart ist, bleibt außen vor.
+
+en: Later, at a stable, one click makes that team active again. Call its beasts as always.
+to: Später macht ein Klick an einem Stall das Team wieder aktiv. Rufe seine Tiere wie immer.
+
+en: In the Beasts window save your active beasts as one of {n} teams.
+to: Speichere deine aktiven Tiere im Tierfenster als eins von {n} Teams.
 
 en: In a Large Stable the beasts at home walk about and can be petted.
 to: Am Großen Stall laufen die Tiere zu Hause herum und lassen sich streicheln.
@@ -1312,6 +1339,48 @@ to: Dein Stall ist voll ({n} Tiere). Mach eins davon statt {name} aktiv (Aktivie
 
 en: {name} goes to the stable.
 to: {name} geht in den Stall.
+
+en: No beast of yours is active: make the ones for the team active first.
+to: Keins deiner Tiere ist aktiv: Mach zuerst die für das Team aktiv.
+
+en: Team {n} is saved: {names}.
+to: Team {n} ist gespeichert: {names}.
+
+en: no free slot
+to: kein Platz frei
+
+en: not yours any more
+to: gehört dir nicht mehr
+
+en: Left out: {names}.
+to: Nicht dabei: {names}.
+
+en: Nobody of team {n} can be active now: nothing changed.
+to: Aus Team {n} kann gerade niemand aktiv werden: Nichts hat sich geändert.
+
+en: Team {t}: {names} is active.
+en: Team {t}: {names} are active.
+one: Team {t}: {names} ist aktiv.
+many: Team {t}: {names} sind aktiv.
+
+en: {names} stays active: your stable is full.
+en: {names} stay active: your stable is full.
+one: {names} bleibt aktiv: Dein Stall ist voll.
+many: {names} bleiben aktiv: Dein Stall ist voll.
+
+en: {names} goes to the stable.
+en: {names} go to the stable.
+one: {names} geht in den Stall.
+many: {names} gehen in den Stall.
+
+en: Team {n}
+to: Team {n}
+
+en: nobody yet
+to: noch niemand
+
+en: At a stable: /beastmaster team save 1 saves your active beasts as team 1, /beastmaster team 1 makes them active again.
+to: An einem Stall: /beastmaster team save 1 speichert deine aktiven Tiere als Team 1, /beastmaster team 1 macht sie wieder aktiv.
 
 en: {name} is gone: you let it go.
 to: {name} ist fort: Du hast es ziehen lassen.

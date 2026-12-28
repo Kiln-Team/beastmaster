@@ -740,6 +740,16 @@ function stable_do.make_active(world, account, player, b, other)
 	return (other and say("{name} is active, {other} goes to the stable.", it) or say("{name} is active.", it)) .. (hint and " " .. say("Out together: {tactics}.", { tactics = hint }) or "")
 end
 
+stable_do.teams = require("teams").new({
+	beasts = function() return beasts end,
+	open = function(world, player) return open_slots(world, player) or 1 end,
+	places = function(account) return milestones:places(account) end,
+	paired = function(b) return breeding:busy_text(b) ~= nil end,
+	state = function(b, account, say) return state_text(b, pack:is_aside(account), say) end,
+	change = function(world, account, on, off) stable_do.change(world, account, on, off) end,
+	save = function() save() end,
+})
+
 function stable_do.store(world, account, b)
 	local say, it = stable_do.say(world, account), { name = b.name }
 	if not b.active then return say("{name} is in the stable already.", it) end
@@ -859,6 +869,7 @@ local window_env = {
 	wind_left = function(world, b) return pack.fight:wind_left(world, b) end,
 	make_active = stable_do.make_active,
 	store = stable_do.store,
+	saved_teams = stable_do.teams,
 	release = stable_do.release,
 	spend = stable_do.spend,
 	reset_talents = stable_do.reset_talents,
@@ -1813,6 +1824,24 @@ stable_command("active", "<name or number> [for <name or number>]: make a beast 
 		end
 		return b
 	end)
+
+command("team", "[save] [1 to 3]: your active beasts saved as a team, or a saved team made active in one go (both at a stable); "
+	.. "nothing: your teams", function(world, args)
+	local player, account, say = who(world)
+	if not account then
+		emf.reply(say("Your account is not known yet."))
+		return
+	end
+	local saves = #args > 0 and args[1]:lower() == "save"
+	local n = require("teams").number(args[saves and 2 or 1])
+	if not n or #args > (saves and 2 or 1) then
+		reply_text(stable_do.teams:text(say, account))
+		return
+	end
+	local away = away_from_stable(say, world, player)
+	if not away then on_first_stable(world) end
+	emf.reply(away or saves and stable_do.teams:save(account, n, say) or stable_do.teams:use(world, account, player, n, say))
+end)
 
 stable_command("store", "<name or number>: put a beast into the stable (at a stable)",
 	function(world, player, account, b)

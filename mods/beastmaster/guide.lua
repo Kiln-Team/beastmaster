@@ -51,6 +51,11 @@ function M.topics(say, setting, host)
 		say("In a Large Stable the beasts at home walk about and can be petted."),
 		say("Or give one its own place in your base: stand there and choose Live here on the wheel."),
 	})
+	topic("teams", say("Teams"), {
+		say("In the Beasts window save your active beasts as one of {n} teams.", { n = require("teams").MAX }),
+		say("Later, at a stable, one click makes that team active again. Call its beasts as always."),
+		say("Who rests, trains or is paired just then is left out."),
+	})
 	if setting("happiness") or setting("armour") then
 		local lines = {}
 		if setting("happiness") then lines[1] = say("A treat heals a beast and makes it happy: it hits a little harder.") end

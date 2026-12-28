@@ -13,7 +13,7 @@
 -- train(world, account, player, beast) and untrain(world, account, beast), and milestones (milestones.lua's: the
 -- Journal tab shows them, and they add places to the stable), pack(world, player, account) (calls or dismisses the pack
 -- beast; a second result true: the answer comes later, as a message) and harness(world, player) (the kind of pack beast
--- whose harness they carry, or nil), pack_kinds (optional: pack_kind.lua's, the buttons that change its kind).
+-- whose harness they carry, or nil), pack_kinds (optional: pack_kind.lua's, the buttons that change its kind), saved_teams (optional: teams.lua's).
 -- M.new(env, screen): where the window is drawn (nil: M.host_screen(), EMF's overlay in this game); a screen has
 -- open(world, def, on_event) -> bool, update(world, def) -> bool (false: it is closed) and picture(sp) -> the fields a
 -- picture row of kind `sp` gets, or nil (none). def = {title, width, place, rows}. A screen with counts_down = true
@@ -42,6 +42,7 @@ local pack_kind = require("pack_kind")
 local kiln_screen = require("kiln_screen")
 local game_screen = require("game_screen")
 local countdown = require("countdown")
+local teams_mod = require("teams")
 
 local M = {}
 M.ID = "stable"
@@ -140,7 +141,7 @@ function W:reset()
 	self.open = false
 	self.account, self.player = nil, nil
 	self.selected = nil  -- the selected beast's name
-	self.tab = "stable"  -- "stable", "beast" (the selected beast's), "journal" or "guide"
+	self.tab = "stable"  -- "stable", "beast" (the selected beast's), "teams", "journal" or "guide"
 	self.confirm = nil   -- {name, at}: Release clicked once
 	self.pairing = nil   -- the beast whose partner is being picked (its name)
 	self.swapping = nil  -- the stored beast that the player picks an active one for, to swap the two (its name)
@@ -422,7 +423,7 @@ function W:rows(world)
 	local open = self:open_slots(world)
 	local sel = self:selection()
 	local rows, say = {}, self:say()
-	local tab = self.tab == "beast" and not sel and "stable" or self.tab
+	local tab = (self.tab == "beast" and not sel or self.tab == "teams") and "stable" or self.tab  -- the teams stand on the Stable tab here
 	tabs(say, rows, sel, tab)
 	if tab == "journal" then
 		for _, row in ipairs(env.milestones and env.milestones:rows(say, self.account) or {}) do rows[#rows + 1] = row end
@@ -473,6 +474,15 @@ function W:rows(world)
 			rows[#rows + 1] = { button = k.key, text = k.text, disabled = k.off, tooltip = k.tip }
 		end
 	end
+	if env.saved_teams then
+		rows[#rows + 1] = { heading = say("Teams") }
+		for n, t in ipairs(env.saved_teams:view(say, self.account)) do
+			rows[#rows + 1] = { button = "team.use." .. n, text = t.name, disabled = t.none, tooltip = say("Make active") }
+			rows[#rows + 1] = { button = "team.save." .. n, text = say("Save"), same_line = true, disabled = #active == 0 }
+			local who = cut(t.who, 40)
+			rows[#rows + 1] = { text = who, same_line = true, dim = t.none or nil, tooltip = who ~= t.who and t.who or nil }
+		end
+	end
 	rows[#rows + 1] = { separator = true }
 	-- the stable: the beasts not in a slot (it holds W:places() of them besides the active ones)
 	local stored = {}
@@ -498,15 +508,16 @@ end
 -- `key`; `off`: not clickable; `counter`: how full the slots and the stable are) and the selected beast's
 -- card on the right (`card`: `name`, `caption`, `pic`, `fps`, `loyalty` 0..1 to the next loyalty, `lines` of {k, v, tip},
 -- `talents_head`, `talents_sum` (the same without "Talents:"), `talents` of {key, text, off, tip}, `reset_off`), the `actions` ({key, text, off, tip}), the pack
--- beast's button (`pack`: {text, off, kinds = {key, text, off, tip} of the buttons that change its kind}), the `journal` ({sub, sel, lines = {k, v, tip} while it is open}) and the `note`. A click sends the key back, as a row's or a button's does.
+-- beast's button (`pack`: {text, off, kinds = {key, text, off, tip} of the buttons that change its kind}), the `journal` ({sub, sel, lines = {k, v, tip} while it is open}),
+-- the saved teams (`saved`: {sub, sel, lines = {k, v, use, save} (two buttons) while they are open}) and the `note`. A click sends the key back, as a row's or a button's does.
 function W:model(world)
 	local env, say = self.env, self:say()
 	local pace = env.setting("loyalty_pace")
 	local list = env.beasts():list(self.account)
 	local active = self:active_list()
 	local open = self:open_slots(world)
-	local paged, guided = self.tab == "journal", self.tab == "guide"
-	local sel = not (paged or guided) and self:selection() or nil
+	local paged, guided, teamed = self.tab == "journal", self.tab == "guide", self.tab == "teams"
+	local sel = not (paged or guided or teamed) and self:selection() or nil
 	local m = { title = say("Beasts"), note = self.note, rows = {}, actions = self:actions(sel) }
 	local rows = m.rows
 	local function pic(b)
@@ -548,6 +559,15 @@ function W:model(world)
 	local had = env.beasts():kinds(self.account)
 	m.journal = { sub = journal.short(say, had), sel = paged or nil, lines = paged and self:journal_lines(had) or nil }
 	m.guide = { sel = guided or nil, lines = guided and guide.lines(self:guide_topics()) or nil }
+	if env.saved_teams then
+		local n, lines = 0, {}
+		for i, t in ipairs(env.saved_teams:view(say, self.account)) do
+			if not t.none then n = n + 1 end
+			lines[i] = { k = t.name, v = t.who, use = { key = "team.use." .. i, text = say("Make active"), off = t.none or nil },
+				save = { key = "team.save." .. i, text = say("Save the active beasts"), off = #active == 0 or nil } }
+		end
+		m.saved = { sub = say("{n} of {m} saved", { n = n, m = #lines }), sel = teamed or nil, lines = teamed and lines or nil }
+	end
 	if #list == 0 then m.empty = say("No beasts yet: tame one (beat it down, or feed it its bait).") end
 	if sel then
 		local f = self:facts(world, sel)
@@ -759,6 +779,20 @@ function W:pair_click(world, sel, key)
 	end
 end
 
+-- The teams' buttons: `what` "use" or "save", team `n`. Saving over another team takes a second click.
+function W:team_click(world, what, n)
+	local teams, say, now, c = self.env.saved_teams, self:say(), self.env.now(world), self.confirm
+	self.confirm, self.pairing, self.swapping = nil, nil, nil
+	if what == "use" then
+		self.note = teams:use(world, self.account, self.player, n, say)
+	elseif teams:other(self.account, n) and not (c and c.team == n and now - c.at <= CONFIRM_S) then
+		self.confirm = { team = n, at = now }
+		self.note = say("Click again within {s} s: your active beasts become team {n}, in place of the ones in it.", { s = CONFIRM_S, n = n })
+	else
+		self.note = teams:save(self.account, n, say)
+	end
+end
+
 -- Make active for `b`, and the buttons that pick who leaves its slot for it when none is free.
 function W:activate(world, b, key)
 	local other = key:match("^swap%.with%.(.+)$")
@@ -807,6 +841,12 @@ function W:on_event(world, ev)
 		self.tab, self.confirm = "journal", nil
 	elseif key == "tab.guide" then
 		self.tab, self.confirm = "guide", nil
+	elseif key == "tab.teams" and self.env.saved_teams then
+		self.tab, self.confirm, self.note = "teams", nil, nil
+	elseif key:find("^team%.") and self.env.saved_teams then
+		local what, n = key:match("^team%.(%l+)%.(%d)$")
+		n = teams_mod.number(n)
+		if n and (what == "use" or what == "save") then self:team_click(world, what, n) end
 	elseif key == "tab.beast" then
 		if sel then self.tab, self.confirm = "beast", nil end
 	elseif slot then

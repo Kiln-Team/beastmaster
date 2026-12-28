@@ -28,6 +28,9 @@ function M.def(m, image)
 	if m.empty then def.rows[#def.rows + 1] = { text = m.empty, dim = true } end
 	if m.pack then def.rows[#def.rows + 1] = button("pack", say("Pack beast: {button}", { button = m.pack.text }), m.pack.off) end
 	for _, k in ipairs(m.pack and m.pack.kinds or {}) do def.rows[#def.rows + 1] = button(k.key, k.text, k.off, k.tip) end
+	if m.saved then
+		def.rows[#def.rows + 1] = { row = "tab.teams", text = say("Teams"), subtitle = m.saved.sub, selected = m.saved.sel }
+	end
 	if m.journal then
 		def.rows[#def.rows + 1] = { row = "tab.journal", text = say("Journal"), subtitle = m.journal.sub, selected = m.journal.sel }
 	end
@@ -49,6 +52,18 @@ function M.def(m, image)
 		for _, l in ipairs(page[2].lines) do
 			d[#d + 1] = { text = l.k, trailing = l.v, tooltip = l.tip, separator = l.head and true or nil }
 		end
+	elseif m.saved and m.saved.sel then
+		d[#d + 1] = { heading = say("Teams"), subtitle = m.saved.sub }
+		note()
+		for _, t in ipairs(m.saved.lines) do
+			d[#d + 1] = { text = t.k, separator = true }
+			d[#d + 1] = { text = t.v }
+			d[#d + 1] = button(t.use.key, t.use.text, t.use.off)
+			d[#d + 1] = button(t.save.key, t.save.text, t.save.off)
+			d[#d].same_line = true
+		end
+		d[#d + 1] = { separator = true }
+		d[#d + 1] = { text = say("Make active changes your active beasts to the team in one go. Then call them as always."), dim = true }
 	elseif c then
 		d[#d + 1] = { heading = c.name, subtitle = c.caption, icon = c.pic and image(c.pic) or nil, fps = c.fps }
 		note()

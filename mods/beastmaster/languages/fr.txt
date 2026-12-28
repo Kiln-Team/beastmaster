@@ -169,6 +169,21 @@ to: {name}, {kind}, loyauté {n}
 en: Cancel
 to: Annuler
 
+en: Teams
+to: Équipes
+
+en: Save
+to: Enregistrer
+
+en: Save the active beasts
+to: Enregistrer les bêtes actives
+
+en: {n} of {m} saved
+to: {n} sur {m} enregistrées
+
+en: Click again within {s} s: your active beasts become team {n}, in place of the ones in it.
+to: Cliquez encore dans les {s} s : vos bêtes actives deviennent l'équipe {n}, à la place de celles qui y sont.
+
 en: {kind}, level {n}
 to: {kind}, niveau {n}
 
@@ -946,6 +961,9 @@ to: Aucune bête choisie
 en: Select a beast in the list.
 to: Choisissez une bête dans la liste.
 
+en: Make active changes your active beasts to the team in one go. Then call them as always.
+to: Activer remplace d'un coup vos bêtes actives par celles de l'équipe. Appelez-les ensuite comme d'habitude.
+
 # ---- the Guide page and /beastmaster guide ----
 
 en: once
@@ -1021,6 +1039,15 @@ to: Appuyez sur E à une étable pour ouvrir la fenêtre des bêtes : choisissez
 
 en: Store puts a beast into the stable: then it cannot be called.
 to: Ranger met une bête à l'étable : on ne peut plus l'appeler.
+
+en: Who rests, trains or is paired just then is left out.
+to: Celles qui se reposent, s'entraînent ou sont accouplées à ce moment-là sont laissées de côté.
+
+en: Later, at a stable, one click makes that team active again. Call its beasts as always.
+to: Plus tard, à une étable, un clic rend cette équipe de nouveau active. Appelez ses bêtes comme d'habitude.
+
+en: In the Beasts window save your active beasts as one of {n} teams.
+to: Dans la fenêtre des bêtes, enregistrez vos bêtes actives comme l'une des {n} équipes.
 
 en: In a Large Stable the beasts at home walk about and can be petted.
 to: À la grande étable, les bêtes à la maison se promènent et se laissent caresser.
@@ -1311,6 +1338,48 @@ to: Votre étable est pleine ({n} bêtes). Rendez l'une d'elles active à la pla
 
 en: {name} goes to the stable.
 to: {name} va à l'étable.
+
+en: No beast of yours is active: make the ones for the team active first.
+to: Aucune de vos bêtes n'est active : rendez d'abord actives celles de l'équipe.
+
+en: Team {n} is saved: {names}.
+to: Équipe {n} enregistrée : {names}.
+
+en: no free slot
+to: aucun emplacement libre
+
+en: not yours any more
+to: n'est plus à vous
+
+en: Left out: {names}.
+to: Laissés de côté : {names}.
+
+en: Nobody of team {n} can be active now: nothing changed.
+to: Personne de l'équipe {n} ne peut être actif maintenant : rien n'a changé.
+
+en: Team {t}: {names} is active.
+en: Team {t}: {names} are active.
+one: Équipe {t} : {names} est active.
+many: Équipe {t} : {names} sont actives.
+
+en: {names} stays active: your stable is full.
+en: {names} stay active: your stable is full.
+one: {names} reste active : votre étable est pleine.
+many: {names} restent actives : votre étable est pleine.
+
+en: {names} goes to the stable.
+en: {names} go to the stable.
+one: {names} va à l'étable.
+many: {names} vont à l'étable.
+
+en: Team {n}
+to: Équipe {n}
+
+en: nobody yet
+to: personne pour l'instant
+
+en: At a stable: /beastmaster team save 1 saves your active beasts as team 1, /beastmaster team 1 makes them active again.
+to: À une étable : /beastmaster team save 1 enregistre vos bêtes actives comme équipe 1, /beastmaster team 1 les rend de nouveau actives.
 
 en: {name} is gone: you let it go.
 to: {name} n'est plus là : vous lui avez rendu sa liberté.
