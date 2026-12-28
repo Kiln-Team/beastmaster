@@ -5,7 +5,10 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 
 ## 1.40.0
 
-- Beasts in training swing at the dummy again. On newer versions of Kiln they stood before it and did nothing.
+- Beasts in training swing at the dummy. On Kiln they stood before it and did nothing.
+- Red and shadow foxes close their eyes when they sleep.
+- The jackal's hind leg no longer has a gap on the inside of the hock, asleep or on the move.
+- Young foxes have a smooth, bushy tail like the grown ones. Before, it was thin, with dark spots, and kinked when they slept.
 
 ## 1.39.0
 
