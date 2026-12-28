@@ -1,6 +1,7 @@
--- The wild animals of Riders of Embervale (kiln-warhorse), a Kiln mod with mounts: it has its own way to tame them, so
--- beasts leave them alone until their own owner hits one (pack.lua's P:spared), and no beast's hit on one is dealt in its
--- owner's name (P:credit, P:strike): the leopard, the crocodile and the scorpion bite the player who tames them. Known by the animation graph their template
+-- The wild animals of Riders of Embervale (kiln-warhorse), a Kiln mod with mounts: it has its own way to tame them, and it
+-- drops every hit of a player's helper on them. So no beast is ever sent at one: not by Attack, nor in any mode, also after its
+-- owner's own hit (pack.lua's M.protected, P:spared). A hit that strikes one all the same is not dealt in its owner's name
+-- (P:credit, P:strike): that costs them its trust. Known by the animation graph their template
 -- runs, as its cooked files name them (1.0.0-beta.3); its ids follow from its names. Without that mod nothing has one.
 local M = {}
 

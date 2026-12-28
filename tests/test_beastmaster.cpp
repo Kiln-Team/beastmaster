@@ -22036,42 +22036,46 @@ TEST_CASE("riders: beasts leave the wild animals of Riders of Embervale alone in
     }
 }
 
-TEST_CASE("riders: beasts go for a wild animal of Riders of Embervale that their owner hits, not for another player's") {
+TEST_CASE("riders: beasts leave a wild animal of Riders of Embervale alone after their owner's own hit too, and stay on their foe") {
     BeastRig b(kNatures);
     wolf_out(b, "calm");
     b.beast(72, kWildCrocGraph, 5, 8, 5, 100, 100);
+    b.beast(73, "00000000-0000-0000-0000-000000000099", -5, 8, 5, 100, 100);
     armed(b, 1234);
-    b.reply("beastmaster.mode assist");
-    deliver(b.r.fake, "HitEvent", hit(2, 72, -5));  // the other player hits it
-    deliver(b.r.fake, "HitEvent", hit(72, 1, -5));
-    b.steps(1);
-    CHECK(ordered(b, 1234) == 0u);
-    b.reply("beastmaster.mode defending");
-    deliver(b.r.fake, "HitEvent", hit(72, 1, -5));
-    b.steps(1);
-    CHECK(ordered(b, 1234) == 0u);
     SUBCASE("on assist at your hit") {
         b.reply("beastmaster.mode assist");
         deliver(b.r.fake, "HitEvent", hit(1, 72, -5));
         b.steps(1);
-        CHECK(ordered(b, 1234) == 72u);
+        CHECK(ordered(b, 1234) == 0u);
         fighting(b, 1234, 72);
-        b.seconds(2);
-        CHECK(still_fighting(b, 1234));
-    }
-    SUBCASE("on defending when it hits you back, for 30 seconds") {
+        b.seconds(1);
+        CHECK_FALSE(still_fighting(b, 1234));
+        deliver(b.r.fake, "HitEvent", hit(1, 73, -5));
+        b.steps(1);
+        REQUIRE(ordered(b, 1234) == 73u);
         deliver(b.r.fake, "HitEvent", hit(1, 72, -5));
-        b.steps(1);
-        CHECK(ordered(b, 1234) == 0u);
+        b.seconds(1);
+        CHECK(ordered(b, 1234) == 73u);
+    }
+    SUBCASE("on defending when it hits you back") {
+        b.reply("beastmaster.mode defending");
+        deliver(b.r.fake, "HitEvent", hit(1, 72, -5));
         deliver(b.r.fake, "HitEvent", hit(72, 1, -5));
         b.steps(1);
-        CHECK(ordered(b, 1234) == 72u);
-        b.seconds(32);
-        unpick(b, 1234);
-        b.seconds(2);
         CHECK(ordered(b, 1234) == 0u);
-        deliver(b.r.fake, "HitEvent", hit(72, 1, -5));
-        b.steps(1);
+    }
+    SUBCASE("on aggressive") {
+        b.reply("beastmaster.mode aggressive");
+        component<ecs::Faction>(b.r.fake, 73).faction = static_cast<emf::gen::FactionType>(kPlayerAlly);
+        deliver(b.r.fake, "HitEvent", hit(1, 72, -5));
+        b.seconds(3);
+        CHECK(ordered(b, 1234) == 0u);
+    }
+    SUBCASE("on Guard") {
+        component<ecs::Faction>(b.r.fake, 73).faction = static_cast<emf::gen::FactionType>(kPlayerAlly);
+        b.reply("beastmaster.guard Wolf");
+        deliver(b.r.fake, "HitEvent", hit(1, 72, -5));
+        b.seconds(3);
         CHECK(ordered(b, 1234) == 0u);
     }
 }
@@ -22106,15 +22110,23 @@ TEST_CASE("riders: no hit of a beast on one is dealt in its owner's name") {
     CHECK(b.r.fake.damages.size() == (theirs ? 0u : 1u));
 }
 
-TEST_CASE("riders: Attack still sends your beasts at a wild animal of Riders of Embervale, and the order holds") {
+TEST_CASE("riders: Attack at a wild animal of Riders of Embervale says why your beasts leave it alone; one beside a monster is no target") {
+    const char* kWhy = "Riders of Embervale protects this animal: your beasts leave it alone.";
     BeastRig b;
     wolf_out(b);
     b.beast(72, kWildHorseGraph, 0, 10, 5, 100, 100);
     armed(b, 1234);
     b.look(1, 0, 10.5, 0, 0);
+    CHECK(b.reply("beastmaster.attack") == kWhy);
+    b.seconds(1);
+    CHECK(ordered(b, 1234) == 0u);
+    b.look(1, 0, 10.5, 0, 180);
+    CHECK(says(b.reply("beastmaster.attack"), "No monster where you look"));
+    deliver(b.r.fake, "HitEvent", hit(72, 1, -5));  // it hit you: what hit you last
+    b.steps(1);
+    CHECK(b.reply("beastmaster.attack") == kWhy);
+    b.beast(73, "00000000-0000-0000-0000-000000000099", 5, 14, 5, 100, 100);
+    b.look(1, 0, 10.5, 0, 15);
     CHECK(b.reply("beastmaster.attack") == "Your beasts attack (1).");
-    fighting(b, 1234, 72);
-    b.seconds(2);
-    CHECK(ordered(b, 1234) == 72u);
-    CHECK(still_fighting(b, 1234));
+    CHECK(ordered(b, 1234) == 73u);
 }

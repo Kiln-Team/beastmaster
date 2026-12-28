@@ -1445,6 +1445,9 @@ to: Construa {what} na sua base: aperte E ali para escolher suas feras ativas. A
 en: No monster where you look (within 40 m): look at the creature to attack.
 to: Não há monstro para onde você olha (a menos de 40 m): olhe para a criatura que quer atacar.
 
+en: Riders of Embervale protects this animal: your beasts leave it alone.
+to: Riders of Embervale protege este animal: suas feras o deixam em paz.
+
 en: Your beasts attack ({n}).
 to: Suas feras atacam ({n}).
 

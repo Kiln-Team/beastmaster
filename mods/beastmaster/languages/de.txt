@@ -1447,6 +1447,9 @@ to: Bau in deiner Basis: {what}. Drücke dort E, um deine aktiven Tiere zu wähl
 en: No monster where you look (within 40 m): look at the creature to attack.
 to: Kein Monster in deiner Blickrichtung (bis 40 m): Sieh das Wesen an, das sie angreifen sollen.
 
+en: Riders of Embervale protects this animal: your beasts leave it alone.
+to: Riders of Embervale schützt dieses Tier: Deine Tiere lassen es in Ruhe.
+
 en: Your beasts attack ({n}).
 to: Deine Tiere greifen an ({n}).
 

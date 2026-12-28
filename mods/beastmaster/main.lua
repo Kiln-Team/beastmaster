@@ -1273,11 +1273,12 @@ function actions.attack(world, player, account)
 	local say = require("words").of(player, account)
 	if not account then return say("Your account is not known yet.") end
 	local function foe(id) return pack_mod.fightable(world, id) end
+	local function theirs(id) return pack_mod.protected(world, id) end  -- another mod's animal (riders.lua): beasts can't hurt it
 	-- the creature under the crosshair (an animal too); else the nearest monster where you look; else what hit you
 	local ids = creatures.at(world, player, ATTACK_RANGE_M)
 	local target = aim.pick(world, player, ATTACK_RANGE_M, foe, nil, ids)
 	if not target then
-		target = aim.cone(world, player, ATTACK_RANGE_M, ATTACK_CONE_DEG, function(id) return pack_mod.hostile(world, id) end,
+		target = aim.cone(world, player, ATTACK_RANGE_M, ATTACK_CONE_DEG, function(id) return pack_mod.hostile(world, id) and not theirs(id) end,
 			ids)
 	end
 	local h = last_hit[player]
@@ -1287,6 +1288,7 @@ function actions.attack(world, player, account)
 		if px and x and math.sqrt((x - px) ^ 2 + (y - py) ^ 2 + (z - pz) ^ 2) <= ATTACK_RANGE_M then target = h.id end
 	end
 	if not target then return say("No monster where you look (within 40 m): look at the creature to attack.") end
+	if theirs(target) then return say("Riders of Embervale protects this animal: your beasts leave it alone.") end
 	local n = pack:attack(world, account, target)
 	if n > 0 then return say("Your beasts attack ({n}).", { n = n }) end
 	for _, b in ipairs(beasts:list(account)) do

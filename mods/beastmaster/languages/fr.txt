@@ -1446,6 +1446,9 @@ to: Construisez dans votre base : {what}. Appuyez ensuite sur E pour choisir vos
 en: No monster where you look (within 40 m): look at the creature to attack.
 to: Aucun monstre là où vous regardez (à moins de 40 m) : regardez la créature à attaquer.
 
+en: Riders of Embervale protects this animal: your beasts leave it alone.
+to: Riders of Embervale protège cet animal : vos bêtes le laissent tranquille.
+
 en: Your beasts attack ({n}).
 to: Vos bêtes attaquent ({n}).
 

@@ -1419,6 +1419,9 @@ to:
 en: No monster where you look (within 40 m): look at the creature to attack.
 to:
 
+en: Riders of Embervale protects this animal: your beasts leave it alone.
+to:
+
 en: Your beasts attack ({n}).
 to:
 

@@ -241,7 +241,6 @@ function P:reset()
 	self.bosses = {}     -- those of `hits` that are bosses or mini-bosses
 	self.hits = {}       -- hostile creature id -> {beast entity id -> when it hit it} (loyalty for the kill)
 	self.provoked = {}   -- critter id -> until when it is fair game (it bit a player or a beast)
-	self.struck = {}     -- another mod's animal (riders.lua) -> {account -> until when it is fair game for their beasts}
 	self.speeds = {}     -- entity id -> {base, wrote} by Movement entry: the game's values and Swiftness's (talents.lua)
 	self.strolls = {}    -- entity id -> {tries, next, roam}: its stroll was ended (P:end_stroll)
 	self.kill_at = nil   -- P:save_kill's
@@ -300,14 +299,16 @@ end
 local CRITTER_GRAPHS = { ["57a2f080-1f1e-4d18-8170-2d80b756fe56"] = true }
 local PROVOKED_S = 30  -- s: a critter that bit a player or a beast is fair game this long
 
--- What beasts leave alone by themselves (P:spared): "critter", a small one (a rat), until it bites; "theirs", a wild animal
--- of another mod with taming of its own (riders.lua), until their own owner hits it: some of those bite the player who
--- tames them. Nil: anything else.
+-- What beasts leave alone (P:spared): "critter", a small one (a rat), until it bites or Attack sends them; "theirs", a wild
+-- animal of another mod that no beast can hurt (riders.lua), always. Nil: anything else.
 local function left_alone(world, id)
 	local ok, g = pcall(world.template, world, "AnimationGraphResourceComponent2", id)
 	local graph = ok and g and g.animationGraph and tostring(g.animationGraph):lower()
 	return graph and (riders.GRAPHS[graph] and "theirs" or CRITTER_GRAPHS[graph] and "critter") or nil
 end
+
+-- Whether creature `id` is one no beast is ever sent at (riders.lua).
+function M.protected(world, id) return left_alone(world, id) == "theirs" end
 
 -- The game keeps it peaceful toward players and their allies (its PacifiedState): the game's Vukah Language skill
 -- pacifies the Vukah and its Elf skill wild beasts near the player until the player attacks them, and a beast that bites
@@ -1116,7 +1117,7 @@ end
 function P:assist(world, source, target)
 	if not source or source == 0 or source == target or self.ids[target] or self:was_credited(world, target) then return end
 	local account = world:get("PlayerState", source) and world:account(source)
-	if not (account and self:any_in(account, "assist") and M.fightable(world, target)) then return end
+	if not (account and self:any_in(account, "assist") and M.fightable(world, target)) or M.protected(world, target) then return end
 	if self.env.now(world) < (self.heel[account] or 0) then return end  -- whistled back a moment ago
 	-- a foe the player left for another a moment ago does not call them back while that one stands (a bleed or a burn on
 	-- it goes on hitting in the player's name)
@@ -1134,7 +1135,7 @@ function P:defend(world, source, target)
 	if not source or source == 0 or source == target or not world:get("PlayerState", target) then return end
 	local account, now = world:account(target), self.env.now(world)
 	if not account or self.quiet:is(account) or now < (self.heel[account] or 0) or M.pacified(world, source)
-		or self:spared(world, source, now, account) or not M.fightable(world, source) then return end
+		or self:spared(world, source, now) or not M.fightable(world, source) then return end
 	local x, y, z = world:position(source)
 	local px, py, pz = world:position(target)
 	if not (x and px) or (x - px) ^ 2 + (y - py) ^ 2 + (z - pz) ^ 2 > DEFEND_M ^ 2 then return end
@@ -1149,7 +1150,9 @@ end
 -- the game keeps pacified too).
 -- `hunting` "defend" (P:defend): the same, and one that is in a fight stays with it.
 -- `mode`: only the beasts that fight in it.
+-- Returns how many went: none at a creature that is protected (M.protected).
 function P:attack(world, account, target, hunting, mode)
+	if M.protected(world, target) then return 0 end
 	local n = 0
 	local now = self.env.now(world)
 	local heeled = now < (self.heel[account] or 0)
@@ -1181,7 +1184,7 @@ function P:keep_order(world, id, now)
 	local target = self.orders[id]
 	if not target then return end
 	if now >= (self.sent[id] or 0) or not M.fightable(world, target)
-		or (self.hunts[id] and (M.pacified(world, target) or self:spared(world, target, now, self.ids[id] and self.ids[id].account))) then
+		or (self.hunts[id] and (M.pacified(world, target) or self:spared(world, target, now))) then
 		self:end_order(world, id)
 	else
 		order(world, id, target)
@@ -1216,7 +1219,7 @@ function P:hunt(world, account, owner)
 	local now = self.env.now(world)
 	local ox, oy, oz = world:position(owner)
 	local range = self.env.setting("aggro_m")
-	local foe = nearest_foe(world, ox, oy, oz, range, function(id) return self:spared(world, id, now, account) end,
+	local foe = nearest_foe(world, ox, oy, oz, range, function(id) return self:spared(world, id, now) end,
 		ox and self.env.census and self.env.census:creatures(world, ox, oz, range))
 	if foe then self:attack(world, account, foe, true, "aggressive") end
 end
@@ -1255,7 +1258,7 @@ function P:credit(world, source, target)
 	if world:get("Boss", target) or world:get("BossHealthBar", target) then return end
 	local f = world:get("Faction", target)
 	if not f or PLAYER_SIDE[f.faction] then return end
-	if left_alone(world, target) == "theirs" then return end  -- a hit in its owner's name costs them its trust
+	if M.protected(world, target) then return end  -- (a swing at another foe can strike it) a hit in its owner's name costs them its trust
 	local cur, max = emf.health(world, target)
 	if not cur or not max or max <= 0 or cur <= 0 or cur * 100 > max * 25 then return end
 	local owner = self:owner(world, e.account)
@@ -1276,16 +1279,9 @@ function P:on_hit(world, source, target, change)
 	self.threat:on_hit(world, source, target)
 	self.idle:on_hit(world, source, target)
 	local now = self.env.now(world)
-	-- a critter that bites a player or one of the beasts is fair game for PROVOKED_S; another mod's animal that a player
-	-- hits is for that player's beasts
-	if source and source ~= 0 then
-		local by = world:get("PlayerState", source) and world:account(source)
-		if self.ids[target] or world:get("PlayerState", target) then
-			if left_alone(world, source) == "critter" then self.provoked[source] = now + PROVOKED_S end
-		elseif by and left_alone(world, target) == "theirs" then
-			self.struck[target] = self.struck[target] or {}
-			self.struck[target][by] = now + PROVOKED_S
-		end
+	-- a critter that bites a player or one of the beasts is fair game for PROVOKED_S
+	if source and source ~= 0 and (self.ids[target] or world:get("PlayerState", target)) and left_alone(world, source) == "critter" then
+		self.provoked[source] = now + PROVOKED_S
 	end
 	if not self:was_credited(world, target) then self.quiet:on_hit(world, source, target) end
 	self:assist(world, source, target)
@@ -1320,7 +1316,7 @@ function P:strike(world, e, id, target, amount)
 	local cur = emf.health(world, target)
 	local owner = self.env.setting("xp_credit") and cur and amount >= cur
 		and not (self.env.apart and self.env.apart(target))  -- a trial's foe is held above death: nobody's kill
-		and left_alone(world, target) ~= "theirs"
+		and not M.protected(world, target)
 		and self:owner(world, e.account)
 	if owner then
 		self.credited[target] = self.env.now(world) + CREDIT_S
@@ -1330,14 +1326,12 @@ function P:strike(world, e, id, target, amount)
 	end
 end
 
--- What the beasts of `account` leave alone by themselves now: a critter (the setting spare_critters, and it did not bite a
--- player or a beast lately), an animal of another mod with taming of its own (riders.lua; their owner did not hit it
--- lately), and an animal somebody feeds or tames.
-function P:spared(world, id, now, account)
+-- What beasts leave alone by themselves now: a critter (the setting spare_critters, and it did not bite a player or a beast
+-- lately), an animal of another mod that no beast can hurt (riders.lua), and an animal somebody feeds or tames.
+function P:spared(world, id, now)
 	if self.env.taming and self.env.taming(id) then return true end
 	local kind = left_alone(world, id)
-	if kind == "theirs" then return now >= (self.struck[id] and self.struck[id][account] or 0) end
-	return kind == "critter" and self.env.setting("spare_critters") ~= false and now >= (self.provoked[id] or 0)
+	return kind == "theirs" or kind == "critter" and self.env.setting("spare_critters") ~= false and now >= (self.provoked[id] or 0)
 end
 
 -- `e`'s beast helped to beat a foe (`boss`: a boss or a mini-boss): for its deeds (deeds.lua). `owner`: their entity as of the
@@ -1402,7 +1396,7 @@ end
 function P:on_died(id, world)
 	local hitters, boss = self.hits[id], self.bosses[id]
 	self.hits[id], self.bosses[id] = nil, nil
-	self.provoked[id], self.struck[id] = nil, nil  -- the game gives the id out again: a new creature on it has bitten nobody
+	self.provoked[id] = nil  -- the game gives the id out again: a new creature on it has bitten nobody
 	if hitters and world then
 		local now = self.env.now(world)
 		for entity, at in pairs(hitters) do
@@ -1597,7 +1591,7 @@ function P:hold(world, b, post, mark, now)
 		local tx, ty, tz = world:position(target)
 		if not tx or math.sqrt((post.x - tx) ^ 2 + (post.y - ty) ^ 2 + (post.z - tz) ^ 2) > guard_m * 2 then back() end
 	elseif post.kind == "guard" and not species.is_carrier(b.species) and now >= (self.recall[id] or 0) then
-		local foe = nearest_foe(world, post.x, post.y, post.z, guard_m, function(e) return self:spared(world, e, now, self.ids[id] and self.ids[id].account) end,
+		local foe = nearest_foe(world, post.x, post.y, post.z, guard_m, function(e) return self:spared(world, e, now) end,
 			self.env.census and self.env.census:creatures(world, post.x, post.z, guard_m))
 		if foe then
 			self.hunts[id] = true
@@ -1856,8 +1850,7 @@ function P:step(world)
 	-- ten times a second each, every step while there is something to clear (pace.lua): passive beasts (unless Attack sent
 	-- them), beasts on assist nothing was hit for (one bitten defends itself) and beasts coming back from a chase fight
 	-- nothing; the others nothing the game keeps pacified, but for the creature an order sent them at
-	local whose  -- the account of the beast looked at
-	local spared = function(e) return self:spared(world, e, now, whose) end
+	local spared = function(e) return self:spared(world, e, now) end
 	local turn = now >= self.next_look or self.next_look - now > pace_mod.EVERY_S
 	if turn then
 		self.next_look = now + pace_mod.EVERY_S
@@ -1868,7 +1861,6 @@ function P:step(world)
 	end
 	for id, e in pairs(self.ids) do
 		if not self.pace:due(id, now) then goto next_beast end
-		whose = e.account
 		local post = e.beast ~= nil and self.posts[e.beast] or nil
 		-- one on Guard fights whatever its owner's mode; one told to Stay only what hit it lately
 		local mode = self.env.mode and self.env.mode(e.account, e.beast)
@@ -1931,12 +1923,6 @@ function P:step(world)
 	end
 	for id, until_s in pairs(self.provoked) do
 		if now >= until_s then self.provoked[id] = nil end
-	end
-	for id, by in pairs(self.struck) do
-		for account, until_s in pairs(by) do
-			if now >= until_s then by[account] = nil end
-		end
-		if next(by) == nil then self.struck[id] = nil end
 	end
 	self:tidy(now)
 	self.pace:keep(self.ids)

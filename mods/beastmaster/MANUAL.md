@@ -119,9 +119,8 @@ moment and get nowhere, and goes back to its spot after. This does not happen in
 once every 5 seconds for each beast. The setting **Beasts go out of your way** turns it off.
 
 **With Riders of Embervale installed too,** your beasts follow you while you ride one of its mounts. When the mount flies for a
-second they step aside, and they come back beside you a second after it lands. By themselves they leave its wild animals and
-dragons alone, also when one hits you, because some do that while you tame them: unless you hit one yourself (then your own
-beasts may fight it for 30 seconds), or send them with Attack.
+second they step aside, and they come back beside you a second after it lands. They always leave its wild animals and dragons
+alone, also when one hits you or you hit one: that mod protects them, and no beast can hurt them. Attack at one says so.
 
 **While you build.** The game most likely does not let you build next to creatures like your beasts. So when you hold
 something to build or place for a second, your beasts **step aside**: they leave the world, and come back behind you, free,
