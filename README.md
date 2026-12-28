@@ -1,6 +1,6 @@
 # Beastmaster
 
-![Beasts of the mod beside their owner](docs/media/hero.gif)
+![Seven beasts of the mod, one after the other](docs/media/hero.gif)
 
 Tame the wild animals of Enshrouded and take them with you. They fight beside you, learn talents, carry your things, live in a
 stable you build and have young ones. A mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader, for one player, hosted
