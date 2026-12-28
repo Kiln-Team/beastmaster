@@ -303,6 +303,7 @@ milestones = milestones_mod.new({ setting = setting, now = now, tell = newcomer.
 	trials = function(account) return training.trials:won(account) end,
 })
 local function missed(account, text) welcome:missed(account, text) end
+pack.env.missed = missed
 
 -- the beasts with a place of their own in the base
 stable_do.live = live_mod.new({ setting = setting, now = now, tell = tell, missed = missed, save = function() save() end,

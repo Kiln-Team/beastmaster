@@ -16,7 +16,8 @@
 -- slots(world, owner) (how many beasts the owner may have out: their active slots), stabled() (the world has had a
 -- stable: only active beasts are called), and optionally on_spawn(world, id, species, health_mul) after a beast was
 -- put into the world or its loyalty grew, leave_home(world, beast) before a beast is put into the world (it leaves the
--- Large Stable: home.lua), came(beast) once it is there, and at_home(id) (a beast at home in a Large Stable: idle.lua leaves it asleep).
+-- Large Stable: home.lua), came(beast) once it is there, at_home(id) (a beast at home in a Large Stable: idle.lua leaves
+-- it asleep) and missed(account, text) (what an owner who is not here would have been told: welcome.lua).
 local added = require("added")
 local species = require("species")
 local words = require("words")
@@ -1416,6 +1417,7 @@ function P:on_died(id, world)
 	end
 	self.threat:forget(id)
 	self.tactics:forget(id)
+	self.abilities:forget(id)
 	self.idle:forget(id)
 	self.sent[id], self.recall[id], self.base[id], self.fought[id], self.orders[id] = nil, nil, nil, nil, nil
 	self.hunts[id] = nil
@@ -1527,13 +1529,13 @@ function P:post(world, account, beast, kind, spot, lent)
 	if not id or not ours(world, id) then return false, say("{name} is not out", { name = beast.name }) end
 	if kind == "guard" and species.is_carrier(beast.species) then kind = "stay" end
 	local x, y, z = world:position(id)
-	self:unpost(world, beast)
 	local post = { beast = beast, kind = kind, x = x, y = y, z = z, sc = {}, lent = lent }  -- sc: what holds it still (idle.lua's scene record)
 	if spot then
 		post.x, post.y, post.z, post.going = spot.x, spot.y, spot.z, self.env.now(world) + GOING_S
 	end
 	local mark = self:mark(world, post)
-	if not mark then return false, say("no beast can stand there; try a few steps from it") end
+	if not mark then return false, say("no beast can stand there; try a few steps from it") end  -- it keeps the post it has
+	self:unpost(world, beast)
 	self.posts[beast] = post
 	self.env.save()  -- its mark: left.lua
 	self.idle:stop(world, account)
@@ -1942,7 +1944,11 @@ function P:step(world)
 	end
 	self.fallen = {}
 	if #beasts.falls > 0 then
+		local told = beasts.falls
 		beasts.falls = {}
+		for _, f in ipairs(told) do
+			if not present[f.account] then self.env.missed(f.account, f.text) end  -- its owner left with it: told when they are back
+		end
 		self.env.save()
 	end
 	for _, account in ipairs(beasts:accounts()) do

@@ -194,6 +194,14 @@ function A:on_hit(world, source, target, change, e, credited)
 	self.rest[e.beast] = now + M.REST_S
 end
 
+-- The foe `id` died: the game gives its id out again, and the creature on it then is another one.
+function A:forget(id)
+	self.sundered[id] = nil
+	for i = #self.wounds, 1, -1 do
+		if self.wounds[i].target == id then table.remove(self.wounds, i) end
+	end
+end
+
 -- Every server step: `ids` are the beasts out (entity id -> {account, beast}).
 function A:step(world, ids)
 	local now = self.env.now(world)

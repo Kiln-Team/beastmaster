@@ -44,6 +44,7 @@ function R:reset()
 	self.windows = {}  -- account -> {w (the window), n (its number), player}
 	self.wheels = {}   -- account -> {seq, labels, entries, player}: the wheel sent last, until a pick from it
 	self.lines = {}    -- account -> the beast line sent last (beast_line.snapshot)
+	self.line_again = {}  -- account -> true: that line is sent once more, changed or not
 	self.reported_at = {}  -- account -> when their last stables report was taken (one every REPORT_EVERY_S)
 	self.lang_at = {}      -- account -> when their language was taken last
 	self.lang_saved = nil  -- when a changed language was saved last (lang_new: one waits for it)
@@ -59,6 +60,21 @@ end
 -- A note on `player`'s screen (`news`: it can wait there until the one before it was read); false when their game does not take it (they get a chat line instead).
 function R:note(world, player, text, news)
 	return self:is_remote(world, player) and wire.send_to(world, player, { t = "note", text = text, news = news })
+end
+
+-- The beast line's `parts` with each name in the bytes a game takes: one drops a line with a longer name whole.
+local LINE_NAME = 40
+local function short_names(parts)
+	local out = {}
+	for i, p in ipairs(parts) do
+		out[i] = p
+		if #p.name > LINE_NAME then
+			out[i] = {}
+			for k, v in pairs(p) do out[i][k] = v end
+			out[i].name = text.cut(p.name, LINE_NAME)
+		end
+	end
+	return out
 end
 
 -- Leaves the forecasts (forecast.lua) out of the partners' tooltips in window message `msg`, one after another until it
@@ -223,9 +239,10 @@ function R:step(world)
 		if self:is_remote(world, player) then
 			local head, parts = self.env.line(world, account)
 			local sent = self.lines[account]
-			if (sent or #parts > 0) and beast_line.changed(sent, head, parts, now) then
-				if wire.send_to(world, player, { t = "line", head = head, parts = parts }) then
+			if (sent or #parts > 0) and (self.line_again[account] or beast_line.changed(sent, head, parts, now)) then
+				if wire.send_to(world, player, { t = "line", head = head, parts = short_names(parts) }) then
 					self.lines[account] = beast_line.snapshot(head, parts, now)
+					self.line_again[account] = nil
 				end
 			end
 		else
@@ -234,6 +251,9 @@ function R:step(world)
 	end
 	for account in pairs(self.lines) do
 		if not present[account] then self.lines[account] = nil end
+	end
+	for account in pairs(self.line_again) do
+		if not present[account] then self.line_again[account] = nil end
 	end
 end
 
@@ -328,6 +348,7 @@ end
 -- it. Only a code the game has; no answer.
 function on.lang(self, world, player, account, msg)
 	if type(msg.code) ~= "string" or not words.CODES[msg.code] then return "bad" end
+	self.line_again[account] = true  -- a game says it when it starts to listen (its script may be new): it may have no beast line
 	if words.told[account] == msg.code then return end
 	local t, last = self.env.now(world), self.lang_at[account]
 	if last and t >= last and t - last < LANG_EVERY_S then return end

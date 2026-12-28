@@ -144,12 +144,12 @@ function R:find(account, key)
 	return any
 end
 
--- Renames a beast: 1-20 printable characters (trimmed), not a number or "all" (commands take a beast's number, and
+-- Renames a beast: 1-20 printable characters of any script (trimmed), not a number or "all" (commands take a beast's number, and
 -- dismiss takes all), not a name the collection has (any case). Nil and why when not.
 function R:rename(account, beast, new_name, say)
 	say = say or words.speaker()
 	local name = tostring(new_name or ""):match("^%s*(.-)%s*$")
-	if #name < 1 or #name > 20 or name:find("%c") then return nil, say("A name is 1-20 characters.") end
+	if #name < 1 or (utf8.len(name) or #name) > 20 or name:find("%c") then return nil, say("A name is 1-20 characters.") end
 	if tonumber(name) or name:lower() == "all" then return nil, say("A name cannot be a number or \"all\".") end
 	for _, b in ipairs(self.by[account] or {}) do
 		if b ~= beast and lower(b.name) == lower(name) then return nil, say("The name {name} is taken.", { name = name }) end
@@ -177,7 +177,13 @@ function R:hand_over(from, to, beast)
 	while taken(list, name) do
 		n = n + 1
 		local tail = " " .. n
-		name = cut(base, 20 - #tail) .. tail
+		local most = 20 - #tail  -- in characters, as rename has it
+		local n_base = utf8.len(base)
+		if not n_base then
+			name = cut(base, most) .. tail
+		else
+			name = (n_base > most and base:sub(1, utf8.offset(base, most - 1) - 1) .. ".." or base) .. tail
+		end
 	end
 	beast.name, beast.active, beast.mode, beast.shared, beast.place = name, nil, nil, nil, nil
 	beast.first = self:met(to, beast.species)
