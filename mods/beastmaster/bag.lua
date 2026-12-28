@@ -82,12 +82,14 @@ function B:kept(account)
 	return all
 end
 
--- The stacks in llama `id`'s inventory now, or nil while the game has not set it up. `seen` (optional): the inventories
--- read before; nil too when one of them is gone (the game takes the llama away, and its things are not to be forgotten).
+-- The stacks in llama `id`'s inventory now, or nil while the game has not set it up. `seen` (optional): what was read
+-- before, the inventories and each gear's level and rarity; nil too when one of those inventories is gone or there is none
+-- at all (the game takes the llama away, and its things are not to be forgotten), and gear without its own entity keeps
+-- its level and rarity.
 function M.read(world, id, seen)
 	local setup = world:get("InventorySetup", id)
 	if not setup or not setup.isInitialized then return nil end
-	local out = {}
+	local out, any = {}, false
 	local links = setup.linksEntities
 	for i = 1, #links do
 		local inv_id = links[i]
@@ -100,6 +102,7 @@ function M.read(world, id, seen)
 			end
 		end
 		if inv then
+			any = true
 			for j = 1, #inv.slots do
 				local s = inv.slots[j]
 				if s.id ~= 0 and s.data.count > 0 then
@@ -107,11 +110,21 @@ function M.read(world, id, seen)
 					local pide = s.data.pide
 					local state = pide ~= 0 and world:get("ItemState", pide)
 					if state then st.level, st.rarity = state.itemLevelUi or 0, tonumber(state.itemRarityUi) or 0 end
+					if seen and pide ~= 0 then
+						seen.gear = seen.gear or {}
+						local was = seen.gear[pide]
+						if state then
+							seen.gear[pide] = { item = st.item, level = st.level, rarity = st.rarity }
+						elseif was and was.item == st.item then
+							st.level, st.rarity = was.level, was.rarity
+						end
+					end
 					out[#out + 1] = st
 				end
 			end
 		end
 	end
+	if seen and not any then return nil end
 	return out
 end
 

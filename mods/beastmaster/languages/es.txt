@@ -1033,6 +1033,9 @@ to: Cada nivel nuevo da un punto de talento: gástalo en la ficha de la bestia.
 en: What it does beside you earns it titles: point at Deeds on its card.
 to: Lo que hace a tu lado le da títulos: apunta a Hazañas en su ficha.
 
+en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
+to: Mira de cerca a una bestia tuya tranquila y pulsa E para acariciarla: una vez por día de juego gana un punto de lealtad.
+
 en: Press E at a Stable for the Beasts window: choose who is active.
 to: Pulsa E en un establo para abrir la ventana Bestias: elige cuáles están activas.
 

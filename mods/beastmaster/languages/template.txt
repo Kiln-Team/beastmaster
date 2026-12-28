@@ -1013,6 +1013,9 @@ to:
 en: What it does beside you earns it titles: point at Deeds on its card.
 to:
 
+en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
+to:
+
 en: Press E at a Stable for the Beasts window: choose who is active.
 to:
 
@@ -1094,15 +1097,6 @@ en: Your beasts at home defend the stable.
 to:
 
 en: Your beasts at home found {items} for you.
-to:
-
-en: {name} enjoys it.
-to:
-
-en: {name} enjoys it: a loyalty point.
-to:
-
-en: {name} enjoys it (a pet earns a loyalty point once a game day: again tomorrow).
 to:
 
 # ---- the Journal page and /beastmaster journal ----
@@ -2323,6 +2317,17 @@ en: {kind} is your pack beast now. Its loyalty and its bag are as they were.
 to:
 
 en: {name} changed to: {kind}. Its loyalty and its bag are as they were.
+to:
+
+# ---- messages when a beast is petted ----
+
+en: {name} enjoys it.
+to:
+
+en: {name} enjoys it: a loyalty point.
+to:
+
+en: {name} enjoys it (a pet earns a loyalty point once a game day: again tomorrow).
 to:
 
 # ---- why a new name is refused, and where a beast comes from (its card) ----

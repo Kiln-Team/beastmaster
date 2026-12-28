@@ -295,6 +295,16 @@ many: Du pfeifst: {names} kommen zu dir.
   game's AI fights only what is Alarmed in the beast's own `DynamicAggro.targets`, and not every loader's order puts such a target
   there. So Beastmaster keeps it there itself at every step of the attack, and takes it off again at its end.
 
+**Petting**
+
+- The **E Pet** prompt is an offer on the beast's own entity (`emf.offer`). A beast at home always has it. One that is out has it
+  only while a player within 3.5 m looks towards it (their camera, which the server knows for every player), one beast a
+  player, looked at every 0.4 s. `P:pettable` in `pack.lua` says when a beast is calm enough.
+- The offer is of low priority: the game takes another prompt in the same place first. A pack beast has none: an entity carries
+  one offer, and its bag has it.
+- Being within the taming range of an animal to tame, or 4 m of a dead creature, takes the prompt away.
+- The day a beast last earned its point is one number for both places, so petting it out and at home gives one point a day.
+
 **Lying down**
 
 - A beast stays put through the game's own sleep: Beastmaster switches the Sleep feature on in the beast's AI

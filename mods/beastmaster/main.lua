@@ -607,6 +607,7 @@ emf.on_world_data(function(world, text)
 	markers:reset()
 	tracking:reset()
 	home:reset()
+	stable_do.petting:reset()
 	stable_do.live:reset()
 	finds:reset()
 	tips:reset()
@@ -2544,6 +2545,34 @@ emf.on_setting_changed(function(key)
 	end
 end)
 
+-- petting the beasts out (petting.lua)
+stable_do.petting = require("petting").new({
+	now = now,
+	setting = setting,
+	ids = function() return pack.ids end,
+	present = function() return pack.present end,
+	calm = function(world, id, e, t) return pack:pettable(world, id, e, t) end,
+	-- a taming of theirs, an animal to tame within its range, or a body beside them (its loot has an E)
+	first = function(world, player)
+		if taming.channels[player] then return true end
+		local x, y, z = world:position(player)
+		local range = setting("tame_range_m")
+		for _, id in ipairs(creatures.near(world, x, z, math.max(range, 4))) do
+			local ex, ey, ez = world:position(id)
+			local d = ex and not pack.ids[id] and math.sqrt((ex - x) ^ 2 + (ey - y) ^ 2 + (ez - z) ^ 2)
+			if d and (d <= range and tame_mod.species_of(world, id)
+				or d <= 4 and world:get("Faction", id) and not world:get("PlayerState", id) and emf.health(world, id) == 0) then return true end
+		end
+		return false
+	end,
+	settle = function(world, id, e, player) pack:petted(world, id, e, player) end,
+	at_home = function(id) return pack.env.at_home(id) end,
+	day = function() return home.day end,
+	tell = tell,
+	gain = function(world, account, b) pack:gain(world, { account = account, beast = b }) end,
+	show = show,
+})
+
 local function on_hit_event(world, e)
 	pack:on_hit(world, e.rootSourceId, e.targetId, e.healthChange)
 	home:on_hit(world, e.rootSourceId, e.targetId)
@@ -2619,6 +2648,7 @@ function saving.world_step(world)
 	run("tracking", tracking.step, tracking, world, pack.present)
 	run("wanted", stable_do.wanted.step, stable_do.wanted, world)
 	run("markers", markers.step, markers, world, pack.present, pack.ids, stables.stables, tracking.scents)
+	run("petting", stable_do.petting.step, stable_do.petting, world)
 	run("care", looks_after.step, looks_after, world)
 	run("live", stable_do.live.step, stable_do.live, world, now(world))
 	run("home", home.step, home, world)

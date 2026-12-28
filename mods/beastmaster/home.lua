@@ -14,7 +14,7 @@
 --   turned or told to guard the stable; after the move, one left ROAM_M or more away is put back AWAY_S later.
 --   At night (NIGHT_FROM to DAWN by the game's clock) they rest the whole night: a stroll ends at once, a rest goes on;
 --   in the morning each rest ends when it was due, so they get up one by one.
---   Each carries the game's "E Pet" prompt (emf.offer; offered again every OFFER_EVERY_S while EMF no longer holds it).
+--   Each carries the game's "E Pet" prompt (petting.lua).
 --   A pet turns the beast to the player and settles it for PET_S (a rest); its owner's pet earns it a loyalty point
 --   (env.gain) once a game day (the days are counted at each dawn the game's clock passes, while the world runs).
 --   With the setting home_guards the beasts of a Large Stable (place.guards) defend it: a monster's hit on one of them,
@@ -75,6 +75,7 @@ local aside_mod = require("aside")
 local pack_mod = require("pack")
 local breeding = require("breeding")
 local look = require("look")
+local petting = require("petting")
 local pace_mod = require("pace")
 local health_mod = require("health")
 
@@ -112,8 +113,6 @@ local NIGHT_FROM, DAWN = 18, 6  -- the game's night: its clock's night start and
 local SET_BACK_H = 6            -- h: a clock that goes back by less than this by day was set back, no night went by
 local RISE_S = 3.5       -- s: a beast that lies down gets up (the longest clip, the snakes', is 3.2 s)
 local PET_S = 20         -- s a pet settles a beast
-local OFFER_EVERY_S = 10 -- s between two looks at a beast's Pet prompt (offered again when EMF no longer holds it)
-local PET = { verb = "Pet" }
 local LEASE_S, RENEW_S = 120, 5  -- the Sleep lease: the game's time plus LEASE_S, renewed every RENEW_S
 local CHECK_AHEAD_NS = 1000000000000000000
 local NS = 1000000000
@@ -487,21 +486,10 @@ function H:pet(world, player, entity)
 		e.until_s = was_rest and math.max(e.until_s, now + PET_S) or now + PET_S
 		e.scene = "rest"
 	end
-	local tell = self.env.tell or function() end
 	local mine, say = world:account(player) == e.account, words.of(player, world:account(player))
 	local found = mine and self.env.collect and self.env.collect(world, player, e.account)
-	if found then tell(world, player, say("Your beasts at home found {items} for you.", { items = found })) end
-	if not mine then
-		tell(world, player, say("{name} enjoys it.", { name = b.name }))
-	elseif b.petted ~= self.day and self.env.gain then
-		b.petted = self.day
-		if self.env.show then self.env.show(world, "joy", e.id) end
-		self.env.gain(world, e.account, b)
-		tell(world, player, say("{name} enjoys it: a loyalty point.", { name = b.name }))
-	else
-		tell(world, player, say("{name} enjoys it (a pet earns a loyalty point once a game day: again tomorrow).",
-			{ name = b.name }))
-	end
+	if found and self.env.tell then self.env.tell(world, player, say("Your beasts at home found {items} for you.", { items = found })) end
+	petting.enjoy(self.env, world, player, e.id, e.account, b, self.day)
 end
 
 -- A home beast died (the game's event): its body goes, the beast shows up again after RESPAWN_S.
@@ -730,13 +718,7 @@ function H:upkeep(world, e, h, now)
 		return
 	end
 	if not e.faced and (e.tries or 0) < FACE_TRIES then e.faced = face(world, e, h, self.p) end
-	if emf.offer and now >= (e.offer_at or 0) then
-		e.offer_at = now + OFFER_EVERY_S
-		local held = e.offered and (not emf.offered or emf.offered(world, e.id))
-		if not held then
-			e.offered = emf.offer(world, e.id, PET, function(w, player, entity) self:pet(w, player, entity) end) == true
-		end
-	end
+	petting.prompt(world, e, now, function(w, player, entity) self:pet(w, player, entity) end)
 	if e.rise then  -- it gets up: told where to go when it is up, since an order cuts the clip off
 		local ai = not e.sc.rising and get(world, "DynamicEnemy01BehaviorState", e.id)
 		if now < e.rise.until_s and (e.sc.rising or ai and ai.state == idle_mod.IDLE) then return end

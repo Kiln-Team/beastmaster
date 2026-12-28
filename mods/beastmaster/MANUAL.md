@@ -280,7 +280,14 @@ so on, 450 in all to loyalty 10. The setting **Loyalty grows** changes the pace.
   young ones.
 
 A beast also earns loyalty at the [Training Grounds](#the-training-grounds), from a won [trial](#trials), and once a game day
-when you pet it at a [Large Stable](#the-large-stable).
+when you pet it.
+
+**Petting.** Look at one of your beasts from close by (3.5 m) and press **E**: it turns to you, and settles for a while if you
+stand still. The first pet of each game day gives it a loyalty point, whether it is out with you or at home in a
+[Large Stable](#the-large-stable); later ones that day only please it. The prompt is there while the beast is calm and you are
+near it and out of a fight, not beside an animal you can tame or a body. A chest or a workbench next to it keeps its own
+prompt. Other players can pet your beasts too: that only pleases them. A pack beast has its bag there instead. The setting
+**Pet the beasts that are out with you** turns it off for the ones out.
 
 ## Talents
 
@@ -1149,6 +1156,7 @@ keys, they are the world's: on a server, the server's.
 | Beasts take fall damage (`fall_damage`) | off | on, off | off: a beast that jumps after you off a cliff lands unhurt |
 | Beasts pass the time while you stand still (`idle`) | on | on, off | off: they keep following you while you stand still |
 | They start when you stood still for (s) (`idle_s`) | 10 | 5 to 60 |  |
+| Pet the beasts that are out with you (`pet_out`) | on | on, off | off: only the beasts at home can be petted |
 | Beasts can track (find animals to tame) (`track`) | on | on, off | off: no Track |
 
 ### Fighting

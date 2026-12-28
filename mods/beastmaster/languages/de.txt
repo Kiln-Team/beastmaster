@@ -1035,6 +1035,9 @@ to: Jede neue Stufe bringt einen Talentpunkt: Gib ihn auf der Karte des Tiers au
 en: What it does beside you earns it titles: point at Deeds on its card.
 to: Was es an deiner Seite leistet, bringt ihm Titel: Zeig auf Taten auf seiner Karte.
 
+en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
+to: Schau ein ruhiges Tier von dir aus der Nähe an und drücke E, um es zu streicheln: Einmal je Spieltag bringt das einen Treuepunkt.
+
 en: Press E at a Stable for the Beasts window: choose who is active.
 to: Drücke an einem Stall E für das Tierfenster: Wähle, wer aktiv ist.
 

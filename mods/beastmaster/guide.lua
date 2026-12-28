@@ -44,6 +44,7 @@ function M.topics(say, setting, host)
 		say("It grows with every enemy a beast helps to beat."),
 		say("Each new level gives a talent point: spend it on the beast's card."),
 		say("What it does beside you earns it titles: point at Deeds on its card."),
+		setting("pet_out") and say("Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.") or nil,
 	})
 	topic("stable", say("Stable"), {
 		say("Press E at a Stable for the Beasts window: choose who is active."),

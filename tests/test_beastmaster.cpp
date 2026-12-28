@@ -6455,6 +6455,49 @@ TEST_CASE("pack beast review: a fallen llama, or its id taken by something else,
     CHECK(b.saved().find("2457 3") == std::string::npos);
 }
 
+TEST_CASE("pack beast review: a bag the game does not show for a moment never replaces what is kept") {
+    const std::string kept = "c 0x00000000000000aa 273 7 0 0";
+    BeastRig b({{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
+    llama_with_bag(b);
+    SUBCASE("its inventory is gone while the pack beast is there") {
+        b.r.fake.components.erase({ecs::Inventory::kHash, 5000});
+        b.seconds(2);
+        CHECK(says(b.saved(), kept));
+        component<ecs::Inventory>(b.r.fake, 5000);  // back, and empty: its owner took the things out
+        b.seconds(2);
+        CHECK_FALSE(says(b.saved(), kept));
+    }
+    SUBCASE("it links no inventory") {
+        live_of<ecs::InventorySetup>(b, 1234).linksEntities[0].id = 0;
+        b.seconds(2);
+        CHECK(says(b.saved(), kept));
+    }
+    SUBCASE("its inventory is not there at the first look after its things went back in") {
+        b.reply("beastmaster.pack");
+        REQUIRE(says(b.reply("beastmaster.pack"), "comes"));  // 1235
+        bag_of(b, 1235, 5010);
+        b.seconds(1);
+        const EmfItemsRequest p = b.r.fake.puts.back();
+        b.r.fake.components.erase({ecs::Inventory::kHash, 5010});
+        p.cb(kServer, p.entity, p.item, p.count, 7, p.user);
+        b.seconds(2);
+        CHECK(says(b.saved(), kept));
+        REQUIRE(says(b.reply("beastmaster.pack"), "goes home"));
+        CHECK(says(b.saved(), kept));
+    }
+    SUBCASE("a sword's own entity is gone: its level and rarity stay known") {
+        in_bag(b, 5000, 1, 0x222, 1, 5001);
+        auto& sword = component<ecs::ItemState>(b.r.fake, 5001);
+        sword.itemLevelUi = 12;
+        sword.itemRarityUi = static_cast<emf::gen::ItemRarity>(3);
+        b.seconds(2);
+        REQUIRE(says(b.saved(), "c 0x00000000000000aa 546 1 12 3"));
+        b.r.fake.components.erase({ecs::ItemState::kHash, 5001});
+        b.seconds(2);
+        CHECK(says(b.saved(), "c 0x00000000000000aa 546 1 12 3"));
+    }
+}
+
 TEST_CASE("pack beast review: an item that does not all go back in is given to its owner; the bag is not offered while another player is near") {
     BeastRig b({{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
     llama_with_bag(b);
@@ -8184,6 +8227,214 @@ TEST_CASE("home: a new game day (the dawn) lets a beast earn a point from a pet 
     b.seconds(2);
     pet(b, 1, 1235);
     CHECK(b.saved().find("y 0x00000000000000aa 2 Tusk") != std::string::npos);
+}
+
+// ---- petting a beast out with its owner (petting.lua) ----
+namespace {
+// Player 1's wolf (1234) out and calm 3 m in front of them. held(id): EMF was asked to put the Pet prompt on more often
+// than to take it off.
+struct PetRig : RollRig {
+    explicit PetRig(const std::map<std::string, std::string>& settings = {}) : RollRig(with(settings)) {
+        with_offers(r.api);
+        roll(0.0);
+        reply("beastmaster.give wolf");
+        roaming(*this, "Wolf", 1234, 0, 3);
+        seconds(5);             // one just called counts as in a fight for 5 s
+        look(1, 0, 12, -4, 0);  // over the shoulder, at the wolf
+    }
+    static std::map<std::string, std::string> with(std::map<std::string, std::string> s) {
+        s.emplace("call_cooldown_s", "0");
+        s.emplace("call_mana_pct", "0");
+        return s;
+    }
+    size_t on(uint32_t id = 1234) {
+        size_t n = 0;
+        for (const auto& o : r.fake.offers) n += o.entity == id && o.o.verb == EMF_VERB_PET;
+        return n;
+    }
+    size_t off(uint32_t id = 1234) {
+        return static_cast<size_t>(std::count(r.fake.offers_removed.begin(), r.fake.offers_removed.end(), id));
+    }
+    bool held(uint32_t id = 1234) {
+        CHECK_MESSAGE(host->status(this->id) == "running", host->status(this->id));
+        return on(id) > off(id);
+    }
+};
+std::string points_of(const char* account, int n, const char* name) {
+    return std::string("y ") + account + " " + std::to_string(n) + " " + name;
+}
+constexpr const char* kHostAccount = "0x00000000000000aa";
+}  // namespace
+
+TEST_CASE("petting: a calm beast out carries the E Pet prompt while its owner is near and looks towards it") {
+    PetRig b;
+    b.seconds(2);
+    REQUIRE(b.held());
+    CHECK(b.on() == 1u);  // once, not at every look
+    const Fake::Off* o = pet_prompt(b, 1234);
+    CHECK((o->o.flags & EMF_OFFER_LOW_PRIORITY) != 0u);  // a chest or a door beside it wins
+    CHECK(b.r.fake.offers_removed.empty());
+    SUBCASE("not when they look away") { b.look(1, 0, 12, 4, 180); }
+    SUBCASE("not when they walk off") {
+        place(b.r.fake, 1, 0, 10, -6);
+        b.look(1, 0, 12, -10, 0);
+    }
+    SUBCASE("not when it fights what Attack sent it at") {
+        creature(b, 70, 0, 12, kSkeletonFoe);
+        b.look(1, 0, 11, -4, 0);
+        REQUIRE(says(b.reply("beastmaster.attack"), "attack (1)"));
+    }
+    SUBCASE("not after a hit on its owner") {
+        creature(b, 70, 14, 6, kSkeletonFoe);
+        deliver(b.r.fake, "HitEvent", hit_event(70, 1));
+    }
+    SUBCASE("not while it walks") {
+        component<ecs::DynamicPathWalker>(b.r.fake, 1234).state =
+            static_cast<decltype(ecs::DynamicPathWalker::state)>(2);
+    }
+    SUBCASE("not in the game's combat states") {
+        live_of<ecs::DynamicEnemy01BehaviorState>(b, 1234).state = static_cast<AiState>(6);
+    }
+    SUBCASE("not with the setting off") { b.r.fake.settings["beastmaster.pet_out"] = "false"; }
+    SUBCASE("not beside an animal to tame") {
+        b.beast(80, kWolfGraph, 5, 0, kWildBeast, 100, 100);
+    }
+    SUBCASE("not beside a body") {
+        creature(b, 81, 2, 1, kSkeletonFoe);
+        b.r.fake.attrs[{81, EMF_ATTR_HEALTH}] = 0;
+    }
+    b.seconds(3);
+    CHECK_FALSE(b.held());
+    CHECK(b.off() == 1u);  // taken off once
+}
+
+TEST_CASE("petting: the prompt comes back when the beast is calm again") {
+    PetRig b;
+    b.seconds(2);
+    REQUIRE(b.held());
+    b.look(1, 0, 12, 4, 180);
+    b.seconds(1);
+    REQUIRE_FALSE(b.held());
+    b.look(1, 0, 12, -4, 0);
+    b.seconds(1);
+    CHECK(b.held());
+    CHECK(b.on() == 2u);
+}
+
+TEST_CASE("petting: a pet turns a beast out to its owner, settles it 20 s and earns a loyalty point once a game day, the "
+          "same day at home") {
+    PetRig b;
+    set_daytime(b.r.fake, 10.0);
+    b.seconds(2);
+    REQUIRE(b.held());
+    REQUIRE(awake(b, 1234));
+    pet(b, 1, 1234);
+    CHECK(asleep(b, 1234));  // its owner has not stood still for 10 s yet
+    REQUIRE_FALSE(std::isnan(last_yaw(b, 1234)));
+    CHECK(std::abs(std::abs(last_yaw(b, 1234)) - 180.0) < 1.0);
+    CHECK(noted(b, "Wolf enjoys it: a loyalty point."));
+    CHECK(says(b.saved(), points_of(kHostAccount, 1, "Wolf")));
+    b.seconds(2);
+    CHECK(b.held());  // it lies there calm: pet it again
+    pet(b, 1, 1234);
+    CHECK(noted(b, "again tomorrow"));
+    CHECK(says(b.saved(), points_of(kHostAccount, 1, "Wolf")));
+    SUBCASE("the next dawn it earns another") {
+        set_daytime(b.r.fake, 2.0);
+        b.seconds(2);
+        set_daytime(b.r.fake, 7.0);
+        b.seconds(2);
+        pet(b, 1, 1234);
+        CHECK(says(b.saved(), points_of(kHostAccount, 2, "Wolf")));
+    }
+    SUBCASE("its owner walks off: it gets up") {
+        place(b.r.fake, 1, 0, 10, -5);
+        b.seconds(2);
+        game_wakes(b, 1234);
+        b.seconds(1);
+        CHECK(awake(b, 1234));
+    }
+    SUBCASE("sent home, its pet there earns none that day") {
+        large_stable(b, 950, 10, 0, 0);
+        b.reply("beastmaster.dismiss Wolf");
+        homes_ready(b, 1);
+        b.seconds(32);
+        REQUIRE(pet_prompt(b, 1235) != nullptr);
+        pet(b, 1, 1235);
+        CHECK(says(b.saved(), points_of(kHostAccount, 1, "Wolf")));
+    }
+}
+
+TEST_CASE("petting: a press after the beast went into a fight, or for a creature that is not the beast any more, does "
+          "nothing") {
+    PetRig b;
+    b.seconds(2);
+    REQUIRE(b.held());
+    SUBCASE("a hit in the same moment") {
+        creature(b, 70, 14, 6, kSkeletonFoe);
+        deliver(b.r.fake, "HitEvent", hit_event(70, 1));
+    }
+    SUBCASE("sent home") { b.reply("beastmaster.dismiss Wolf"); }
+    pet(b, 1, 1234);
+    CHECK_FALSE(noted(b, "enjoys it"));
+    CHECK_FALSE(says(b.saved(), points_of(kHostAccount, 1, "Wolf")));
+}
+
+TEST_CASE("petting: a player who joined pets the host's beast out (no point) and their own (a point)") {
+    PetRig b;
+    place(b.r.fake, 2, 0, 10, 6);
+    b.look(1, 0, 12, 4, 180);  // the host looks away
+    b.look(2, 0, 12, 10, 180);
+    b.seconds(2);
+    REQUIRE(b.held());
+    pet(b, 2, 1234);
+    CHECK(told(b, 2, "Wolf enjoys it."));
+    CHECK_FALSE(says(b.saved(), points_of(kHostAccount, 1, "Wolf")));
+    b.reply("beastmaster.as #2 give boar");
+    next_beast(b, 1235);
+    const std::string called = b.reply("beastmaster.call Boar", 2, 0xBB);
+    REQUIRE_MESSAGE(says(called, "comes"), called);
+    auto& ai = component<ecs::DynamicEnemy01BehaviorState>(b.r.fake, 1235);
+    ai.guardEntityId.id = 2;
+    ai.state = AiState::Roaming;
+    place(b.r.fake, 1235, 20, 10, 23);
+    place(b.r.fake, 2, 20, 10, 20);
+    b.look(2, 20, 12, 16, 0);
+    b.seconds(6);
+    CHECK_FALSE(b.held());
+    REQUIRE(b.held(1235));
+    pet(b, 2, 1235);
+    CHECK(says(b.saved(), points_of("0x00000000000000bb", 1, "Boar")));
+}
+
+TEST_CASE("petting: a beast told to Stay can be petted where it lies; a pack beast keeps its bag's prompt") {
+    SUBCASE("stay") {
+        PetRig b;
+        b.reply("beastmaster.stay Wolf");
+        b.seconds(3);
+        REQUIRE(b.held());
+        pet(b, 1, 1234);
+        CHECK(says(b.saved(), points_of(kHostAccount, 1, "Wolf")));
+        CHECK(b.host->status(b.id) == "running");
+    }
+    SUBCASE("pack beast") {
+        BeastRig b({{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
+        llama_with_bag(b);
+        place(b.r.fake, 1234, 0, 10, 3);
+        b.look(1, 0, 12, -4, 0);
+        b.seconds(3);
+        CHECK(pet_prompt(b, 1234) == nullptr);
+    }
+}
+
+TEST_CASE("petting: with the setting idle off a pet turns the beast and earns its point, it does not lie down") {
+    PetRig b({{"idle", "false"}});
+    b.seconds(2);
+    REQUIRE(b.held());
+    pet(b, 1, 1234);
+    CHECK(awake(b, 1234));
+    REQUIRE_FALSE(std::isnan(last_yaw(b, 1234)));
+    CHECK(says(b.saved(), points_of(kHostAccount, 1, "Wolf")));
 }
 
 TEST_CASE("gift: a beast offered to the player beside is theirs, as it is, once they accept") {
