@@ -6,7 +6,8 @@ Tame the wild animals of Enshrouded and take them with you. They fight beside yo
 stable you build and have young ones. A mod for the [Kiln](https://github.com/frostdev-ops/kiln) loader, for one player, hosted
 games and servers, in English, German, French, Spanish and Brazilian Portuguese.
 
-**To play,** get it from [Nexus Mods](https://www.nexusmods.com/enshrouded/mods/412): you need nothing from here.
+**To play,** get it from [Nexus Mods](https://www.nexusmods.com/enshrouded/mods/412). The same files are also in the
+[releases](https://github.com/Kiln-Team/beastmaster/releases/latest) here.
 [How to play](mods/beastmaster/README.md), [the whole manual](mods/beastmaster/MANUAL.md), and for mod makers
 [how to add your own beasts](mods/beastmaster/MODDING.md). Something wrong? Open an issue here or write in the posts on Nexus.
 
