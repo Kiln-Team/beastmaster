@@ -47,6 +47,8 @@ Most numbers can be changed in Kiln's settings (Settings, Beastmaster).
   it and choose on the wheel.
 - **[Modes](MANUAL.md#modes):** passive, assist, defending or aggressive, for all your beasts or for one of them. While you sneak
   they start no fight.
+- **[Teams](MANUAL.md#active-slots-and-the-stable):** save the beasts you take along as a team, and change teams at a stable in
+  one click.
 - **[Whistle](MANUAL.md#following-you)** (NumpadMultiply, or on the wheel): your beasts stop fighting and come to your side.
 - **[Pack tactics](MANUAL.md#pack-tactics):** two wolves, two cats or a boar with a wolf do more together than alone.
 - **[With a controller](MANUAL.md#playing-with-a-controller):** the Orders page (Page Down, or LB + Back with the extra mod) has
@@ -107,8 +109,8 @@ Most numbers can be changed in Kiln's settings (Settings, Beastmaster).
   while you sneak they hold back.
 - **E does nothing at my animal bed or stable.** It must stand within 80 m of a flame altar. Look straight at it from less
   than 4 m and press E.
-- **There is no Stable at the Workbench, or no bears and foxes.** A pack is switched off or missing. Switch all three on in
-  the launcher and start the game again.
+- **There is no Stable at the Workbench, or no bears and foxes.** The pack **Beastmaster: wilds** is switched off or
+  missing. Switch it on in the launcher and start the game again. The two other packs in the download are empty.
 - **A friend has no wheel or window.** They need Kiln and Beastmaster in their own game, in the same version as the server.
   `/beastmaster` in the chat always works.
 - **F3 or another key clashes.** Change it in the settings, group Controls.

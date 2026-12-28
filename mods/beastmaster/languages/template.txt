@@ -118,6 +118,12 @@ to:
 en: Guide
 to:
 
+en: {name} goes to the stable, {other} becomes active
+to:
+
+en: Cancel
+to:
+
 en: Make active
 to:
 
@@ -158,9 +164,6 @@ en: Pick a partner: a young one, for {n} treats each
 to:
 
 en: {name}, {kind}, loyalty {n}
-to:
-
-en: Cancel
 to:
 
 en: {kind}, level {n}
@@ -294,6 +297,12 @@ to:
 en: Call
 to:
 
+en: Teams
+to:
+
+en: Save
+to:
+
 en: Stable {n}/{m}
 to:
 
@@ -321,6 +330,12 @@ to:
 en: Active {n}/{m}, stable {k}/{l}
 to:
 
+en: Save the active beasts
+to:
+
+en: {n} of {m} saved
+to:
+
 en: Loyalty
 to:
 
@@ -336,7 +351,7 @@ to:
 en: Ability
 to:
 
-en: Team
+en: Tactics
 to:
 
 en: Nature
@@ -373,6 +388,12 @@ en: Click End pair again within {n} s: the pair ends, its treats are gone.
 to:
 
 en: Pick a partner for {name}: point at one to see what their young one can be.
+to:
+
+en: Click again within {s} s: your active beasts become team {n}, in place of the ones in it.
+to:
+
+en: No free active slot: which beast goes to the stable for {name}?
 to:
 
 # ---- messages about pairs and young ones, and their state on a card ----
@@ -898,6 +919,9 @@ to:
 en: Orders
 to:
 
+en: Make active changes your active beasts to the team in one go. Then call them as always.
+to:
+
 en: Talents
 to:
 
@@ -971,7 +995,7 @@ to:
 en: Mode on its card gives one beast a mode of its own.
 to:
 
-en: Teams
+en: Pack tactics
 to:
 
 en: It grows with every enemy a beast helps to beat.
@@ -993,6 +1017,15 @@ en: In a Large Stable the beasts at home walk about and can be petted.
 to:
 
 en: Or give one its own place in your base: stand there and choose Live here on the wheel.
+to:
+
+en: In the Beasts window save your active beasts as one of {n} teams.
+to:
+
+en: Later, at a stable, one click makes that team active again. Call its beasts as always.
+to:
+
+en: Who rests, trains or is paired just then is left out.
 to:
 
 en: A treat heals a beast and makes it happy: it hits a little harder.
@@ -1255,7 +1288,13 @@ to:
 en: {name} is active already.
 to:
 
-en: No free active slot: store a beast first.
+en: {name} is not active: name one of your active beasts.
+to:
+
+en: No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}
+to:
+
+en: {name} is active, {other} goes to the stable.
 to:
 
 en: {name} is active.
@@ -1267,7 +1306,7 @@ to:
 en: {name} is in the stable already.
 to:
 
-en: Your stable is full ({n} beasts): release one first.
+en: Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.
 to:
 
 en: {name} goes to the stable.
@@ -3033,6 +3072,50 @@ to:
 en: {beast} lost interest: feed it faster.
 to:
 
+# ---- saved teams: the Beasts window, and the answer to /beastmaster team ----
+
+en: No beast of yours is active: make the ones for the team active first.
+to:
+
+en: Team {n} is saved: {names}.
+to:
+
+en: no free slot
+to:
+
+en: not yours any more
+to:
+
+en: Left out: {names}.
+to:
+
+en: Nobody of team {n} can be active now: nothing changed.
+to:
+
+en: Team {t}: {names} is active.
+en: Team {t}: {names} are active.
+one:
+many:
+
+en: {names} stays active: your stable is full.
+en: {names} stay active: your stable is full.
+one:
+many:
+
+en: {names} goes to the stable.
+en: {names} go to the stable.
+one:
+many:
+
+en: Team {n}
+to:
+
+en: nobody yet
+to:
+
+en: At a stable: /beastmaster team save 1 saves your active beasts as team 1, /beastmaster team 1 makes them active again.
+to:
+
 # ---- a message in a fight ----
 
 en: {name} roars: the monsters turn on it.
@@ -3053,6 +3136,9 @@ en: The {kind} near you can be yours. Beat it below {n} % health and choose Tame
 to:
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
+to:
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
 to:
 
 # ---- the answer to Track ----

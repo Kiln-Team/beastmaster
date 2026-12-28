@@ -120,6 +120,12 @@ to: Guía
 en: Make active
 to: Activar
 
+en: No free active slot: which beast goes to the stable for {name}?
+to: No hay huecos activos libres: ¿qué bestia se va al establo en lugar de {name}?
+
+en: {name} goes to the stable, {other} becomes active
+to: {name} se va al establo y {other} pasa a ser bestia activa
+
 en: Store
 to: Guardar
 
@@ -161,6 +167,21 @@ to: {name}, {kind}, lealtad {n}
 
 en: Cancel
 to: Cancelar
+
+en: Teams
+to: Equipos
+
+en: Save
+to: Grabar
+
+en: Save the active beasts
+to: Guardar las bestias activas
+
+en: {n} of {m} saved
+to: {n} de {m} guardados
+
+en: Click again within {s} s: your active beasts become team {n}, in place of the ones in it.
+to: Haz clic otra vez en menos de {s} s: tus bestias activas serán el equipo {n}, en lugar de las que hay.
 
 en: {kind}, level {n}
 to: {kind}, nivel {n}
@@ -365,8 +386,8 @@ to: Estado
 en: Ability
 to: Habilidad
 
-en: Team
-to: Equipo
+en: Tactics
+to: Tácticas
 
 en: Nature
 to: Carácter
@@ -939,6 +960,9 @@ to: Ninguna bestia elegida
 en: Select a beast in the list.
 to: Elige una bestia de la lista.
 
+en: Make active changes your active beasts to the team in one go. Then call them as always.
+to: Activar cambia de una vez tus bestias activas por las del equipo. Luego llámalas como siempre.
+
 # ---- the Guide page and /beastmaster guide ----
 
 en: once
@@ -997,8 +1021,8 @@ to: Mira a una de tus bestias y elige Esperar, Vigilar aquí o Seguir: solo ella
 en: Mode on its card gives one beast a mode of its own.
 to: Modo, en su ficha, le da a una bestia un modo propio.
 
-en: Teams
-to: Equipos
+en: Pack tactics
+to: Tácticas de manada
 
 en: It grows with every enemy a beast helps to beat.
 to: Crece con cada enemigo que una bestia ayuda a derrotar.
@@ -1014,6 +1038,15 @@ to: Pulsa E en un establo para abrir la ventana Bestias: elige cuáles están ac
 
 en: Store puts a beast into the stable: then it cannot be called.
 to: Guardar deja a una bestia en el establo: entonces no se la puede llamar.
+
+en: Who rests, trains or is paired just then is left out.
+to: Quien esté descansando, entrenando o emparejada en ese momento se queda fuera.
+
+en: Later, at a stable, one click makes that team active again. Call its beasts as always.
+to: Más tarde, en un establo, un clic vuelve a activar ese equipo. Llama a sus bestias como siempre.
+
+en: In the Beasts window save your active beasts as one of {n} teams.
+to: En la ventana Bestias guarda tus bestias activas como uno de {n} equipos.
 
 en: In a Large Stable the beasts at home walk about and can be petted.
 to: En un Establo grande las bestias en casa pasean y se dejan acariciar.
@@ -1281,8 +1314,14 @@ to: {name} tiene su propio hueco: puedes llamar cuando quieras.
 en: {name} is active already.
 to: {name} ya es bestia activa.
 
-en: No free active slot: store a beast first.
-to: No hay huecos activos libres: guarda antes una bestia.
+en: {name} is not active: name one of your active beasts.
+to: {name} no es bestia activa: di una de tus bestias activas.
+
+en: No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}
+to: No hay huecos activos libres. Para cambiar, di qué bestia se va al establo en su lugar: /beastmaster active {name} for {other}
+
+en: {name} is active, {other} goes to the stable.
+to: {name} ahora es bestia activa y {other} se va al establo.
 
 en: {name} is active.
 to: {name} ahora es bestia activa.
@@ -1293,11 +1332,53 @@ to: Fuera juntas: {tactics}.
 en: {name} is in the stable already.
 to: {name} ya está en el establo.
 
-en: Your stable is full ({n} beasts): release one first.
-to: Tu establo está lleno ({n} bestias): libera antes una.
+en: Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.
+to: Tu establo está lleno ({n} bestias). Haz activa a una de ellas en lugar de {name} (Activar las cambia) o libera antes una.
 
 en: {name} goes to the stable.
 to: {name} se va al establo.
+
+en: No beast of yours is active: make the ones for the team active first.
+to: Ninguna de tus bestias está activa: activa antes las del equipo.
+
+en: Team {n} is saved: {names}.
+to: Equipo {n} guardado: {names}.
+
+en: no free slot
+to: sin hueco libre
+
+en: not yours any more
+to: ya no es tuya
+
+en: Left out: {names}.
+to: Se quedan fuera: {names}.
+
+en: Nobody of team {n} can be active now: nothing changed.
+to: Nadie del equipo {n} puede estar activo ahora: no ha cambiado nada.
+
+en: Team {t}: {names} is active.
+en: Team {t}: {names} are active.
+one: Equipo {t}: {names} está activa.
+many: Equipo {t}: {names} están activas.
+
+en: {names} stays active: your stable is full.
+en: {names} stay active: your stable is full.
+one: {names} sigue activa: tu establo está lleno.
+many: {names} siguen activas: tu establo está lleno.
+
+en: {names} goes to the stable.
+en: {names} go to the stable.
+one: {names} se va al establo.
+many: {names} se van al establo.
+
+en: Team {n}
+to: Equipo {n}
+
+en: nobody yet
+to: nadie todavía
+
+en: At a stable: /beastmaster team save 1 saves your active beasts as team 1, /beastmaster team 1 makes them active again.
+to: En un establo: /beastmaster team save 1 guarda tus bestias activas como equipo 1, /beastmaster team 1 las vuelve a activar.
 
 en: {name} is gone: you let it go.
 to: {name} se ha ido para siempre.
@@ -3055,6 +3136,9 @@ to: Hay una bestia cerca que puede ser tuya: {kind}. Baja su salud a menos del {
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
 to: {name} te sigue y lucha por ti. Abre {wheel} para llamar o retirar a tu bestia y elegir cómo lucha. En un establo le das talentos.
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
+to: Escribe /beastmaster markers on para ver dónde está, sobre su cabeza y en el mapa.
 
 # ---- the answer to Track ----
 

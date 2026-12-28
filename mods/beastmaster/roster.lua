@@ -19,6 +19,8 @@
 --   p <account> <t|b> <account> <name>    (tamed or bred, and by whom: a gift keeps it)
 --   fm <account> <mode> <name>             (its own way of fighting: modes.lua)
 --   sh <account> <name>                   (its owner lets other players tell it to stay: sharing.lua)
+--   tm <account> <1,2,...> <name>         (the saved teams it is in: teams.lua)
+--   tg <account> <team> <name>            (it was in that team when it was given away or let go)
 --   lh <account> <x,y,z,yaw,x,z> <name>    (its own place in the base, which way it faces, the flame altar: live.lua)
 --   rt <account> <treats> <name>           (the treats it had since it fell, while it rests: care.lua)
 --   dd <account> <day|-> <title|-> <what:number,...|-> <name>  (what it did, and its title: deeds.lua)
@@ -43,7 +45,7 @@ M.MODES = modes.LIST
 local JOB = { hunt = true, forage = true, gather = true }  -- finds.lua's
 
 function M.new()
-	return setmetatable({ by = {}, modes = {}, tips = {}, missed = {}, falls = {}, had = {}, langs = {}, has_stable = false }, R)
+	return setmetatable({ by = {}, modes = {}, tips = {}, missed = {}, falls = {}, had = {}, langs = {}, strays = {}, has_stable = false }, R)
 end
 
 -- Whether the world has had a stable (it stays so).
@@ -158,11 +160,49 @@ function R:rename(account, beast, new_name, say)
 	return true
 end
 
+-- `beast` is in saved team `n` (`is`), or not.
+function R.in_team(beast, n, is)
+	local teams = beast.teams or {}
+	teams[n] = is and true or nil
+	beast.teams = next(teams) and teams or nil
+end
+
+local function team_list(beast)
+	local out = {}
+	for n in pairs(beast.teams or {}) do out[#out + 1] = n end
+	table.sort(out)
+	return out
+end
+
+function R:has_strays(account, n)
+	for _, s in ipairs(self.strays[account] or {}) do
+		if s.n == n then return true end
+	end
+	return false
+end
+
+-- The names of the beasts that team `n` lost since it was saved or asked last; they are forgotten.
+function R:strays_of(account, n)
+	local names, rest = {}, {}
+	for _, s in ipairs(self.strays[account] or {}) do
+		if s.n == n then names[#names + 1] = s.name else rest[#rest + 1] = s end
+	end
+	self.strays[account] = #rest > 0 and rest or nil
+	return names
+end
+
+function R:stray(account, n, name)
+	self.strays[account] = self.strays[account] or {}
+	table.insert(self.strays[account], { n = n, name = name })
+end
+
 function R:remove(account, beast)
 	local list = self.by[account] or {}
 	for i, b in ipairs(list) do
 		if b == beast then
 			table.remove(list, i)
+			for _, n in ipairs(team_list(b)) do self:stray(account, n, b.name) end
+			b.teams = nil
 			return true
 		end
 	end
@@ -246,6 +286,7 @@ function R:serialize()
 			local did = deeds.format(b)
 			if did then lines[#lines + 1] = string.format("dd %s %s %s", account, did, b.name) end
 			if b.shared then lines[#lines + 1] = string.format("sh %s %s", account, b.name) end
+			if b.teams then lines[#lines + 1] = string.format("tm %s %s %s", account, table.concat(team_list(b), ","), b.name) end
 			local at = b.place
 			if at then
 				lines[#lines + 1] = string.format("lh %s %.2f,%.2f,%.2f,%.0f,%.2f,%.2f %s", account, at.x, at.y, at.z, at.yaw, at.ax, at.az, b.name)
@@ -257,6 +298,12 @@ function R:serialize()
 				lines[#lines + 1] = string.format("g %s %.4f %s %s", account, b.trained or 0, b.training, b.name)
 			end
 		end
+	end
+	local lost = {}
+	for account in pairs(self.strays) do lost[#lost + 1] = account end
+	table.sort(lost)
+	for _, account in ipairs(lost) do
+		for _, s in ipairs(self.strays[account]) do lines[#lines + 1] = string.format("tg %s %d %s", account, s.n, s.name) end
 	end
 	local tipped = {}
 	for account in pairs(self.tips) do tipped[#tipped + 1] = account end
@@ -314,7 +361,7 @@ function M.parse(text)
 	local trains = {}  -- g lines, the same
 	local natures = {}  -- n lines, the same
 	local cared = {}    -- h lines, the same
-	local bred = {}     -- w, j, f, p, z, fm, sh, lh and dd lines, the same: {account, name, field = value}
+	local bred = {}     -- w, j, f, p, z, fm, sh, tm, lh and dd lines, the same: {account, name, field = value}
 	for line in (text or ""):gmatch("[^\r\n]+") do
 		local y_account, points, y_name = line:match("^y (%S+) (%d+) (.+)$")
 		if y_account then loyal[#loyal + 1] = { y_account, tonumber(points), y_name } end
@@ -358,6 +405,14 @@ function M.parse(text)
 		if o_account and modes.IS[o_mode] then bred[#bred + 1] = { o_account, o_name, mode = o_mode } end
 		local e_account, e_name = line:match("^sh (%S+) (.+)$")
 		if e_account then bred[#bred + 1] = { e_account, e_name, shared = true } end
+		local team_account, team_text, team_name = line:match("^tm (%S+) ([%d,]+) (.+)$")
+		if team_account then
+			local teams = {}
+			for n in team_text:gmatch("%d+") do teams[math.tointeger(tonumber(n)) or 0] = true end
+			bred[#bred + 1] = { team_account, team_name, teams = teams }
+		end
+		local s_account, s_n, s_name = line:match("^tg (%S+) (%d%d?) (.+)$")
+		if s_account then r:stray(s_account, math.tointeger(tonumber(s_n)), s_name) end
 		local h_account, h_at, h_name = line:match("^lh (%S+) (%S+) (.+)$")
 		local place = h_account and place_of(h_at)
 		if place then bred[#bred + 1] = { h_account, h_name, place = place } end
@@ -431,7 +486,7 @@ function M.parse(text)
 	for _, x in ipairs(bred) do
 		for _, b in ipairs(r.by[x[1]] or {}) do
 			if b.name == x[2] then
-				for _, field in ipairs({ "young", "den", "tired", "family_tree", "origin", "job", "mode", "shared", "eased", "place", "deeds" }) do b[field] = x[field] or b[field] end
+				for _, field in ipairs({ "young", "den", "tired", "family_tree", "origin", "job", "mode", "shared", "eased", "place", "deeds", "teams" }) do b[field] = x[field] or b[field] end
 			end
 		end
 	end

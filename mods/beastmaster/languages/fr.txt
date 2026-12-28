@@ -121,6 +121,12 @@ to: Guide
 en: Make active
 to: Activer
 
+en: No free active slot: which beast goes to the stable for {name}?
+to: Aucun emplacement actif libre : quelle bête va à l'étable à la place de {name} ?
+
+en: {name} goes to the stable, {other} becomes active
+to: {name} va à l'étable, {other} devient active
+
 en: Store
 to: Ranger
 
@@ -162,6 +168,21 @@ to: {name}, {kind}, loyauté {n}
 
 en: Cancel
 to: Annuler
+
+en: Teams
+to: Équipes
+
+en: Save
+to: Enregistrer
+
+en: Save the active beasts
+to: Enregistrer les bêtes actives
+
+en: {n} of {m} saved
+to: {n} sur {m} enregistrées
+
+en: Click again within {s} s: your active beasts become team {n}, in place of the ones in it.
+to: Cliquez encore dans les {s} s : vos bêtes actives deviennent l'équipe {n}, à la place de celles qui y sont.
 
 en: {kind}, level {n}
 to: {kind}, niveau {n}
@@ -366,8 +387,8 @@ to: État
 en: Ability
 to: Capacité
 
-en: Team
-to: Équipe
+en: Tactics
+to: Tactiques
 
 en: Nature
 to: Nature
@@ -940,6 +961,9 @@ to: Aucune bête choisie
 en: Select a beast in the list.
 to: Choisissez une bête dans la liste.
 
+en: Make active changes your active beasts to the team in one go. Then call them as always.
+to: Activer remplace d'un coup vos bêtes actives par celles de l'équipe. Appelez-les ensuite comme d'habitude.
+
 # ---- the Guide page and /beastmaster guide ----
 
 en: once
@@ -998,8 +1022,8 @@ to: Regardez une de vos bêtes et choisissez Rester, Garder ici ou Suivre : elle
 en: Mode on its card gives one beast a mode of its own.
 to: Mode, sur sa fiche, donne à une bête son propre mode.
 
-en: Teams
-to: Équipes
+en: Pack tactics
+to: Tactiques de meute
 
 en: It grows with every enemy a beast helps to beat.
 to: Elle grandit avec chaque ennemi qu'une bête aide à vaincre.
@@ -1015,6 +1039,15 @@ to: Appuyez sur E à une étable pour ouvrir la fenêtre des bêtes : choisissez
 
 en: Store puts a beast into the stable: then it cannot be called.
 to: Ranger met une bête à l'étable : on ne peut plus l'appeler.
+
+en: Who rests, trains or is paired just then is left out.
+to: Celles qui se reposent, s'entraînent ou sont accouplées à ce moment-là sont laissées de côté.
+
+en: Later, at a stable, one click makes that team active again. Call its beasts as always.
+to: Plus tard, à une étable, un clic rend cette équipe de nouveau active. Appelez ses bêtes comme d'habitude.
+
+en: In the Beasts window save your active beasts as one of {n} teams.
+to: Dans la fenêtre des bêtes, enregistrez vos bêtes actives comme l'une des {n} équipes.
 
 en: In a Large Stable the beasts at home walk about and can be petted.
 to: À la grande étable, les bêtes à la maison se promènent et se laissent caresser.
@@ -1282,8 +1315,14 @@ to: {name} a son propre emplacement : vous pouvez l'appeler à tout moment.
 en: {name} is active already.
 to: {name} fait déjà partie de vos bêtes actives.
 
-en: No free active slot: store a beast first.
-to: Aucun emplacement actif libre : rangez d'abord une bête.
+en: {name} is not active: name one of your active beasts.
+to: {name} n'est pas une bête active : nommez une de vos bêtes actives.
+
+en: No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}
+to: Aucun emplacement actif libre. Pour échanger, nommez la bête qui va à l'étable à sa place : /beastmaster active {name} for {other}
+
+en: {name} is active, {other} goes to the stable.
+to: {name} rejoint vos bêtes actives, {other} va à l'étable.
 
 en: {name} is active.
 to: {name} rejoint vos bêtes actives.
@@ -1294,11 +1333,53 @@ to: Ensemble dehors : {tactics}.
 en: {name} is in the stable already.
 to: {name} est déjà à l'étable.
 
-en: Your stable is full ({n} beasts): release one first.
-to: Votre étable est pleine ({n} bêtes) : relâchez-en d'abord une.
+en: Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.
+to: Votre étable est pleine ({n} bêtes). Rendez l'une d'elles active à la place de {name} (Activer les échange), ou relâchez-en d'abord une.
 
 en: {name} goes to the stable.
 to: {name} va à l'étable.
+
+en: No beast of yours is active: make the ones for the team active first.
+to: Aucune de vos bêtes n'est active : rendez d'abord actives celles de l'équipe.
+
+en: Team {n} is saved: {names}.
+to: Équipe {n} enregistrée : {names}.
+
+en: no free slot
+to: aucun emplacement libre
+
+en: not yours any more
+to: n'est plus à vous
+
+en: Left out: {names}.
+to: Laissés de côté : {names}.
+
+en: Nobody of team {n} can be active now: nothing changed.
+to: Personne de l'équipe {n} ne peut être actif maintenant : rien n'a changé.
+
+en: Team {t}: {names} is active.
+en: Team {t}: {names} are active.
+one: Équipe {t} : {names} est active.
+many: Équipe {t} : {names} sont actives.
+
+en: {names} stays active: your stable is full.
+en: {names} stay active: your stable is full.
+one: {names} reste active : votre étable est pleine.
+many: {names} restent actives : votre étable est pleine.
+
+en: {names} goes to the stable.
+en: {names} go to the stable.
+one: {names} va à l'étable.
+many: {names} vont à l'étable.
+
+en: Team {n}
+to: Équipe {n}
+
+en: nobody yet
+to: personne pour l'instant
+
+en: At a stable: /beastmaster team save 1 saves your active beasts as team 1, /beastmaster team 1 makes them active again.
+to: À une étable : /beastmaster team save 1 enregistre vos bêtes actives comme équipe 1, /beastmaster team 1 les rend de nouveau actives.
 
 en: {name} is gone: you let it go.
 to: {name} n'est plus là : vous lui avez rendu sa liberté.
@@ -3056,6 +3137,9 @@ to: {kind} tout près : cette bête peut être à vous. Faites passer la bête s
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
 to: {name} vous suit et combat pour vous. {wheel} vous sert à l'appeler, à renvoyer la bête et à choisir sa façon de combattre. À une étable, vous lui donnez des talents.
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
+to: Tapez /beastmaster markers on pour voir où elle est, au-dessus de sa tête et sur la carte.
 
 # ---- the answer to Track ----
 

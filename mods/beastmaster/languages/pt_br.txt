@@ -120,6 +120,12 @@ to: Guia
 en: Make active
 to: Ativar
 
+en: No free active slot: which beast goes to the stable for {name}?
+to: Não há vaga ativa livre: qual fera vai para o estábulo no lugar de {name}?
+
+en: {name} goes to the stable, {other} becomes active
+to: {name} vai para o estábulo e {other} vira fera ativa
+
 en: Store
 to: Guardar
 
@@ -161,6 +167,21 @@ to: {name}, {kind}, lealdade {n}
 
 en: Cancel
 to: Cancelar
+
+en: Teams
+to: Equipes
+
+en: Save
+to: Salvar
+
+en: Save the active beasts
+to: Salvar as feras ativas
+
+en: {n} of {m} saved
+to: {n} de {m} salvas
+
+en: Click again within {s} s: your active beasts become team {n}, in place of the ones in it.
+to: Clique de novo em até {s} s: suas feras ativas viram a equipe {n}, no lugar das que estão nela.
 
 en: {kind}, level {n}
 to: {kind}, nível {n}
@@ -365,8 +386,8 @@ to: Estado
 en: Ability
 to: Habilidade
 
-en: Team
-to: Equipe
+en: Tactics
+to: Táticas
 
 en: Nature
 to: Temperamento
@@ -939,6 +960,9 @@ to: Nenhuma fera escolhida
 en: Select a beast in the list.
 to: Escolha uma fera na lista.
 
+en: Make active changes your active beasts to the team in one go. Then call them as always.
+to: Ativar troca de uma vez suas feras ativas pelas da equipe. Depois chame-as como sempre.
+
 # ---- the Guide page and /beastmaster guide ----
 
 en: once
@@ -997,8 +1021,8 @@ to: Olhe para uma das suas feras e escolha Esperar, Vigiar aqui ou Seguir: só e
 en: Mode on its card gives one beast a mode of its own.
 to: Modo, na ficha, dá a uma fera um modo próprio.
 
-en: Teams
-to: Equipes
+en: Pack tactics
+to: Táticas de matilha
 
 en: It grows with every enemy a beast helps to beat.
 to: Cresce com cada inimigo que uma fera ajuda a derrotar.
@@ -1014,6 +1038,15 @@ to: Aperte E em um estábulo para abrir a janela Feras: escolha quais ficam ativ
 
 en: Store puts a beast into the stable: then it cannot be called.
 to: Guardar deixa uma fera no estábulo: aí não dá para chamá-la.
+
+en: Who rests, trains or is paired just then is left out.
+to: Quem estiver descansando, treinando ou formando par nessa hora fica de fora.
+
+en: Later, at a stable, one click makes that team active again. Call its beasts as always.
+to: Depois, em um estábulo, um clique torna essa equipe ativa de novo. Chame as feras dela como sempre.
+
+en: In the Beasts window save your active beasts as one of {n} teams.
+to: Na janela Feras, salve suas feras ativas como uma de {n} equipes.
 
 en: In a Large Stable the beasts at home walk about and can be petted.
 to: Em um Estábulo grande, as feras em casa passeiam e aceitam carinho.
@@ -1281,8 +1314,14 @@ to: {name} tem uma vaga própria: chame quando quiser.
 en: {name} is active already.
 to: {name} já é fera ativa.
 
-en: No free active slot: store a beast first.
-to: Não há vaga ativa livre: guarde uma fera antes.
+en: {name} is not active: name one of your active beasts.
+to: {name} não é fera ativa: diga uma das suas feras ativas.
+
+en: No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}
+to: Não há vaga ativa livre. Para trocar, diga qual fera vai para o estábulo no lugar dela: /beastmaster active {name} for {other}
+
+en: {name} is active, {other} goes to the stable.
+to: {name} agora é fera ativa e {other} vai para o estábulo.
 
 en: {name} is active.
 to: {name} agora é fera ativa.
@@ -1293,11 +1332,53 @@ to: Juntas em campo: {tactics}.
 en: {name} is in the stable already.
 to: {name} já está no estábulo.
 
-en: Your stable is full ({n} beasts): release one first.
-to: Seu estábulo está cheio ({n} feras): liberte uma antes.
+en: Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.
+to: Seu estábulo está cheio ({n} feras). Torne uma delas ativa no lugar de {name} (Ativar troca as duas) ou liberte uma antes.
 
 en: {name} goes to the stable.
 to: {name} vai para o estábulo.
+
+en: No beast of yours is active: make the ones for the team active first.
+to: Nenhuma das suas feras está ativa: ative antes as da equipe.
+
+en: Team {n} is saved: {names}.
+to: Equipe {n} salva: {names}.
+
+en: no free slot
+to: sem vaga livre
+
+en: not yours any more
+to: não é mais sua
+
+en: Left out: {names}.
+to: Ficaram de fora: {names}.
+
+en: Nobody of team {n} can be active now: nothing changed.
+to: Ninguém da equipe {n} pode ficar ativo agora: nada mudou.
+
+en: Team {t}: {names} is active.
+en: Team {t}: {names} are active.
+one: Equipe {t}: {names} está ativa.
+many: Equipe {t}: {names} estão ativas.
+
+en: {names} stays active: your stable is full.
+en: {names} stay active: your stable is full.
+one: {names} continua ativa: seu estábulo está cheio.
+many: {names} continuam ativas: seu estábulo está cheio.
+
+en: {names} goes to the stable.
+en: {names} go to the stable.
+one: {names} vai para o estábulo.
+many: {names} vão para o estábulo.
+
+en: Team {n}
+to: Equipe {n}
+
+en: nobody yet
+to: ninguém ainda
+
+en: At a stable: /beastmaster team save 1 saves your active beasts as team 1, /beastmaster team 1 makes them active again.
+to: Em um estábulo: /beastmaster team save 1 salva suas feras ativas como equipe 1, /beastmaster team 1 as torna ativas de novo.
 
 en: {name} is gone: you let it go.
 to: {name} foi embora para sempre.
@@ -3055,6 +3136,9 @@ to: Há uma fera por perto que pode ser sua: {kind}. Deixe-a com menos de {n}% d
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
 to: {name} segue você e luta por você. Abra {wheel} para chamar ou dispensar sua fera e escolher como ela luta. Em um estábulo, você dá talentos a ela.
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
+to: Digite /beastmaster markers on para ver onde ela está, sobre a cabeça dela e no mapa.
 
 # ---- the answer to Track ----
 

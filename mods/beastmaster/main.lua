@@ -285,6 +285,7 @@ local tips = tips_mod.new({ setting = setting, tell = newcomer.tell, save = func
 		return item and care.food_word(item, say)
 	end,
 	host = function(player) return player == emf.local_player() end,
+	marked = function(account) return markers:wants(account, "markers") end,
 })
 
 -- what a player hears when they come: what they missed, and how things stand at home
@@ -710,29 +711,57 @@ function stable_do.full(say, account)
 	return say("You have {n} beasts, the most without a stable: build one for more room.", { n = max })
 end
 
-function stable_do.make_active(world, account, player, b)
+-- `on` become active and `off` go to the stable, home when they are out: all in one change.
+function stable_do.change(world, account, on, off)
+	for _, b in ipairs(on) do b.active = true end
+	for _, b in ipairs(off) do b.active = false end
+	for _, b in ipairs(off) do
+		if b.out then pack:dismiss(world, account, b) end
+	end
+	save()
+end
+
+-- `other` (optional): the active beast that goes to the stable for `b`, so neither the slots nor the stable get one more.
+function stable_do.make_active(world, account, player, b, other)
 	local say, it = require("words").of(player, account), { name = b.name }
 	if species.is_carrier(b.species) then return say("{name} has a slot of its own: call it any time.", it) end
 	if b.active then return say("{name} is active already.", it) end
 	local busy = breeding:busy_text(b, say)
 	if busy then return busy end
-	if active_count(account) >= (open_slots(world, player) or 1) then return say("No free active slot: store a beast first.") end
-	b.active = true
-	save()
+	if other then
+		if not other.active then return say("{name} is not active: name one of your active beasts.", { name = other.name }) end
+		stable_do.change(world, account, { b }, { other })
+	elseif active_count(account) >= (open_slots(world, player) or 1) then
+		for _, x in ipairs(beasts:list(account)) do other = other or x.active and x end
+		it.other = other and other.name
+		return say("No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}", it)
+	else
+		stable_do.change(world, account, { b }, {})
+	end
 	local hint = pack.tactics:hint(say, account, b)
-	return say("{name} is active.", it) .. (hint and " " .. say("Out together: {tactics}.", { tactics = hint }) or "")
+	it.other = other and other.name
+	return (other and say("{name} is active, {other} goes to the stable.", it) or say("{name} is active.", it)) .. (hint and " " .. say("Out together: {tactics}.", { tactics = hint }) or "")
 end
+
+stable_do.teams = require("teams").new({
+	beasts = function() return beasts end,
+	open = function(world, player) return open_slots(world, player) or 1 end,
+	places = function(account) return milestones:places(account) end,
+	paired = function(b) return breeding:busy_text(b) ~= nil end,
+	state = function(b, account, say) return state_text(b, pack:is_aside(account), say) end,
+	change = function(world, account, on, off) stable_do.change(world, account, on, off) end,
+	save = function() save() end,
+})
 
 function stable_do.store(world, account, b)
 	local say, it = stable_do.say(world, account), { name = b.name }
 	if not b.active then return say("{name} is in the stable already.", it) end
 	local max = milestones:places(account)
 	if stored_count(account) >= max then
-		return say("Your stable is full ({n} beasts): release one first.", { n = max })
+		return say("Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.",
+			{ n = max, name = b.name })
 	end
-	b.active = false
-	if b.out then pack:dismiss(world, account, b) end
-	save()
+	stable_do.change(world, account, {}, { b })
 	return say("{name} goes to the stable.", it)
 end
 
@@ -843,6 +872,7 @@ local window_env = {
 	wind_left = function(world, b) return pack.fight:wind_left(world, b) end,
 	make_active = stable_do.make_active,
 	store = stable_do.store,
+	saved_teams = stable_do.teams,
 	release = stable_do.release,
 	spend = stable_do.spend,
 	reset_talents = stable_do.reset_talents,
@@ -1758,14 +1788,16 @@ local function away_from_stable(say, world, player, bed)
 	return bed and say("Go to a stable {what} within {n} m to do that.", it) or say("Go to a stable (within {n} m) to do that.", it)
 end
 
-local function stable_command(word, help, fn)
+-- `find(account, text)`: the beast `text` names, and what else fn gets (default: the beast alone).
+local function stable_command(word, help, fn, find)
 	command(word, help, function(world, args)
 		local player, account, say = who(world)
 		if not account then
 			emf.reply(say("Your account is not known yet."))
 			return
 		end
-		local b = beasts:find(account, table.concat(args, " "))
+		local b, more
+		if find then b, more = find(account, table.concat(args, " ")) else b = beasts:find(account, table.concat(args, " ")) end
 		if not b then
 			emf.reply(say("No such beast (/beastmaster list shows yours)."))
 			return
@@ -1775,15 +1807,44 @@ local function stable_command(word, help, fn)
 			emf.reply(away)
 			return
 		end
-		emf.reply(fn(world, player, account, b))
+		emf.reply(fn(world, player, account, b, more))
 	end)
 end
 
-stable_command("active", "<name or number>: make a beast active (at a stable): it can be called",
-	function(world, player, account, b)
+stable_command("active", "<name or number> [for <name or number>]: make a beast active (at a stable): it can be called; for: "
+	.. "that active one goes to the stable instead",
+	function(world, player, account, b, other)
 		on_first_stable(world)
-		return stable_do.make_active(world, account, player, b)
+		return stable_do.make_active(world, account, player, b, other)
+	end, function(account, text)
+		local b, at = beasts:find(account, text), 1
+		while not b do  -- a name can have a "for" in it: the first place where both sides are beasts
+			local from, to = text:find(" [Ff][Oo][Rr] ", at)
+			if not from then return nil end
+			local a, other = beasts:find(account, text:sub(1, from - 1)), beasts:find(account, text:sub(to + 1))
+			if a and other then return a, other end
+			at = to
+		end
+		return b
 	end)
+
+command("team", "[save] [1 to 3]: your active beasts saved as a team, or a saved team made active in one go (both at a stable); "
+	.. "nothing: your teams", function(world, args)
+	local player, account, say = who(world)
+	if not account then
+		emf.reply(say("Your account is not known yet."))
+		return
+	end
+	local saves = #args > 0 and args[1]:lower() == "save"
+	local n = require("teams").number(args[saves and 2 or 1])
+	if not n or #args > (saves and 2 or 1) then
+		reply_text(stable_do.teams:text(say, account))
+		return
+	end
+	local away = away_from_stable(say, world, player)
+	if not away then on_first_stable(world) end
+	emf.reply(away or saves and stable_do.teams:save(account, n, say) or stable_do.teams:use(world, account, player, n, say))
+end)
 
 stable_command("store", "<name or number>: put a beast into the stable (at a stable)",
 	function(world, player, account, b)

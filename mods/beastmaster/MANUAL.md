@@ -510,11 +510,13 @@ the stable's chat commands instead.
   [pack tactics](#pack-tactics), nature, quirks, origin, parents, mood and armour; and its talents with a **+** each.
 - **Buttons on the card,** the daily ones first: Treat and Repair, its own Mode, what it brings from home, Shared, Pair or
   End pair, better armour than it wears, Retrain and Reset talents. Under the card: Make active (into a free slot, so it can
-  be called), Store (out of its slot; a beast that is out goes home), Train or End training, and Release. What cannot be
+  be called; with no slot free you pick the active beast that [swaps](#active-slots-and-the-stable) with it), Store (out of its slot; a beast that is out goes home), Train or End training, and Release. What cannot be
   undone asks for a second click. Point at a button to read what it does.
+- **Teams:** up to three [teams](#active-slots-and-the-stable) of active beasts, to change to in one click. In the plain window
+  they stand under the active slots.
 - **Journal:** every kind you have had, and your [milestones](#journal-and-milestones).
 - **Guide:** how everything works in short lines, with the numbers of your settings. In the chat: `/beastmaster guide` names
-  the topics, `/beastmaster guide tame` tells one.
+  the topics, `/beastmaster guide tame` tells one, `/beastmaster guide tactics` the [pack tactics](#pack-tactics).
 
 **How it looks.** Until Kiln 1.0 it is a plain window with the same rules. Kiln 1.0 brings the game's own look: your beasts in
 a list on the left, the selected beast's card on the right, with a box to **rename** it. `/beastmaster rename` works on every
@@ -545,7 +547,8 @@ ones, milestones) comes one long message at a time, each when the one before was
 - **How things stand at home:** about 10 seconds after you come into the world one message says which finds wait, which
   pairs and young ones there are and how many hours they need, and who is training. `/beastmaster news` says it any time.
 - **Tips for new players:** each told once to a player in a world: how to tame, when you have no beast and one is within
-  25 m; and what to do with your first beast, when it was out 30 seconds.
+  25 m; and what to do with your first beast, when it was out 30 seconds, and how to switch its
+  [marker](#markers) on.
 - **What is not installed:** the host is told once when the wilds pack is missing, or older than its buildings, and what it
   would give. On a dedicated server the first player there is told.
 - **While you were away:** if somebody took your beasts' Training Grounds or Breeding Den down, you are told when you come
@@ -644,6 +647,22 @@ farm alone changes nothing, and a bed that is a stable keeps working for your fa
 - A beast you tame takes a free active slot. With none free it goes to your stable.
 - The stable holds **8** beasts besides the active ones, more with milestones. Before a stable that is your whole
   collection. A full stable takes no beast you store.
+
+**Swapping, also with everything full.** Select a beast in the stable and choose **Make active**. With no slot free, your
+active beasts show as buttons: the one you click goes to the stable (home first, when it is out), and the selected one takes
+its slot. In the chat: `/beastmaster active Rex for Fang`.
+
+**Teams.** Save your active beasts as team 1, 2 or 3 in the Beasts window (**Teams**), and change to one in one go later, at
+any stable. In the chat: `/beastmaster team save 1` and `/beastmaster team 1`.
+
+- The team's beasts become active, the other active ones go to the stable. Nobody is called: a call costs its mana and its
+  wait as always.
+- A beast in the stable that rests, trains or is paired just then is left out, and so is one for which no slot is free. The
+  answer names each, and why. When nobody is left, nothing changes.
+- A new name changes nothing. A beast you let go or gave away leaves its team: the next time you use the team it is named
+  once.
+- When the stable has no room for all who leave, the first of them stay active.
+- Each player has teams of their own. Saving over another team asks for a second click.
 
 By chat within 10 m of a stable: `/beastmaster active`, `store` and `release`, each with a name or number.
 
@@ -1035,7 +1054,8 @@ means within 10 m of one.
 | `/beastmaster accept` | take the beast a player beside you offers, within a minute |
 | `/beastmaster rename <name or number> <new name>` | rename a beast (1 to 20 characters) |
 | `/beastmaster slots` | your active slots, the level that opens the next one, and the server's limits |
-| `/beastmaster active <name or number>` | at a stable: put a beast into a free active slot, so it can be called |
+| `/beastmaster active <name or number> [for <name or number>]` | at a stable: put a beast into a free active slot, so it can be called; `for`: into the slot of that active beast, which goes to the stable |
+| `/beastmaster team [save] [1, 2 or 3]` | at a stable: that team becomes active; with `save`, your active beasts are saved as it; nothing: your teams |
 | `/beastmaster store <name or number>` | at a stable: put a beast into the stable (one that is out goes home) |
 | `/beastmaster release <name or number>` | at a stable: let a beast go for good (type it again within 10 seconds) |
 | `/beastmaster talents <name or number> [reset]` | a beast's talents and points, nature, quirks, mood, armour and pack tactics; `reset`, at a stable: every point back, free |
