@@ -145,6 +145,9 @@ to:
 en: Train
 to:
 
+en: Select a beast in the list.
+to:
+
 en: It trains at the nearest Training Grounds and earns loyalty by the game's clock
 to:
 
@@ -357,7 +360,7 @@ to:
 en: Ability
 to:
 
-en: Tactics
+en: Pack tactics
 to:
 
 en: Nature
@@ -940,9 +943,6 @@ to:
 en: No beast selected
 to:
 
-en: Select a beast in the list.
-to:
-
 # ---- the Guide page and /beastmaster guide ----
 
 en: once
@@ -969,6 +969,9 @@ en: Open the beast wheel and choose Tame.
 to:
 
 en: Or choose Feed {times}, with its bait in your bag.
+to:
+
+en: Out: it is with you. Ready to call: Call brings it. At home: make it active at a stable first.
 to:
 
 en: Call on the wheel: {n} % of your mana, {s} s between calls.
@@ -1001,9 +1004,6 @@ to:
 en: Mode on its card gives one beast a mode of its own.
 to:
 
-en: Pack tactics
-to:
-
 en: It grows with every enemy a beast helps to beat.
 to:
 
@@ -1016,7 +1016,7 @@ to:
 en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
 to:
 
-en: Press E at a Stable for the Beasts window: choose who is active.
+en: Press E at a Stable for the Beasts window: choose who is active, and see each beast's card and talents.
 to:
 
 en: Store puts a beast into the stable: then it cannot be called.
@@ -1279,6 +1279,9 @@ to:
 en: rests {time}
 to:
 
+en: ready to call
+to:
+
 en: at home
 to:
 
@@ -1461,6 +1464,18 @@ to:
 en: Build {what} in your base: press E at it to choose your active beasts. Until your world has one, you can call any beast, as many at once as your active slots.
 to:
 
+en: All your beasts are out or ready to call.
+to:
+
+en: {names} and {n} more
+to:
+
+en: At home and not active: {names}.
+to:
+
+en: At home and not active: {names}. Press E at a stable {what} and choose Make active, then you can call. Each beast's card and talents are there too.
+to:
+
 en: No monster where you look (within 40 m): look at the creature to attack.
 to:
 
@@ -1562,6 +1577,11 @@ to:
 
 en: {name}: your {kind}, loyalty {n}, {does}.
 to:
+
+en: It has {n} talent point to spend: press E at a stable for its card.
+en: It has {n} talent points to spend: press E at a stable for its card.
+one:
+many:
 
 en: A tamed creature (not one of Beastmaster's beasts out).
 to:
@@ -1667,10 +1687,19 @@ to:
 
 # ---- a choice on the beast wheel, or a heading of its rings: keep it short ----
 
-en: Tame (weakened)
+en: Feed (bait)
 to:
 
-en: Feed (bait)
+en: Feed ({item})
+to:
+
+en: {name} (at home)
+to:
+
+en: At home ({n})
+to:
+
+en: Tame (weakened)
 to:
 
 en: Attack
@@ -1748,7 +1777,7 @@ to:
 en: Trial
 to:
 
-en: Call ({n} at home)
+en: Call ({n} ready)
 to:
 
 en: All
@@ -1983,9 +2012,6 @@ to:
 en: {name} is aggressive: it also goes after enemies near you.
 to:
 
-en: {names} and {n} more
-to:
-
 en: Not {names}.
 to:
 
@@ -2170,7 +2196,7 @@ to:
 en: {name} is training: make it active at a stable {what}.
 to:
 
-en: {name} is in the stable: make it active at a stable {what}.
+en: {name} is at home and not active: make it active at a stable {what}.
 to:
 
 en: {name} rests for {time}.
@@ -2200,7 +2226,7 @@ to:
 en: None can come: {why}.
 to:
 
-en: You have no beast at home that can come now.
+en: None of your beasts is ready to call.
 to:
 
 en: Your beasts come back.
@@ -2227,7 +2253,7 @@ to:
 en: {name} goes home.
 to:
 
-en: it is in the stable
+en: it is not active
 to:
 
 en: Build {what} in your base for one.
@@ -3155,7 +3181,7 @@ to:
 en: The {kind} near you can be yours. Beat it below {n} % health and choose Tame on {wheel}.
 to:
 
-en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
+en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. Press E at a stable for its card and its talents.
 to:
 
 en: Type /beastmaster markers on to see where it is, over its head and on the map.
@@ -3316,6 +3342,18 @@ to:
 en: A trial's reward again (game hours): {beasts}.
 to:
 
+en: Trial (in use)
+to:
+
+en: Trial (they stay)
+to:
+
+en: Trial (too far off)
+to:
+
+en: Trial (none out)
+to:
+
 en: {trial} (today)
 to:
 
@@ -3326,18 +3364,6 @@ en: {trial}: {n} waves in {time}. The first comes in {s} s.
 to:
 
 en: You may help your beasts.
-to:
-
-en: Trials are off on this world.
-to:
-
-en: Trials are 1 to {n} and day: /beastmaster trial shows them.
-to:
-
-en: Your trial is under way (/beastmaster trial stop ends it).
-to:
-
-en: Win the {trial} trial first.
 to:
 
 en: Trials are at a Training Grounds: go within {n} m of one.
@@ -3356,6 +3382,18 @@ en: Your beasts are not here yet: wait until they are at the Training Grounds.
 to:
 
 en: Call your beasts first: a trial is for the ones that are out beside you.
+to:
+
+en: Trials are off on this world.
+to:
+
+en: Trials are 1 to {n} and day: /beastmaster trial shows them.
+to:
+
+en: Your trial is under way (/beastmaster trial stop ends it).
+to:
+
+en: Win the {trial} trial first.
 to:
 
 en: Another player waits here with their beasts: it is their turn for {n} s.

@@ -28,7 +28,7 @@ local LOOK_M = 40  -- m: what counts as looked at (as far as Attack and the orde
 
 -- An action's place in the list, and whether its ring is shown in the list itself.
 local SECTIONS = {
-	{ "attack" }, { "come_back" }, { "order", "go", "whistle", flat = true }, { "trial" }, { "call" }, { "dismiss" }, { "live" },
+	{ "attack" }, { "come_back" }, { "order", "go", "whistle", flat = true }, { "trial", "trial_why" }, { "call", "not_active" }, { "dismiss" }, { "live" },
 	{ "tame", "feed", "inspect", "track", flat = true }, { "mode", "beast_mode" }, { "stable_hint" },
 }
 local SECTION, FLAT = {}, {}
@@ -36,7 +36,7 @@ for i, s in ipairs(SECTIONS) do
 	for _, action in ipairs(s) do SECTION[action], FLAT[action] = i, s.flat end
 end
 -- The choices that only tell or change something: the page stays.
-local STAYS = { inspect = true, mode = true, beast_mode = true, stable_hint = true }
+local STAYS = { inspect = true, mode = true, beast_mode = true, stable_hint = true, not_active = true, trial_why = true }
 
 local W = {}
 W.__index = W

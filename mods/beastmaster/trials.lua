@@ -244,15 +244,17 @@ local function fighters(self, world, account, g)
 	return out, posted, far
 end
 
--- For the wheel at a Training Grounds: "end" in a trial, else the levels {i, name} open to them; nil: nothing to choose.
+-- For the wheel at a Training Grounds: "end" in a trial, else the levels {i, name} open to them; nil: nothing to choose. With
+-- nil, second: the entry that says what is missing for a trial (T:why tells what to do), for a player with a beast that fights.
 function T:choices(world, player, account)
 	if not account or self.env.setting("trials") == false then return nil end
 	if self:of(account) then return "end" end
 	local key = here(self, world, player)
-	if not key or self.running[key] then return nil end
-	local list, posted = fighters(self, world, account, self.env.grounds():at(key))
-	if #list + posted == 0 then return nil end
+	if not key or not species.fighter_in(self.env.beasts():list(account)) then return nil end
 	local out, say = {}, words.of(player, account)
+	if self.running[key] then return nil, say("Trial (in use)") end
+	local list, posted, far = fighters(self, world, account, self.env.grounds():at(key))
+	if #list == 0 then return nil, posted > 0 and say("Trial (they stay)") or far > 0 and say("Trial (too far off)") or say("Trial (none out)") end
 	for i, l in ipairs(M.LEVELS) do
 		if open(self, account, i) then out[#out + 1] = { i = i, name = say.known(l.name) } end
 	end
@@ -304,6 +306,22 @@ local function others_wait(self, world, account, g)
 	return false
 end
 
+-- Why `player` cannot begin a trial where they are now; else nil, the Training Grounds' key and place, and the beasts for it.
+local function refused(self, world, player, account, say)
+	local key = here(self, world, player)
+	if not key then return say("Trials are at a Training Grounds: go within {n} m of one.", { n = M.START_M }) end
+	if self.running[key] then return say("Another player's trial is under way at this Training Grounds.") end
+	if self.env.level(world, player) <= 0 then return say("Your level is not known yet: try again in a moment.") end
+	local g = self.env.grounds():at(key)
+	local list, posted, far = fighters(self, world, account, g)
+	if #list == 0 and posted > 0 then return say("Your beasts here are told to stay: tell them to follow you first.") end
+	if #list == 0 and far > 0 then return say("Your beasts are not here yet: wait until they are at the Training Grounds.") end
+	if #list == 0 then return say("Call your beasts first: a trial is for the ones that are out beside you.") end
+	return nil, key, g, list
+end
+
+function T:why(world, player, account) return (refused(self, world, player, account, words.of(player, account))) end
+
 -- Begins trial `word` for `player`. What it says.
 function T:start(world, player, account, word)
 	local say = words.of(player, account)
@@ -314,15 +332,8 @@ function T:start(world, player, account, word)
 	if not i then return say("Trials are 1 to {n} and day: /beastmaster trial shows them.", { n = #M.LEVELS }) end
 	if self:of(account) then return say("Your trial is under way (/beastmaster trial stop ends it).") end
 	if not open(self, account, i) then return say("Win the {trial} trial first.", { trial = say.known(M.LEVELS[i - 1].name) }) end
-	local key = here(self, world, player)
-	if not key then return say("Trials are at a Training Grounds: go within {n} m of one.", { n = M.START_M }) end
-	if self.running[key] then return say("Another player's trial is under way at this Training Grounds.") end
-	if self.env.level(world, player) <= 0 then return say("Your level is not known yet: try again in a moment.") end
-	local g = self.env.grounds():at(key)
-	local list, posted, far = fighters(self, world, account, g)
-	if #list == 0 and posted > 0 then return say("Your beasts here are told to stay: tell them to follow you first.") end
-	if #list == 0 and far > 0 then return say("Your beasts are not here yet: wait until they are at the Training Grounds.") end
-	if #list == 0 then return say("Call your beasts first: a trial is for the ones that are out beside you.") end
+	local why, key, g, list = refused(self, world, player, account, say)
+	if why then return why end
 	local last = self.last[key]
 	local wait = last and last.account == account and last.at + TURN_S - self.env.now(world) or 0
 	if wait > 0 and others_wait(self, world, account, g) then

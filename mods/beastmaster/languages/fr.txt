@@ -387,9 +387,6 @@ to: État
 en: Ability
 to: Capacité
 
-en: Tactics
-to: Tactiques
-
 en: Nature
 to: Nature
 
@@ -1036,9 +1033,6 @@ to: Ce qu'elle fait à vos côtés lui vaut des titres : pointez Exploits sur sa
 
 en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
 to: Regardez de près une de vos bêtes au calme et appuyez sur E pour la caresser : une fois par jour de jeu, elle gagne un point de loyauté.
-
-en: Press E at a Stable for the Beasts window: choose who is active.
-to: Appuyez sur E à une étable pour ouvrir la fenêtre des bêtes : choisissez les bêtes actives.
 
 en: Store puts a beast into the stable: then it cannot be called.
 to: Ranger met une bête à l'étable : on ne peut plus l'appeler.
@@ -1818,9 +1812,6 @@ to: Aller là-bas
 en: Trial
 to: Épreuve
 
-en: Call ({n} at home)
-to: Appeler ({n} chez elles)
-
 en: All
 to: Toutes
 
@@ -2243,9 +2234,6 @@ to: {name} est déjà avec vous.
 en: {name} is training: make it active at a stable {what}.
 to: {name} est à l'entraînement : activez cette bête à une étable {what}.
 
-en: {name} is in the stable: make it active at a stable {what}.
-to: {name} est à l'étable : activez cette bête à une étable {what}.
-
 en: {name} rests for {time}.
 to: {name} se repose encore {time}.
 
@@ -2273,9 +2261,6 @@ to: {name} arrive ({kind}).
 en: None can come: {why}.
 to: Aucune ne peut venir : {why}.
 
-en: You have no beast at home that can come now.
-to: Aucune de vos bêtes à la maison ne peut venir maintenant.
-
 en: Your beasts come back.
 to: Vos bêtes reviennent.
 
@@ -2299,9 +2284,6 @@ to: {name} n'est pas dehors.
 
 en: {name} goes home.
 to: {name} rentre à la maison.
-
-en: it is in the stable
-to: elle est à l'étable
 
 en: Build {what} in your base for one.
 to: Pour cela, construisez dans votre base : {what}.
@@ -3138,9 +3120,6 @@ to: {kind} tout près : cette bête peut être à vous. Faites passer la bête s
 en: The {kind} near you can be yours. Beat it below {n} % health and choose Tame on {wheel}.
 to: {kind} tout près : cette bête peut être à vous. Faites passer la bête sous {n} % de santé et choisissez Apprivoiser sur {wheel}.
 
-en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
-to: {name} vous suit et combat pour vous. {wheel} vous sert à l'appeler, à renvoyer la bête et à choisir sa façon de combattre. À une étable, vous lui donnez des talents.
-
 en: Type /beastmaster markers on to see where it is, over its head and on the map.
 to: Tapez /beastmaster markers on pour voir où elle est, au-dessus de sa tête et sur la carte.
 
@@ -3618,3 +3597,81 @@ to: Vous recherchez cette espèce.
 # a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:123)
 en: Wanted: {kind}, {n} m to the {way}.
 to: Recherché : {kind}, à {n} m {way}.
+
+# the Guide page and /beastmaster guide (guide.lua:31)
+en: Out: it is with you. Ready to call: Call brings it. At home: make it active at a stable first.
+to: Dehors : elle est avec vous. Prête à venir : Appeler la fait venir. Chez elle : activez-la d'abord à une étable.
+
+# the Guide page and /beastmaster guide (guide.lua:51)
+en: Press E at a Stable for the Beasts window: choose who is active, and see each beast's card and talents.
+to: Appuyez sur E à une étable pour ouvrir la fenêtre des bêtes : choisissez les bêtes actives, et voyez la fiche et les talents de chaque bête.
+
+# a message, or the answer to a command (main.lua:686)
+en: ready to call
+to: prête à venir
+
+# a message, or the answer to a command (main.lua:1620)
+en: It has {n} talent point to spend: press E at a stable for its card.
+en: It has {n} talent points to spend: press E at a stable for its card.
+one: Elle a {n} point de talent à dépenser : appuyez sur E à une étable pour voir sa fiche.
+many: Elle a {n} points de talent à dépenser : appuyez sur E à une étable pour voir sa fiche.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2261)
+en: Feed ({item})
+to: Nourrir ({item})
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2266)
+en: {name} (at home)
+to: {name} (chez elle)
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2267)
+en: At home ({n})
+to: Chez elles ({n})
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2274)
+en: All your beasts are out or ready to call.
+to: Toutes vos bêtes sont dehors ou prêtes à venir.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2279)
+en: At home and not active: {names}.
+to: Chez elles et pas actives : {names}.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2281)
+en: At home and not active: {names}. Press E at a stable {what} and choose Make active, then you can call. Each beast's card and talents are there too.
+to: Chez elles et pas actives : {names}. Appuyez sur E à une étable {what} et choisissez Activer, puis vous pourrez appeler. La fiche et les talents de chaque bête y sont aussi.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2444)
+en: Call ({n} ready)
+to: Appeler ({n} prêtes)
+
+# messages about beasts out (pack.lua:864)
+en: {name} is at home and not active: make it active at a stable {what}.
+to: {name} est à la maison, mais pas active : activez cette bête à une étable {what}.
+
+# messages about beasts out (pack.lua:923)
+en: None of your beasts is ready to call.
+to: Aucune de vos bêtes n'est prête à venir.
+
+# messages about beasts out (pack.lua:1037)
+en: it is not active
+to: elle n'est pas active
+
+# a tip for a new player (tips.lua:54)
+en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. Press E at a stable for its card and its talents.
+to: {name} vous suit et combat pour vous. {wheel} vous sert à l'appeler, à renvoyer la bête et à choisir sa façon de combattre. Appuyez sur E à une étable pour voir sa fiche et ses talents.
+
+# the trials: messages, and /beastmaster trial (trials.lua:255)
+en: Trial (in use)
+to: Épreuve (occupé)
+
+# the trials: messages, and /beastmaster trial (trials.lua:257)
+en: Trial (they stay)
+to: Épreuve (elles restent)
+
+# the trials: messages, and /beastmaster trial (trials.lua:257)
+en: Trial (too far off)
+to: Épreuve (trop loin)
+
+# the trials: messages, and /beastmaster trial (trials.lua:257)
+en: Trial (none out)
+to: Épreuve (aucune dehors)

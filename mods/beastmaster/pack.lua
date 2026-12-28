@@ -861,7 +861,7 @@ function P:call(world, owner, account, beast)
 	if not carrier and self.env.stabled() and not beast.active then
 		local t = { name = name, what = stable_mod.what_it_is(say) }
 		return beast.training and say("{name} is training: make it active at a stable {what}.", t)
-			or say("{name} is in the stable: make it active at a stable {what}.", t)
+			or say("{name} is at home and not active: make it active at a stable {what}.", t)
 	end
 	if beast.rest > 0 then return say("{name} rests for {time}.", { name = name, time = mmss(beast.rest) }) end
 	local n, max = self:out_count(account), self.env.slots(world, owner) or 1
@@ -920,7 +920,7 @@ function P:call_all(world, owner, account)
 		if n >= max then return slots_full(say, n, max) end
 		local full = self.limits:refused(say, account)
 		if full then return say("None can come: {why}.", { why = full }) end
-		return say("You have no beast at home that can come now.")
+		return say("None of your beasts is ready to call.")
 	end
 	for i, b in ipairs(list) do
 		if i > 1 then self.last_call[account] = nil end  -- the wait between calls is for the next call
@@ -1034,7 +1034,7 @@ function P:fit_slots(world, account, owner)
 			if (stabled and not b.active) or (max and out >= max) then
 				self:dismiss(world, account, b)
 				self.env.tell(world, owner, say("{name} goes home: {why}.", { name = b.name,
-					why = stabled and not b.active and say("it is in the stable") or slots_text(say, max) }), true)
+					why = stabled and not b.active and say("it is not active") or slots_text(say, max) }), true)
 			else
 				out = out + 1
 			end

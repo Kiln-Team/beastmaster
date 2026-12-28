@@ -28,6 +28,7 @@ function M.topics(say, setting, host)
 		say("Or choose Feed {times}, with its bait in your bag.", { times = times(say, setting("feed_count")) }),
 	})
 	topic("call", say("Call"), {
+		say("Out: it is with you. Ready to call: Call brings it. At home: make it active at a stable first."),
 		say("Call on the wheel: {n} % of your mana, {s} s between calls.", { n = setting("call_mana_pct"), s = setting("call_cooldown_s") }),
 		most > 1 and say("A higher character level gives more active slots, up to {n}.", { n = most }) or say("You have one active slot."),
 		setting("rest_s") > 0 and say("A beast that falls rests {time}. You never lose it.", { time = minutes(say, setting("rest_s")) })
@@ -47,7 +48,7 @@ function M.topics(say, setting, host)
 		setting("pet_out") and say("Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.") or nil,
 	})
 	topic("stable", say("Stable"), {
-		say("Press E at a Stable for the Beasts window: choose who is active."),
+		say("Press E at a Stable for the Beasts window: choose who is active, and see each beast's card and talents."),
 		say("Store puts a beast into the stable: then it cannot be called."),
 		say("In a Large Stable the beasts at home walk about and can be petted."),
 		say("Or give one its own place in your base: stand there and choose Live here on the wheel."),

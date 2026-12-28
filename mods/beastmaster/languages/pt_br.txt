@@ -386,9 +386,6 @@ to: Estado
 en: Ability
 to: Habilidade
 
-en: Tactics
-to: Táticas
-
 en: Nature
 to: Temperamento
 
@@ -1035,9 +1032,6 @@ to: O que ela faz ao seu lado rende títulos: aponte para Façanhas na ficha.
 
 en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
 to: Olhe de perto para uma fera sua que esteja calma e aperte E para fazer carinho: uma vez por dia de jogo ela ganha um ponto de lealdade.
-
-en: Press E at a Stable for the Beasts window: choose who is active.
-to: Aperte E em um estábulo para abrir a janela Feras: escolha quais ficam ativas.
 
 en: Store puts a beast into the stable: then it cannot be called.
 to: Guardar deixa uma fera no estábulo: aí não dá para chamá-la.
@@ -1817,9 +1811,6 @@ to: Ir até lá
 en: Trial
 to: Prova
 
-en: Call ({n} at home)
-to: Chamar ({n} em casa)
-
 en: All
 to: Todas
 
@@ -2242,9 +2233,6 @@ to: {name} já está com você.
 en: {name} is training: make it active at a stable {what}.
 to: {name} está treinando: use Ativar em um estábulo {what}.
 
-en: {name} is in the stable: make it active at a stable {what}.
-to: {name} está no estábulo: use Ativar em um estábulo {what}.
-
 en: {name} rests for {time}.
 to: {name} descansa {time}.
 
@@ -2272,9 +2260,6 @@ to: {name} ({kind}) atende ao seu chamado.
 en: None can come: {why}.
 to: Nenhuma pode vir: {why}.
 
-en: You have no beast at home that can come now.
-to: Você não tem em casa nenhuma fera que possa vir agora.
-
 en: Your beasts come back.
 to: Suas feras voltam.
 
@@ -2298,9 +2283,6 @@ to: {name} não está em campo.
 
 en: {name} goes home.
 to: {name} vai para casa.
-
-en: it is in the stable
-to: está no estábulo
 
 en: Build {what} in your base for one.
 to: Construa {what} na sua base para ter um.
@@ -3137,9 +3119,6 @@ to: Há uma fera por perto que pode ser sua: {kind}. Deixe-a com menos de {n}% d
 en: The {kind} near you can be yours. Beat it below {n} % health and choose Tame on {wheel}.
 to: Há uma fera por perto que pode ser sua: {kind}. Deixe-a com menos de {n}% de saúde e escolha Domar em: {wheel}.
 
-en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
-to: {name} segue você e luta por você. Abra {wheel} para chamar ou dispensar sua fera e escolher como ela luta. Em um estábulo, você dá talentos a ela.
-
 en: Type /beastmaster markers on to see where it is, over its head and on the map.
 to: Digite /beastmaster markers on para ver onde ela está, sobre a cabeça dela e no mapa.
 
@@ -3617,3 +3596,81 @@ to: Você procura esta espécie.
 # a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:123)
 en: Wanted: {kind}, {n} m to the {way}.
 to: Procurado: {kind}, a {n} m ao {way}.
+
+# the Guide page and /beastmaster guide (guide.lua:31)
+en: Out: it is with you. Ready to call: Call brings it. At home: make it active at a stable first.
+to: Em campo: está com você. Pronta para vir: Chamar a traz. Em casa: use Ativar em um estábulo antes.
+
+# the Guide page and /beastmaster guide (guide.lua:51)
+en: Press E at a Stable for the Beasts window: choose who is active, and see each beast's card and talents.
+to: Aperte E em um estábulo para abrir a janela Feras: escolha quais ficam ativas e veja a ficha e os talentos de cada fera.
+
+# a message, or the answer to a command (main.lua:686)
+en: ready to call
+to: pronta para vir
+
+# a message, or the answer to a command (main.lua:1620)
+en: It has {n} talent point to spend: press E at a stable for its card.
+en: It has {n} talent points to spend: press E at a stable for its card.
+one: Ela tem {n} ponto de talento para gastar: aperte E em um estábulo para ver a ficha.
+many: Ela tem {n} pontos de talento para gastar: aperte E em um estábulo para ver a ficha.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2261)
+en: Feed ({item})
+to: Alimentar ({item})
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2266)
+en: {name} (at home)
+to: {name} (em casa)
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2267)
+en: At home ({n})
+to: Em casa ({n})
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2274)
+en: All your beasts are out or ready to call.
+to: Todas as suas feras estão em campo ou prontas para vir.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2279)
+en: At home and not active: {names}.
+to: Em casa e não ativas: {names}.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2281)
+en: At home and not active: {names}. Press E at a stable {what} and choose Make active, then you can call. Each beast's card and talents are there too.
+to: Em casa e não ativas: {names}. Aperte E em um estábulo {what} e escolha Ativar; depois você pode chamar. A ficha e os talentos de cada fera também estão lá.
+
+# a choice on the beast wheel, or a heading of its rings: keep it short (main.lua:2444)
+en: Call ({n} ready)
+to: Chamar ({n} prontas)
+
+# messages about beasts out (pack.lua:864)
+en: {name} is at home and not active: make it active at a stable {what}.
+to: {name} está em casa e não está ativa: use Ativar em um estábulo {what}.
+
+# messages about beasts out (pack.lua:923)
+en: None of your beasts is ready to call.
+to: Nenhuma das suas feras está pronta para vir.
+
+# messages about beasts out (pack.lua:1037)
+en: it is not active
+to: não está ativa
+
+# a tip for a new player (tips.lua:54)
+en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. Press E at a stable for its card and its talents.
+to: {name} segue você e luta por você. Abra {wheel} para chamar ou dispensar sua fera e escolher como ela luta. Aperte E em um estábulo para ver a ficha e os talentos dela.
+
+# the trials: messages, and /beastmaster trial (trials.lua:255)
+en: Trial (in use)
+to: Prova (ocupado)
+
+# the trials: messages, and /beastmaster trial (trials.lua:257)
+en: Trial (they stay)
+to: Prova (esperam)
+
+# the trials: messages, and /beastmaster trial (trials.lua:257)
+en: Trial (too far off)
+to: Prova (estão longe)
+
+# the trials: messages, and /beastmaster trial (trials.lua:257)
+en: Trial (none out)
+to: Prova (nenhuma em campo)

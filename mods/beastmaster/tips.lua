@@ -52,7 +52,7 @@ local function pick(self, world, account, player, now, told)
 			self.out[account] = self.out[account] or now
 			if now - self.out[account] >= M.GAP_S then
 				local text = say("{name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. " ..
-					"At a stable you give it talents.", { name = b.name, wheel = wheel(self, say, player) })
+					"Press E at a stable for its card and its talents.", { name = b.name, wheel = wheel(self, say, player) })
 				if not self.env.marked(account) then
 					text = text .. " " .. say("Type /beastmaster markers on to see where it is, over its head and on the map.")
 				end

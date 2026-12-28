@@ -683,7 +683,27 @@ local function state_text(b, aside, say)
 	local bred = breeding:state(b, say)
 	if bred then return bred end
 	if b.training then return rest and say("rests {time}, training", rest) or say("training") end
-	return rest and say("rests {time}", rest) or say("at home")
+	return rest and say("rests {time}", rest) or stable_do.callable(b) and say("ready to call") or say("at home")
+end
+
+-- Whether Call may bring `b`: before the first stable any beast, after it the active ones; a pack beast always.
+function stable_do.callable(b)
+	return b.active or not beasts:stabled() or species.is_carrier(b.species)
+end
+
+-- Whether `b` is active and its state (state_text) does not tell it: one that is out or ready to call is active in any case.
+function stable_do.still_active(b)
+	return beasts:stabled() and b.active and not b.out and (b.rest > 0 or b.training or b.young or breeding:pair_of(b)) and true or false
+end
+
+-- The beasts of `account` that no call brings before they are made active (a young or a paired one cannot be).
+function stable_do.not_active(account)
+	local out = {}
+	if not account or not beasts:stabled() then return out end
+	for _, b in ipairs(beasts:list(account)) do
+		if not (b.active or b.out or b.young or species.is_carrier(b.species) or breeding:pair_of(b)) then out[#out + 1] = b end
+	end
+	return out
 end
 
 -- The pack beasts (species carrier) an account has: outside the collection's count, a slot of their own.
@@ -893,6 +913,8 @@ local window_env = {
 	beasts = function() return beasts end,
 	level = level_of,
 	state = function(b, account, say) return state_text(b, pack:is_aside(account), say) end,
+	callable = stable_do.callable,
+	still_active = stable_do.still_active,
 	mode = function(account, beast) return beasts:mode(account, beast) end,
 	teams = function(say, world, account, b) return pack.tactics:lines(say, world, account, b) end,
 	team_hint = function(say, account, b) return pack.tactics:hint(say, account, b) end,
@@ -930,6 +952,7 @@ local window_env = {
 	pair = function(world, player, account, a, b) return breeding:pair(world, player, account, a, b) end,
 	part = function(world, account, b) return stable_do.part(world, account, b) end,
 	can_train = function() return #training:grounds() > 0 end,
+	train_refused = function(say, world, player, b) return (stable_do.train_refused(say, world, player, b)) end,
 	pack = function(world, player, account) return actions.pack(world, player, account) end,
 	harness = function(world, player) return bag:harness(world, player) end,
 	pack_kinds = stable_do.pack_kind,
@@ -1023,7 +1046,7 @@ command("list", ": your beasts", function(world, args)
 		lines[#lines + 1] = i .. ". " .. say("{name} - {kind}, loyalty {n}, {state}", { name = stable_do.deeds.name(say, b),
 				kind = species.word(b.species, say), n = loyalty_of(b), state = state_text(b, aside, say) })
 			.. (off and " " .. say("({n} m from its spot)", { n = math.floor(off + 0.5) }) or "")
-			.. ((beasts:stabled() and b.active) and ", " .. say("active") or "") .. (b.mode and ", " .. modes.name(say, b.mode) or "")
+			.. (stable_do.still_active(b) and ", " .. say("active") or "") .. (b.mode and ", " .. modes.name(say, b.mode) or "")
 			.. (b.shared and ", " .. say("shared") or "")
 	end
 	for _, l in ipairs(pack.tactics:working(say, world, account)) do lines[#lines + 1] = l end
@@ -1274,12 +1297,8 @@ function actions.dismiss(world, player, account, key)
 	return pack:dismiss(world, account, b)
 end
 
--- A beast goes to train at the nearest Training Grounds with room (from the player; 1.21).
-function actions.train(world, player, account, key)
-	local say = require("words").of(player, account)
-	if not account then return say("Your account is not known yet.") end
-	local b = beasts:find(account, key)
-	if not b then return say("No such beast (/beastmaster list shows yours).") end
+-- Why `b` cannot be sent to train now; else nil and the key of the Training Grounds it would go to.
+function stable_do.train_refused(say, world, player, b)
 	if species.is_carrier(b.species) then return say("{name} carries your things: it does not train.", { name = b.name }) end
 	local busy = breeding:busy_text(b, say)
 	if busy then return busy end
@@ -1299,6 +1318,17 @@ function actions.train(world, player, account, key)
 		return say("The Training Grounds at {place} is full ({n} of {max}): end the training of one there first, or build another.",
 			{ place = training:where(nearest), n = training:count(nearest), max = training:room() })
 	end
+	return nil, free
+end
+
+-- A beast goes to train at the nearest Training Grounds with room (from the player; 1.21).
+function actions.train(world, player, account, key)
+	local say = require("words").of(player, account)
+	if not account then return say("Your account is not known yet.") end
+	local b = beasts:find(account, key)
+	if not b then return say("No such beast (/beastmaster list shows yours).") end
+	local refused, free = stable_do.train_refused(say, world, player, b)
+	if refused then return refused end
 	local ok, why = training:send(b, free)
 	if not ok then return say("{name} cannot train now ({why}).", { name = b.name, why = tostring(why) }) end
 	home:leave(world, b)
@@ -1340,6 +1370,22 @@ function actions.stable_hint(world, player, account)
 	end
 	return say("Build {what} in your base: press E at it to choose your active beasts. Until your world has one, " ..
 		"you can call any beast, as many at once as your active slots.", what)
+end
+
+-- What the wheel's entry for the beasts that are not active says: at most NOT_ACTIVE_NAMED of them by name.
+stable_do.NOT_ACTIVE_NAMED = 5
+function actions.not_active(world, player, account)
+	local say = require("words").of(player, account)
+	local list, names = stable_do.not_active(account), {}
+	if #list == 0 then return say("All your beasts are out or ready to call.") end
+	for i = 1, math.min(#list, stable_do.NOT_ACTIVE_NAMED) do names[i] = list[i].name end
+	local text = table.concat(names, ", ")
+	if #list > #names then text = say("{names} and {n} more", { names = text, n = #list - #names }) end
+	if stables:count() == 0 then
+		return say("At home and not active: {names}.", { names = text }) .. " " .. actions.stable_hint(world, player, account)
+	end
+	return say("At home and not active: {names}. Press E at a stable {what} and choose Make active, then you can call. Each beast's " ..
+		"card and talents are there too.", { names = text, what = stable_mod.what_it_is(say) })
 end
 
 function actions.attack(world, player, account)
@@ -1524,7 +1570,7 @@ command("whistle", ": your beasts out come to your side at once and stop fightin
 		emf.reply(actions.whistle(world, player, account) or say("You whistled a moment ago."))
 	end)
 -- Its key (a tap of the wheel key opens the wheel for a click: Kiln's and EMF's rule, so the whistle has its own).
-emf.on_key("whistle_key", function(world)
+local function whistle_pressed(world)
 	if not world:is_server() then
 		if wire.server_peer() then wire.send({ t = "whistle" }) end
 		return
@@ -1533,7 +1579,25 @@ emf.on_key("whistle_key", function(world)
 	if not loaded or not player or player == 0 then return end
 	local text = actions.whistle(world, player, world:account(player))
 	if text then tell(world, player, text) end
-end)
+end
+-- The default is End. Until 1.41 it was the number pad's *, which many keyboards do not have: that one works on while the
+-- key is the default. Neither whistles while the player has given it to another of the mod's keys.
+local WHISTLE_DEFAULT <const> = "End"
+local function default_whistle(key)
+	return function(world)
+		local chosen = setting("whistle_key")
+		if chosen == WHISTLE_DEFAULT then
+			for _, other in ipairs({ "wheel_key", "orders_key", "stable_key", "inspect_key" }) do
+				if setting(other) == key then return end
+			end
+		elseif key ~= WHISTLE_DEFAULT then
+			return
+		end
+		whistle_pressed(world)
+	end
+end
+emf.on_key("whistle_key", default_whistle(WHISTLE_DEFAULT))
+emf.on_key("NumpadMultiply", default_whistle("NumpadMultiply"))
 
 -- ---- track (1.30): the wild animal your beast smells ----
 -- The nearest beast out smells out a wild animal to tame (track.lua); `kind` (optional): the kind to look for.
@@ -1582,7 +1646,10 @@ function actions.inspect(world, player, account)
 		end
 		local post = pack:posted(b)
 		it.does = post == "stay" and say("stays here") or post == "guard" and say("guards this spot") or say("follows you")
-		return say("{name}: your {kind}, loyalty {n}, {does}.", it) .. health
+		local left = species.is_carrier(b.species) and 0 or talents.left(b, setting("loyalty_pace"))
+		return say("{name}: your {kind}, loyalty {n}, {does}.", it) .. health .. (left > 0 and " " .. say.n(left,
+			"It has {n} talent point to spend: press E at a stable for its card.",
+			"It has {n} talent points to spend: press E at a stable for its card.") or "")
 	end
 	local f = world:get("Faction", id)
 	if f and f.faction == 11 then return say("A tamed creature (not one of Beastmaster's beasts out).") .. health end
@@ -1642,6 +1709,10 @@ function actions.trial(world, player, account, key)
 		return answer
 	end
 	return training.trials:start(world, player, account, key)
+end
+-- The wheel's Trial entry while none can begin: why.
+function actions.trial_why(world, player, account)
+	return account and training.trials:why(world, player, account) or actions.trial(world, player, account)
 end
 command("trial", "[1, 2, 3, day or stop]: a fight for your beasts out against waves of wild animals, at a Training Grounds; stop ends "
 	.. "it; day: today's; nothing: the trials and your best times", function(world, args)
@@ -2203,9 +2274,34 @@ function actions.named(say, b)
 end
 function actions.mode_label(say, mode) return require("text").capital(modes.name(say, mode)) end
 
+-- "Feed (Lean Meat)": the bait of the animal that Feed goes to now (actions.feed), else of the one they look at farther off.
+-- `beat`: the wheel is only kept published, nobody opens it now: no search for the animal.
+function actions.feed_label(world, player, account, say, beat)
+	if beat then return say("Feed (bait)") end
+	local near = setting("tame_range_m")
+	local own = account and care.happiness and aim.pick(world, player, near,
+		function(id) return pack.ids[id] ~= nil and pack.ids[id].account == account end, nil, creatures.at(world, player, near))
+	local item
+	if own then
+		item = stable_do.treat_food(pack.ids[own].beast)
+	else
+		local function wild(id) return tame_mod.species_of(world, id) ~= nil end
+		local id = player and (taming:target(world, player)
+			or aim.pick(world, player, INSPECT_RANGE_M, wild, nil, creatures.at(world, player, INSPECT_RANGE_M)))
+		item = id and taming:bait(tame_mod.species_of(world, id))
+	end
+	return item and item ~= "" and say("Feed ({item})", { item = care.food_word(item, say) }) or say("Feed (bait)")
+end
+-- The entry for the beasts that are not active: the one there is by its name, else how many. Nil: none.
+function actions.not_active_label(say, account)
+	local list = stable_do.not_active(account)
+	if #list == 1 then return say("{name} (at home)", { name = list[1].name }) end
+	return #list > 0 and say("At home ({n})", { n = #list }) or nil
+end
+
 -- The wheel's items for `player`'s account (the host's, or a joined player's on their own game): labels and what each
 -- does.
-local function wheel_items(world, player)
+local function wheel_items(world, player, beat)
 	local account = player and world:account(player)
 	local say = require("words").of(player, account)
 	local labels, entries = {}, {}
@@ -2217,7 +2313,7 @@ local function wheel_items(world, player)
 	end
 	-- short labels: a name of at most 20 characters, a detail in brackets of at most 13 (the wheel's slices are narrow)
 	add(say("Tame (weakened)"), { action = "tame" })
-	add(say("Feed (bait)"), { action = "feed" })
+	add(actions.feed_label(world, player, account, say, beat), { action = "feed" })
 	if fights then add(say("Attack"), { action = "attack" }) end
 	-- on the first page (8 items)
 	add(say("Inspect"), { action = "inspect" })
@@ -2242,7 +2338,8 @@ local function wheel_items(world, player)
 			break
 		end
 	end
-	local trials = training.trials:choices(world, player, account)
+	local trials, missing = training.trials:choices(world, player, account)
+	if missing then add(missing, { action = "trial_why" }) end
 	if trials == "end" then
 		add(say("End the trial"), { action = "trial", key = "stop" })
 	elseif trials then
@@ -2264,14 +2361,14 @@ local function wheel_items(world, player)
 	if out > 1 then add(say("Dismiss all"), { action = "dismiss", key = "all" }) end
 	if #pack:ready(world, player, account) > 1 then add(say("Call all"), { action = "call", key = "all" }) end
 	local shown = 0
-	local stabled = beasts:stabled()
 	for _, b in ipairs(list) do
-		if not b.out and shown < WHEEL_CALLS and (b.active or not stabled or species.is_carrier(b.species))
-			and not breeding:busy_text(b) then
+		if not b.out and shown < WHEEL_CALLS and stable_do.callable(b) and not breeding:busy_text(b) then
 			shown = shown + 1
 			add(say("Call {name}", { name = actions.named(say, b) }), { action = "call", key = b.name })
 		end
 	end
+	local waiting = actions.not_active_label(say, account)
+	if waiting then add(waiting, { action = "not_active" }) end
 	for i, b in ipairs(stable_do.live:choices(world, player, account)) do  -- in their base, on the last page
 		if i <= WHEEL_LIVES then add(say("{name} lives here", { name = b.name }), { action = "live", key = b.name }) end
 	end
@@ -2283,7 +2380,7 @@ end
 -- emf.wheel and emf.wheel_section (texts, and tables with a label and sub-entries) and what each pick does by its path.
 local MODES = roster.MODES
 -- `whole`: for a list, which has room for every entry.
-local function wheel_tree(world, player, whole)
+local function wheel_tree(world, player, whole, beat)
 	local account = player and world:account(player)
 	local say = require("words").of(player, account)
 	local tree, does = {}, {}
@@ -2301,7 +2398,7 @@ local function wheel_tree(world, player, whole)
 	do  -- what you do to a wild creature is one entry, so the first ring stays at eight or fewer (one page)
 		local g, at = group(say("Tame"))
 		leaf(g, at, say("Tame (weakened)"), { action = "tame" })
-		leaf(g, at, say("Feed (bait)"), { action = "feed" })
+		leaf(g, at, actions.feed_label(world, player, account, say, beat), { action = "feed" })
 		leaf(g, at, say("Inspect"), { action = "inspect" })
 		leaf(g, at, say("Track"), { action = "track" })
 	end
@@ -2329,12 +2426,11 @@ local function wheel_tree(world, player, whole)
 		leaf(tree, "", stable_mod.craftable(now(world)) and say("Stable: Workbench") or say("Stable: animal bed"), { action = "stable_hint" })
 	end
 	if account and pack:aside_by_command(account) then leaf(tree, "", say("Come back"), { action = "come_back" }) end
-	local stabled = beasts:stabled()
 	local out, home = {}, {}
 	for _, b in ipairs(list) do
 		if b.out then
 			out[#out + 1] = b
-		elseif (b.active or not stabled or species.is_carrier(b.species)) and not breeding:busy_text(b) then
+		elseif stable_do.callable(b) and not breeding:busy_text(b) then
 			home[#home + 1] = b
 		end
 	end
@@ -2350,25 +2446,30 @@ local function wheel_tree(world, player, whole)
 		leaf(g, at, say("Stay"), { action = "order", key = "stay" })
 		leaf(g, at, say("Follow"), { action = "order", key = "follow" })
 	end
-	local trials = training.trials:choices(world, player, account)
+	local trials, missing = training.trials:choices(world, player, account)
+	if missing then leaf(tree, "", missing, { action = "trial_why" }) end
 	if trials == "end" then
 		leaf(tree, "", say("End the trial"), { action = "trial", key = "stop" })
 	elseif trials then
 		local g, at = group(say("Trial"))
 		for _, l in ipairs(trials) do leaf(g, at, l.name, { action = "trial", key = tostring(l.i) }) end
 	end
+	local waiting = actions.not_active_label(say, account)
 	if #home == 1 then
 		leaf(tree, "", say("Call {name}", { name = actions.named(say, home[1]) }), { action = "call", key = home[1].name })
 	elseif #home > 1 then
-		local g, at = group(say("Call ({n} at home)", { n = #home }))
+		local g, at = group(say("Call ({n} ready)", { n = #home }))
 		for _, b in ipairs(home) do leaf(g, at, actions.named(say, b), { action = "call", key = b.name }) end
 		if #pack:ready(world, player, account) > 1 then leaf(g, at, say("All"), { action = "call", key = "all" }) end
+		if waiting then leaf(g, at, waiting, { action = "not_active" }) end
+		waiting = nil
 	end
 	local settle = (whole or #tree < 7) and stable_do.live:choices(world, player, account) or {}  -- (Dismiss is the eighth)
 	if #settle > 0 then
 		local g, at = group(say("Live here"))
 		for _, b in ipairs(settle) do leaf(g, at, say("{name} lives here", { name = b.name }), { action = "live", key = b.name }) end
 	end
+	if waiting and (whole or #tree < 7) then leaf(tree, "", waiting, { action = "not_active" }) end
 	if #out == 1 then
 		leaf(tree, "", say("Dismiss {name}", { name = out[1].name .. actions.rests(say, out[1]) }), { action = "dismiss", key = out[1].name })
 	elseif #out > 1 then
@@ -2382,9 +2483,9 @@ end
 -- The "summons" wheel group (lua 1.9): with shared_wheel on, Beastmaster's section is on the one wheel that every class
 -- mod's key opens (Necromancer's too); off, it keeps its own wheel and is not on the shared one.
 local GROUP = "summons"
-local function publish(world)
+local function publish(world, beat)
 	if rings() then
-		local tree, does = wheel_tree(world, emf.local_player())
+		local tree, does = wheel_tree(world, emf.local_player(), nil, beat)
 		tree_does = does
 		local t = now(world)
 		local seen = {}
@@ -2399,7 +2500,7 @@ local function publish(world)
 		return tree
 	end
 	tree_does = {}
-	local labels, entries = wheel_items(world, emf.local_player())
+	local labels, entries = wheel_items(world, emf.local_player(), beat)
 	wheel_entries = entries
 	local t = now(world)
 	for i, l in ipairs(labels) do recent[l] = { entry = entries[i], at = t } end
@@ -2519,7 +2620,7 @@ local function update_hud(world)
 	client.drawn = line  -- in someone else's game this line goes (client.lua)
 	window:refresh(world)
 	remote:step(world)
-	publish(world)  -- the shared wheel shows what the other class mod's key opens with
+	publish(world, true)  -- the shared wheel shows what the other class mod's key opens with
 end
 
 -- beast_health and beast_damage are live: the beasts out and at home follow at the next step

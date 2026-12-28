@@ -123,7 +123,7 @@ TEST_CASE("beastmaster: the roster names beasts uniquely, holds 8 per player, an
     CHECK(ninth.find("8") != std::string::npos);
     CHECK(ninth.find("added") == std::string::npos);
     const std::string list = b.reply("beastmaster.list");
-    CHECK(list.find("1. Wolf - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(list.find("1. Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
     CHECK(list.find("2. Wolf 2 - wolf") != std::string::npos);
     CHECK(list.find("8. Wolf 8 - wolf") != std::string::npos);
     b.seconds(2);
@@ -187,8 +187,8 @@ TEST_CASE("wilds: the wilds pack's fighting animals are beasts; a creature on a 
     CHECK(b.reply("beastmaster.give fox").find("added") != std::string::npos);
     CHECK(b.reply("beastmaster.give snow_leopard").find("added") != std::string::npos);
     const std::string list = b.reply("beastmaster.list");
-    CHECK(list.find("1. Fox - fox, loyalty 1, at home") != std::string::npos);
-    CHECK(list.find("2. Snow leopard - snow leopard, loyalty 1, at home") != std::string::npos);
+    CHECK(list.find("1. Fox - fox, loyalty 1, ready to call") != std::string::npos);
+    CHECK(list.find("2. Snow leopard - snow leopard, loyalty 1, ready to call") != std::string::npos);
 }
 
 TEST_CASE("beastmaster: a wolf at 20 % health in front of you is tamed after a 3 s channel") {
@@ -450,7 +450,7 @@ TEST_CASE("beastmaster: a fallen beast comes back by itself after its rest, free
     CHECK(b.reply("beastmaster.dismiss Wolf").find("goes home") != std::string::npos);
     b.seconds(70);
     CHECK(b.r.fake.spawns.size() == 2);
-    CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
     // the setting off: a fallen beast waits at home after its rest
     b.r.fake.settings["beastmaster.back_after_rest"] = "false";
     REQUIRE(b.reply("beastmaster.call Wolf").find("comes") != std::string::npos);
@@ -499,7 +499,7 @@ TEST_CASE("beastmaster: a dead creature of another side on a beast's id is no fa
         b.seconds(3);
         CHECK(!b.noted("Wolf fell"));
         CHECK(!contains(b.r.fake.destroyed, 1234));  // not ours: its loot stays
-        CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, at home") != std::string::npos);
+        CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
     }
     {
         BeastRig b({{"rest_s", "0"}});
@@ -574,7 +574,7 @@ TEST_CASE("beastmaster: a resting beast that comes back holds its slot, comes ba
         d.r.fake.settings["beastmaster.back_after_rest"] = "false";
         d.seconds(70);
         CHECK(d.r.fake.spawns.size() == 1);
-        CHECK(d.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, at home") != std::string::npos);
+        CHECK(d.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
     }
 }
 
@@ -589,7 +589,7 @@ TEST_CASE("beastmaster: a remembered id that now names another entity is dropped
     b.seconds(2);
     CHECK(b.faction(1234) == 4);  // never written back to ours
     CHECK_FALSE(contains(b.r.fake.destroyed, 1234));
-    CHECK(b.reply("beastmaster.list").find("1. Wolf - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("1. Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
 }
 
 TEST_CASE("beastmaster: a guest who leaves loses their beasts from the world but keeps them in the roster") {
@@ -1220,12 +1220,12 @@ TEST_CASE("loyalty: a beast's loyalty and name are kept with the world; an older
     b.r.fake.session = 2;
     fire_load(1);
     b.seconds(1);
-    CHECK(b.reply("beastmaster.list").find("1. Grey Fang - wolf, loyalty 3, at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("1. Grey Fang - wolf, loyalty 3, ready to call") != std::string::npos);
     write(b.data, "b 0x00000000000000aa wolf 0 0 Fang\n");  // a save from before loyalty
     b.r.fake.session = 3;
     fire_load(1);
     b.seconds(1);
-    CHECK(b.reply("beastmaster.list").find("1. Fang - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("1. Fang - wolf, loyalty 1, ready to call") != std::string::npos);
 }
 
 TEST_CASE("loyalty: the admin loyalty command is for the host's console only") {
@@ -2127,7 +2127,7 @@ TEST_CASE("1.37.0: no active slot of a beast carries a count; its loyalty is in 
     REQUIRE(i >= 0);
     CHECK(text_at(shown(b), "active.1") == "Fang");
     CHECK(shown(b).widgets[static_cast<size_t>(i)].count == 0u);
-    CHECK(shown(b).tips[static_cast<size_t>(i)] == "wolf, loyalty 1, at home");
+    CHECK(shown(b).tips[static_cast<size_t>(i)] == "wolf, loyalty 1, ready to call");
 }
 
 TEST_CASE("stable: a full stable takes no more stored beasts, but a beast can still be tamed into a free active slot") {
@@ -2375,8 +2375,8 @@ TEST_CASE("teams: a team belongs to its beasts, not to their names, and is kept 
     b.r.fake.session = 3;
     fire_load(1);
     b.seconds(1);
-    CHECK(says(b.reply("beastmaster.team"), "Team 1: Old Tooth (at home), Tusk (at home)"));
-    CHECK(says(b.reply("beastmaster.team"), "Team 3: Old Tooth (at home), Tusk (at home)"));
+    CHECK(says(b.reply("beastmaster.team"), "Team 1: Old Tooth (ready to call), Tusk (ready to call)"));
+    CHECK(says(b.reply("beastmaster.team"), "Team 3: Old Tooth (ready to call), Tusk (ready to call)"));
 }
 
 TEST_CASE("teams: who rests, trains or has no slot left is left out and named; the others become active") {
@@ -2867,7 +2867,7 @@ TEST_CASE("call all: each beast costs its mana; the ones it does not reach for s
     CHECK(said.find("Wolf the wolf comes.\nNot enough mana: calling costs") != std::string::npos);
     CHECK(b.r.fake.spawns.size() == 1);
     BeastRig none;
-    CHECK(none.reply("beastmaster.call all") == "You have no beast at home that can come now.");
+    CHECK(none.reply("beastmaster.call all") == "None of your beasts is ready to call.");
 }
 
 TEST_CASE("stable: before a stable any beast can be called; after it only active ones (a stored one says to make it active at a stable)") {
@@ -2884,7 +2884,7 @@ TEST_CASE("stable: before a stable any beast can be called; after it only active
     b.seconds(1);
     CHECK(b.saved().find("s 1") != std::string::npos);
     b.seconds(11);
-    CHECK(b.reply("beastmaster.call Rex") == "Rex is in the stable: make it active at a stable (an animal bed in your base).");
+    CHECK(b.reply("beastmaster.call Rex") == "Rex is at home and not active: make it active at a stable (an animal bed in your base).");
     CHECK(b.reply("beastmaster.call Tusk").find("comes") != std::string::npos);
     press(b, VK_F3);
     REQUIRE(b.r.fake.wheels.size() == 1);
@@ -2920,7 +2920,7 @@ TEST_CASE("stable: a beast tamed with no free slot leaves: home before a stable,
     tame_wolf(home);
     CHECK(noted(home, "You tamed a wolf: Wolf. It goes home: you can have 1 beast out, 2 from level 10."));
     CHECK(contains(home.r.fake.destroyed, 50));
-    CHECK(home.reply("beastmaster.list").find("2. Wolf - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(home.reply("beastmaster.list").find("2. Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
 
     BeastRig full;
     set_level(full, 1, 5);
@@ -2957,7 +2957,7 @@ TEST_CASE("stable: a 1.5.0 save: beasts out beyond the slots go home, all stay c
     fire_load(1);
     one.seconds(2);
     CHECK(one.r.fake.spawns.size() == 1);  // Fang comes back; Tusk goes home
-    CHECK(one.reply("beastmaster.list").find("2. Tusk - boar, loyalty 1, at home") != std::string::npos);
+    CHECK(one.reply("beastmaster.list").find("2. Tusk - boar, loyalty 1, ready to call") != std::string::npos);
     one.reply("beastmaster.dismiss Fang");
     CHECK(one.reply("beastmaster.call Rex").find("comes") != std::string::npos);  // nothing lost, all callable
     at_stable(one);
@@ -3000,7 +3000,7 @@ TEST_CASE("stable: a joined player makes a beast active and stores it by chat ne
     guest_at_stable(b);
     CHECK(b.reply("beastmaster.active Hog", 2, 0xBB) == "Hog is active.");
     CHECK(b.saved().find("a 0x00000000000000bb Hog") != std::string::npos);
-    CHECK(b.reply("beastmaster.list", 2, 0xBB).find("2. Hog - boar, loyalty 1, at home, active") != std::string::npos);
+    CHECK(b.reply("beastmaster.list", 2, 0xBB).find("2. Hog - boar, loyalty 1, ready to call") != std::string::npos);
     CHECK(b.reply("beastmaster.active 2", 2, 0xBB) == "Hog is active already.");
     CHECK(b.reply("beastmaster.store 1", 2, 0xBB) == "Grey goes to the stable.");
     CHECK(b.reply("beastmaster store Grey", 2, 0xBB) == "Grey is in the stable already.");  // a word of /beastmaster
@@ -3093,7 +3093,7 @@ TEST_CASE("stable: before the world has a stable the wheel says what to build; a
     REQUIRE(b.r.fake.wheels.size() == 1);
     CHECK(index_of(b.r.fake.wheels[0].items, "Stable: animal bed") < 0);
     CHECK(b.reply("beastmaster.call Tusk") ==
-          "Tusk is in the stable: make it active at a stable (an animal bed in your base).");
+          "Tusk is at home and not active: make it active at a stable (an animal bed in your base).");
 }
 
 // The beasts pack's Stable and Large Stable (tools/models/packs/beastmaster_stable.lua): their render models of their
@@ -3138,7 +3138,7 @@ TEST_CASE("stable: with the beasts pack's Stable item the hints name the Stable 
     at_stable(b);
     b.seconds(1);
     CHECK(b.reply("beastmaster.call Tusk") ==
-          "Tusk is in the stable: make it active at a stable (a Stable, a Large Stable or an animal bed in your base).");
+          "Tusk is at home and not active: make it active at a stable (a Stable, a Large Stable or an animal bed in your base).");
 }
 
 TEST_CASE("stable: without the beasts pack the Stable's item is looked up at most once a minute (the wheel is built every "
@@ -3183,7 +3183,7 @@ TEST_CASE("beastmaster: each beast out has its own Dismiss item, Dismiss all com
     b.seconds(1);
     CHECK(b.noted("Wolf goes home"));
     const std::string list = b.reply("beastmaster.list");
-    CHECK(list.find("Wolf - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(list.find("Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
     CHECK(list.find("Boar - boar, loyalty 1, out") != std::string::npos);
     press(b, VK_F3);  // one out: its own item, no Dismiss all
     REQUIRE(b.r.fake.wheels.size() == 2);
@@ -3548,7 +3548,7 @@ TEST_CASE("beastmaster: a remembered id that now guards someone else is not ours
     b.seconds(2);
     CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, out") != std::string::npos);  // not at the first look
     b.seconds(2);
-    CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
     b.r.fake.destroyed.clear();
     b.reply("beastmaster.dismiss all");
     CHECK(!contains(b.r.fake.destroyed, 1234));
@@ -3662,7 +3662,7 @@ TEST_CASE("beastmaster (1.20): a beast the game takes out of the world again and
     }
     b.seconds(2);
     CHECK(b.noted("Wolf stays home: it cannot stay with you here. Call it again somewhere else."));
-    CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("Wolf - wolf, loyalty 1, ready to call") != std::string::npos);
 }
 
 // A beast that died did not always come back after its rest. A death that takes the body at once leaves no
@@ -3770,7 +3770,7 @@ TEST_CASE("beastmaster: a beast whose pack is missing goes home with one note; i
     size_t notes = 0;
     for (const auto& n : b.r.fake.notes) notes += n.find("Aurochs") != std::string::npos;
     CHECK(notes == 1);
-    CHECK(b.reply("beastmaster.list").find("Aurochs - aurochs, loyalty 1, at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("Aurochs - aurochs, loyalty 1, ready to call") != std::string::npos);
     CHECK(b.reply("beastmaster.call Aurochs").find("pack") != std::string::npos);
 }
 
@@ -5118,7 +5118,7 @@ TEST_CASE("talent: spent points are kept with the world; a release forgets them,
     fire_load(1);
     b.seconds(1);
     const std::string list = b.reply("beastmaster.list");
-    CHECK(has(list, "1. Fang - wolf, loyalty 4, at home, active"));
+    CHECK(has(list, "1. Fang - wolf, loyalty 4, ready to call"));
     CHECK(has(list, "2. Tusk - boar, loyalty 3, at home"));
     CHECK(has(b.reply("beastmaster.talents Fang"), "Fang's talents: 3 points (3 left)"));
     at_stable(b);
@@ -5585,7 +5585,7 @@ TEST_CASE("talent: selecting a beast opens its tab with its stats and talents; S
     CHECK(row_at(w, "active.1") == -1);  // the slots and the list are on the Stable tab
     CHECK(row_at(w, "beast.Tusk") == -1);
     for (const char* line : {"Wolf, level 10", "Loyalty 3: 30 kills to loyalty 4", "Health x1.25, damage x1.20, speed x1.00",
-                             "Out, active", "Talents: 2 points (2 left)", "Strength 0/5: +4 % damage a point",
+                             "Out", "Talents: 2 points (2 left)", "Strength 0/5: +4 % damage a point",
                              "Guard 0/2: no damage for the first 3 s of a fight (5 s with 2 points), once every 30 s"})
         CHECK_MESSAGE(shows(w, line), line);
     for (const char* t : {"talent.strength", "talent.toughness", "talent.swiftness", "talent.second_wind", "talent.ambush",
@@ -5601,7 +5601,8 @@ TEST_CASE("talent: selecting a beast opens its tab with its stats and talents; S
     CHECK(lit(shown(b), "beast.Fang"));  // still selected
     CHECK(text_at(shown(b), "tab.beast") == "Fang");
     click(b, "tab.beast");
-    CHECK(shows(shown(b), "Out, active"));
+    CHECK(shows(shown(b), "Out"));
+    CHECK_FALSE(shows(shown(b), "Out, active"));  // only an active beast can be out
     click(b, "tab.stable");
     click(b, "beast.Tusk");  // another beast: its tab
     CHECK(text_at(shown(b), "tab.beast") == "Tusk");
@@ -5672,7 +5673,7 @@ TEST_CASE("talent: an id that stops being our beast (its faction changes) keeps 
     CHECK(floor_of(b, 1234) == 0);
     CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
     b.seconds(2);  // the check that drops it
-    CHECK(has(b.reply("beastmaster.list"), "1. Wolf - wolf, loyalty 10, at home"));
+    CHECK(has(b.reply("beastmaster.list"), "1. Wolf - wolf, loyalty 10, ready to call"));
     CHECK(floor_of(b, 1234) == 0);
     CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
 }
@@ -5683,7 +5684,7 @@ TEST_CASE("talent: an id dropped because it guards someone else gets the game's 
     REQUIRE(floor_of(b, 1234) == 1);
     component<ecs::DynamicEnemy01BehaviorState>(b.r.fake, 1234).guardEntityId.id = 999;  // another entity's guard now
     b.seconds(4);
-    REQUIRE(has(b.reply("beastmaster.list"), "1. Wolf - wolf, loyalty 10, at home"));
+    REQUIRE(has(b.reply("beastmaster.list"), "1. Wolf - wolf, loyalty 10, ready to call"));
     CHECK(floor_of(b, 1234) == 0);
     CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
 }
@@ -8915,7 +8916,7 @@ TEST_CASE("tips: a first beast brings a tip once it was out 30 s, a second beast
     CHECK_FALSE(noted(b, "follows you and fights for you"));
     b.seconds(20);
     CHECK(noted(b, "Wolf follows you and fights for you. Hold the beast wheel (F3) to call or dismiss it and to choose how it "
-                   "fights. At a stable you give it talents. Type /beastmaster markers on to see where it is, over its head and on "
+                   "fights. Press E at a stable for its card and its talents. Type /beastmaster markers on to see where it is, over its head and on "
                    "the map."));
     b.r.fake.notes.clear();
     b.reply("beastmaster.give wolf");
@@ -8936,7 +8937,7 @@ TEST_CASE("tips: the first beast's tip does not name the markers to a player who
     b.spawnable(2);
     REQUIRE(b.reply("beastmaster.call Wolf").find("comes") != std::string::npos);
     b.seconds(40);
-    CHECK(noted(b, "At a stable you give it talents."));
+    CHECK(noted(b, "Press E at a stable for its card and its talents."));
     CHECK_FALSE(noted(b, "markers on"));
 }
 
@@ -9036,7 +9037,7 @@ TEST_CASE("own mode: a beast fights its own way whatever the others' mode, until
     fire_load(1);
     b.seconds(1);
     CHECK(says(b.reply("beastmaster.mode Fang"), "Fang is passive"));
-    CHECK(says(b.reply("beastmaster.list"), "Fang - wolf, loyalty 1, at home, passive"));
+    CHECK(says(b.reply("beastmaster.list"), "Fang - wolf, loyalty 1, ready to call, passive"));
     CHECK(b.reply("beastmaster.mode Fang pack") == "Fang fights as the others (aggressive).");
     CHECK_FALSE(says(b.saved(), "fm "));
     CHECK_FALSE(says(b.reply("beastmaster.mode"), "Not "));
@@ -9497,7 +9498,7 @@ TEST_CASE("beastmaster net: E at a stable opens the Beasts window on a joined pl
     relay_up(b, 2, 0xBB);
     relay_down(b, 2);
     CHECK(shows(b.r.fake.window_updates.back(), "Tusk is active."));
-    CHECK(b.reply("beastmaster.list", 2, 0xBB).find("Tusk - boar, loyalty 1, at home, active") != std::string::npos);
+    CHECK(b.reply("beastmaster.list", 2, 0xBB).find("Tusk - boar, loyalty 1, ready to call") != std::string::npos);
 }
 
 TEST_CASE("beastmaster net: the picture on a joined player's beast tab comes from their own game, by name") {
@@ -9569,7 +9570,7 @@ TEST_CASE("beastmaster net: a click from a window opened before the player left 
     client_click(b, "make_active");
     relay_up(b, 2, 0xBB);
     CHECK(sent_to(b, 2).empty());
-    CHECK(b.reply("beastmaster.list", 2, 0xBB).find("Tusk - boar, loyalty 1, at home, active") == std::string::npos);
+    CHECK(b.reply("beastmaster.list", 2, 0xBB).find("Tusk - boar, loyalty 1, ready to call") == std::string::npos);
 }
 
 TEST_CASE("beastmaster net: when the window cannot be sent, the joined player gets the stable's chat commands") {
@@ -13683,7 +13684,7 @@ TEST_CASE("beastmaster orders: a beast on a post goes home when its owner is mor
     CHECK(b.noted("Wolf goes home: you left it more than 100 m behind"));
     CHECK(was_destroyed(b.r.fake, 1234));
     CHECK(was_destroyed(b.r.fake, 1235));  // its mark too
-    CHECK(b.reply("beastmaster.list").find("at home") != std::string::npos);
+    CHECK(b.reply("beastmaster.list").find("ready to call") != std::string::npos);
     CHECK(b.reply("beastmaster.stay") == "No beast of yours is out: call one first.");
 }
 
@@ -16883,12 +16884,12 @@ TEST_CASE("call all: on the ring wheel All is in the Call ring while two or more
     press(b, VK_F3);
     std::string t = b.reply("beastmaster.tree");
     CAPTURE(t);
-    CHECK(says(t, "Call (3 at home)|Wolf|Boar|Hound|All"));
+    CHECK(says(t, "Call (3 ready)|Wolf|Boar|Hound|All"));
     b.reply("beastmaster.call Wolf");
     b.seconds(1);
     press(b, VK_F3);
     t = b.reply("beastmaster.tree");
-    CHECK(says(t, "Call (2 at home)|Boar|Hound"));
+    CHECK(says(t, "Call (2 ready)|Boar|Hound"));
     CHECK_FALSE(says(t, "|All"));
 }
 
@@ -17456,7 +17457,7 @@ TEST_CASE("limits: a player who leaves gives their place up; back on a full serv
     b.seconds(3);
     CHECK(b.r.fake.spawns.size() == spawned);
     CHECK(b.told_two("Grey goes home: this server allows 1 beast out in all."));
-    CHECK(says(b.two("list"), "Grey - wolf, loyalty 5, at home"));
+    CHECK(says(b.two("list"), "Grey - wolf, loyalty 5, ready to call"));
     CHECK(b.out(1) == 1);
     b.reply("beastmaster.dismiss Fang");
     CHECK(says(b.two("call Grey"), "comes"));
@@ -17467,7 +17468,7 @@ TEST_CASE("limits: a beast tamed over the limit is yours and goes home") {
     tame_wolf(b);
     CHECK(b.noted("You tamed a wolf: Wolf. It goes home: this server allows 1 beast out per player."));
     CHECK(b.out(1) == 1);
-    CHECK(says(b.reply("beastmaster.list"), "Wolf - wolf, loyalty 1, at home"));
+    CHECK(says(b.reply("beastmaster.list"), "Wolf - wolf, loyalty 1, ready to call"));
 }
 
 TEST_CASE("review: gear that fits neither the pack beast nor its owner is kept while the pack beast goes on with its bag") {
@@ -18205,7 +18206,7 @@ TEST_CASE("first hour: a world that has the stable's rules keeps them with only 
     b.seconds(65);
     CHECK(ruled(b));
     CHECK_FALSE(noted(b, kNewStable));
-    CHECK(has(b.reply("beastmaster.call Rex"), "Rex is in the stable"));
+    CHECK(has(b.reply("beastmaster.call Rex"), "Rex is at home and not active"));
 }
 
 TEST_CASE("first hour: the host marking an animal bed, or a joined player using it by chat, switches the stable's rules on") {
@@ -19005,7 +19006,7 @@ TEST_CASE("orders page: the most useful entry comes first") {
     b.beast(50, kWolfGraph, 0, 5, kWildBeast, 90, 100);
     b.seconds(1);
     open_page(b);
-    CHECK(first_choice(shown(b)) == "Feed (bait)");
+    CHECK(first_choice(shown(b)) == "Feed (Lean Meat)");
     CHECK(shows(shown(b), "You look at a wolf (90 % health)."));
     b.r.fake.attrs[{50, EMF_ATTR_HEALTH}] = 20;
     open_page(b);
@@ -22251,7 +22252,7 @@ TEST_CASE("translated: kinds, food, the wheel, the beast line and the orders com
           "en: Wolf\nto: Wolf\nen: Boar\nto: Keiler\nen: a {kind}\nto: ein {kind}\nen: Lean Meat\nto: Mageres Fleisch\n"
           "en: {name}: can be tamed. Beat it below {pct} % health and Tame it, or Feed it {item} ({n} times).\n"
           "to: {name}: zähmbar, unter {pct} % Leben oder mit {n} x {item}.\n"
-          "en: {name} - {kind}, loyalty {n}, {state}\nto: {kind} {name}, Treue {n}, {state}\nen: at home\nto: zu Hause\n"
+          "en: {name} - {kind}, loyalty {n}, {state}\nto: {kind} {name}, Treue {n}, {state}\nen: ready to call\nto: rufbereit\n"
           "en: Beasts ({mode}):\nto: Tiere ({mode}):\nen: defending\nto: verteidigen\nen: out\nto: draußen\n"
           "en: Call {name}\nto: Rufe {name}\nen: Attack\nto: Angriff\nen: Beasts\nto: Tiere\nen: Stay\nto: Bleib\n"
           "en: {name} stays here. Follow on the wheel (or /beastmaster follow) brings it along again.\nto: {name} bleibt hier.\n"
@@ -22260,7 +22261,7 @@ TEST_CASE("translated: kinds, food, the wheel, the beast line and the orders com
     b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n");  // a language file is read once a load
     REQUIRE(b.host->status(b.id) == "running");
     b.reply("beastmaster.give boar");
-    CHECK(says(b.reply("beastmaster.list"), "1. Keiler Boar, Treue 1, zu Hause"));
+    CHECK(says(b.reply("beastmaster.list"), "1. Keiler Boar, Treue 1, rufbereit"));
     CHECK(says(b.reply("beastmaster.list", 2, 0xBB), "You have no beasts yet"));  // the joined player's game has not said
     CHECK(b.reply("beastmaster.call Rex") == "Kein solches Tier.");
     b.r.fake.wheels.clear();
@@ -22283,7 +22284,7 @@ TEST_CASE("translated: kinds, food, the wheel, the beast line and the orders com
 namespace {
 const std::string kGerman =
     "en: No such beast (/beastmaster list shows yours).\nto: Kein solches Tier.\nen: Beasts ({mode}):\nto: Tiere ({mode}):\n"
-    "en: Beasts\nto: Tiere\nen: Attack\nto: Angriff\nen: at home\nto: zu Hause\n";
+    "en: Beasts\nto: Tiere\nen: Attack\nto: Angriff\nen: ready to call\nto: rufbereit\n";
 const std::string kFrench =
     "en: No such beast (/beastmaster list shows yours).\nto: Aucune bête de ce nom.\nen: Beasts ({mode}):\nto: Bêtes ({mode}) :\n"
     "en: Beasts\nto: Bêtes\nen: Attack\nto: Attaque\nen: at home\nto: au repos\nen: Boar\nto: Sanglier\n"
@@ -22316,7 +22317,7 @@ TEST_CASE("lang: two players in two languages at once: answers, window, wheel an
     CHECK(no_beast(b, 1, 0xAA) == "Kein solches Tier.");
     CHECK(no_beast(b, 2, 0xBB) == "Aucune bête de ce nom.");
     CHECK(no_beast(b, 3, 0xCC) == kNoBeast);
-    CHECK(says(b.reply("beastmaster.list"), "1. Fang - wolf, loyalty 1, zu Hause"));
+    CHECK(says(b.reply("beastmaster.list"), "1. Fang - wolf, loyalty 1, rufbereit"));
     const std::string list = b.reply("beastmaster.list", 2, 0xBB);
     CHECK_MESSAGE(says(list, "Tusk - sanglier, loyalty 1, au repos"), list);  // the names they gave stay
     CHECK(sent_to(b, 2).empty());  // no answer to the message
@@ -24236,4 +24237,263 @@ TEST_CASE("names: 20 characters in any script; a joined player's line has at mos
     std::string cut;  // a name taken there gets a number, and 20 characters in all
     for (int i = 0; i < 16; ++i) cut += "ж";
     CHECK(says(b.reply("beastmaster.as #2 list"), "2. " + cut + ".. 2 - wolf"));
+}
+
+// ---- what confuses a new player (1.42) ----
+TEST_CASE("easy: a beast that is not active stays on the ring wheel, and picking it says what to do") {
+    BeastRig b;
+    ring_wheel(b);
+    three_beasts(b);  // Fang is active; Tusk and Rex are not
+    press(b, VK_F3);
+    b.reply("beastmaster.tree_pick At home (2)");
+    b.seconds(1);
+    CHECK(noted(b, "At home and not active: Tusk, Rex. Your world's stables are gone: build "));
+    at_stable(b);
+    press(b, VK_F3);
+    std::string t = b.reply("beastmaster.tree");
+    CAPTURE(t);
+    CHECK(says(t, "|Call Fang (wolf)|At home (2)"));
+    b.reply("beastmaster.tree_pick At home (2)");
+    b.seconds(1);
+    CHECK(b.noted("At home and not active: Tusk, Rex. Press E at a stable (an animal bed in your base) and choose Make active, then you can "
+                  "call. Each beast's card and talents are there too."));
+}
+
+TEST_CASE("easy: one beast that is not active is named, also when none can be called; with more to call it is in the Call ring") {
+    BeastRig b;
+    ring_wheel(b);
+    write(b.data, "b 0x00000000000000aa wolf 0 1 Fang\nb 0x00000000000000aa boar 0 0 Tusk\na 0x00000000000000aa Fang\ns 1\n");
+    b.spawnable(1);
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(2);
+    press(b, VK_F3);
+    std::string t = b.reply("beastmaster.tree");
+    CAPTURE(t);
+    CHECK(says(t, "|Tusk (at home)|Dismiss Fang"));
+    CHECK_FALSE(says(t, "Call"));
+
+    BeastRig c;
+    ring_wheel(c);
+    write(c.data, "b 0x00000000000000aa wolf 0 0 Fang\nb 0x00000000000000aa boar 0 0 Tusk\nb 0x00000000000000aa hound 0 0 Rex\n"
+                  "a 0x00000000000000aa Fang\na 0x00000000000000aa Tusk\ns 1\n");
+    c.r.fake.session = 2;
+    fire_load(1);
+    c.seconds(1);
+    press(c, VK_F3);
+    t = c.reply("beastmaster.tree");
+    CHECK(says(t, "|Call (2 ready)|Fang (wolf)|Tusk (boar)|All|Rex (at home)"));
+}
+
+TEST_CASE("easy: the wheel without rings has the beasts that are not active as one entry; before a stable there is none") {
+    BeastRig b;
+    three_beasts(b);
+    press(b, VK_F3);
+    REQUIRE(!b.r.fake.wheels.empty());
+    CHECK(index_of(b.r.fake.wheels.back().items, "At home (2)") >= 0);
+    BeastRig c;
+    c.reply("beastmaster.give wolf");
+    press(c, VK_F3);
+    CHECK(index_of(c.r.fake.wheels.back().items, "At home") < 0);
+    CHECK(index_of(c.r.fake.wheels.back().items, "Wolf (") < 0);
+}
+
+TEST_CASE("easy: the first ring holds at most eight entries, whatever there is to choose") {
+    TrialRig b("tr " + kMine + " 60 - -\nb " + kMine + " hound 0 0 Rex\nb " + kMine + " bear 0 0 Bruno\n");
+    ring_wheel(b);
+    b.edit_main("emf.wheel_rings =", "emf.command('first_ring', 't', function() emf.reply(tostring(#TREE)) end)\nemf.wheel_rings =");
+    component<ecs::Level>(b.r.fake, 1).dataStorage[0] = 30;
+    b.spawnable(4);
+    b.play(35);
+    for (const char* word : {"", "dismiss Tusk", "dismiss all"}) {
+        CAPTURE(std::string(word));
+        if (*word) b.reply(std::string("beastmaster.") + word);
+        b.play(1);
+        press(b, VK_F3);
+        const std::string t = b.reply("beastmaster.tree");
+        CAPTURE(t);
+        const int n = std::stoi(b.reply("beastmaster.first_ring"));
+        CHECK(n >= 5);
+        CHECK(n <= 8);
+    }
+}
+
+TEST_CASE("easy: a beast is out, ready to call or at home, in the list and on its card") {
+    BeastRig b;
+    three_beasts(b);
+    std::string list = b.reply("beastmaster.list");
+    CAPTURE(list);
+    CHECK(says(list, "Fang - wolf, loyalty 1, ready to call"));
+    CHECK_FALSE(says(list, "ready to call, active"));
+    CHECK(says(list, "Tusk - boar, loyalty 1, at home"));
+    CHECK(says(b.reply("beastmaster.call Tusk"), "Tusk is at home and not active: make it active at a stable"));
+    at_stable(b);
+    press(b, kE);
+    click(b, "active.1");
+    CHECK(shows(shown(b), "Ready to call"));
+    CHECK_FALSE(shows(shown(b), "Ready to call,"));
+    BeastRig c;  // before the first stable every beast can be called
+    c.reply("beastmaster.give wolf");
+    CHECK(says(c.reply("beastmaster.list"), "Wolf - wolf, loyalty 1, ready to call"));
+    CHECK(says(c.reply("beastmaster.guide call"), "Ready to call"));
+}
+
+TEST_CASE("easy: an active beast that rests is still said to be active") {
+    BeastRig b;
+    write(b.data, "b 0x00000000000000aa wolf 90 0 Fang\na 0x00000000000000aa Fang\ns 1\n");
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(1);
+    const std::string list = b.reply("beastmaster.list");
+    CAPTURE(list);
+    CHECK(says(list, "rests 1:"));
+    CHECK(says(list, ", active"));
+}
+
+TEST_CASE("easy: the wheel names the bait of the animal Feed would go to, or that you look at farther off") {
+    for (const bool ringed : {true, false}) {
+        CAPTURE(ringed);
+        BeastRig b;
+        if (ringed) ring_wheel(b);
+        const auto feed = [&]() -> std::string {
+            press(b, VK_F3);
+            if (ringed) {
+                const std::string t = b.reply("beastmaster.tree");
+                const size_t at = t.find("Feed");
+                return at == std::string::npos ? "" : t.substr(at, t.find('|', at) - at);
+            }
+            const auto& items = b.r.fake.wheels.back().items;
+            const int i = index_of(items, "Feed");
+            return i < 0 ? "" : items[static_cast<size_t>(i)];
+        };
+        CHECK(feed() == "Feed (bait)");
+        b.beast(50, kWolfGraph, 0, 20, kWildBeast, 100, 100);
+        b.look(1, 0, 10.5, 0, 180);
+        b.seconds(2);
+        CHECK(feed() == "Feed (bait)");  // behind them, too far off
+        b.look(1, 0, 10.5, 0, 0);
+        CHECK(feed() == "Feed (Lean Meat)");
+        b.beast(51, kWolfGraph, 3, 0, kScavenger, 100, 100);  // Feed goes to the one beside them
+        b.seconds(2);
+        CHECK(feed() == "Feed (Dog Bait)");
+    }
+}
+
+TEST_CASE("easy net: a joined player's wheel names the bait of what that player looks at") {
+    BeastRig b({}, true);
+    b.r.fake.net_peer_version = 1;
+    joined_beasts(b);
+    b.beast(50, kWolfGraph, 30, 5, kWildBeast, 100, 100);  // beside player 2 only
+    b.seconds(2);
+    press_client(b, VK_F3, /*keep=*/true);
+    relay_up(b, 2, 0xBB);
+    g_held[VK_F3] = false;
+    const auto down = sent_to(b, 2);
+    REQUIRE(!down.empty());
+    CHECK(says(down.back(), "Feed (Lean Meat)"));
+    CHECK(says(down.back(), "Tusk (at home)"));
+}
+
+TEST_CASE("easy: Train says on the button what is missing") {
+    BeastRig b;
+    three_beasts(b);
+    at_stable(b);
+    training_grounds(b, 970, 70, 0);
+    b.seconds(33);
+    press(b, kE);
+    const auto tip = [&] { return shown(b).tips[static_cast<size_t>(row_at(shown(b), "train"))]; };
+    REQUIRE(row_at(shown(b), "train") != -1);
+    CHECK(tip() == "Select a beast in the list.");
+    click(b, "beast.Tusk");
+    CHECK(says(tip(), "No Training Grounds within 50 m of you"));
+    place(b.r.fake, 1, 25, 10, 0);
+    b.seconds(2);
+    CHECK(says(tip(), "It trains at the nearest Training Grounds"));
+    b.spawnable(1);
+    REQUIRE(says(b.reply("beastmaster.call Fang"), "comes"));
+    click(b, "active.1");
+    CHECK(tip() == "Fang is out: dismiss it first.");
+    CHECK((flags_at(shown(b), "train") & EMF_UI_DISABLED) != 0u);
+}
+
+TEST_CASE("easy: at a Training Grounds the wheel's Trial says what is missing, and picking it says what to do") {
+    TrialRig b;
+    ring_wheel(b);
+    b.spawnable(2);
+    b.play(35);
+    b.reply("beastmaster.stay");
+    b.play(1);
+    press(b, VK_F3);
+    std::string t = b.reply("beastmaster.tree");
+    CAPTURE(t);
+    CHECK(says(t, "|Trial (they stay)"));
+    CHECK_FALSE(says(t, "Novice"));
+    b.reply("beastmaster.tree_pick Trial (they stay)");
+    b.play(1);
+    CHECK(noted(b, "Your beasts here are told to stay: tell them to follow you first."));
+    b.reply("beastmaster.dismiss all");
+    b.play(1);
+    press(b, VK_F3);
+    t = b.reply("beastmaster.tree");
+    CHECK(says(t, "|Trial (none out)"));
+    b.reply("beastmaster.tree_pick Trial (none out)");
+    b.play(1);
+    CHECK(noted(b, "Call your beasts first: a trial is for the ones that are out beside you."));
+    b.r.fake.settings["beastmaster.trials"] = "0";
+    b.play(1);
+    press(b, VK_F3);
+    CHECK_FALSE(says(b.reply("beastmaster.tree"), "Trial"));
+}
+
+TEST_CASE("easy: inspecting a beast of yours that has talent points to spend says where") {
+    BeastRig b;
+    write(b.data, "b 0x00000000000000aa wolf 0 1 Fang\nl 0x00000000000000aa 100000 Fang\na 0x00000000000000aa Fang\ns 1\n");
+    b.spawnable(1);
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(2);
+    b.reply("beastmaster.loyalty Fang 3");
+    place(b.r.fake, 1234, 0, 10, 5);
+    b.look(1, 0, 10.5, 0, 0);
+    const std::string said = b.reply("beastmaster.inspect");
+    CAPTURE(said);
+    CHECK(says(said, "2 talent points to spend: press E at a stable for its card."));
+    b.reply("beastmaster.loyalty Fang 1");
+    CHECK_FALSE(says(b.reply("beastmaster.inspect"), "to spend"));
+}
+
+TEST_CASE("easy: the whistle's key is one that small keyboards have; the old one works while the player chose none") {
+    const std::string key = game_bindings::manifest_default("mods/beastmaster/mod.json", "whistle_key");
+    CHECK(key == "End");
+    CHECK_FALSE(game_bindings::is_game_key(key));
+    CHECK(game_bindings::shipped_keys().at(VK_END).size() == 1u);
+    for (const char* chosen : {"", "F9", "NumpadMultiply"}) {
+        CAPTURE(std::string(chosen));
+        for (uint32_t vk : {static_cast<uint32_t>(VK_END), static_cast<uint32_t>(VK_MULTIPLY), static_cast<uint32_t>(VK_F9)}) {
+            CAPTURE(vk);
+            BeastRig b;
+            if (*chosen) b.r.fake.settings["beastmaster.whistle_key"] = chosen;
+            wolf_at(b, 0, 12);
+            press(b, vk);
+            const bool works = !*chosen ? vk != VK_F9 : vk == (*chosen == 'F' ? VK_F9 : VK_MULTIPLY);
+            CHECK(b.noted("You whistle: Wolf comes to you.") == works);
+        }
+    }
+}
+
+TEST_CASE("easy: the whistle's default keys leave a key alone that the player gave to something else in the mod") {
+    for (const char* other : {"wheel_key", "inspect_key", "orders_key", "stable_key"}) {
+        for (const bool end : {true, false}) {
+            CAPTURE(std::string(other));
+            CAPTURE(end);
+            BeastRig b;
+            b.r.fake.settings[std::string("beastmaster.") + other] = end ? "End" : "NumpadMultiply";
+            wolf_at(b, 0, 12);
+            press(b, end ? VK_END : VK_MULTIPLY);
+            CHECK_FALSE(b.noted("You whistle"));
+            b.seconds(3);
+            press(b, end ? VK_MULTIPLY : VK_END);
+            CHECK(b.noted("You whistle: Wolf comes to you."));
+        }
+    }
 }

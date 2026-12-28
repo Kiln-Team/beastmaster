@@ -4,13 +4,14 @@
 -- within CONFIRM_S. The window is drawn again after every click, and once a second when what it shows changed (a beast
 -- fell, rests, came).
 -- M.new(env) where env has: setting(key), now(world), beasts() (the roster), level(world, player), state(beast, account, say)
--- ("out", "at home", "rests 1:20"), mode(account, beast) (how it fights), wind_left(world, beast) (seconds before Second
+-- ("out", "ready to call", "at home", "rests 1:20"), callable(beast) (a call may bring it), still_active(beast) (it is
+-- active and its state does not say so), mode(account, beast) (how it fights), wind_left(world, beast) (seconds before Second
 -- Wind works again), and the stable's
 -- actions, each returning what it did: make_active(world, account, player, beast, other) (`other`: the active one that goes to the stable for it), store(world, account, beast),
 -- release(world, account, beast), spend(world, account, beast, talent), reset_talents(world, account, beast),
 -- title(beast) (its next title: deeds.lua; day(): the world's day), and
 -- optionally (1.21) can_train() (a Training Grounds is known: Train and Back show),
--- train(world, account, player, beast) and untrain(world, account, beast), and milestones (milestones.lua's: the
+-- train_refused(say, world, player, beast) (why it cannot be sent, or nil), train(world, account, player, beast) and untrain(world, account, beast), and milestones (milestones.lua's: the
 -- Journal tab shows them, and they add places to the stable), where (where.lua's: how a kind is met, for the
 -- Journal tab), wanted (wanted.lua's: the button on a kind there), pack(world, player, account) (calls or dismisses the pack
 -- beast; a second result true: the answer comes later, as a message) and harness(world, player) (the kind of pack beast
@@ -234,7 +235,7 @@ end
 
 -- Make active, Store and Release for the selection, and the line saying what the last click did. While the player picks who
 -- leaves its slot for the selection: the active beasts, and Cancel.
-function W:actions(sel)
+function W:actions(world, sel)
 	local out, say = {}, self:say()
 	if sel and self.swapping == sel.name and not sel.active then
 		for _, b in ipairs(self:active_list()) do
@@ -254,15 +255,16 @@ function W:actions(sel)
 				tip = say("It stops training and comes back to the stable") }
 		else
 			out[#out + 1] = { key = "train", text = say("Train"), off = not sel or sel.out == true or busy ~= nil,  -- four buttons on a line: short words
-				tip = say("It trains at the nearest Training Grounds and earns loyalty by the game's clock") }
+				tip = not sel and say("Select a beast in the list.") or self.env.train_refused(say, world, self.player, sel)
+					or say("It trains at the nearest Training Grounds and earns loyalty by the game's clock") }
 		end
 	end
 	out[#out + 1] = { key = "release", text = say("Release"), off = not sel, tip = say("Let the beast go for good (click twice)") }  -- last: for good
 	return out
 end
 
-function W:action_rows(rows, sel)
-	local all = self:actions(sel)
+function W:action_rows(world, rows, sel)
+	local all = self:actions(world, sel)
 	for i, a in ipairs(all) do  -- four are too wide for one line: Release has its own then
 		rows[#rows + 1] = { button = a.key, text = a.text, same_line = i % 3 ~= 1 or nil, disabled = a.off, tooltip = a.tip }
 	end
@@ -346,8 +348,8 @@ function W:facts(world, b)
 	local state = env.state(b, self.account, say)
 	local at_den = env.den_of and env.den_of(b)
 	state = { state = capital(state) }
-	out.state = at_den and say("{state}, at the Breeding Den", state) or b.active and say("{state}, active", state)
-		or say("{state}, in the stable", state)
+	out.state = at_den and say("{state}, at the Breeding Den", state) or env.still_active(b) and say("{state}, active", state)
+		or (b.out or b.active or env.callable(b)) and state.state or say("{state}, in the stable", state)
 	out.parents, out.tree = breeding.parents_text(b, say), breeding.tree_text(b, say)
 	out.origin = roster.origin_text(b, self.account, say)
 	out.nature, out.quirks = nature.text(say, b), nature.quirk_texts(say, b)
@@ -432,7 +434,7 @@ function W:beast_rows(world, rows, b)
 	end
 	rows[#rows + 1] = { button = "reset_talents", text = say("Reset talents"), disabled = f.reset_off, tooltip = say("Every point back, free") }
 	rows[#rows + 1] = { separator = true }
-	self:action_rows(rows, b)
+	self:action_rows(world, rows, b)
 	return rows
 end
 
@@ -531,7 +533,7 @@ function W:rows(world)
 				n = self:loyalty_of(b), state = env.state(b, self.account, say) }) }
 	end
 	rows[#rows + 1] = { separator = true }
-	self:action_rows(rows, sel)
+	self:action_rows(world, rows, sel)
 	return rows
 end
 
@@ -552,7 +554,7 @@ function W:model(world)
 	local open = self:open_slots(world)
 	local paged, guided, teamed = self.tab == "journal", self.tab == "guide", self.tab == "teams"
 	local sel = not (paged or guided or teamed) and self:selection() or nil
-	local m = { title = say("Beasts"), note = self.note, rows = {}, actions = self:actions(sel) }
+	local m = { title = say("Beasts"), note = self.note, rows = {}, actions = self:actions(world, sel) }
 	local rows = m.rows
 	local function pic(b)
 		local sp = species.by_id(b.species)
@@ -616,7 +618,7 @@ function W:model(world)
 				{ k = say("Monsters"), v = f.threat, tip = f.threat_tip }, { k = say("State"), v = f.state } },
 			talents_head = f.talents_head, talents_sum = f.talents_sum, talents = {}, reset_off = f.reset_off }
 		if f.ability then card.lines[#card.lines + 1] = { k = say("Ability"), v = f.ability } end
-		for _, t in ipairs(f.teams) do card.lines[#card.lines + 1] = { k = say("Tactics"), v = t.text, tip = t.tip } end
+		for _, t in ipairs(f.teams) do card.lines[#card.lines + 1] = { k = say("Pack tactics"), v = t.text, tip = t.tip } end
 		if f.nature then card.lines[#card.lines + 1] = { k = say("Nature"), v = f.nature } end
 		for _, q in ipairs(f.quirks) do card.lines[#card.lines + 1] = { k = say("Quirk"), v = q } end
 		if f.origin then card.lines[#card.lines + 1] = { k = say("Origin"), v = f.origin } end

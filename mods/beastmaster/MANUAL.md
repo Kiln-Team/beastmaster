@@ -79,7 +79,10 @@ have free slots.
 camera looks there; else 2.5 m behind you. More beasts stand 1.5 m to either side.
 
 **Dismiss.** Choose **Dismiss** on the wheel, or type `/beastmaster dismiss <name or number>`; `/beastmaster dismiss`
-alone sends every beast home. A beast at home waits there. Call it again whenever you like.
+alone sends every beast home. Call it again whenever you like.
+
+The list, the card and the wheel use the same words: a beast is **out** (with you), **ready to call** (**Call** brings it), or
+**at home** (make it active at a [stable](#active-slots-and-the-stable) first). One that rests or trains says that instead.
 
 **When you leave the world** your beasts leave it with you. Those that were out come back beside you when you return, free
 of mana.
@@ -105,13 +108,15 @@ wolf, until it is within 8 m. A beast on a stroll of its own ends it when you ar
 One that finds no way to you for 5 seconds (you stand on a roof or a rock) is put beside you. While you climb or swim no beast
 is put beside you; a far one comes as soon as you stand again.
 
-**Whistle.** Press **NumpadMultiply**, choose **Whistle** on the wheel, or type `/beastmaster whistle`: the beasts that
+**Whistle.** Press **End**, choose **Whistle** on the wheel, or type `/beastmaster whistle`: the beasts that
 follow you come to your side at once.
 
 - Attack ends, and a beast on a chase turns back. For 5 seconds they go after nothing unless you give Attack.
 - One farther than 30 m is put beside you.
 - Beasts on Stay or Guard keep their spots. Beasts you sent aside by command come back.
 - You can whistle every 2 seconds. The whistle has its own key because a tap of the wheel key opens the wheel.
+- Up to 1.41 the key was `*` on the number pad. It works on until you choose another key for the whistle, and a key you have
+  chosen yourself stays.
 
 **Out of your way.** A beast that stands close in front of you (1.5 m) while you want to walk goes behind you. If it is
 still in the way 1.5 seconds later it is put there. A beast on Stay or Guard moves only when you push against it for a
@@ -455,14 +460,15 @@ Tame and, while your world uses no stable, what to build.
 
 | Entry | What is in it |
 |---|---|
-| **Tame** | Tame, Feed, Inspect, Track |
+| **Tame** | Tame, Feed, Inspect, Track. Feed names the bait of the animal you look at, up to 40 m off, or the treat of your own beast |
 | **Attack** | with a beast of your own that fights (a pack beast does not) |
 | **Mode** | the same; Passive, Assist, Defending, Aggressive; the one in use says "now" |
 | **Stable: Workbench** or **Stable: animal bed** | while your world uses no stable: says what to build, or to press E at the bed you have |
 | **Come back** | while your beasts stepped aside by command |
 | **Orders** | Stay, Guard here (not for a pack beast alone), Go there, Follow, Whistle |
-| **Trial** or **End the trial** | at a Training Grounds with your beasts out: the [trials](#trials) open to you; while one runs, its end |
+| **Trial** or **End the trial** | at a Training Grounds with your beasts out: the [trials](#trials) open to you; while one runs, its end. When none can begin it says why ("none out", "they stay", "too far off", "in use"): choose it to read what to do |
 | **Call** | every beast you can call, and All |
+| **At home** | the beasts that are not active, as one entry (a single one by its name; with two or more to call it is in the Call ring): choose it to read how to make them active, and where their cards and talents are. Not there when seven entries stand before it: the Orders page has it then |
 | **Live here** | in your base: up to 12 beasts at home; the one you pick lives where you stand. Not there when seven entries stand before it: the Orders page (`/beastmaster orders`) has it then |
 | **Dismiss** | every beast that is out, and All |
 
@@ -518,7 +524,7 @@ the stable's chat commands instead.
 - **Buttons on the card,** the daily ones first: Treat and Repair, its own Mode, what it brings from home, Shared, Pair or
   End pair, better armour than it wears, Retrain and Reset talents. Under the card: Make active (into a free slot, so it can
   be called; with no slot free you pick the active beast that [swaps](#active-slots-and-the-stable) with it), Store (out of its slot; a beast that is out goes home), Train or End training, and Release. What cannot be
-  undone asks for a second click. Point at a button to read what it does.
+  undone asks for a second click. Point at a button to read what it does, and at Train to read what is missing.
 - **Teams:** up to three [teams](#active-slots-and-the-stable) of active beasts, to change to in one click. In the plain window
   they stand under the active slots.
 - **Journal:** every kind you have had, where the others are met, and your [milestones](#journal-and-milestones).
@@ -658,8 +664,8 @@ farm alone changes nothing, and a bed that is a stable keeps working for your fa
 
 **Once your world has a stable** (it stays so, and every player there is told once):
 
-- Only **active** beasts can be called, and the wheel lists only those. The others wait in the stable. Make one active at a
-  stable first.
+- Only **active** beasts can be called. The others wait at home in the stable, and the wheel has them as one entry, **At
+  home**. Make one active at a stable first.
 - When it begins, each player's beasts that are out become active, then the first of their list, up to their slots.
 - A beast you tame takes a free active slot. With none free it goes to your stable.
 - The stable holds **8** beasts besides the active ones, more with milestones. Before a stable that is your whole
@@ -1128,7 +1134,7 @@ keys, they are the world's: on a server, the server's.
 | Beast wheel (hold) (`wheel_key`) | F3 | a key | any key the game does not use (B is its backpack key) |
 | Orders page (the wheel as a list) (`orders_key`) | PageDown | a key | a keyboard key only; for a controller see [Playing with a controller](#playing-with-a-controller) |
 | Beasts window (at a stable without the E prompt) (`stable_key`) | E | a key | opens the window only at a stable without the game's prompt, under your crosshair within 4 m; elsewhere E does what the game does |
-| Whistle: your beasts come to you (`whistle_key`) | NumpadMultiply | a key | as Whistle on the wheel; for players who joined too |
+| Whistle: your beasts come to you (`whistle_key`) | End | a key | as Whistle on the wheel; for players who joined too. While it is End, `*` on the number pad works as well |
 | Inspect the creature you look at (`inspect_key`) | Home | a key | a note about the creature under your crosshair; the host's game only |
 | One wheel with Necromancer's undead (when both are installed) (`shared_wheel`) | on | on, off | off: Beastmaster's own wheel |
 
