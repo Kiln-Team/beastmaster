@@ -288,6 +288,12 @@ many: Du pfeifst: {names} kommen zu dir.
   each rare snake a copy of the wolf's graph of its own. The bear pack 1 and 2's bears ran the wolf's graph, or a copy of it,
   at 1.4x.
 
+**Swinging at the dummy**
+
+- A beast in training is sent at an invisible target (`Base_Door_Collision`, no faction, no health) with an enemy order. The
+  game's AI fights only what is Alarmed in the beast's own `DynamicAggro.targets`, and not every loader's order puts such a target
+  there. So Beastmaster keeps it there itself at every step of the attack, and takes it off again at its end.
+
 **Lying down**
 
 - A beast stays put through the game's own sleep: Beastmaster switches the Sleep feature on in the beast's AI
@@ -360,3 +366,4 @@ For reports from older versions.
 | 1.38.0 | every kill had the save file written, while the game waited for the disk; armour looked like new until it was replaced, worn or broken |
 | 1.38.1 | a save was written at once however long the disk took, so a slow disk stopped the game again and again in a fight; a kill could write the save file several times; a reload of the script forgot a coloured animal or an alpha younger than 30 s |
 | 1.39.0 | beasts at a Training Grounds all went for the dummy at once and pushed each other round it; a trial's animal that another mod made bigger or put on your side counted as beaten, stayed in the world, could not die and could be tamed; the end of a trial did not say which beasts earned nothing and why, and a milestone's reward stood only in a tooltip; for another kind of pack beast you had to let the old one go; beasts ran at a wild animal of Riders of Embervale that their owner had hit, or that Attack sent them at, though that mod drops their hits; a beast that beat a trial's animals with one bite each counted as having bitten nothing; a snake slept stretched out, its waking idle in the sleep's place |
+| 1.40.0 | on Kiln a beast in training stood before the dummy without a swing: an enemy order there puts a target of no faction into no aggro list |

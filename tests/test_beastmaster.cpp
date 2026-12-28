@@ -10234,6 +10234,179 @@ TEST_CASE("training: a beast that lies down gets up gently to sniff about, and i
     CHECK(logged(b.r.fake, "paused") == 0);
 }
 
+namespace {
+using AggroState = ecs::AggroTargetState;
+// The two in training, each with the game's aggro list and pick; the one whose attack has begun. The order of the test's
+// rig writes neither, as Kiln's leaves the list alone for a target of no side.
+uint32_t one_attacks(BeastRig& b) {
+    two_training(b);
+    for (uint32_t id : {1234u, 1235u}) {
+        component<ecs::DynamicAggro>(b.r.fake, id);
+        component<ecs::SelectedTargets>(b.r.fake, id);
+    }
+    for (int i = 0; i < 200 && orders_of(b, 1234).empty() && orders_of(b, 1235).empty(); ++i) b.steps(1, 6);
+    REQUIRE(orders_of(b, 1234).empty() != orders_of(b, 1235).empty());
+    return orders_of(b, 1234).empty() ? 1235 : 1234;
+}
+// How many entries of `id`'s aggro list are `target`, alarmed, with 100 or more.
+int listed(BeastRig& b, uint32_t id, uint32_t target) {
+    int n = 0;
+    for (const auto& t : now_of<ecs::DynamicAggro>(b, id).targets)
+        n += t.entityId.id == target && t.state == AggroState::Alarmed && t.aggro >= 100.0f;
+    return n;
+}
+int names(BeastRig& b, uint32_t id, uint32_t target) {
+    int n = 0;
+    for (const auto& t : now_of<ecs::DynamicAggro>(b, id).targets) n += t.entityId.id == target;
+    return n;
+}
+}  // namespace
+
+TEST_CASE("training: while a beast attacks the dummy it has the invisible target in its aggro list at every step, and no longer after") {
+    RollRig b;
+    b.roll(0.0);  // an 8 s attack, then a rest
+    const uint32_t id = one_attacks(b), other = 1234 + 1235 - id, door = orders_of(b, id)[0].target;
+    b.steps(1);
+    CHECK(listed(b, id, door) == 1);
+    CHECK(names(b, other, door) == 0);  // only the one that attacks
+    auto& a = live_of<ecs::DynamicAggro>(b, id);
+    a.targets[0].entityId.id = 0;  // the game drops it
+    a.targets[0].state = AggroState::Unknown;
+    a.targets[0].aggro = 0;
+    b.steps(1);
+    CHECK(listed(b, id, door) == 1);
+    a.targets[0].aggro = 250;  // more is left as it is
+    b.steps(1);
+    CHECK(now_of<ecs::DynamicAggro>(b, id).targets[0].aggro == 250.0f);
+    for (int i = 0; i < 60; ++i) {  // over the order's renewals too
+        b.steps(1, 6);
+        CHECK(listed(b, id, door) == 1);
+    }
+    b.steps(40, 6);  // the scene is over
+    CHECK(names(b, id, door) == 0);
+    const auto& t = now_of<ecs::DynamicAggro>(b, id).targets[0];
+    CHECK(t.state == AggroState::Unknown);
+    CHECK(t.aggro == 0.0f);
+    CHECK(lies(b, id));
+    CHECK(logged(b.r.fake, "dummy") == 0);
+}
+
+TEST_CASE("training: the invisible target takes its own entry, else a free one, else the one of the least aggro") {
+    for (const std::string how : {"own", "free", "calm", "full"}) {
+        CAPTURE(how);
+        RollRig b;
+        b.roll(0.0);
+        const uint32_t id = one_attacks(b), door = orders_of(b, id)[0].target;
+        b.steps(1);
+        auto& a = live_of<ecs::DynamicAggro>(b, id);
+        const size_t n = std::size(a.targets);
+        REQUIRE(n >= 4);
+        for (size_t i = 0; i < n; ++i) {
+            a.targets[i].entityId.id = 500 + static_cast<uint32_t>(i);
+            a.targets[i].state = AggroState::Alarmed;
+            a.targets[i].aggro = 50.0f + static_cast<float>(i);
+        }
+        a.targets[2].aggro = 7;
+        size_t at = 2;
+        if (how == "own") a.targets[at = 3].entityId.id = door;
+        if (how == "free") a.targets[at = 1].entityId.id = 0;
+        if (how == "calm") a.targets[at = 1].state = AggroState::Unknown;
+        b.steps(1);
+        CHECK(names(b, id, door) == 1);
+        CHECK(listed(b, id, door) == 1);
+        CHECK(now_of<ecs::DynamicAggro>(b, id).targets[at].entityId.id == door);
+    }
+}
+
+TEST_CASE("training: a beast at rest with the dummy as its pick is put in Combat; one in a swing, or with another pick, is left") {
+    RollRig b;
+    b.roll(0.0);
+    const uint32_t id = one_attacks(b), door = orders_of(b, id)[0].target;
+    auto& ai = live_of<ecs::DynamicEnemy01BehaviorState>(b, id);
+    auto& pick = live_of<ecs::SelectedTargets>(b, id).targets[0].targetEntityId.id;
+    ai.state = AiState::ReturnHome;
+    b.steps(1);
+    CHECK(ai_now(b, id).state == AiState::ReturnHome);  // no pick
+    pick = door;
+    for (const auto s : {AiState::Idle, AiState::ReturnHome, AiState::Roaming, AiState::Guard}) {
+        ai.state = s;
+        b.steps(1);
+        CHECK(ai_now(b, id).state == AiState::Combat);
+    }
+    ai.state = AiState::Hit;
+    b.steps(1);
+    CHECK(ai_now(b, id).state == AiState::Hit);
+    b.steps(110, 6);  // the attack is over and it rests: nothing wakes it again
+    CHECK(lies(b, id));
+    b.steps(20);
+    CHECK(lies(b, id));
+}
+
+TEST_CASE("training: the invisible target leaves the aggro list on every way out of an attack") {
+    for (const std::string how : {"pet", "untrain", "dismiss", "grounds", "moved", "target", "reload"}) {
+        CAPTURE(how);
+        RollRig b;
+        with_offers(b.r.api);
+        b.roll(0.0);
+        const uint32_t id = one_attacks(b), door = orders_of(b, id)[0].target;
+        b.steps(1);
+        REQUIRE(listed(b, id, door) == 1);
+        if (how == "pet") {
+            pet(b, 1, id);
+            CHECK(names(b, id, door) == 0);  // at once
+            CHECK(lies(b, id));
+            b.seconds(2);
+            CHECK(lies(b, id));
+        } else if (how == "untrain") {
+            b.reply(id == 1234 ? "beastmaster.untrain Fang" : "beastmaster.untrain Tusk");
+        } else if (how == "dismiss") {
+            b.reply(id == 1234 ? "beastmaster.call Fang" : "beastmaster.call Tusk");
+        } else if (how == "grounds") {
+            place(b.r.fake, 1, 0, 10, -100);
+        } else if (how == "moved") {
+            b.r.fake.moving[id] = 7;
+        } else if (how == "target") {
+            remove_entity(b.r.fake, door);
+            b.steps(1);
+            CHECK(names(b, id, door) == 0);
+        } else {
+            b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n");
+        }
+        if (how == "target") continue;
+        b.seconds(how == "grounds" || how == "reload" ? 40 : 2);
+        CHECK((destroyed(b, id) || names(b, id, door) == 0));
+        CHECK(logged(b.r.fake, "paused") == 0);
+    }
+}
+
+TEST_CASE("training: on a build whose AI lacks a field nothing is written to a beast in training, and the log says so once") {
+    RollRig b;
+    b.roll(0.0);
+    const std::wstring path = b.folder + L"\\grounds.lua";
+    std::string lua = slurp(path);
+    const std::string read = "t.entityId, t.state, t.aggro\n";
+    REQUIRE(lua.find(read) != std::string::npos);
+    lua.replace(lua.find(read), read.size(), "t.entityId, t.state, t.aggroNow\n");
+    write_later(path, lua, 1);
+    b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n");
+    const uint32_t id = one_attacks(b), door = orders_of(b, id)[0].target;
+    b.seconds(30);
+    CHECK(orders_of(b, id).size() > 1);  // the order goes on
+    CHECK(names(b, id, door) == 0);
+    CHECK(logged(b.r.fake, "a beast's fight cannot be set on this build") == 1);
+    CHECK(logged(b.r.fake, "paused") == 0);
+}
+
+TEST_CASE("training: a beast without an aggro list attacks as before, and nothing is said of it") {
+    RollRig b;
+    b.roll(0.0);
+    two_training(b);
+    b.seconds(20);
+    CHECK_FALSE((orders_of(b, 1234).empty() && orders_of(b, 1235).empty()));
+    CHECK(logged(b.r.fake, "dummy") == 0);
+    CHECK(logged(b.r.fake, "paused") == 0);
+}
+
 TEST_CASE("training: a beast is shown only at its own Training Grounds, and only while its owner is within 50 m of it") {
     BeastRig b;
     three_beasts(b);

@@ -9,6 +9,12 @@
 --     (the game's Base_Door_Collision, DoNotSave, no health: nothing breaks), renewed every ORDER_EVERY_S, for ATTACK_S;
 --     the beast's swings come at its kind's own pace (a wolf about every 2.8 s, seen in game). Its fight state is left
 --     alone meanwhile (home.lua's calm skips a beast with an order). The first time a beast is up it attacks.
+--     The order alone does not do it everywhere: the game's AI goes home from a target that is not in the beast's own aggro
+--     list as Alarmed, and Kiln puts none there that has no faction, as this one (seen on 33.41: Combat and ReturnHome in
+--     turn at every step, no swing). So strike() keeps the target in that list at every step while the order holds (e.aim),
+--     as EMF's orders did, and has a beast at rest with the target as its pick in Combat (Kiln before 33.41 leaves that out
+--     too). It writes only what is not so already. release() takes the target off the list at every end of the attack, or
+--     the beast goes on swinging.
 --   rest: on its spot (put back there when it is farther than AT_SPOT_M from it) it turns to face the dummy and is held
 --     in the game's Sleep state (lies down, or stands) for REST_S.
 --   sniff: the game's own roaming near the grounds for SNIFF_S.
@@ -49,6 +55,13 @@ local CALM_S = 5               -- s: one put to sleep in the middle of a charge 
 local ORDER_S, ORDER_EVERY_S = 4, 3  -- the order lasts ORDER_S and is renewed every ORDER_EVERY_S
 local WEIGHTS = { attack = 45, rest = 20, sniff = 20, things = 15 }
 local NIGHT_FROM, DAWN = 18, 6
+
+local ALARMED, AGGRO = 3, 100  -- AggroTargetState; the least aggro of the target, as EMF's orders give it
+local COMBAT = 6               -- enemy01 State
+-- the states at rest, out of which EMF's orders put a beast in Combat: Idle, Investigate, ReturnHome, FleeHome, WaitAtHome,
+-- ReactToNoise, Patrol, TurnAfterPatrol, WaitAfterPatrol, Roaming, Flee, WaitAfterFlee, Guard, Sleep, MoveToMarker
+local AT_REST = {}
+for _, s in ipairs({ 2, 5, 7, 8, 9, 10, 11, 12, 13, 15, 16, 17, 20, 25, 24 }) do AT_REST[s] = true end
 
 local function yaw_to(x, z, tx, tz)
 	return math.deg(math.atan(tx - x, tz - z))
@@ -102,7 +115,71 @@ local function target(home, world, h)
 	return id
 end
 
-local function end_order(e)
+-- The target's place in the aggro list `at`: its own, else a free one, else that of the least aggro.
+local function place_in(at, target)
+	local free, least, low
+	for i = 1, #at do
+		local t = at[i]
+		local id, state, aggro = t.entityId, t.state, t.aggro
+		if id == target then return t end
+		if not free and (id == 0 or state == 0) then free = t end
+		if not low or aggro < low then least, low = t, aggro end
+	end
+	return free or least
+end
+
+local function aim_at(world, e)
+	local a = world:get("DynamicAggro", e.id)
+	local s = a and world:get("SelectedTargets", e.id)
+	local ai = s and world:get("DynamicEnemy01BehaviorState", e.id)
+	if not ai then return end
+	-- all is read before the first write
+	local pick, state, t = s.targets[1].targetEntityId, ai.state, place_in(a.targets, e.aim)
+	if t.entityId ~= e.aim then t.entityId = e.aim end
+	if t.state ~= ALARMED then t.state = ALARMED end
+	if t.aggro < AGGRO then t.aggro = AGGRO end
+	if pick == e.aim and AT_REST[state] and not (e.sc.held or e.sc.rising) then ai.state = COMBAT end
+end
+
+local function take_off(world, e)
+	local a = world:get("DynamicAggro", e.id)
+	for i = 1, a and #a.targets or 0 do
+		local t = a.targets[i]
+		if t.entityId == e.aim then t.state, t.aggro, t.entityId = 0, 0, 0 end
+	end
+end
+
+-- The invisible target leaves the aggro list of entry `e`'s beast.
+local function release(world, e)
+	if e.aim then pcall(take_off, world, e) end
+	e.aim = nil
+end
+
+local broken = false  -- this build's AI has not the fields: strike() writes nothing more
+
+-- Every step while entry `e`'s order holds: its beast has the invisible target as what it fights.
+local function strike(world, e, now)
+	if broken or now >= e.aim_until or not world:position(e.aim) then return release(world, e) end
+	local ok, err = pcall(aim_at, world, e)
+	if ok then return end
+	broken = true
+	release(world, e)
+	emf.log("training: a beast's fight cannot be set on this build (" .. tostring(err) .. "): beasts in training may stand "
+		.. "before the dummy without a swing")
+end
+
+-- Entry `e`'s beast is sent at the invisible target `t`; false when it cannot be.
+local function send(world, e, t, now)
+	local id = t and emf.enemy_order and emf.enemy_order(world, e.id, t, { seconds = ORDER_S, allies = true })
+	if not id then return false end
+	if e.aim ~= t then release(world, e) end
+	e.ordered, e.order_at = id, now + ORDER_EVERY_S
+	e.aim, e.aim_until = t, now + ORDER_S
+	return true
+end
+
+local function end_order(world, e)
+	release(world, e)
 	if e.ordered and emf.enemy_order_cancel then emf.enemy_order_cancel(e.ordered) end
 	e.ordered = nil
 end
@@ -160,10 +237,9 @@ end
 local function start(home, world, e, h, now, x, z, scene)
 	if scene == "attack" then
 		local t = target(home, world, h)
-		local id = t and emf.enemy_order and emf.enemy_order(world, e.id, t, { seconds = ORDER_S, allies = true })
-		if id then
+		if send(world, e, t, now) then
 			home:wake(world, e)
-			e.ordered, e.order_at = id, now + ORDER_EVERY_S
+			strike(world, e, now)
 			e.scene, e.until_s, e.up = "attack", now + home_mod.between(ATTACK_S), true
 			return
 		end
@@ -205,16 +281,12 @@ local function scene(home, world, e, h, now, x, z)
 	for _, o in ipairs(mates) do free = free and not o.up and (e.turn or not o.turn) end
 	if e.ordered then
 		if now >= e.until_s then
-			end_order(e)
+			end_order(world, e)
 			home:guard_place(world, e, h)  -- the order took its guard of the grounds
 			start(home, world, e, h, now, x, z, pick(true, #mates == 0 and not night(world)))
 		elseif now >= e.order_at then
-			local t = target(home, world, h)
-			local id = t and emf.enemy_order(world, e.id, t, { seconds = ORDER_S, allies = true })
-			if id then
-				e.ordered, e.order_at = id, now + ORDER_EVERY_S
-			else
-				end_order(e)
+			if not send(world, e, target(home, world, h), now) then
+				end_order(world, e)
 				home:guard_place(world, e, h)
 				start(home, world, e, h, now, x, z, "sniff")
 			end
@@ -289,6 +361,8 @@ function M.place(grounds, room, key)
 		key = key or training_mod.key,
 		scene = scene,
 		after_check = after_check,
+		strike = strike,
+		release = release,
 		yaw = function(h, e)
 			local sx, _, sz = home_mod.at(h, SPOTS[e.spot].x, SPOTS[e.spot].z)
 			local cx, _, cz = home_mod.at(h, 0, 0)

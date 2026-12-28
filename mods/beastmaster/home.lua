@@ -310,10 +310,18 @@ function H:put_back(world, e, h, now, straight)
 	e.faced, e.yaw = true, yaw
 end
 
+-- Entry `e`'s beast has no aim of its place's scene any more (grounds.lua: the dummy).
+function H:release(world, e)
+	if e.aim then self.p.release(world, e) end
+end
+
 -- Entry `e`'s beast leaves the world (when it is still ours; an id the game gave out again is left alone).
 function H:remove(world, e)
 	if e.trip then self.together:stop(e) end
-	if still(world, e) and ours(world, e.id) then health_mod.destroy(world, e.id) end
+	if still(world, e) and ours(world, e.id) then
+		self:release(world, e)
+		health_mod.destroy(world, e.id)
+	end
 	self.at[e.beast], self.ids[e.id] = nil, nil
 end
 
@@ -472,6 +480,7 @@ function H:pet(world, player, entity)
 	if e.ordered then  -- on its scene's enemy order (the dummy): the pet ends it
 		if emf.enemy_order_cancel then emf.enemy_order_cancel(e.ordered) end
 		e.ordered = nil
+		self:release(world, e)
 	end
 	if not walks then e.rise = nil end
 	if not walks and idle_mod.hold(world, e.id, e.sc, now, self:game_now(world, LEASE_S * NS), self:game_now(world, CHECK_AHEAD_NS)) then
@@ -716,6 +725,7 @@ function H:upkeep(world, e, h, now)
 		-- another mod walks it somewhere (as pack.lua leaves a beast out alone): it gets up and is not put back, turned or
 		-- told to guard the stable meanwhile; EMF gives it back to the stable after, and one left far is put back then
 		self:wake(world, e)
+		self:release(world, e)
 		e.far = nil
 		return
 	end
@@ -906,6 +916,7 @@ function H:step(world)
 		end
 	end
 	for id, e in pairs(self.ids) do
+		if e.aim then self.p.strike(world, e, now) end
 		-- (one on its scene's enemy order, the dummy, is left alone)
 		if not e.ordered and self.pace:due(id, now) and pack_mod.calm(world, id) then self.pace:busy(id, now) end
 		if e.sc.rising then idle_mod.risen(world, id, e.sc, now) end
