@@ -3410,3 +3410,79 @@ en: {names} keeps its spot (Stay or Guard).
 en: {names} keep their spots (Stay or Guard).
 one: {names} hält seine Stelle (Bleib oder Hier wachen).
 many: {names} halten ihre Stelle (Bleib oder Hier wachen).
+
+# the Journal page and /beastmaster journal (journal.lua:114)
+en: Choose a family to see where its kinds are met.
+to: Wähle eine Familie, um zu sehen, wo ihre Arten zu finden sind.
+
+# the names of the kinds; they also stand inside sentences (species_wilds.lua:395)
+en: desert scorpions
+to: Wüstenskorpione
+
+# the names of the kinds; they also stand inside sentences (species_wilds.lua:399)
+en: snow sabretooths
+to: Schnee-Säbelzahntiger
+
+# where.lua:37
+en: only born at a Breeding Den
+to: nur durch Zucht
+
+# where.lua:38
+en: not in the wild: the wilds pack is missing here
+to: nicht in der Wildnis: Hier fehlt das Paket »wilds«
+
+# where.lua:42
+en: not in the wild: animals in place of the game's are set to 0 % on this world
+to: nicht in der Wildnis: Tiere anstelle der spieleigenen stehen in dieser Welt auf 0 %
+
+# where.lua:44
+en: not in the wild: rare colours are set to 0 % on this world
+to: nicht in der Wildnis: Seltene Farben stehen in dieser Welt auf 0 %
+
+# where.lua:45
+en: not in the wild: legends are set to 0 % on this world
+to: nicht in der Wildnis: Legenden stehen in dieser Welt auf 0 %
+
+# where.lua:47
+en: on a dedicated server only born at a Breeding Den
+to: auf einem dedizierten Server nur durch Zucht
+
+# where.lua:47
+en: never on a dedicated server
+to: nie auf einem dedizierten Server
+
+# where.lua:50
+en: not in the wild: rare wild beasts are off on this world
+to: nicht in der Wildnis: Seltene wilde Tiere sind in dieser Welt aus
+
+# where.lua:52
+en: never met in the wild
+to: nie in der Wildnis
+
+# where.lua:77
+en: now and then in place of {kinds}
+to: ersetzt hin und wieder {kinds}
+
+# where.lua:77
+en: rarely in place of {kinds}
+to: ersetzt selten {kinds}
+
+# where.lua:80
+en: now and then one comes near you out in the open
+to: taucht hin und wieder im Freien in deiner Nähe auf
+
+# where.lua:81
+en: lives wild in the Shroud
+to: lebt wild im Nebel
+
+# where.lua:82
+en: lives with the Scavengers
+to: lebt bei den Plünderern
+
+# where.lua:83
+en: lives wild in the world
+to: lebt wild in der Welt
+
+# where.lua:91
+en: Bait: {item}.
+to: Köder: {item}.

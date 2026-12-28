@@ -29,7 +29,7 @@ function P:serialize()
 end
 
 -- Whether the game has one of the wilds pack's harnesses.
-local function harness()
+function M.wilds_pack()
 	for _, sp in ipairs(species.list) do
 		if sp.harness then
 			local ok, id = pcall(emf.item, sp.harness)
@@ -43,7 +43,7 @@ end
 local function missing(self)
 	local on = self.env.setting
 	return emf.item and ((on("home_beasts") or on("breeding") or on("wild_bears")) and not self.env.stable()
-		or on("wild_replace_pct") > 0 and not harness())
+		or on("wild_replace_pct") > 0 and not M.wilds_pack())
 end
 
 local function to_whom(self, world)

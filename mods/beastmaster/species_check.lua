@@ -57,6 +57,7 @@ local FIELDS = {
 	scale = NUMBER, min_scale = NUMBER, max_scale = NUMBER, health_mul = NUMBER, role_health = NUMBER,
 	role_damage = NUMBER, chance = NUMBER,
 	tank = FLAG, sleeps = FLAG, stays = FLAG, small = FLAG, carrier = FLAG, legend = FLAG, bred = FLAG, wilds = FLAG,
+	in_shroud = FLAG,
 	factions = { factions, "must look like { [6] = true }" },
 	breath = { breath, 'must look like { "fire", 1.0, 0.8 }' },
 	armoured = { armoured, 'must look like { [1] = "<GUID>" } (1 hide, 2 bone, 3 metal)' },

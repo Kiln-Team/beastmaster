@@ -1086,7 +1086,13 @@ to:
 en: {kind} (legendary)
 to:
 
+en: Back
+to:
+
 en: Journal: {n} of {all} kinds
+to:
+
+en: Choose a family to see where its kinds are met.
 to:
 
 en: {n} of {all} kinds
@@ -2068,9 +2074,6 @@ to:
 en: You look at {name} ({n} % health).
 to:
 
-en: Back
-to:
-
 en: {n} choices
 to:
 
@@ -2704,6 +2707,12 @@ en: Thornveil
 to:
 
 en: thornveils
+to:
+
+en: desert scorpions
+to:
+
+en: snow sabretooths
 to:
 
 # ---- messages about stables, and what to build ----
@@ -3386,6 +3395,56 @@ en: While you were away: {news}
 to:
 
 en: Welcome back. At home: {news}.
+to:
+
+# ---- how a kind is met in the wild, behind its name in the Journal ("Fox: now and then in place of wolves. Bait: Lean Meat.") ----
+
+en: only born at a Breeding Den
+to:
+
+en: never met in the wild
+to:
+
+en: not in the wild: the wilds pack is missing here
+to:
+
+en: not in the wild: animals in place of the game's are set to 0 % on this world
+to:
+
+en: not in the wild: rare colours are set to 0 % on this world
+to:
+
+en: not in the wild: legends are set to 0 % on this world
+to:
+
+en: on a dedicated server only born at a Breeding Den
+to:
+
+en: never on a dedicated server
+to:
+
+en: not in the wild: rare wild beasts are off on this world
+to:
+
+en: now and then in place of {kinds}
+to:
+
+en: rarely in place of {kinds}
+to:
+
+en: now and then one comes near you out in the open
+to:
+
+en: lives wild in the Shroud
+to:
+
+en: lives with the Scavengers
+to:
+
+en: lives wild in the world
+to:
+
+en: Bait: {item}.
 to:
 
 # ---- the answer to Whistle ----

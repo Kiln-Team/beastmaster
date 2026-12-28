@@ -2206,6 +2206,95 @@ TEST_CASE("journal: a family's page lists its coats, had or not, and says which 
     CHECK(b.reply("beastmaster.journal unicorn") == "No kind of beast is called unicorn.");
 }
 
+namespace {
+// The wilds pack is there: its harness is an item of the game.
+void wilds_pack(BeastRig& b) {
+    b.r.fake.item_names[0x7701] = "Item_Beastmaster_Llama_Harness";
+    b.r.fake.item_names[0x7702] = "Food_T1_raw_bad_meat_LeanMeat";
+    b.r.fake.item_names[0x7703] = "Food_T2_Cat_Bait";
+}
+}  // namespace
+
+TEST_CASE("journal: a kind not had yet says which animal it comes in place of or where it is met, and its bait") {
+    BeastRig b;
+    wilds_pack(b);
+    b.reply("beastmaster.give fox");
+    const std::string fox = b.reply("beastmaster.journal fox");
+    CAPTURE(fox);
+    CHECK(says(fox, "\n[x] Fox\n"));  // had: nothing more to say
+    CHECK(says(fox, "\n[ ] Arctic fox: rarely in place of wolves. Bait: Lean Meat.\n"));
+    CHECK(says(b.reply("beastmaster.journal hyena"), "\n[ ] Hyena: now and then in place of desert scorpions. Bait: Lean Meat.\n"));  // two kinds of them
+    CHECK(says(b.reply("beastmaster.journal lynx"), "\n[ ] Lynx: now and then in place of sabretooths and snow sabretooths. Bait: Cat Bait.\n"));
+    const std::string wolf = b.reply("beastmaster.journal wolf");
+    CHECK(says(wolf, "\n[ ] Wolf: lives wild in the world. Bait: Lean Meat.\n"));
+    CHECK(says(wolf, "\n[ ] Frost wolf (only born at a Breeding Den)"));
+    CHECK(says(wolf, "\n[ ] Stormcrest (legendary)"));
+    CHECK(says(b.reply("beastmaster.journal hound"), "\n[ ] Hound: lives with the Scavengers."));
+    const std::string snake = b.reply("beastmaster.journal snake");
+    CAPTURE(snake);
+    CHECK(says(snake, "\n[ ] Snake: now and then one comes near you out in the open."));
+    CHECK(says(snake, ": rarely in place of snakes."));
+}
+
+TEST_CASE("journal: a kind that cannot come on this world says why instead") {
+    SUBCASE("animals in place at 0") {
+        BeastRig b({{"wild_replace_pct", "0"}});
+        wilds_pack(b);
+        const std::string fox = b.reply("beastmaster.journal fox");
+        CHECK(says(fox, "\n[ ] Fox: not in the wild: animals in place of the game's are set to 0 % on this world.\n"));
+        CHECK(says(fox, "\n[ ] Arctic fox: rarely in place of wolves."));  // the colours have a setting of their own
+    }
+    SUBCASE("rare colours at 0") {
+        BeastRig b({{"wild_coat_pct", "0"}});
+        wilds_pack(b);
+        const std::string fox = b.reply("beastmaster.journal fox");
+        CHECK(says(fox, "\n[ ] Fox: now and then in place of wolves."));
+        CHECK(says(fox, "\n[ ] Arctic fox: not in the wild: rare colours are set to 0 % on this world.\n"));
+    }
+    SUBCASE("no wilds pack") {
+        BeastRig b;
+        CHECK(says(b.reply("beastmaster.journal fox"), "\n[ ] Fox: not in the wild: the wilds pack is missing here.\n"));
+        CHECK(says(b.reply("beastmaster.journal wolf"), "\n[ ] Wolf: lives wild in the world."));  // the game's own
+        CHECK(says(b.reply("beastmaster.journal bear"), "\n[ ] Bear: not in the wild: the wilds pack is missing here.\n"));
+    }
+    SUBCASE("rare wild beasts off") {
+        BeastRig b({{"wild_bears", "0"}});
+        wilds_pack(b);
+        CHECK(says(b.reply("beastmaster.journal bear"), "\n[ ] Bear: not in the wild: rare wild beasts are off on this world.\n"));
+    }
+    SUBCASE("a dedicated server cannot tell the snow sabretooth") {
+        BeastRig b;
+        wilds_pack(b);
+        b.r.api.local_player = []() -> uint32_t { return 0; };
+        const std::string lynx = b.reply("beastmaster.journal lynx", 2, 0xBB);
+        CAPTURE(lynx);
+        CHECK(says(lynx, "\n[ ] Lynx: now and then in place of sabretooths. Bait: Cat Bait.\n"));
+        CHECK(says(lynx, "\n[ ] Snow lynx: on a dedicated server only born at a Breeding Den.\n"));
+    }
+}
+
+TEST_CASE("journal: a click on a family in the window opens its page; Back and the tab go to the list") {
+    BeastRig b;
+    wilds_pack(b);
+    three_beasts(b);
+    at_stable(b);
+    press(b, kE);
+    click(b, "tab.journal");
+    click(b, "journal.fox");
+    CHECK(shows(shown(b), "Fox 0/"));
+    CHECK(shows(shown(b), "[ ] Fox: now and then in place of wolves. Bait: Lean Meat."));
+    CHECK_FALSE(shows(shown(b), "Wolf 1/6"));
+    click(b, "journal.back");
+    CHECK(shows(shown(b), "Wolf 1/6: Wolf"));
+    click(b, "journal.wolf");
+    CHECK(shows(shown(b), "[x] Wolf"));
+    click(b, "tab.journal");
+    CHECK(shows(shown(b), "Fox 0/"));
+    click(b, "journal.nobody");  // a client's word: nothing happens
+    CHECK(shows(shown(b), "Fox 0/"));
+    CHECK_MESSAGE(b.host->status(b.id) == "running", b.host->status(b.id));
+}
+
 TEST_CASE("journal: the Beasts window has a tab for it: a row for each family, its coats when pointed at") {
     BeastRig b;
     three_beasts(b);
@@ -4455,6 +4544,12 @@ TEST_CASE("species_extra: a beast on another's graph without a size of its own i
                            "a wild one is taken for a wolf") == 1);
     CHECK(b.reply(std::string("beastmaster.species ") + kWolfGraph + " 6 1.6") == "unknown");
     CHECK(b.reply("beastmaster.give direwolf").find("added") != std::string::npos);  // it can still be had
+}
+
+TEST_CASE("journal: a beast's in_shroud says that a wild one lives in the Shroud") {
+    BeastRig b;
+    extra_species(b, "return {\n" + entry("troll", "Troll", kTrollTemplate, kTrollGraph, ", in_shroud = true") + "}\n");
+    CHECK(says(b.reply("beastmaster.journal troll"), "\n[ ] Troll: lives wild in the Shroud."));
 }
 
 TEST_CASE("species_extra: a beast whose id has a hyphen keeps its place in the journal over a save") {
@@ -13001,9 +13096,13 @@ TEST_CASE("game look: the journal is a row of the list; its page has a line for 
     CHECK(kiln_has(s, "tab.journal=Journal*,tab.guide=Guide|"));
     CHECK(kiln_has(s, "|detail H=Journal,S=Milestones,-=Beast Friend,-=Its reward is off on this world.,-=Alpha Tamer,"));
     CHECK(kiln_has(s, "-=Collector,-=Reward: 1 more place in your stable.,-=Breeder,"));
-    CHECK(kiln_has(b.look("at 21"), "|detail -=Beastmaster,-=Reward: 1 more place in your stable.,S=Kinds,-=Wolf,-=Boar,"));
+    CHECK(kiln_has(b.look("at 21"), "|detail -=Beastmaster,-=Reward: 1 more place in your stable.,S=Kinds,-=Choose a family to see where its kinds are met.,journal.wolf=Wolf,"));
     CHECK(!kiln_has(s, "Talents"));
     CHECK(kiln_has(b.look("end"), "actions make_active=Make active~,"));
+    b.look("ev click journal.wolf");
+    CHECK(kiln_has(b.look(), "|detail H=Journal,journal.back=Back,S=Wolf,-=[x] Wolf,"));
+    b.look("ev click journal.back");
+    CHECK(kiln_has(b.look(), "|detail H=Journal,S=Milestones,"));
     b.look("ev click beast.Tusk");
     CHECK(kiln_has(b.look(), "|detail H=Tusk,"));
 }
@@ -22463,6 +22562,37 @@ TEST_CASE("window limits: every page of the Beasts window opens in every languag
                 for (const auto& t : shown(b).texts) CHECK_MESSAGE(whole_utf8(t), t);
             }
             if (code == "en_us") CHECK(forecast);
+            CHECK(b.host->status(b.id) == "running");
+        }
+    }
+}
+
+TEST_CASE("window limits: every family's page of the journal opens in every language, and in the chat") {
+    for (const std::string& code : all_codes()) {
+        for (const bool none : {false, true}) {  // every kind says how it is met, or why it never comes
+            CAPTURE(code);
+            CAPTURE(none);
+            std::map<std::string, std::string> settings = kEverything;
+            if (none) settings["wild_replace_pct"] = settings["wild_coat_pct"] = "0";
+            BeastRig b(settings);
+            wilds_pack(b);
+            if (none) b.reply("beastmaster.give fox");
+            at_stable(b);
+            in_language(b, code);
+            press(b, kE);
+            click(b, "tab.journal");
+            std::vector<std::string> families;
+            for (const std::string& key : shown(b).keys)
+                if (says(key, "journal.")) families.push_back(key);
+            CHECK(families.size() > 10u);
+            for (const std::string& key : families) {
+                CAPTURE(key);
+                click(b, key);
+                REQUIRE_MESSAGE(b.r.fake.windows_refused.empty(), b.r.fake.windows_refused.front());
+                CHECK(row_at(shown(b), "journal.back") >= 0);
+                for (const auto& t : shown(b).texts) CHECK_MESSAGE(whole_utf8(t), t);
+                click(b, "journal.back");
+            }
             CHECK(b.host->status(b.id) == "running");
         }
     }

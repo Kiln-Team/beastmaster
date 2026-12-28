@@ -3408,3 +3408,79 @@ en: {names} keeps its spot (Stay or Guard).
 en: {names} keep their spots (Stay or Guard).
 one: {names} guarda su puesto (Esperar o Vigilar aquí).
 many: {names} guardan su puesto (Esperar o Vigilar aquí).
+
+# the Journal page and /beastmaster journal (journal.lua:114)
+en: Choose a family to see where its kinds are met.
+to: Elige una familia para ver dónde se encuentran sus especies.
+
+# the names of the kinds; they also stand inside sentences (species_wilds.lua:395)
+en: desert scorpions
+to: escorpiones del desierto
+
+# the names of the kinds; they also stand inside sentences (species_wilds.lua:399)
+en: snow sabretooths
+to: dientes de sable de la nieve
+
+# where.lua:37
+en: only born at a Breeding Den
+to: solo nace en una Guarida de cría
+
+# where.lua:38
+en: not in the wild: the wilds pack is missing here
+to: no está en libertad: aquí falta el paquete de fauna
+
+# where.lua:42
+en: not in the wild: animals in place of the game's are set to 0 % on this world
+to: no está en libertad: los animales en lugar de los del juego están al 0 % en este mundo
+
+# where.lua:44
+en: not in the wild: rare colours are set to 0 % on this world
+to: no está en libertad: los colores raros están al 0 % en este mundo
+
+# where.lua:45
+en: not in the wild: legends are set to 0 % on this world
+to: no está en libertad: las leyendas están al 0 % en este mundo
+
+# where.lua:47
+en: on a dedicated server only born at a Breeding Den
+to: en un servidor dedicado solo nace en una Guarida de cría
+
+# where.lua:47
+en: never on a dedicated server
+to: nunca en un servidor dedicado
+
+# where.lua:50
+en: not in the wild: rare wild beasts are off on this world
+to: no está en libertad: las bestias salvajes raras están desactivadas en este mundo
+
+# where.lua:52
+en: never met in the wild
+to: nunca en libertad
+
+# where.lua:77
+en: now and then in place of {kinds}
+to: a veces en lugar de {kinds}
+
+# where.lua:77
+en: rarely in place of {kinds}
+to: rara vez en lugar de {kinds}
+
+# where.lua:80
+en: now and then one comes near you out in the open
+to: a veces aparece cerca de ti al aire libre
+
+# where.lua:81
+en: lives wild in the Shroud
+to: vive en libertad en la Niebla
+
+# where.lua:82
+en: lives with the Scavengers
+to: vive con los Carroñeros
+
+# where.lua:83
+en: lives wild in the world
+to: vive en libertad en el mundo
+
+# where.lua:91
+en: Bait: {item}.
+to: Cebo: {item}.

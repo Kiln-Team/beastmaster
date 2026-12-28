@@ -66,6 +66,7 @@ SHOWN = {
     "trial_day": "the daily trial: its name and rule",
     "trials": "the trials: messages, and /beastmaster trial",
     "welcome": "a message some seconds after you came into the world",
+    "where": "how a kind is met in the wild, behind its name in the Journal (\"Fox: now and then in place of wolves. Bait: Lean Meat.\")",
     "whistle": "the answer to Whistle",
     "words": "a list of names",
 }

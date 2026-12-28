@@ -53,6 +53,7 @@ More fields, all optional:
 |---|---|
 | `role_health`, `role_damage` | a tamed one's health and damage against a wild one's (1: the same) |
 | `tank = true` | it draws the enemies to itself |
+| `in_shroud = true` | a wild one lives in the Shroud: the Journal says so |
 | `sleeps = true` | it lies down while you stand still (its graph needs sleep states) |
 | `stays = false` | it is never held still while you stand still, it only turns |
 | `scale` | the size in its template's ScaleComponent |

@@ -71,33 +71,67 @@ function M.text(say, had, more)
 	return table.concat(lines, "\n")
 end
 
-local function coats(say, f, had)
+-- "[ ] Dark lynx: rarely in place of sabretooths. Bait: Cat Bait.": kind `k` of a family; how it is met only with `where`
+-- (where.lua's text of a kind), for one not had yet. A legend says only that it is one.
+local function coat(say, k, had, where)
+	local kind = species.name(k, say)
+	return (had[k.id] and "[x] " or "[ ] ") .. (k.bred and say("{kind} (only born at a Breeding Den)", { kind = kind })
+		or k.legend and say("{kind} (legendary)", { kind = kind })
+		or where and not had[k.id] and kind .. ": " .. where(k) or kind)
+end
+
+local function coats(say, f, had, where)
 	local lines = {}
-	for _, k in ipairs(f.kinds) do
-		local kind = species.name(k, say)
-		lines[#lines + 1] = (had[k.id] and "[x] " or "[ ] ") .. (k.bred and say("{kind} (only born at a Breeding Den)", { kind = kind })
-			or k.legend and say("{kind} (legendary)", { kind = kind }) or kind)
-	end
+	for i, k in ipairs(f.kinds) do lines[i] = coat(say, k, had, where) end
 	return table.concat(lines, "\n")
 end
 
--- For the Beasts window: the heading and a row for each family ({text, tooltip = its coats}).
-function M.rows(say, had)
-	local n, of = count(had)
-	local rows = { { heading = say("Journal: {n} of {all} kinds", { n = n, all = of }) } }
+local function share(f, had) return string.format("%d/%d", #had_of(f, had), #f.kinds) end
+
+local function head(say, f, had) return say.known(f.name) .. " " .. share(f, had) end
+
+-- The family with `id`, or nil.
+function M.family(id)
 	for _, f in ipairs((all())) do
-		local names = had_of(f, had, say)
-		rows[#rows + 1] = { text = string.format("%s %d/%d%s", say.known(f.name), #names, #f.kinds,
-			#names > 0 and ": " .. table.concat(names, ", ") or ""), tooltip = coats(say, f, had) }
+		if f.id == id then return f end
+	end
+	return nil
+end
+
+-- In the Beasts window the journal is a list of the families; the row "journal.<family>" opens the page of one (`open`:
+-- its id), where every kind has a line of its own that says how it is met (`where`: as above).
+M.KEY = "journal."
+
+function M.rows(say, had, open, where)
+	local f = open and M.family(open)
+	if f then
+		local rows = { { button = M.KEY .. "back", text = say("Back") }, { heading = head(say, f, had) } }
+		for _, k in ipairs(f.kinds) do rows[#rows + 1] = { text = coat(say, k, had, where) } end
+		return rows
+	end
+	local n, of = count(had)
+	local rows = { { heading = say("Journal: {n} of {all} kinds", { n = n, all = of }) },
+		{ text = say("Choose a family to see where its kinds are met."), dim = true } }
+	for _, x in ipairs((all())) do
+		local names = had_of(x, had, say)
+		rows[#rows + 1] = { row = M.KEY .. x.id, text = head(say, x, had) .. (#names > 0 and ": " .. table.concat(names, ", ") or ""),
+			tooltip = coats(say, x, had) }
 	end
 	return rows
 end
 
--- For the window in the game's look: a line for each family ({k, v, tip}).
-function M.lines(say, had)
-	local lines = {}
-	for i, f in ipairs((all())) do
-		lines[i] = { k = say.known(f.name), v = string.format("%d/%d", #had_of(f, had), #f.kinds), tip = coats(say, f, had) }
+-- The same for the window in the game's look ({k, v, tip, head}; `key`: clicked, it sends it).
+function M.lines(say, had, open, where)
+	local f, lines = open and M.family(open), {}
+	if f then
+		lines[1] = { k = say("Back"), key = M.KEY .. "back" }
+		lines[2] = { k = say.known(f.name), v = share(f, had), head = true }
+		for _, k in ipairs(f.kinds) do lines[#lines + 1] = { k = coat(say, k, had, where) } end
+		return lines
+	end
+	lines[1] = { k = say("Choose a family to see where its kinds are met.") }
+	for _, x in ipairs((all())) do
+		lines[#lines + 1] = { k = say.known(x.name), v = share(x, had), key = M.KEY .. x.id, tip = coats(say, x, had) }
 	end
 	return lines
 end
@@ -108,16 +142,21 @@ function M.short(say, had)
 	return say("{n} of {all} kinds", { n = n, all = of })
 end
 
--- The page of the family that a kind called `word` (its name or id, any case) belongs to.
-function M.page(say, had, word)
+-- The kind called `word` (its name or id, any case) and its family, or nil.
+function M.find(say, word)
 	local w = lower(word)
 	for _, f in ipairs((all())) do
 		for _, sp in ipairs(f.kinds) do
-			if sp.id == w or sp.name:lower() == w or lower(species.name(sp, say)) == w then
-				return string.format("%s %d/%d\n%s", say.known(f.name), #had_of(f, had), #f.kinds, coats(say, f, had))
-			end
+			if sp.id == w or sp.name:lower() == w or lower(species.name(sp, say)) == w then return sp, f end
 		end
 	end
+	return nil
+end
+
+-- The page of the family that a kind called `word` belongs to.
+function M.page(say, had, word, where)
+	local sp, f = M.find(say, word)
+	if sp then return head(say, f, had) .. "\n" .. coats(say, f, had, where) end
 	return say("No kind of beast is called {word}.", { word = word })
 end
 

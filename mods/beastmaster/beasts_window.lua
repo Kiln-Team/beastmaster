@@ -11,7 +11,8 @@
 -- title(beast) (its next title: deeds.lua; day(): the world's day), and
 -- optionally (1.21) can_train() (a Training Grounds is known: Train and Back show),
 -- train(world, account, player, beast) and untrain(world, account, beast), and milestones (milestones.lua's: the
--- Journal tab shows them, and they add places to the stable), pack(world, player, account) (calls or dismisses the pack
+-- Journal tab shows them, and they add places to the stable), where (where.lua's: how a kind is met, for the
+-- Journal tab), pack(world, player, account) (calls or dismisses the pack
 -- beast; a second result true: the answer comes later, as a message) and harness(world, player) (the kind of pack beast
 -- whose harness they carry, or nil), pack_kinds (optional: pack_kind.lua's, the buttons that change its kind).
 -- M.new(env, screen): where the window is drawn (nil: M.host_screen(), EMF's overlay in this game); a screen has
@@ -141,6 +142,7 @@ function W:reset()
 	self.account, self.player = nil, nil
 	self.selected = nil  -- the selected beast's name
 	self.tab = "stable"  -- "stable", "beast" (the selected beast's), "journal" or "guide"
+	self.family = nil    -- the family whose page the journal shows (its id; nil: the list)
 	self.confirm = nil   -- {name, at}: Release clicked once
 	self.pairing = nil   -- the beast whose partner is being picked (its name)
 	self.note = nil      -- the line under the buttons: what the last click did
@@ -178,9 +180,16 @@ function W:guide_topics()
 	return guide.topics(self:say(), self.env.setting, self.env.host and self.env.host(self.player))
 end
 
+-- What says how a kind is met (where.lua), or nil.
+function W:where()
+	local where, say = self.env.where, self:say()
+	return where and function(sp) return where:text(say, sp) end
+end
+
 function W:journal_lines(had)
 	local lines = self.env.milestones and self.env.milestones:lines(self:say(), self.account) or {}
-	for _, l in ipairs(journal.lines(self:say(), had)) do lines[#lines + 1] = l end
+	if self.family then lines = {} end
+	for _, l in ipairs(journal.lines(self:say(), had, self.family, self:where())) do lines[#lines + 1] = l end
 	return lines
 end
 
@@ -415,8 +424,8 @@ function W:rows(world)
 	local tab = self.tab == "beast" and not sel and "stable" or self.tab
 	tabs(say, rows, sel, tab)
 	if tab == "journal" then
-		for _, row in ipairs(env.milestones and env.milestones:rows(say, self.account) or {}) do rows[#rows + 1] = row end
-		for _, row in ipairs(journal.rows(say, env.beasts():kinds(self.account))) do rows[#rows + 1] = row end
+		for _, row in ipairs(env.milestones and not self.family and env.milestones:rows(say, self.account) or {}) do rows[#rows + 1] = row end
+		for _, row in ipairs(journal.rows(say, env.beasts():kinds(self.account), self.family, self:where())) do rows[#rows + 1] = row end
 		return rows
 	end
 	if tab == "guide" then
@@ -488,7 +497,7 @@ end
 -- `key`; `off`: not clickable; `counter`: how full the slots and the stable are) and the selected beast's
 -- card on the right (`card`: `name`, `caption`, `pic`, `fps`, `loyalty` 0..1 to the next loyalty, `lines` of {k, v, tip},
 -- `talents_head`, `talents_sum` (the same without "Talents:"), `talents` of {key, text, off, tip}, `reset_off`), the `actions` ({key, text, off, tip}), the pack
--- beast's button (`pack`: {text, off, kinds = {key, text, off, tip} of the buttons that change its kind}), the `journal` ({sub, sel, lines = {k, v, tip} while it is open}) and the `note`. A click sends the key back, as a row's or a button's does.
+-- beast's button (`pack`: {text, off, kinds = {key, text, off, tip} of the buttons that change its kind}), the `journal` ({sub, sel, lines = {k, v, tip, head, key} while it is open; `key`: clicked, it is sent}) and the `note`. A click sends the key back, as a row's or a button's does.
 function W:model(world)
 	local env, say = self.env, self:say()
 	local pace = env.setting("loyalty_pace")
@@ -772,7 +781,10 @@ function W:on_event(world, ev)
 	if key == "tab.stable" then
 		self.tab, self.confirm = "stable", nil
 	elseif key == "tab.journal" then
-		self.tab, self.confirm = "journal", nil
+		self.tab, self.family, self.confirm = "journal", nil, nil
+	elseif self.tab == "journal" and key:sub(1, #journal.KEY) == journal.KEY then
+		local family = journal.family(key:sub(#journal.KEY + 1))
+		self.family, self.confirm = family and family.id, nil
 	elseif key == "tab.guide" then
 		self.tab, self.confirm = "guide", nil
 	elseif key == "tab.beast" then

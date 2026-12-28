@@ -47,7 +47,7 @@ function M.def(m, image)
 		d[#d + 1] = { heading = page[1], subtitle = page[2].sub }
 		note()
 		for _, l in ipairs(page[2].lines) do
-			d[#d + 1] = { text = l.k, trailing = l.v, tooltip = l.tip, separator = l.head and true or nil }
+			d[#d + 1] = { row = l.key, text = l.k, trailing = l.v, tooltip = l.tip, separator = l.head and true or nil }
 		end
 	elseif c then
 		d[#d + 1] = { heading = c.name, subtitle = c.caption, icon = c.pic and image(c.pic) or nil, fps = c.fps }

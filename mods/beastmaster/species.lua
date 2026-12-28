@@ -27,6 +27,7 @@
 --   stays:      false: the Sleep state never holds it while its owner stands still (it only turns, and roams)
 --   small:      a critter that is everywhere (the rat): taming with nothing under the crosshair takes any other kind
 --               near first
+--   in_shroud:  true: a wild one lives in the Shroud (the journal says so: where.lua)
 --   carrier:    a pack beast (the llama): it carries a bag and never fights, has a slot of its own (one out per player)
 --               and is never wild nor tamed (it has no graph to be known by)
 --   armoured:   { [tier of armour] = template }: its bodies with armour on, on the same graph at the same scale (look.lua)

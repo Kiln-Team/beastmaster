@@ -511,7 +511,7 @@ the stable's chat commands instead.
   End pair, better armour than it wears, Retrain and Reset talents. Under the card: Make active (into a free slot, so it can
   be called), Store (out of its slot; a beast that is out goes home), Train or End training, and Release. What cannot be
   undone asks for a second click. Point at a button to read what it does.
-- **Journal:** every kind you have had, and your [milestones](#journal-and-milestones).
+- **Journal:** every kind you have had, where the others are met, and your [milestones](#journal-and-milestones).
 - **Guide:** how everything works in short lines, with the numbers of your settings. In the chat: `/beastmaster guide` names
   the topics, `/beastmaster guide tame` tells one.
 
@@ -582,6 +582,11 @@ on the map and, within 200 m, in the world. Both are **off** at the start.
 
 The **Journal** (a tab of the Beasts window, or `/beastmaster journal`) counts every kind of beast you have had. Each coat is
 a kind of its own, and a kind stays when the beast is gone. Pack beasts are not in it.
+
+Click a family in the tab (or type `/beastmaster journal wolf`) to see where its kinds are met. Each kind you have not had
+says which of the game's animals it comes in place of, or where it lives, and the bait it is fed. A kind that cannot come on
+this world says why: a setting is at 0, the wilds pack is missing, or it never comes on a dedicated server. The legends only
+say that they are legends.
 
 **Milestones** are ten goals for a collector. Each is reached once and kept for good. The rewards make life with many beasts
 a little easier; none makes a beast stronger. The last one you reached in this list is your title in the Journal.
@@ -1053,7 +1058,7 @@ means within 10 m of one.
 | `/beastmaster untrain <name or number>` | bring a beast in training back to the stable |
 | `/beastmaster pair [<name> with <name>] [odds]` | pair two beasts at a Breeding Den within 50 m; `odds`: only tells what their young one can be; no names: your pairs and young ones |
 | `/beastmaster part <name or number>` | end the pair a beast is in (its treats are gone) |
-| `/beastmaster journal [kind or milestones]` | the kinds you have had and how far your milestones are; with a kind (`journal wolf`) all its coats, and which are only born; `journal milestones`: every goal and its reward |
+| `/beastmaster journal [kind or milestones]` | the kinds you have had and how far your milestones are; with a kind (`journal wolf`) all its coats, where they are met and which are only born; `journal milestones`: every goal and its reward |
 | `/beastmaster markers <on or off>` | markers over your beasts, for you |
 | `/beastmaster stable_markers <on or off>` | the stables on your map and nearby, for you |
 

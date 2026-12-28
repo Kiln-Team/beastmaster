@@ -509,6 +509,13 @@ tame_mod.known = function(world, id)
 	return replace:species_of(world, id)
 end
 
+-- how a kind is met in the wild, for the journal
+stable_do.where = require("where").new({ setting = setting,
+	bait = function(sp) return taming:bait(sp) end,
+	pack = function() return not replace.off and (not emf.item or require("missing").wilds_pack()) end,
+	brought = function(sp) return not wild.off[sp.rare_of or sp.id] and not wild.off[sp.id] end,
+	dedicated = function() return (emf.local_player() or 0) == 0 end })
+
 -- the scent a beast has of a wild animal
 local tracking = track_mod.new({ setting = setting, now = now, tell = tell,
 	level = function(b) return loyalty.level(b.points or 0, setting("loyalty_pace")) end,
@@ -832,6 +839,7 @@ local window_env = {
 	setting = setting,
 	now = now,
 	milestones = milestones,
+	where = stable_do.where,
 	host = function(player) return player == emf.local_player() end,
 	beasts = function() return beasts end,
 	level = level_of,
@@ -980,12 +988,13 @@ command("guide", "[topic]: how it works, in short", function(world, args)
 	reply_text(require("guide").text(say, require("guide").topics(say, setting, player == emf.local_player()), args[1]))
 end)
 
-command("journal", "[kind or milestones]: the kinds of beast you have had; with a kind (journal wolf), all its coats", function(world, args)
+command("journal", "[kind or milestones]: the kinds of beast you have had; with a kind (journal wolf), all its coats and where they are met", function(world, args)
 	local player, account, say = who(world)
 	if not account then emf.reply(say("Your account is not known yet.")) return end
 	local had, word = beasts:kinds(account), table.concat(args, " ")
 	reply_text(word == "" and journal.text(say, had, milestones:text(say, account))
-		or word:lower() == "milestones" and milestones:page(say, account) or journal.page(say, had, word))
+		or word:lower() == "milestones" and milestones:page(say, account)
+		or journal.page(say, had, word, function(sp) return stable_do.where:text(say, sp) end))
 end)
 
 emf.command("species", "<animation graph guid> <faction number> [scale]: which beast a creature is (for modders)",
