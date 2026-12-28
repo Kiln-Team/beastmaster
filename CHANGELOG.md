@@ -3,6 +3,11 @@
 What every version changed for players is on the [Nexus page](https://www.nexusmods.com/enshrouded/mods/412); what older versions
 did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-changed-when).
 
+## 1.40.0
+
+- Red and shadow foxes close their eyes when they sleep.
+- The jackal's hind leg no longer has a gap on the inside of the hock, asleep or on the move.
+
 ## 1.39.0
 
 - Beasts in training take turns at the dummy: one attacks while the others wait beside it. Before, they all went for it at once
