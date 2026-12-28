@@ -142,7 +142,7 @@ fall damage** turns the damage on.
 When you have stood still for 10 seconds (moved less than 1 m), out of a fight and not building, your beasts pass the time. A beast takes part while it follows you within 15 m and is not busy, falling or in water; one that wanders farther joins again
 when it is back. Each does something of its own, and picks again every
 30 to 60 seconds. Only wolves, hounds, foxes, hyenas, jackals and snakes can lie down; the other beasts stand.
-A snake crawls into a coil and lays its head on it.
+A snake crawls into a coil and lays its head on it, and uncoils head first when it wakes.
 
 - **Settle:** one that can lie down lies down where it is.
 - **By the fire:** with a campfire, a fireplace or a flame altar within 15 m, it turns to the fire and stays there.

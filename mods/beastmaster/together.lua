@@ -98,12 +98,13 @@ end
 
 -- Entry `e`'s scene is over: home it goes.
 function T:over(world, e, h, now, rest)
-	local x, _, z = world:position(e.id)
 	self:stop(e)
-	self.home:wake(world, e)
 	e.scene, e.until_s = "stroll", rest and now or now + home_mod.between(FIRST_S)
-	if x and flat(x, z, h.x, h.z) > SPOT_M and self:go_home(world, e, h, now, rest) then return end
-	self.home:guard_place(world, e, h)
+	self.home:rise(world, e, now, h, function(w, at)
+		local x, _, z = w:position(e.id)
+		if x and flat(x, z, at.x, at.z) > SPOT_M and self:go_home(w, e, at, self.home.env.now(w), rest) then return end
+		self.home:guard_place(w, e, at)
+	end)
 end
 
 -- It rests here, turned to `yaw` (put at x, y, z when given), until `until_s`.
@@ -192,8 +193,7 @@ function there.visit(self, world, e, h, now, t)
 			if not self:walk(world, e, now, t, t.x, t.y, t.z, true) then self:over(world, e, h, now, true) end
 		end
 	elseif now >= t.until_s and not self.home.night then
-		self.home:wake(world, e)
-		self.home:guard_place(world, e, t.den)
+		self.home:rise(world, e, now, h, function(w) self.home:guard_place(w, e, t.den) end)
 		t.about, t.until_s = true, now + home_mod.between(STROLL_S)
 	end
 end
@@ -292,7 +292,7 @@ end
 
 -- Whether entry `e` is free for a scene with a player.
 local function free(self, world, e, now)
-	return not (e.trip or e.foe or e.ordered or self.home.alarm[e.key]) and e.spawned + 1 < now
+	return not (e.trip or e.foe or e.ordered or e.rise or self.home.alarm[e.key]) and e.spawned + 1 < now
 		and not (emf.enemy_moving and emf.enemy_moving(world, e.id))
 end
 

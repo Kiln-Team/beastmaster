@@ -6281,6 +6281,13 @@ bool awake(BeastRig& b, uint32_t id) {
     const auto& ai = ai_now(b, id);
     return ai.state != AiState::Sleep && (ai.enabledFeatures & kSleepBit) == 0 && ai.sleepEndTime.value == 0;
 }
+// Getting up gently: its sleep over, everything else as while it slept.
+bool sleep_over(BeastRig& b, uint32_t id) {
+    const auto& ai = ai_now(b, id);
+    return ai.state == AiState::Sleep && (ai.enabledFeatures & kSleepBit) != 0 && ai.sleepEndTime.value == 1;
+}
+// The game's AI ends that sleep: Idle, and nothing else changed.
+void game_wakes(BeastRig& b, uint32_t id) { live_of<ecs::DynamicEnemy01BehaviorState>(b, id).state = AiState::Idle; }
 // Player 1's beast `name` (in the collection) called as `id` at (x, 10, z), guarding them, in the game's Roaming.
 void roaming(BeastRig& b, const std::string& name, uint32_t id, double x, double z) {
     out_at(b, name, id, x, z);
@@ -6290,7 +6297,7 @@ void roaming(BeastRig& b, const std::string& name, uint32_t id, double x, double
 }
 }  // namespace
 
-TEST_CASE("idle: a wolf out lies down after its owner stands still 10 s and gets up at once when the owner moves 2 m") {
+TEST_CASE("idle: a wolf out lies down after its owner stands still 10 s and gets up gently when the owner moves 2 m") {
     RollRig b;
     b.roll(0.0);
     b.reply("beastmaster.give wolf");
@@ -6307,6 +6314,12 @@ TEST_CASE("idle: a wolf out lies down after its owner stands still 10 s and gets
     CHECK(asleep(b, 1234));
     place(b.r.fake, 1, 2.1, 10, 0);  // 2 m from it
     one_step(b);
+    CHECK(sleep_over(b, 1234));  // the rest is the game's: the clip of getting up
+    CHECK(ai_now(b, 1234).disabledFeatures == 1u);
+    one_step(b);
+    CHECK(sleep_over(b, 1234));
+    game_wakes(b, 1234);
+    one_step(b);
     CHECK(awake(b, 1234));
     CHECK(ai_now(b, 1234).state == AiState::Idle);
     CHECK(ai_now(b, 1234).disabledFeatures == (kSleepBit | 1u));  // as it was
@@ -6314,6 +6327,70 @@ TEST_CASE("idle: a wolf out lies down after its owner stands still 10 s and gets
     CHECK(awake(b, 1234));  // 10 s of stillness again
     b.seconds(2);
     CHECK(asleep(b, 1234));
+}
+
+TEST_CASE("idle: one getting up gently that the game leaves asleep is woken by hand a second later") {
+    RollRig b;
+    b.roll(0.0);
+    b.reply("beastmaster.give wolf");
+    roaming(b, "Wolf", 1234, 0, 4);
+    b.seconds(11);
+    REQUIRE(asleep(b, 1234));
+    place(b.r.fake, 1, 2.1, 10, 0);
+    one_step(b);
+    REQUIRE(sleep_over(b, 1234));
+    b.steps(5, 6);
+    CHECK(sleep_over(b, 1234));  // no lease is written over it
+    b.seconds(1);
+    CHECK(awake(b, 1234));
+    CHECK(ai_now(b, 1234).state == AiState::Idle);
+}
+
+TEST_CASE("idle: a hit, an order, a call or a dismiss while one gets up gently has it up at once; Stay has it lie down anew") {
+    for (const std::string how : {"hit", "beastmaster.attack", "beastmaster.dismiss", "beastmaster.stay Wolf"}) {
+        CAPTURE(how);
+        RollRig b({{"call_cooldown_s", "0"}});
+        b.roll(0.0);
+        b.reply("beastmaster.give wolf");
+        roaming(b, "Wolf", 1234, 0, 4);
+        creature(b, 70, 0, 14, kSkeletonFoe);
+        live_of<ecs::DynamicEnemy01BehaviorState>(b, 1234).disabledFeatures = kSleepBit | 1u;
+        b.seconds(11);
+        REQUIRE(asleep(b, 1234));
+        place(b.r.fake, 1, 2.1, 10, 0);
+        one_step(b);
+        REQUIRE(sleep_over(b, 1234));
+        b.look(1, 2.1, 10.5, 0, 0);  // the owner looks at the foe
+        if (how == "hit") deliver(b.r.fake, "HitEvent", hit_event(70, 1));
+        else b.reply(how);
+        if (how == "beastmaster.stay Wolf") {
+            b.seconds(3);
+            CHECK(asleep(b, 1234));  // the Stay's sleep, not ended by the waking before it
+            CHECK(ai_now(b, 1234).disabledFeatures == 1u);
+            place(b.r.fake, 1, 2.1, 10, 4);
+            b.reply("beastmaster.follow");
+            CHECK(awake(b, 1234));
+            CHECK(ai_now(b, 1234).disabledFeatures == (kSleepBit | 1u));  // as it was before both
+        } else if (how != "beastmaster.dismiss") {
+            CHECK(awake(b, 1234));
+            CHECK(ai_now(b, 1234).disabledFeatures == (kSleepBit | 1u));
+        }
+        b.seconds(3);  // and nothing is written to a creature that is gone
+        CHECK(logged(b.r.fake, "idle: ") == 0);
+    }
+}
+
+TEST_CASE("idle: a reload while a beast gets up gently leaves it up") {
+    RollRig b;
+    b.roll(0.0);
+    b.reply("beastmaster.give wolf");
+    roaming(b, "Wolf", 1234, 0, 4);
+    b.seconds(11);
+    place(b.r.fake, 1, 2.1, 10, 0);
+    one_step(b);
+    REQUIRE(sleep_over(b, 1234));
+    b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n");
+    CHECK(awake(b, 1234));
 }
 
 TEST_CASE("idle: a hound lies down like a wolf; a sabretooth (no sleep states) with nothing to look at is left to roam, and roaming off past 15 m it drops out alone") {
@@ -6385,9 +6462,11 @@ TEST_CASE("idle: each player's beasts follow only their own stillness") {
     REQUIRE(asleep(b, 1235));
     place(b.r.fake, 2, 33, 10, 0);  // player 2 moves on
     one_step(b);
-    CHECK(awake(b, 1234));
+    CHECK(sleep_over(b, 1234));
     CHECK(asleep(b, 1235));
-    b.seconds(11);
+    b.seconds(1);
+    CHECK(awake(b, 1234));
+    b.seconds(10);
     REQUIRE(asleep(b, 1234));
     remove_entity(b.r.fake, 2);  // player 2 leaves
     b.seconds(2);
@@ -6633,7 +6712,10 @@ TEST_CASE("idle: a new scene every 30 to 60 s; the same scene is kept without a 
     CHECK(asleep(b, 1234));
     b.roll(0.99);  // sniffing about
     b.seconds(60);
+    CHECK(sleep_over(b, 1234));  // no hurry: it gets up gently
+    b.seconds(1);
     CHECK(awake(b, 1234));
+    CHECK(has(b.reply("beastmaster.idle"), "sniffs about (free"));
 }
 
 TEST_CASE("idle: at night one beast keeps watch facing away from its owner while the sleepers settle; a lone wolf settles") {
@@ -6652,7 +6734,7 @@ TEST_CASE("idle: at night one beast keeps watch facing away from its owner while
     CHECK(asleep(b, 1235));                                      // a boar on watch stands still
     CHECK(turns_of(b, 1234).empty());
     set_daytime(b.r.fake, 12.0);
-    b.seconds(60);  // the next picks are the day's
+    b.seconds(61);  // the next picks are the day's
     CHECK(awake(b, 1234));
     CHECK(awake(b, 1235));
     b.reply("beastmaster.dismiss Boar");
@@ -6832,7 +6914,7 @@ TEST_CASE("idle: a beast's Sleep bit is off once it gets up, also when the bit w
     b.seconds(3);
     REQUIRE(asleep(b, 1234));
     place(b.r.fake, 1, 2.5, 10, 0);
-    one_step(b);
+    b.seconds(2);
     CHECK(awake(b, 1234));
     CHECK(ai_now(b, 1234).enabledFeatures == 2u);
 }
@@ -7045,6 +7127,42 @@ TEST_CASE("home: a beast at home strolls first, then rests in the game's Sleep s
     CHECK(b.guards().size() > guarded);  // told to keep to the stable again
     b.seconds(15);
     CHECK(asleep(b, 1234));
+}
+
+TEST_CASE("home: a beast that lies down gets up gently at the end of its rest: it is told to keep to the stable when it is up, "
+          "one that only stood at once") {
+    for (const std::string how : {"clip", "roams", "asleep"}) {
+        CAPTURE(how);
+        RollRig b;
+        b.roll(0.0);
+        home_three(b);
+        b.seconds(6);
+        REQUIRE(asleep(b, 1234));
+        const auto told = [&](uint32_t id) {
+            const auto g = b.guards();
+            return std::count(g.begin(), g.end(), std::make_pair(id, 950u));
+        };
+        const auto wolf = told(1234), boar = told(1235);
+        for (int i = 0; i < 450 && !sleep_over(b, 1234); ++i) b.steps(1, 6);
+        REQUIRE(sleep_over(b, 1234));
+        b.steps(1, 6);
+        CHECK(awake(b, 1235));
+        CHECK(told(1235) == boar + 1);
+        if (how != "asleep") game_wakes(b, 1234);
+        b.steps(2, 6);
+        CHECK(awake(b, 1234) == (how != "asleep"));
+        CHECK(told(1234) == wolf);
+        b.steps(15, 6);
+        CHECK(awake(b, 1234));
+        CHECK(told(1234) == wolf);  // its AI idles: the clip goes on
+        if (how == "roams") live_of<ecs::DynamicEnemy01BehaviorState>(b, 1234).state = AiState::Roaming;
+        b.steps(11, 6);
+        CHECK(told(1234) == wolf + (how == "roams" ? 1 : 0));
+        b.seconds(2);
+        CHECK(told(1234) == wolf + 1);
+        b.seconds(12);
+        CHECK(asleep(b, 1234));  // the next rest
+    }
 }
 
 TEST_CASE("home: a beast off the floor when its stroll ends is put back on its spot before it rests; one 6 m or more "
@@ -7645,6 +7763,26 @@ TEST_CASE("home: its owner pets a beast at home: it turns to them, settles for 2
     CHECK(b.saved().find("y 0x00000000000000aa 1 Fang") != std::string::npos);
     b.seconds(21);
     CHECK(awake(b, 1234));  // the 20 s are over: it strolls again
+}
+
+TEST_CASE("home: a pet while a beast gets up gently settles it again; a foe has it up at once") {
+    RollRig b;
+    with_offers(b.r.api);
+    b.roll(0.0);
+    home_three(b);
+    b.seconds(6);
+    for (int i = 0; i < 450 && !sleep_over(b, 1234); ++i) b.steps(1, 6);
+    REQUIRE(sleep_over(b, 1234));
+    pet(b, 1, 1234);
+    b.seconds(5);
+    CHECK(asleep(b, 1234));
+    for (int i = 0; i < 450 && !sleep_over(b, 1234); ++i) b.steps(1, 6);
+    REQUIRE(sleep_over(b, 1234));
+    creature(b, 70, 14, 6, kSkeletonFoe);
+    deliver(b.r.fake, "HitEvent", hit_event(70, 1));
+    for (int i = 0; i < 11 && !awake(b, 1234); ++i) b.steps(1, 6);
+    CHECK(awake(b, 1234));
+    CHECK_FALSE(orders_of(b, 1234).empty());
 }
 
 TEST_CASE("home: a new game day (the dawn) lets a beast earn a point from a pet again") {
@@ -10069,6 +10207,31 @@ TEST_CASE("training: a beast the game wakes on its spot lies down again and does
     live_of<ecs::DynamicEnemy01BehaviorState>(b, id).state = emf::gen::enemy01::State::Combat;
     b.seconds(7);
     CHECK(lies(b, id));
+}
+
+TEST_CASE("training: a beast that lies down gets up gently to sniff about, and is told to when it is up") {
+    BeastRig b;  // random scenes: one alone rests and sniffs about in turn
+    three_beasts(b);
+    training_grounds(b, 960, 10, 0);
+    homes_ready(b, 3);
+    b.seconds(32);
+    REQUIRE(says(b.reply("beastmaster.train Fang"), "goes to the Training Grounds"));
+    b.seconds(2);
+    int gently = 0;
+    for (int i = 0; i < 1500 && gently < 2; ++i) {
+        b.seconds(1);
+        if (!sleep_over(b, 1234)) continue;
+        ++gently;
+        const auto told = b.guards().size();
+        game_wakes(b, 1234);
+        b.seconds(2);
+        CHECK(awake(b, 1234));
+        CHECK(b.guards().size() == told);
+        b.seconds(2);
+        CHECK(b.guards().size() == told + 1);
+    }
+    CHECK(gently == 2);
+    CHECK(logged(b.r.fake, "paused") == 0);
 }
 
 TEST_CASE("training: a beast is shown only at its own Training Grounds, and only while its owner is within 50 m of it") {
@@ -19153,7 +19316,13 @@ TEST_CASE("together: an owner who was away for 5 min or more is met by their bea
         CHECK(asleep(b, first));
         place(b.r.fake, 1, 10, 10, 14);
         b.seconds(1);
+        CHECK(sleep_over(b, first));
+        CHECK(walks_of(b, first).size() == 1);
+        game_wakes(b, first);
+        b.seconds(1);
         CHECK(awake(b, first));
+        CHECK(walks_of(b, first).size() == 1);  // the clip first
+        b.seconds(3);
         for (uint32_t i = 0; i < 3; ++i) {
             if (i > 0) walked(b, first + i, 10, 7);  // they come too late: their owner went on
             CHECK(walks_of(b, first + i).size() == 2);
@@ -19302,6 +19471,7 @@ TEST_CASE("together: a parent at home stays by the Breeding Den while its young 
     CHECK(asleep(b, rex));
     CHECK(moves_to(b, rex, b.r.fake.spawns[0].x, b.r.fake.spawns[0].z) == 0);
     b.seconds(130);  // it strolls by the Den, and lies down there again
+    CHECK(logged(b.r.fake, "paused") == 0);
     CHECK(walks_of(b, rex).size() >= 2);
     bool with = false;  // the walks are at random: it may be on one just now
     for (int i = 0; i < 90 && !with; ++i) {

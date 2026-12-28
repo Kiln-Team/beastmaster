@@ -194,9 +194,8 @@ local function start(home, world, e, h, now, x, z, scene)
 		scene = "rest"
 	end
 	if scene == "rest" and rest(home, world, e, h, now, x, z) then return end
-	home:wake(world, e)
-	home:guard_place(world, e, h)
 	e.scene, e.until_s, e.up = "sniff", now + home_mod.between(SNIFF_S), true
+	home:rise(world, e, now, h, function(w, at) home:guard_place(w, e, at) end)
 end
 
 -- place.scene: the beast's scenes at its Training Grounds (every second, from home.lua's upkeep).

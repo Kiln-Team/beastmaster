@@ -296,6 +296,9 @@ many: Du pfeifst: {names} kommen zu dir.
   wolf's, which the hound, foxes, hyenas and jackals run too, and the snakes' copies of it (they coil up). A beast whose graph has none stands there; so does the bear since
   it runs the sabretooth's graph (bear pack 2's copy of the wolf's graph had the bear's lying idle). If Beastmaster stops
   (an error), a lying beast gets up by itself within about two minutes.
+- At the end of a rest, and when you walk on, only `sleepEndTime` is set, to a time in the past: the game's AI then leaves the
+  sleep itself and the graph plays its clip for getting up. The Sleep bit goes off in the step after. At home the beast is told
+  where to stroll when the clip is over. A hit, a foe, an order, a call or a dismiss has the beast up at once, without the clip.
 - A turn is the game's teleport in place with a yaw. While a turned beast stays, its AI's own turning (Rotate,
   RotateWhileStanding, IdleTurn in `disabledFeatures`) is off, and back as it was when it gets up.
 - Lua is not given the game's time: Beastmaster takes it from a called beast's `SpawnTime`, or from an AI's state change. A

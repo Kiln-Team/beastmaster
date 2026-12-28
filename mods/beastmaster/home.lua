@@ -110,6 +110,7 @@ local ORDER_S, ORDER_EVERY_S = 10, 5  -- s: an order to go at a monster, and whe
 local SHELTER_S = 30  -- s after the last hit at a stable its beasts stay inside
 local NIGHT_FROM, DAWN = 18, 6  -- the game's night: its clock's night start and day start (hours)
 local SET_BACK_H = 6            -- h: a clock that goes back by less than this by day was set back, no night went by
+local RISE_S = 3.5       -- s: a beast that lies down gets up (the longest clip, the snakes', is 3.2 s)
 local PET_S = 20         -- s a pet settles a beast
 local OFFER_EVERY_S = 10 -- s between two looks at a beast's Pet prompt (offered again when EMF no longer holds it)
 local PET = { verb = "Pet" }
@@ -433,7 +434,7 @@ function H:defend(world, now, by_key)
 							end
 						end
 						if e.trip then self.together:stop(e) end
-						if e.sc.held then idle_mod.wake(world, e.id, e.sc) end
+						self:wake(world, e)
 						e.ordered, e.foe, e.order_at = id, foe, now + ORDER_EVERY_S
 					end
 				end
@@ -472,6 +473,7 @@ function H:pet(world, player, entity)
 		if emf.enemy_order_cancel then emf.enemy_order_cancel(e.ordered) end
 		e.ordered = nil
 	end
+	if not walks then e.rise = nil end
 	if not walks and idle_mod.hold(world, e.id, e.sc, now, self:game_now(world, LEASE_S * NS), self:game_now(world, CHECK_AHEAD_NS)) then
 		e.until_s = was_rest and math.max(e.until_s, now + PET_S) or now + PET_S
 		e.scene = "rest"
@@ -713,7 +715,7 @@ function H:upkeep(world, e, h, now)
 		if e.trip then self.together:stop(e) end
 		-- another mod walks it somewhere (as pack.lua leaves a beast out alone): it gets up and is not put back, turned or
 		-- told to guard the stable meanwhile; EMF gives it back to the stable after, and one left far is put back then
-		if e.sc.held then idle_mod.wake(world, e.id, e.sc) end
+		self:wake(world, e)
 		e.far = nil
 		return
 	end
@@ -724,6 +726,13 @@ function H:upkeep(world, e, h, now)
 		if not held then
 			e.offered = emf.offer(world, e.id, PET, function(w, player, entity) self:pet(w, player, entity) end) == true
 		end
+	end
+	if e.rise then  -- it gets up: told where to go when it is up, since an order cuts the clip off
+		local ai = not e.sc.rising and get(world, "DynamicEnemy01BehaviorState", e.id)
+		if now < e.rise.until_s and (e.sc.rising or ai and ai.state == idle_mod.IDLE) then return end
+		local after = e.rise.after
+		e.rise = nil
+		return after(world, h)
 	end
 	if self.together and self.together:upkeep(world, e, h, now) then return end
 	local x, _, z = world:position(e.id)
@@ -778,9 +787,8 @@ function H:upkeep(world, e, h, now)
 	elseif self.night then
 		e.until_s = now + between(REST_S)  -- it sleeps on until the morning
 	else
-		idle_mod.wake(world, e.id, e.sc)
-		self:guard(world, e.id, h)
 		e.scene, e.until_s = "stroll", now + between(STROLL_S)
+		self:rise(world, e, now, h, function(w, there) self:guard(w, e.id, there) end)
 	end
 end
 
@@ -900,6 +908,7 @@ function H:step(world)
 	for id, e in pairs(self.ids) do
 		-- (one on its scene's enemy order, the dummy, is left alone)
 		if not e.ordered and self.pace:due(id, now) and pack_mod.calm(world, id) then self.pace:busy(id, now) end
+		if e.sc.rising then idle_mod.risen(world, id, e.sc, now) end
 		if e.sc.held and (now < e.sc.leased or now - e.sc.leased >= RENEW_S) then
 			local ai = get(world, "DynamicEnemy01BehaviorState", id)
 			local lease = self:game_now(world, LEASE_S * NS)
@@ -957,12 +966,27 @@ function H:on_floor(h, x, z) return on_floor(self.p, h, x, z) end
 function H:hold(world, e, now)
 	local lease, check = self:game_now(world, LEASE_S * NS), self:game_now(world, CHECK_AHEAD_NS)
 	if not (lease and check) then return false end
+	e.rise = nil
 	return idle_mod.hold(world, e.id, e.sc, now, lease, check) == true
 end
 
--- Entry `e`'s beast gets up (held or not).
+-- Entry `e`'s beast gets up at once (held, getting up or not).
 function H:wake(world, e)
+	e.rise = nil
 	idle_mod.wake(world, e.id, e.sc)
+end
+
+-- Entry `e`'s beast at `h` gets up at the end of its rest: one that lies down gently (idle.lua), and `after(world, h)` is
+-- run once it is up (RISE_S, or its AI does something else; `world` is good for one step only); any other at once, and
+-- `after` now.
+function H:rise(world, e, now, h, after)
+	if e.sc.held and species.sleeps(species.by_id(e.beast.species)) then idle_mod.rise(world, e.id, e.sc, now) end
+	if e.sc.rising then
+		e.rise = { until_s = now + RISE_S, after = after }
+	else
+		self:wake(world, e)
+		after(world, h)
+	end
 end
 
 -- Entry `e`'s beast turns where it stands to face `yaw` (degrees; 0 = +z, 90 = +x), or is put at (x, y, z) with a ground

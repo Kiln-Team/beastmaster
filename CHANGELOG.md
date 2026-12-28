@@ -13,7 +13,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
   nothing, or fell.
 - The Journal names the reward beside each milestone and says whether you have it. The message when you reach one names it too. If
   the rewards are switched off in your world, both say so.
-- Snakes sleep in a coil with their head on top, at home and while you stand still. Before, they lay stretched out as when awake.
+- Snakes sleep in a coil with their head on top, at home and while you stand still, and uncoil head
+  first when they wake. Before, they lay stretched out as when awake.
 - Goats, rams and deer close their eyes when they sleep.
 - Wolves, grown, young and in armour, have a whole elbow as they move and a smooth hind leg when they sleep. The lioness has a
   smooth throat, the lynx a short tail with a black tip, and the elk's tail stays low when it runs.

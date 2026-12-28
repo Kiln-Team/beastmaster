@@ -30,6 +30,11 @@
 -- pushed far ahead, so the game never puts it to sleep on its own. The game then plays the sleep animation of a graph
 -- that has one. The wake clears the Sleep bit, gives back the disabledFeatures bits that were not set before,
 -- sleepEndTime 0, and state Idle while it is still Sleep: the game's AI follows its owner again from the next step.
+-- A state set by hand skips the clip a graph has for getting up (the beast stays in its sleeping pose until it walks), so
+-- a beast that lies down gets up gently where nothing is urgent (M.rise): only sleepEndTime is set, to a time in the
+-- past; the game's AI then leaves the state itself, with the clip, and in the step after that the rest of the wake is
+-- done (M.risen; after RISE_LIMIT_S still asleep: the wake above). Gently: the next scene is no lying down, or the
+-- owner walks on. At once: everything else.
 -- The game's time is not given to Lua: it is kept as an offset from env.now, taken from what the game writes as "now":
 -- a beast's SpawnTime when Beastmaster called it (env.called_at), and an AI's stateChangeTime the step it changes. With
 -- no offset yet nothing is held (a scene that wants to hold waits for one).
@@ -61,10 +66,12 @@ M.SLEEP_BIT = 1 << 21  -- EnemyFeature Sleep, in DynamicEnemy01BehaviorState.ena
 -- EnemyFeature Rotate, RotateWhileStanding and IdleTurn, in disabledFeatures while a turned beast is held
 local ROTATE_BITS = (1 << 5) | (1 << 6) | (1 << 17)
 local SLEEP, IDLE = 25, 2  -- enemy01 State Sleep, Idle
-M.SLEEP = SLEEP
+M.SLEEP, M.IDLE = SLEEP, IDLE
 local TAKING_PART = { [2] = true, [15] = true, [20] = true }  -- enemy01 State Idle, Roaming, Guard
 local LEASE_S = 120  -- sleepEndTime: the game's time plus this; a beast whose lease nothing renews gets up
 local RENEW_S = 5    -- the lease is renewed this often while a scene holds the beast
+local PAST = 1           -- a sleepEndTime long over: the game's AI ends the sleep in its next step
+local RISE_LIMIT_S = 1   -- one whose sleep ended so and that sleeps on after this is woken by hand
 local CHECK_AHEAD_NS = 1000000000000000000  -- nextSleepCheckTime this far after the game's time: no sleep of its own
 local NS = 1000000000
 local STILL_M = 1  -- the player moved less than this from where their stillness began: still
@@ -95,6 +102,7 @@ function I:reset()
 	                     -- began)}
 	self.scenes = {}     -- beast entity id -> {account, scene, key (its target), until_s, turned, hold (wanted), held,
 	                     -- leased (env.now of the lease), had_off, rot (the ROTATE_BITS it switched off)}
+	self.rising = {}     -- beast entity id -> the scene (above; also one that is over) it gets up from gently
 	self.hit_at = {}     -- account -> when the last hit to or from the player or one of their beasts was
 	self.fires = {}      -- the fires the last search found: {x, y, z}
 	self.villagers = {}  -- the villagers it found: entity ids
@@ -177,6 +185,7 @@ end
 -- game's times (ns) for its sleepEndTime and nextSleepCheckTime, nil while the game's time is not known (then false);
 -- `now` (env.now) is when the lease was given. While sc.turned the game's own turning is off.
 function M.hold(world, id, sc, now, lease, check)
+	if sc.rising then M.wake(world, id, sc) end  -- it was getting up: what its masks had is given back first
 	local ai = world:get("DynamicEnemy01BehaviorState", id)
 	if not ai then return false end
 	if not sc.held then
@@ -201,6 +210,7 @@ end
 
 -- Holds beast `id` in the game's Sleep state on a lease from the idle's clock; false while the game's time is not known.
 function I:lie(world, id, sc, now)
+	self:settle_up(world, id)
 	return M.hold(world, id, sc, now, self:game_now(world, LEASE_S * NS), self:game_now(world, CHECK_AHEAD_NS))
 end
 
@@ -219,7 +229,7 @@ end
 -- sleep end, and its AI back to Idle while it is still asleep (one that the game moved on already is left as it is).
 -- The scene counts as holding it until the writes are done.
 local function wake(world, id, sc)
-	if not sc.held then return end
+	if not (sc.held or sc.rising) then return end
 	local ai = world:get("DynamicEnemy01BehaviorState", id)
 	if ai then
 		ai.enabledFeatures = ai.enabledFeatures & ~M.SLEEP_BIT
@@ -229,9 +239,49 @@ local function wake(world, id, sc)
 		if ai.state == SLEEP then ai.state = IDLE end
 	end
 	sc.rot = nil
-	sc.held = false
+	sc.held, sc.rising = false, nil
 end
 M.wake = wake
+
+-- Lets creature `id`, held in the Sleep state, get up by the game's own way: its sleep ends now, the rest stays as it is
+-- until M.risen, asked at every step while sc.rising. sc.held is off at once: nobody counts it as resting any more.
+function M.rise(world, id, sc, now)
+	if not sc.held then return end
+	local ai = world:get("DynamicEnemy01BehaviorState", id)
+	if not ai or ai.state ~= SLEEP then return wake(world, id, sc) end
+	ai.sleepEndTime = PAST
+	sc.held, sc.rising = false, now
+end
+
+-- The end of M.rise once the game's AI has left the Sleep state, or did not within RISE_LIMIT_S.
+function M.risen(world, id, sc, now)
+	local ai = world:get("DynamicEnemy01BehaviorState", id)
+	if not ai or ai.state ~= SLEEP or now < sc.rising or now - sc.rising >= RISE_LIMIT_S then wake(world, id, sc) end
+end
+
+-- Beast `id` gets up: gently when its kind lies down, else at once (it only stood still).
+function I:rise(world, id, sc, now)
+	local e = self.env.ids()[id]
+	if not (sc.held and e and species.sleeps(species.by_id(e.beast.species))) then return wake(world, id, sc) end
+	M.rise(world, id, sc, now)
+	if sc.rising then self.rising[id] = sc end
+end
+
+-- One getting up gently is up at once.
+function I:settle_up(world, id)
+	local sc = self.rising[id]
+	self.rising[id] = nil
+	if sc and sc.rising then wake(world, id, sc) end
+end
+
+-- Every step: those getting up gently.
+function I:rise_step(world, now)
+	local ids = self.env.ids()
+	for id, sc in pairs(self.rising) do
+		if ids[id] and sc.rising then M.risen(world, id, sc, now) end
+		if not (ids[id] and sc.rising) then self.rising[id] = nil end
+	end
+end
 
 -- Turns beast `id` where it stands to face the point (tx, tz): true when the game took the teleport. A turn the game
 -- took but did not carry out (its answer: failed) is asked once more while `still()` holds (the scene is the same).
@@ -263,7 +313,7 @@ function I:look_at(world, w, last, get, template)
 		local id = w.ids[w.i]
 		local sc = self.scenes[id]
 		local kept = self.env.kept and self.env.kept(id)
-		if not (sc and sc.held) and not kept and wake_stray(world, id, get) then w.woke = w.woke + 1 end
+		if not (sc and sc.held or self.rising[id]) and not kept and wake_stray(world, id, get) then w.woke = w.woke + 1 end
 		if is_fire(world, id, get, template) then
 			local x, y, z = world:position(id)
 			if x then w.fires[#w.fires + 1] = { x = x, y = y, z = z } end
@@ -415,8 +465,8 @@ function I:pick(world, id, account, owner, group, now, narrow)
 	sc.hold = stays and scene ~= "sniff"
 	if sc.hold then
 		self:lie(world, id, sc, now)
-	else
-		wake(world, id, sc)
+	elseif not sc.rising then
+		self:rise(world, id, sc, now)
 	end
 end
 
@@ -426,10 +476,22 @@ function I:drop(world, id, sc)
 	self.scenes[id] = nil
 end
 
--- Idling ends for `account`: every beast of theirs is let up, and their stillness counts from now.
-function I:run_stop(world, account)
+-- Idling ends for `account`: every beast of theirs is let up (`gently`: their owner only walks on), and their stillness
+-- counts from now.
+function I:run_stop(world, account, gently)
+	local now = self.env.now(world)
 	for id, sc in pairs(self.scenes) do
-		if sc.account == account then self:drop(world, id, sc) end
+		if sc.account == account then
+			if not gently then
+				self:drop(world, id, sc)
+			else
+				if sc.held then self:rise(world, id, sc, now) end
+				self.scenes[id] = nil
+			end
+		end
+	end
+	for id, sc in pairs(self.rising) do
+		if sc.account == account and not gently then self:settle_up(world, id) end
 	end
 	local p = self.players[account]
 	if not p then return end
@@ -437,7 +499,7 @@ function I:run_stop(world, account)
 	local x, y, z
 	if p.owner then x, y, z = world:position(p.owner) end
 	if x then p.x, p.y, p.z = x, y, z end
-	p.since = self.env.now(world)
+	p.since = now
 end
 
 -- The account whose side `id` is on: a beast out, or a player; nil for anything else.
@@ -493,12 +555,13 @@ local function stays_in(world, id, sc, owner)
 	local ai = world:get("DynamicEnemy01BehaviorState", id)
 	if not ai then return false end
 	if sc.held then return ai.state == SLEEP end
+	if sc.rising then return true end
 	return TAKING_PART[ai.state] == true
 end
 
 -- Beast `id` died (or is gone): nothing more for it.
 function I:forget(id)
-	self.scenes[id] = nil
+	self.scenes[id], self.rising[id] = nil, nil
 end
 
 -- One player (`owner`, nil when not in the world) with `list`, their beasts out in order.
@@ -517,8 +580,9 @@ function I:step_player(world, account, owner, list, now)
 	end
 	p.owner = owner
 	if p.idle then
-		if dist(x, y, z, p.sx, p.sy, p.sz) >= WAKE_M or not self:can_idle(world, account, owner, now) then
-			self:stop(world, account)
+		local may = self:can_idle(world, account, owner, now)
+		if not may or dist(x, y, z, p.sx, p.sy, p.sz) >= WAKE_M then
+			self:run_stop(world, account, may)
 			return
 		end
 		for id, sc in pairs(self.scenes) do
@@ -559,6 +623,7 @@ end
 -- their beasts are looked at ten times a second (pace.lua); one who walks on is seen at every step.
 function I:run_step(world, owners)
 	local now = self.env.now(world)
+	self:rise_step(world, now)
 	self.scan, self.stepped = pace.slice(SCAN_PER_STEP, self.stepped, now, SCAN_LONGER), now
 	if self.walk then
 		if not (self.env.waits and self.env.waits()) then self:walk_step(world) end
@@ -568,10 +633,10 @@ function I:run_step(world, owners)
 		self:walk_step(world)
 	end
 	if now < self.next_look and self.next_look - now <= pace.EVERY_S then
-		for account, p in pairs(self.players) do  -- one who walks on: their beasts get up at once
+		for account, p in pairs(self.players) do  -- one who walks on: their beasts get up
 			local x, y, z
 			if p.idle and p.owner then x, y, z = world:position(p.owner) end
-			if x and dist(x, y, z, p.sx, p.sy, p.sz) >= WAKE_M then self:stop(world, account) end
+			if x and dist(x, y, z, p.sx, p.sy, p.sz) >= WAKE_M then self:run_stop(world, account, true) end
 		end
 		return
 	end
@@ -637,7 +702,8 @@ function I:fail(world, err)
 		emf.log("idle: " .. msg .. " (every beast of the idling is let up; this message is logged once)")
 	end
 	for id, sc in pairs(self.scenes) do pcall(wake, world, id, sc) end
-	self.scenes = {}
+	for id, sc in pairs(self.rising) do pcall(wake, world, id, sc) end
+	self.scenes, self.rising = {}, {}
 	self.walk, self.first = nil, false
 	local ok, now = pcall(self.env.now, world)
 	if ok then self.found_at = now end
