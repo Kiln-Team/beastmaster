@@ -3,6 +3,41 @@
 What every version changed for players is on the [Nexus page](https://www.nexusmods.com/enshrouded/mods/412); what older versions
 did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-changed-when).
 
+## 1.41.0
+
+- **Shroud Boars can be tamed**, beaten down or with raw lean meat, like the boar. They are as strong as a boar, and the cloud
+  of a tame one does not hurt you.
+- **Teams:** save your active beasts as one of three teams at a stable and change to a team in one click, or with
+  `/beastmaster team`. You call them as always.
+- With every active slot taken you can swap: choose **Make active** on a beast in the stable and pick the active one that goes
+  there for it. This also works with a full stable. In the chat: `/beastmaster active Rex for Fang`.
+- You can pet a beast that is out with you: look at it from close by while it is calm and press E. The first pet of each game day
+  gives a loyalty point, out or at home. The setting **Pet the beasts that are out with you** switches it off.
+- The Journal says where to look: click a family, and each kind you have not had names the animal it comes in place of, or where it
+  lives, and its bait. If it cannot come in your world, it says why.
+- Mark one kind as wanted, on its Journal page or with `/beastmaster want fox`: you get a message when a wild one is within 60 m,
+  with its direction and bait. Taming one ends the mark.
+- Fewer hitches on slow PCs and busy servers: after one long step Beastmaster no longer does extra work in the next one. In very
+  big worlds it works less.
+- Foxes and hyenas, grown and young: the fur on the chest and behind the front legs lies flat when they sleep or move. Before,
+  jagged edges and dark holes showed.
+- Names can have 20 characters in every script, Cyrillic, Chinese, Japanese and Korean too.
+- The guide's topic about beasts helping each other is now called Pack tactics, and the tip for your first beast says how to
+  switch its marker on.
+- Fixed: things in the pack beast's bag were lost or doubled when the game was busy, when you left at that moment, or when the pack
+  beast went home before its bag was filled again. Weapons in it keep their level and rarity.
+- Fixed: feeding too fast cost extra bait. What was not eaten comes back to your bag, and a beast that dies at the last bite is no
+  longer tamed.
+- Fixed: a new enemy could bleed or take extra damage from what your beasts did to the one that died before it.
+- Fixed: an order that cannot be done no longer ends your beast's Stay or Guard.
+- Fixed: a call that finds no place for the beast no longer ends its training.
+- Fixed: when the last animal of a trial is beaten the trial is won, also if you fall or leave in the second after.
+- Fixed: breeding treats that cannot be given back at once come later.
+- Fixed: the Beasts window could let the wrong beast go when an old world had a beast named with a number.
+- If the world's beasts could not be saved, it is tried again after 10 seconds.
+- If a beast falls just as you leave, you are told when you come back.
+- Joined players: the beast line comes back by itself when it was lost.
+
 ## 1.40.0
 
 - Beasts in training swing at the dummy. On Kiln they stood before it and did nothing.
