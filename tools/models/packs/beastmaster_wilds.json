@@ -2868,7 +2868,7 @@
   },
   {
    "name": "wilds_fox_young",
-   "glb": "../../../analysis/models/bodies140/fox_cub_lids.glb",
+   "glb": "../../../analysis/models/bodies140/fox_cub_lids_tail.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -2907,7 +2907,7 @@
   },
   {
    "name": "wilds_fox_young_arctic",
-   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "glb": "../../../analysis/models/bodies140/fox_cub_tail.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -2946,7 +2946,7 @@
   },
   {
    "name": "wilds_fox_young_silver",
-   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "glb": "../../../analysis/models/bodies140/fox_cub_tail.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -2985,7 +2985,7 @@
   },
   {
    "name": "wilds_fox_young_sand",
-   "glb": "../../../analysis/models/mouths2/fox_cub.glb",
+   "glb": "../../../analysis/models/bodies140/fox_cub_tail.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4218,7 +4218,7 @@
   },
   {
    "name": "wilds_fox_young_shadow",
-   "glb": "../../../analysis/models/bodies140/fox_cub_lids.glb",
+   "glb": "../../../analysis/models/bodies140/fox_cub_lids_tail.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
