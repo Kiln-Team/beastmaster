@@ -21501,6 +21501,25 @@ TEST_CASE("damage: a rescale to a level and an effect that starts in the same se
     CHECK(damage_of(b, 1234) == doctest::Approx(2 * own));
 }
 
+// Measured in the game: enemyDamageFactor and enemyHealthFactor count for a beast made after they changed (a wolf at level 4:
+// base health 58 and damage 1 at factor 1, 117 and 2 at factor 2). Our own factors go on top of both.
+TEST_CASE("strength: a beast has the world's enemy factors and, on top of them, its role, loyalty and the settings") {
+    BeastRig b({{"tame_needs_rested", "0"}, {"tame_seconds", "2"}, {"beast_health", "150"}, {"beast_damage", "125"}});
+    int32_t base = 58;
+    float game = 1.0f;
+    SUBCASE("factor 1") {}
+    SUBCASE("factor 2") { base = 117; game = 2.0f; }
+    component<ecs::DynamicEnemyScaling>(b.r.fake, 1234).lastDamageMultiplier = 0.5f;
+    wolf_out(b, "calm");
+    // the game scales the new creature to its level and the world
+    live_of<ecs::Health>(b, 1234).dataStorage[2] = base;
+    live_of<ecs::DamageMod>(b, 1234).dataStorage[2] = game;
+    component<ecs::DynamicEnemyScaling>(b.r.fake, 1234).lastDamageMultiplier = game;
+    b.seconds(2);
+    CHECK(live_of<ecs::Health>(b, 1234).dataStorage[3] == static_cast<int32_t>(std::floor(base * (1.2 * 1.5 - 1) + 0.5)));
+    CHECK(damage_of(b, 1234) == doctest::Approx(game * 1.15 * 1.25));
+}
+
 TEST_CASE("damage: a beast that is not ours any more has the game's damage again, also when it is sent home in that moment") {
     BeastRig b(kNatures);
     slow_out(b, "fierce");
