@@ -1009,6 +1009,9 @@ to: Cada novo nível dá um ponto de talento: gaste-o na ficha da fera.
 en: What it does beside you earns it titles: point at Deeds on its card.
 to: O que ela faz ao seu lado rende títulos: aponte para Façanhas na ficha.
 
+en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
+to: Olhe de perto para uma fera sua que esteja calma e aperte E para fazer carinho: uma vez por dia de jogo ela ganha um ponto de lealdade.
+
 en: Press E at a Stable for the Beasts window: choose who is active.
 to: Aperte E em um estábulo para abrir a janela Feras: escolha quais ficam ativas.
 

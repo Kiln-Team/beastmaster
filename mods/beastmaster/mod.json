@@ -92,6 +92,7 @@
     {"key": "fall_damage", "type": "bool", "default": false, "label": "Beasts take fall damage", "live": true, "group": "Following", "help": "Off: a beast that jumps after you off a cliff lands unhurt."},
     {"key": "idle", "type": "bool", "default": true, "label": "Beasts pass the time while you stand still", "live": true, "group": "Following"},
     {"key": "idle_s", "type": "slider", "min": 5, "max": 60, "step": 1, "default": 10, "label": "They start when you stood still for (s)", "live": true, "group": "Following"},
+    {"key": "pet_out", "type": "bool", "default": true, "label": "Pet the beasts that are out with you", "live": true, "group": "Following", "help": "Look at a calm beast from close by and press E. Off: only the beasts at home can be petted."},
     {"key": "track", "type": "bool", "default": true, "label": "Beasts can track (find animals to tame)", "live": true, "group": "Following", "help": "On the wheel under Tame, or /beastmaster track: your beast finds the rarest animal near you that can be tamed, and it gets a marker for 3 minutes."},
     {"key": "beast_health", "type": "slider", "min": 100, "max": 300, "step": 5, "default": 150, "label": "Beast health (% of their kind's)", "live": true, "group": "Fighting"},
     {"key": "beast_damage", "type": "slider", "min": 50, "max": 300, "step": 5, "default": 125, "label": "Beast damage (% of their kind's)", "live": true, "group": "Fighting"},

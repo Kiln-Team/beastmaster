@@ -1010,6 +1010,9 @@ to: Chaque nouveau niveau donne un point de talent : dépensez-le sur la fiche d
 en: What it does beside you earns it titles: point at Deeds on its card.
 to: Ce qu'elle fait à vos côtés lui vaut des titres : pointez Exploits sur sa fiche.
 
+en: Look at a calm beast of yours from close by and press E to pet it: once a game day it earns a loyalty point.
+to: Regardez de près une de vos bêtes au calme et appuyez sur E pour la caresser : une fois par jour de jeu, elle gagne un point de loyauté.
+
 en: Press E at a Stable for the Beasts window: choose who is active.
 to: Appuyez sur E à une étable pour ouvrir la fenêtre des bêtes : choisissez les bêtes actives.
 

@@ -93,6 +93,7 @@ local STROLL_S, STROLL_TRIES = 3, 3  -- a stroll is ended once in this many s; s
 local SLEEPS = 25        -- the game's state of a creature that lies down (idle.lua)
 local GUARDS = 20        -- the game's state (DynamicEnemy01BehaviorState) of a creature on its way to what it guards
 local CALM_S = 5         -- no beast goes out of the way this soon after a hit to or from it or its owner
+local PET_OWNER_M = 15   -- m: a beast out can be petted with its owner this near
 local GOING_S = 20       -- a beast sent to a spot has this long to walk there
 M.POSTS = { stay = true, guard = true }
 
@@ -1545,6 +1546,33 @@ function P:post(world, account, beast, kind, spot, lent)
 	home_at(world, id, post)
 	emf.emit("server", "StartGuardingEvent", { guardingEntityId = id, guardedEntityId = mark })
 	return true, kind
+end
+
+-- Whether beast `id` out (entry `e`) can be petted now: its owner within PET_OWNER_M, neither of them in a fight (nor the
+-- beast at one, on its way somewhere, walked by another mod or getting up), and no pack beast (its bag has the E).
+function P:pettable(world, id, e, now)
+	local b = e.beast
+	local owner = (self.present or {})[e.account]
+	if not owner or species.is_carrier(b.species) or not ours(world, id) or self:stranger(world, id)
+		or (emf.health(world, id) or 0) <= 0 then return false end
+	local x, y, z = world:position(id)
+	local ox, oy, oz = world:position(owner)
+	if not ox or (x - ox) ^ 2 + (y - oy) ^ 2 + (z - oz) ^ 2 > PET_OWNER_M ^ 2 then return false end
+	if self.orders[id] or now < (self.recall[id] or 0) or now - (self.fought[id] or -math.huge) < CALM_S or self.walked[id]
+		or self.sidestep:going(id) or self.idle.rising[id] or not self.idle:at_ease(world, e.account, owner, now) then return false end
+	local post, sc = self.posts[b], self.idle.scenes[id]
+	if post and (post.going or post.sc.rising) then return false end
+	local ai, walker = world:get("DynamicEnemy01BehaviorState", id), world:get("DynamicPathWalker", id)
+	if not ai or walker and walker.state == WALKS then return false end
+	if ai.state == SLEEPS then return sc ~= nil and sc.held == true or post ~= nil and post.sc.held == true end
+	return ai.state == AI_IDLE or ai.state == STROLLS or ai.state == GUARDS
+end
+
+-- `player` pets it: it turns to them, and settles where it could lie down by itself.
+function P:petted(world, id, e, player)
+	local post = self.posts[e.beast]
+	if post and post.sc.held then post.sc.turned = true end  -- (the game does not turn it back)
+	self.idle:petted(world, id, player, (self.present or {})[e.account] or player)
 end
 
 -- Follow: the beast leaves its post and comes to its owner again. false when it was on none.

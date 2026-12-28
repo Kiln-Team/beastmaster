@@ -79,6 +79,9 @@ function S:wanted(world, p, now)
 	return w.dx and { x = w.dx, z = w.dz } or nil
 end
 
+-- Whether beast `id` is on its way out of the way.
+function S:going(id) return self.went[id] ~= nil and self.went[id].move ~= nil end
+
 -- Beast `id` stops walking out of the way (an order, a hit).
 function S:stop(id)
 	local m = self.went[id]

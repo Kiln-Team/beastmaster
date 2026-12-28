@@ -80,6 +80,7 @@ local NEAR_M = 15  -- a beast takes part within this of its owner; a fire or a v
 local QUIET_S = 10 -- no hit to or from the player or one of their beasts for this long before idling
 local SCENE_MIN_S, SCENE_MAX_S = 30, 60  -- a scene lasts this long, then the beast picks again
 local NIGHT_FROM, NIGHT_TO = 18, 6  -- the game's night: its clock's night start and day start (hours)
+local PET_S = 20     -- a pet settles a beast this long
 local NARROW_S = 10  -- a beast in a narrow place looks for another scene this soon
 local SCAN_PER_STEP = 250  -- entities looked at per step while the world is searched
 local SCAN_LONGER = 4      -- up to so many times as many in a slower step (pace.lua)
@@ -525,12 +526,41 @@ function I:run_hit(world, source, target)
 	end
 end
 
--- Whether `account`'s player (`owner`) may idle now: the setting, no hit for QUIET_S, no monster held, not building.
-function I:can_idle(world, account, owner, now)
-	if not self.env.setting("idle") then return false end
+-- Whether `account`'s player (`owner`) and their beasts are at ease: no hit for QUIET_S, no monster held, not building.
+function I:at_ease(world, account, owner, now)
 	local t = self.hit_at[account]
 	if t and now >= t and now - t < QUIET_S then return false end
 	return not self.env.held(account) and not self.env.building(world, account, owner)
+end
+
+-- Whether they may idle now.
+function I:can_idle(world, account, owner, now)
+	return self.env.setting("idle") and self:at_ease(world, account, owner, now)
+end
+
+-- `player` petted beast `id` (petting.lua): it turns to them, and settles for PET_S where it could idle, whether its owner
+-- (`owner`) has stood still for idle_s or not. The scene ends as every other does. Not while it gets up.
+function I:run_petted(world, id, player, owner)
+	local e = self.env.ids()[id]
+	local px, _, pz = world:position(player)
+	if not (e and px) or self.rising[id] then return end
+	local now, sp, sc = self.env.now(world), species.by_id(e.beast.species), self.scenes[id]
+	local p = self.players[e.account]
+	local x, y, z = world:position(owner)
+	if not sc and p and x and species.stays(sp) and self:can_idle(world, e.account, owner, now) and self:eligible(world, id, owner)
+		and (not self.env.narrow or self.env.narrow(world, id, owner) == false) then
+		if not p.idle then p.idle, p.sx, p.sy, p.sz = true, x, y, z end
+		sc = { account = e.account, hold = true }
+		self.scenes[id] = sc
+	end
+	if not sc then
+		turn(world, id, px, pz)
+		return
+	end
+	local key = "petted " .. player
+	sc.scene, sc.key, sc.until_s = "petted", key, math.max(sc.until_s or 0, now + PET_S)
+	sc.turned = turn(world, id, px, pz, function() return self.scenes[id] == sc and sc.key == key end) or sc.turned
+	if sc.hold then self:lie(world, id, sc, now) end
 end
 
 -- Whether beast `id` is within NEAR_M of `owner`.
@@ -603,9 +633,10 @@ function I:step_player(world, account, owner, list, now)
 		end
 		if now - p.since < self.env.setting("idle_s") or not self:can_idle(world, account, owner, now) then return end
 	end
-	local group = {}  -- the beasts of the idling: in a scene, or able to join now
+	local group = {}  -- the beasts of the idling: in a scene, or able to join now (not before idle_s: one was petted)
+	local early = p.idle and now - p.since < self.env.setting("idle_s")
 	for _, id in ipairs(list) do
-		if self.scenes[id] or self:eligible(world, id, owner) then group[#group + 1] = id end
+		if self.scenes[id] or not early and self:eligible(world, id, owner) then group[#group + 1] = id end
 	end
 	if #group == 0 then return end
 	if not p.idle then p.idle, p.sx, p.sy, p.sz = true, p.x, p.y, p.z end
@@ -660,8 +691,8 @@ function I:run_step(world, owners)
 	end
 end
 
-local SAYS = { settle = "settles", fire = "sits by the fire", watch = "watches a villager", night = "keeps watch",
-	sniff = "sniffs about" }
+local SAYS = { petted = "is being petted", settle = "settles", fire = "sits by the fire", watch = "watches a villager",
+	night = "keeps watch", sniff = "sniffs about" }
 
 -- What `account`'s beasts do now, for beastmaster.idle: "Your beasts idle: Wolf settles (lying down, 25 s), ...".
 function I:text(world, account)
@@ -721,5 +752,6 @@ end
 function I:step(world, owners) guarded(self, world, I.run_step, owners) end
 function I:on_hit(world, source, target) guarded(self, world, I.run_hit, source, target) end
 function I:stop(world, account) guarded(self, world, I.run_stop, account) end
+function I:petted(world, id, player, owner) guarded(self, world, I.run_petted, id, player, owner) end
 
 return M
