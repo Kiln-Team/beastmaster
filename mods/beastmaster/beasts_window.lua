@@ -58,6 +58,17 @@ local PORTRAIT_FPS = 8    -- its 24 frames (mod.json "portraits"): one turn in 3
 local W = {}
 W.__index = W
 
+-- A beast's name as the end of a key: a key has at most 48 bytes (text.lua), "pair.with." and "swap.with." 10 of them, and
+-- a name of 20 characters up to 80. A longer one is told by its number.
+local KEY_NAME = 38
+function M.key_name(name)
+	if #name <= KEY_NAME then return name end
+	local h = 2166136261
+	for i = 1, #name do h = ((h ~ name:byte(i)) * 16777619) & 0xffffffff end
+	return string.format("~%08x", h)
+end
+
+
 function M.new(env, screen)
 	-- opening: counts the windows opened (kept over resets)
 	local w = setmetatable({ env = env, opening = 0, screen = screen or M.host_screen() }, W)
@@ -227,7 +238,7 @@ function W:actions(sel)
 	local out, say = {}, self:say()
 	if sel and self.swapping == sel.name and not sel.active then
 		for _, b in ipairs(self:active_list()) do
-			out[#out + 1] = { key = "swap.with." .. b.name, text = b.name, off = false,
+			out[#out + 1] = { key = "swap.with." .. M.key_name(b.name), text = b.name, off = false,
 				tip = say("{name} goes to the stable, {other} becomes active", { name = b.name, other = sel.name }) }
 		end
 		out[#out + 1] = { key = "swap.cancel", text = say("Cancel"), off = false }
@@ -280,7 +291,7 @@ function W:pair_buttons(b)
 	end
 	local out = {}
 	for i, x in ipairs(partners) do
-		out[i] = { key = "pair.with." .. x.name, text = cut(x.name, 12),
+		out[i] = { key = "pair.with." .. M.key_name(x.name), text = cut(x.name, 12),
 			line = PAIR_LINE + math.floor((i - 1) / PARTNERS_A_LINE),
 			tip = say("{name}, {kind}, loyalty {n}", { name = x.name, kind = species.word(x.species, say), n = self:loyalty_of(x) }) ..
 				(nature.words(say, x) and " (" .. nature.words(say, x) .. ")" or "") ..
@@ -515,7 +526,7 @@ function W:rows(world)
 		rows[#rows + 1] = { text = say("No beasts yet: tame one (beat it down, or feed it its bait)."), dim = true }
 	end
 	for _, b in ipairs(stored) do
-		rows[#rows + 1] = { row = "beast." .. b.name, selected = b == sel,
+		rows[#rows + 1] = { row = "beast." .. M.key_name(b.name), selected = b == sel,
 			text = say("{name} ({kind}, loyalty {n}, {state})", { name = b.name, kind = species.word(b.species, say),
 				n = self:loyalty_of(b), state = env.state(b, self.account, say) }) }
 	end
@@ -578,7 +589,7 @@ function W:model(world)
 		if not b.active and not species.is_carrier(b.species) then stored[#stored + 1] = b end
 	end
 	m.counter = say("Active {n}/{m}, stable {k}/{l}", { n = #active, m = open, k = #stored, l = self:places() })
-	for _, b in ipairs(stored) do rows[#rows + 1] = beast_row("beast." .. b.name, b) end
+	for _, b in ipairs(stored) do rows[#rows + 1] = beast_row("beast." .. M.key_name(b.name), b) end
 	local had = env.beasts():kinds(self.account)
 	m.journal = { sub = journal.short(say, had), sel = paged or nil, lines = paged and self:journal_lines(had) or nil }
 	m.guide = { sel = guided or nil, lines = guided and guide.lines(self:guide_topics()) or nil }
@@ -796,10 +807,18 @@ function W:pair_click(world, sel, key)
 	elseif key == "pair.cancel" then
 		self.pairing = nil
 	else
-		local other = self.env.beasts():find(self.account, key:sub(#"pair.with." + 1))
+		local other = self:by_key(key:sub(#"pair.with." + 1))
 		self.pairing = nil
 		if other then self.note = self.env.pair(world, self.player, self.account, sel, other) end
 	end
+end
+
+-- The beast whose key ends in `part`, or nil.
+function W:by_key(part)
+	for _, b in ipairs(self.env.beasts():list(self.account)) do
+		if #b.name > KEY_NAME and M.key_name(b.name) == part then return b end
+	end
+	return self.env.beasts():find(self.account, part)
 end
 
 -- The teams' buttons: `what` "use" or "save", team `n`. Saving over another team takes a second click.
@@ -822,7 +841,7 @@ function W:activate(world, b, key)
 	self.confirm = nil
 	if other then
 		if self.swapping ~= b.name then return end
-		other = self.env.beasts():find(self.account, other)
+		other = self:by_key(other)
 		if not other then return end
 	elseif key == "swap.cancel" then
 		self.swapping, self.note = nil, nil
@@ -856,6 +875,8 @@ function W:on_event(world, ev)
 	local key = ev.key or ""
 	local slot = key:match("^active%.(%d+)$")
 	local name = key:match("^beast%.(.+)$")
+	local named = name and self:by_key(name)
+	name = named and named.name or name
 	local talent = talents.find(key:match("^talent%.(.+)$"))
 	local sel = self:selection()
 	if key == "tab.stable" then

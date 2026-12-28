@@ -2161,6 +2161,58 @@ bool active_in_save(BeastRig& b, const std::string& name) {
 }
 }  // namespace
 
+namespace {
+// The end of a key for a name over 38 bytes (beasts_window.lua's M.key_name).
+std::string long_key(const std::string& name) {
+    uint32_t h = 2166136261u;
+    for (const char c : name) h = (h ^ static_cast<uint8_t>(c)) * 16777619u;
+    char out[16];
+    std::snprintf(out, sizeof out, "~%08x", h);
+    return out;
+}
+}  // namespace
+
+TEST_CASE("names: beasts with the longest names are chosen, swapped, stored and paired in the window like any other") {
+    std::string wolves, tigers, letters;
+    for (int i = 0; i < 20; ++i) wolves += "狼", tigers += i < 19 ? "狼" : "虎", letters += "ж";
+    BeastRig b;
+    three_beasts(b);
+    at_stable(b);
+    REQUIRE(b.reply("beastmaster.active Tusk").rfind("Tusk is active.", 0) == 0);
+    REQUIRE(says(b.reply("beastmaster.rename Rex " + wolves), wolves));
+    REQUIRE(says(b.reply("beastmaster.rename Fang " + tigers), tigers));
+    REQUIRE(says(b.reply("beastmaster.rename Tusk " + letters), letters));
+    b.seconds(1);
+    press(b, kE);
+    CHECK(says(text_at(shown(b), "beast." + long_key(wolves)), wolves));
+    click(b, "beast." + long_key(wolves));
+    click(b, "make_active");
+    CHECK(says(text_at(shown(b), "swap.with." + long_key(tigers)), "狼"));
+    REQUIRE(row_at(shown(b), "swap.with." + long_key(letters)) != -1);
+    click(b, "swap.with." + long_key(tigers));
+    CHECK(active_in_save(b, wolves));
+    CHECK(active_in_save(b, letters));
+    CHECK_FALSE(active_in_save(b, tigers));
+    click(b, "store");
+    CHECK_FALSE(active_in_save(b, wolves));
+}
+
+TEST_CASE("side: in a huge world a taming still ends well within the time a script has") {
+    BeastRig b;
+    b.r.fake.item_names[kLeanMeat] = "Food_T1_raw_bad_meat_LeanMeat";
+    b.look(1, 0, 10.5, 0, 0);
+    b.beast(50, kWolfGraph, 0, 5, kWildBeast, 100, 100);
+    for (uint32_t i = 0; i < 100000; ++i) b.r.fake.entities.push_back(100000 + i);
+    for (int i = 0; i < 3; ++i) {
+        b.reply("beastmaster.feed");
+        const EmfItemsRequest t = b.r.fake.takes.back();
+        t.cb(kServer, t.entity, t.item, t.count, 1, t.user);
+        REQUIRE(b.host->status(b.id) == "running");
+        b.seconds(1);
+    }
+    CHECK(b.noted("You tamed a wolf"));
+}
+
 TEST_CASE("stable: with every slot and the stable full, Make active swaps a stored beast with the active one the player picks") {
     BeastRig b;  // two slots; Fang and Tusk active, Rex stored: both full
     three_beasts(b);
