@@ -85,6 +85,99 @@ test("an id that is no longer the account's pack beast is let go at once", funct
 	eq(r.bag.live[50], nil, "let go")
 end)
 
+-- As rig(), with inventories: `kept` is what the save holds for "a"; beast 50's bag is inventories 60 and 61, whose slots
+-- are r.inv[60], r.inv[61]. Each put waits in r.puts until r.answer(added) answers the oldest; `r.refuse`: the core
+-- takes no request; `r.no_drop`: nothing can be dropped.
+local function stocked(kept)
+	local r = rig()
+	r.puts, r.gives, r.saves = {}, {}, 0
+	r.inv = { [60] = {}, [61] = {} }
+	local get = r.world.get
+	r.world.get = function(w, comp, id)
+		if comp == "InventorySetup" and id == 50 then return { isInitialized = true, linksEntities = { 60, 61, 0 } } end
+		if comp == "Inventory" then return r.inv[id] and { slots = r.inv[id] } end
+		return get(w, comp, id)
+	end
+	emf.put = function(_, entity, item, count, fn)
+		if r.refuse then return false end
+		r.puts[#r.puts + 1] = { entity = entity, item = item, count = count, fn = fn }
+		return true
+	end
+	emf.give = function(_, _, item, count)
+		if r.no_drop then return 0 end
+		r.gives[item] = (r.gives[item] or 0) + count
+		return 9
+	end
+	r.answer = function(added)
+		local p = assert(table.remove(r.puts, 1), "no put waits")
+		p.fn(r.world, added)
+		return p
+	end
+	r.health[50] = 252
+	r.bag:load(kept)
+	return r
+end
+local function slot(item, count) return { id = item, data = { count = count, pide = 0 } } end
+
+test("a pack beast let go while the game takes no requests: its things drop at its owner's feet, gear stays kept", function()
+	local r = stocked("c 0xaa 7 5 0 0\nc 0xaa 8 1 12 3")
+	r.refuse = true
+	r.bag:release(r.world, "0xaa", 1)
+	eq(r.gives[7], 5, "wood")
+	eq(r.bag:serialize(), "c 0xaa 8 1 12 3", "gear")
+end)
+
+test("what can neither go into the owner's bag nor drop stays kept for the next pack beast", function()
+	local r = stocked("c 0xaa 7 5 0 0")
+	r.no_drop = true
+	r.bag:release(r.world, "0xaa", 1)
+	r.answer(2)
+	eq(r.bag:serialize(), "c 0xaa 7 3 0 0", "the rest")
+end)
+
+test("an inventory of the bag that is gone while the pack beast is still there does not empty what is kept", function()
+	local r = stocked("")
+	r.bag:spawned(r.world, "a", 50, 1)
+	r.inv[60], r.inv[61] = { slot(7, 5) }, { slot(9, 2) }
+	r.step(1)
+	eq(r.bag:serialize(), "c a 7 5 0 0\nc a 9 2 0 0", "kept")
+	r.inv[61] = nil
+	r.step(1)
+	eq(r.bag:serialize(), "c a 7 5 0 0\nc a 9 2 0 0", "one is gone")
+	r.inv[60] = nil
+	r.bag:gone(r.world, 50)
+	eq(r.bag:serialize(), "c a 7 5 0 0\nc a 9 2 0 0", "both are gone")
+end)
+
+test("what the new pack beast had no room for is given once, also when it leaves before all is answered", function()
+	local r = stocked("")
+	r.bag.stacks.a = { { item = 7, count = 5, level = 0, rarity = 0 }, { item = 9, count = 2, level = 0, rarity = 0 } }
+	r.bag:spawned(r.world, "a", 50, 1)
+	r.step(1)
+	r.answer(3)
+	eq(r.gives[7], 2, "given")
+	r.bag:gone(r.world, 50)
+	r.answer(2)
+	eq(r.bag:serialize(), "c a 7 3 0 0\nc a 9 2 0 0", "kept")
+end)
+
+test("a refused request to put things back is made again, and the bag opens then", function()
+	local r = stocked("")
+	r.bag.stacks.a = { { item = 7, count = 5, level = 0, rarity = 0 } }
+	r.refuse = true
+	r.bag:spawned(r.world, "a", 50, 1)
+	r.step(1)
+	eq(#r.offers, 0, "not offered yet")
+	r.refuse = false
+	r.step(1)
+	eq(#r.puts, 1, "asked again, once")
+	r.inv[60] = { slot(7, 5) }
+	r.answer(5)
+	r.step(1)
+	eq(#r.offers > 0, true, "offered")
+	eq(r.bag:serialize(), "c a 7 5 0 0", "kept")
+end)
+
 if failures > 0 then
 	io.stderr:write(string.format("%d of %d failed\n", failures, ran))
 	os.exit(1)

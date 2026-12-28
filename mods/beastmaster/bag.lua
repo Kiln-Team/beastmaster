@@ -82,8 +82,9 @@ function B:kept(account)
 	return all
 end
 
--- The stacks in llama `id`'s inventory now, or nil while the game has not set it up.
-function M.read(world, id)
+-- The stacks in llama `id`'s inventory now, or nil while the game has not set it up. `seen` (optional): the inventories
+-- read before; nil too when one of them is gone (the game takes the llama away, and its things are not to be forgotten).
+function M.read(world, id, seen)
 	local setup = world:get("InventorySetup", id)
 	if not setup or not setup.isInitialized then return nil end
 	local out = {}
@@ -91,6 +92,13 @@ function M.read(world, id)
 	for i = 1, #links do
 		local inv_id = links[i]
 		local inv = inv_id ~= 0 and world:get("Inventory", inv_id)
+		if seen and inv_id ~= 0 then
+			if inv then
+				seen[inv_id] = true
+			elseif seen[inv_id] then
+				return nil
+			end
+		end
 		if inv then
 			for j = 1, #inv.slots do
 				local s = inv.slots[j]
@@ -210,25 +218,14 @@ function B:step(world)
 					l.asked = true
 					local stacks = self:kept(l.account)
 					self.stacks[l.account], self.left[l.account] = stacks, nil
-					l.waiting = #stacks
+					l.waiting, l.todo = #stacks, {}
 					if l.waiting == 0 then l.restored = true end
-					for _, st in ipairs(stacks) do
-						emf.put(world, id, st.item, st.count, function(w, added)
-							if self.live[id] ~= l then return end  -- it left meanwhile: all of it is still kept
-							added = added or 0
-							if added < st.count and l.owner and st.level == 0 then
-								emf.give(w, l.owner, st.item, st.count - added)
-							elseif added < st.count and l.owner then
-								self:hand(w, l.account, l.owner, { item = st.item, count = st.count - added, level = st.level, rarity = st.rarity })
-							end
-							l.waiting = l.waiting - 1
-							if l.waiting <= 0 then l.restored = true end
-						end, st.level > 0 and { level = st.level, rarity = st.rarity } or nil)
-					end
+					for i, st in ipairs(stacks) do l.todo[i] = st end
 				elseif now - l.spawned_at > PUT_WAIT_S then
 					self.live[id] = nil  -- never offered: its items wait for the next call
 				end
 			end
+			while l.todo and l.todo[1] and self:put_back(world, id, l, l.todo[1]) do table.remove(l.todo, 1) end
 		else
 			self:snapshot(world, id)
 			self:guard(world, id, l, now)
@@ -236,12 +233,40 @@ function B:step(world)
 	end
 end
 
+-- Asks the game to put the kept stack `st` into llama `id`; false when it takes no request now (the next step asks again).
+function B:put_back(world, id, l, st)
+	return emf.put(world, id, st.item, st.count, function(w, added)
+		if self.live[id] ~= l then return end  -- it left meanwhile: all of it is still kept
+		local rest = st.count - (added or 0)
+		if rest > 0 and l.owner then
+			-- what its owner gets is no longer kept for the pack beast, should it leave before the last answer
+			local stacks = self.stacks[l.account] or {}
+			for i, kept in ipairs(stacks) do
+				if kept == st then
+					if rest < st.count then
+						stacks[i] = { item = st.item, count = st.count - rest, level = st.level, rarity = st.rarity }
+					else
+						table.remove(stacks, i)
+					end
+					break
+				end
+			end
+			local over = { item = st.item, count = rest, level = st.level, rarity = st.rarity }
+			if st.level == 0 then self:drop(w, l.account, l.owner, over) else self:hand(w, l.account, l.owner, over) end
+			self.env.save()
+		end
+		l.waiting = l.waiting - 1
+		if l.waiting <= 0 then l.restored = true end
+	end, st.level > 0 and { level = st.level, rarity = st.rarity } or nil)
+end
+
 -- What is in llama `id` now becomes what is kept (saved when it changed). Only once its kept items went back in: a new
 -- llama's empty bag never replaces them.
 function B:snapshot(world, id)
 	local l = self.live[id]
 	if not l or not l.restored or not self:still(world, id, l) then return end
-	local now = M.read(world, id)
+	l.seen = l.seen or {}
+	local now = M.read(world, id, l.seen)
 	if not now then return end
 	if not same(now, self.stacks[l.account] or {}) then
 		self.stacks[l.account] = now
@@ -266,23 +291,27 @@ function B:release(world, account, owner)
 	self.env.save()
 end
 
--- Stack `st` to player `owner`: what does not fit drops at their feet. Gear would lose its level and rarity there: it
--- stays kept, for their next pack beast.
+-- Stack `st` drops at player `owner`'s feet. Gear would lose its level and rarity there: it stays kept, for their next
+-- pack beast, as does what the game does not drop (its owner just left). True when it dropped.
+function B:drop(world, account, owner, st)
+	if st.level == 0 and emf.give(world, owner, st.item, st.count) ~= 0 then return true end
+	local left = self.left[account] or {}
+	self.left[account] = left
+	left[#left + 1] = st
+	self.env.save()
+	return false
+end
+
+-- Stack `st` to player `owner`: what does not fit drops at their feet, or stays kept.
 function B:hand(world, account, owner, st)
 	local gear = st.level > 0
-	emf.put(world, owner, st.item, st.count, function(w, added)
+	local asked = emf.put(world, owner, st.item, st.count, function(w, added)
 		local rest = st.count - (added or 0)
 		if rest <= 0 then return end
-		if not gear then
-			emf.give(w, owner, st.item, rest)
-			return
-		end
-		local left = self.left[account] or {}
-		self.left[account] = left
-		left[#left + 1] = { item = st.item, count = rest, level = st.level, rarity = st.rarity }
-		self.env.save()
+		if self:drop(w, account, owner, { item = st.item, count = rest, level = st.level, rarity = st.rarity }) or not gear then return end
 		self.env.tell(w, owner, words.of(owner, account)("Your bag is full: some gear stays in the pack bag. Your next pack beast brings it."))
 	end, gear and { level = st.level, rarity = st.rarity } or nil)
+	if not asked then self:drop(world, account, owner, st) end  -- the game takes no request now
 end
 
 function B:serialize()
