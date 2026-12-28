@@ -1,10 +1,16 @@
 """The packs ship their textures as finished blocks: PNG levels would be encoded on every player's PC each
 time the mods are applied (about 1.3 s a texture, minutes for all of them), and take twice the download."""
 import json
+import math
+import sys
 import unittest
 from pathlib import Path
 
-PACKS = Path(__file__).resolve().parents[2] / "tools" / "models" / "packs"
+ROOT = Path(__file__).resolve().parents[2]
+PACKS = ROOT / "tools" / "models" / "packs"
+sys.path.insert(0, str(ROOT / "tools" / "models"))
+import own_skeleton as osk  # noqa: E402
+import serpent_clips as sc  # noqa: E402
 
 
 class Textures(unittest.TestCase):
@@ -166,6 +172,103 @@ class Textures(unittest.TestCase):
             if kind:
                 used.append(c["name"])
         self.assertEqual(len(used), 50)
+
+
+class SnakesSleep(unittest.TestCase):
+    """The snakes play a copy of the wolf's graph. Its sleep is a state of its own: down once, asleep (a loop), up."""
+    ROLES = {"2ecd740f-f26d-469f-8a33-33a5ca953f54": "sleep_start", "facc6c58-47c8-43dd-98af-854435054b66": "sleep",
+             "0e0ed7a6-5c09-4314-8945-4a9fe89425d4": "sleep_end"}
+    # the snakes' spine: metres behind the head's joint, the axis' height over the ground, the skin's half width
+    BODY = [(0.0, .043, .060), (.1, .040, .057), (.3, .041, .060), (.5, .046, .069), (.7, .054, .079), (.9, .061, .090),
+            (1.1, .067, .099), (1.3, .072, .107), (1.6, .078, .114), (1.88, .080, .117), (2.3, .081, .118), (2.72, .078, .114),
+            (3.0, .072, .105), (3.32, .064, .092), (3.63, .054, .077), (3.95, .042, .059), (4.27, .028, .039), (4.584, .014, .019),
+            (4.742, .004, .005)]
+
+    @classmethod
+    def setUpClass(cls):
+        pack = json.loads((PACKS / "beastmaster_beasts.json").read_text(encoding="utf-8"))
+        cls.snakes = [c["new_skeleton"] for c in pack["creatures"] if "snake" in c["name"]]
+        clips = cls.snakes[0]["clips"]
+        front, back = [k / 10 for k in range(16, -1, -1)], [1.6 + k * .1571 for k in range(21)]
+        at = lambda i, s: sc.curve([[b[0], b[i]] for b in cls.BODY])(s)
+        one, still = (1.0, 1.0, 1.0), (0.0, 0.0, 0.0, 1.0)
+        names, parents, rest = ["root"], [None], [(still, (0.0, 0.0, 0.0), one)]
+        for chain, name in ((front, "neck"), (back, "back")):
+            for i, s in enumerate(chain):
+                parents.append(len(names) - 1 if i else (0 if name == "neck" else 1))
+                names.append("hub" if name == "neck" and i == 0 else "head" if name == "neck" and s == 0 else
+                             "back_%02d" % i if name == "back" else "neck_%02d" % round(s * 10))
+                last = chain[i - 1] if i else (0.0 if name == "neck" else 1.6)
+                y = at(1, s) - (at(1, last) if i or name == "back" else 0.0)
+                rest.append((still, (0.0, y, (last - s) if i or name == "back" else 0.0), one))
+        for n in ["jaw", "fangs"] + ["breath_%d" % i for i in range(10)]:
+            names.append(n)
+            parents.append(names.index("head"))
+            rest.append((still, (0.0, 0.0, 0.0), one))
+        cls.sk = {"names": names, "parents": parents, "rest": rest}
+        spec = lambda n: {**clips[n]["serpent"], "tail": "back_20", "layers": []}
+        cls.frames = {n: sc.poses(cls.sk, spec(n), 10)[0] for n in cls.ROLES.values()}
+        cls.frames["idle"] = sc.poses(cls.sk, spec("idle"), 10)[0]
+        cls.width = staticmethod(lambda s: at(2, s) if s >= 0 else .108)
+        cls.high = staticmethod(lambda s: at(1, s) if s >= 0 else .043)
+
+    def body(self, frame):
+        """[(s, (x, y, z))] every 5 cm along the body and the skull (0.34 m in front of the spine)."""
+        w = osk.world(frame, self.sk["parents"])
+        rig = sc.Rig(self.sk, "head", "hub", "back_20")
+        pts = [(s, w[j][1]) for s, j in zip(rig.s, rig.joints)]
+        ahead = osk.qrot(w[rig.joints[0]][0], (0.0, 0.0, 1.0))
+        out = [(-d, tuple(p + d * a for p, a in zip(pts[0][1], ahead))) for d in (.3, .25, .2, .15, .1, .05)]
+        for (a, p), (b, q) in zip(pts, pts[1:]):
+            n = max(1, int(round((b - a) / .05)))
+            out += [(a + (b - a) * k / n, tuple(u + (v - u) * k / n for u, v in zip(p, q))) for k in range(n)]
+        return out
+
+    def test_every_snake_has_a_sleep_in_the_places_of_the_wolfs(self):
+        self.assertEqual(len(self.snakes), 4)
+        for ns in self.snakes:
+            for guid, clip in self.ROLES.items():
+                self.assertEqual(ns["roles"][guid], clip)
+                self.assertEqual(ns["clips"][clip], self.snakes[0]["clips"][clip])
+            self.assertEqual([r for r in ns["roles"].values() if r.startswith("sleep")].__len__(), 3)
+        self.assertTrue(self.snakes[0]["clips"]["sleep"]["serpent"]["loop"])
+
+    def test_it_goes_from_lying_to_its_coil_and_back_without_a_jump(self):
+        far = lambda a, b: max(math.dist(p[1], q[1]) for p, q in zip(self.body(a), self.body(b)))
+        f = self.frames
+        for a, b in ((f["idle"][0], f["sleep_start"][0]), (f["sleep_start"][-1], f["sleep"][0]), (f["sleep"][0], f["sleep"][-1]),
+                     (f["sleep"][0], f["sleep_end"][0]), (f["sleep_end"][-1], f["idle"][0])):
+            self.assertLess(far(a, b), .015)
+
+    def test_asleep_it_is_a_flat_coil_of_about_two_turns_with_the_head_on_top(self):
+        for frame in self.frames["sleep"]:
+            body = self.body(frame)
+            xs, zs = [p[0] for _, p in body], [p[2] for _, p in body]
+            self.assertLess(max(max(xs) - min(xs), max(zs) - min(zs)), 1.0)
+            turned, way = 0.0, None
+            for (a, p), (_, q) in zip(body, body[1:]):
+                now = math.atan2(p[0] - q[0], p[2] - q[2])
+                turned += 0.0 if way is None else (now - way + math.pi) % (2 * math.pi) - math.pi
+                way = now
+            self.assertTrue(1.8 < abs(turned) / (2 * math.pi) < 2.8, turned)
+            for s, p in body:
+                if s > .7:
+                    self.assertAlmostEqual(p[1], self.high(s), delta=.004)  # on the ground
+            self.assertGreater(min(p[1] for s, p in body if s < .1), .16)  # the head on the rings
+
+    def test_no_part_of_it_goes_through_another_and_none_into_the_ground(self):
+        for name in self.ROLES.values():
+            for i, frame in enumerate(self.frames[name]):
+                body = self.body(frame)
+                for k, (s, p) in enumerate(body):
+                    self.assertGreater(p[1], self.high(s) - .004, (name, i, s))
+                    for t, q in body[k + 1:]:
+                        if t - s < .42:
+                            continue
+                        side = math.hypot(p[0] - q[0], p[2] - q[2]) / (self.width(s) + self.width(t))
+                        up = p[1] - q[1]
+                        touch = self.high(s) + 1.29 * self.high(t) if up > 0 else 1.29 * self.high(s) + self.high(t)
+                        self.assertGreater(math.hypot(side, up / touch), .97, (name, i, s, t))
 
 
 if __name__ == "__main__":

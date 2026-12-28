@@ -25,6 +25,8 @@ Keys: [{"t": 0, ...}, ...], the first at t = 0. What a key leaves out keeps the 
   neck      [[s, degrees], ...]  headings in front (not with slither)
   lift      [[s, metres], ...]   how far the axis is above its resting height; 0 behind the last one
   creep     metres along the path (not with slither)
+  own       with path: how much of the neck in front of "front" goes its own way: 1 (the default) as above; 0: neck and
+            head lie on the path too, and yaw is from the path's heading there (a snake that crawls into a coil)
   tense     how much more the body on the path bends (0.05: its curves 5 % tighter; it pulls the tail in a little)
   side      with aim: metres of the head beside the middle line
   yaw, pitch, roll   the head's heading, its tip up and its roll, degrees in the world; roll_body rolls the body
@@ -49,7 +51,7 @@ import own_skeleton as osk  # noqa: E402
 
 STEP = 0.01  # metres between the curve's samples
 AXES = {"x": 0, "y": 1, "z": 2}
-KEYS = ("t", "ease", "neck", "lift", "creep", "tense", "side", "yaw", "pitch", "roll", "roll_body", "turn", "move", "grow")
+KEYS = ("t", "ease", "neck", "lift", "creep", "own", "tense", "side", "yaw", "pitch", "roll", "roll_body", "turn", "move", "grow")
 EASES = ("both", "in", "out", "line", "flow")
 
 
@@ -195,7 +197,7 @@ def _keyed(keys):
     """The keys with every value filled in: numbers, [[s, value]] lists and {joint: ...} of the key before."""
     if not keys or float(keys[0].get("t", -1)) != 0:
         raise ValueError("the first key is at t = 0")
-    now = {"neck": [[0.0, 0.0]], "lift": [[0.0, 0.0]], "creep": 0.0, "tense": 0.0, "side": 0.0, "yaw": 0.0, "pitch": 0.0, "roll": 0.0,
+    now = {"neck": [[0.0, 0.0]], "lift": [[0.0, 0.0]], "creep": 0.0, "own": 1.0, "tense": 0.0, "side": 0.0, "yaw": 0.0, "pitch": 0.0, "roll": 0.0,
            "roll_body": 0.0, "turn": {}, "move": {}, "grow": {}}
     out, last = [], -1.0
     for k in keys:
@@ -225,7 +227,7 @@ def _sampled(keys, spots):
         roll = curve(roll)
         v.update({("roll_body", i): roll(s) for i, s in enumerate(spots)})
         v.update({("lift", i): lift(s) for i, s in enumerate(spots)})
-        v.update({(n, 0): float(k[n]) for n in ("creep", "tense", "side", "yaw", "pitch", "roll")})
+        v.update({(n, 0): float(k[n]) for n in ("creep", "own", "tense", "side", "yaw", "pitch", "roll")})
         for j, (axis, deg) in k["turn"].items():
             v[("turn", j, axis)] = float(deg)
         for group in ("move", "grow"):
@@ -378,7 +380,7 @@ def poses(sk, spec, fps=60):
         if spec.get("aim"):
             p, q = (float(c) for c in spec["aim"])
             bump = [math.sin(math.pi * max(0.0, min(1.0, (s - p) / (q - p)))) ** 2 for s in spots]
-        path = Path(knots, -rig.length - 1.0, 1.0 + 4 * gone(seconds))
+        path = Path(knots, -rig.length - 1.0, max(1.0 + 4 * gone(seconds), 0.2 + max(float(k["creep"]) for k in keys)))
     frames = max(1, int(round(seconds * fps)))
     out = []
     # where the path lies: the hub's place on it, the creep 0 (a slither: its mean), over the hub's resting place
@@ -407,10 +409,15 @@ def poses(sk, spec, fps=60):
             wavy = [(1 - o) * path.heading(creep - s) for s, o in zip(spots, own)]
             headings = _aimed(wavy, bump, anchor, spot[0], sway * spot[0])
         else:
+            free = v[("own", 0)]
+            mine = own if free == 1 else [o * free for o in own]
             headings = [o * math.radians(v[("neck", k)]) + ((1 - o) * tight * path.heading(creep - s) if o < 1 else 0.0)
-                        for k, (s, o) in enumerate(zip(spots, own))]
-            if spec.get("aim"):
-                headings = _aimed(headings, bump, anchor, spot[0], v[("side", 0)])
+                        for k, (s, o) in enumerate(zip(spots, mine))]
+            if spec.get("aim") and free > 0:
+                aimed = _aimed(headings, bump, anchor, spot[0], v[("side", 0)])
+                headings = aimed if free == 1 else [h + free * (a - h) for h, a in zip(headings, aimed)]
+            if free < 1:
+                v[("yaw", 0)] += (1 - free) * math.degrees(path.heading(creep))
         pts = _lay(rig, headings, heights, anchor, spot)
         out.append(_pose(rig, pts, v))
     return out, seconds

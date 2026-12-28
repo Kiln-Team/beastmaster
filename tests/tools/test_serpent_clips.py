@@ -141,6 +141,25 @@ class SerpentTests(unittest.TestCase):
         self.assertAlmostEqual(got["along_mean"], 0.05, delta=0.003)
         self.assertLess(got["side_rms"], 0.003)
 
+    def test_a_neck_that_joins_the_path_lies_on_it_and_the_head_looks_along_it(self):
+        """own 1 (the default): the neck's headings are its keys'; own 0: the whole body lies on the path."""
+        turn = [[u / 10, 90 * max(0.0, u / 10)] for u in range(-45, 31)]  # straight, then a circle of 0.64 m
+        spec = dict(BASE, path=turn, front=[0.6, 0.9], aim=[0.05, 0.8], length=1.0,
+                    keys=[{"t": 0, "neck": [[0, 20], [0.5, -20]]}, {"t": 0.5, "creep": 2.0, "own": 0}, {"t": 1.0}])
+        plain = dict(spec, keys=[{"t": 0, "neck": [[0, 20], [0.5, -20]]}, {"t": 1.0}])
+        worlds, joints = self.worlds(spec), self.rig.joints
+        for j in joints:  # as it lay before
+            self.assertLess(math.dist(worlds[0][j][1], self.worlds(plain)[0][j][1]), 1e-9)
+        first, last = [worlds[0][j][1] for j in joints], [worlds[-1][j][1] for j in joints]
+        r = 1 / math.radians(90)
+        x0, z0 = last[0][0] - r * (1 - math.cos(math.pi)), last[0][2] - r * math.sin(math.pi)  # where the circle begins
+        for s, p in zip(self.rig.s, last):
+            if s < 1.95:
+                self.assertAlmostEqual(math.dist((p[0], p[2]), (x0 + r, z0)), r, delta=0.004)
+        self.assertAlmostEqual(last[-1][0], first[-1][0], delta=0.004)  # the tail behind it on the straight piece
+        q = worlds[-1][joints[0]][0]
+        self.assertAlmostEqual(osk.qrot(q, (0, 0, 1))[2], -1.0, delta=1e-3)  # it looks back, half a circle on
+
     def test_a_jaw_turns_and_keys_keep_what_they_leave_out(self):
         spec = dict(STAY, keys=[{"t": 0, "turn": {"jaw": ["x", 40]}, "pitch": 10}, {"t": 0.5}, {"t": 1.0}])
         w = self.worlds(spec)[45]

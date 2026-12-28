@@ -6334,6 +6334,23 @@ TEST_CASE("idle: a hound lies down like a wolf; a sabretooth (no sleep states) w
     CHECK(ai_now(b, 1235).state == AiState::Roaming);
 }
 
+TEST_CASE("idle: every snake settles like a wolf: it sleeps in a coil") {
+    RollRig b;
+    b.roll(0.0);  // the roll that settles a wolf
+    std::string kind, name;
+    SUBCASE("common") { kind = "snake"; name = "Snake"; }
+    SUBCASE("crimson") { kind = "crimson_snake"; name = "Crimson snake"; }
+    SUBCASE("golden") { kind = "golden_snake"; name = "Golden king snake"; }
+    SUBCASE("albino") { kind = "albino_snake"; name = "Albino snake"; }
+    b.reply("beastmaster.give " + kind);
+    roaming(b, name, 1234, 0, 4);
+    b.seconds(11);
+    CHECK(asleep(b, 1234));
+    const std::string idle = b.reply("beastmaster.idle");
+    CAPTURE(idle);
+    CHECK(has(idle, "lying down"));
+}
+
 TEST_CASE("idle: a bear runs the sabretooth's graph, which has no sleep states: it never settles to lie down") {
     RollRig b({{"call_cooldown_s", "0"}});
     b.roll(0.0);  // the roll that settles a wolf

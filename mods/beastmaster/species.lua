@@ -84,23 +84,23 @@ M.list = {
 	{ id = "snake", name = mark("Snake"), scale = 1.0, role_health = 1.2, role_damage = 1.15, template = "d4c87337-8c53-41df-8488-8079046e1502",
 		model = "d4c87337-8c53-41df-8488-8079046e1501", pack = PACK, health_mul = 2,
 		plural = mark("snakes"),
-		graph = "d4c87337-8c53-41df-8488-8079046e1505", factions = { [WILDBEAST] = true } },
+		graph = "d4c87337-8c53-41df-8488-8079046e1505", factions = { [WILDBEAST] = true }, sleeps = true },
 	-- the wilds pack's rare snakes: a wild snake is one of them by chance (rare_of, chance: wild.lua), bigger (the
 	-- pack's ScaleComponent), tougher, and with a bonus for whoever slays it (rare.lua: runes, the chance of a tier-2
 	-- rune, and the chance of a gear item of that rarity at the slayer's level)
 	{ id = "crimson_snake", name = mark("Crimson snake"), scale = 1.15, role_health = 1.2, role_damage = 1.0, template = "d4c87337-8c53-41df-8488-8079046e1512",
 		model = "d4c87337-8c53-41df-8488-8079046e1511", pack = PACK, health_mul = 3, plural = mark("crimson snakes"),
-		graph = "d4c87337-8c53-41df-8488-8079046e1515", factions = { [WILDBEAST] = true },
+		graph = "d4c87337-8c53-41df-8488-8079046e1515", factions = { [WILDBEAST] = true }, sleeps = true,
 		rare_of = "snake", chance = 0.01,
 		bonus = { runes = { 3, 5 }, rune2 = 0.15, gear = 0.05, gear_rarity = "epic" } },
 	{ id = "golden_snake", name = mark("Golden king snake"), scale = 1.25, role_health = 1.2, role_damage = 0.95, template = "d4c87337-8c53-41df-8488-8079046e1522",
 		model = "d4c87337-8c53-41df-8488-8079046e1521", pack = PACK, health_mul = 4, plural = mark("golden king snakes"),
-		graph = "d4c87337-8c53-41df-8488-8079046e1525", factions = { [WILDBEAST] = true },
+		graph = "d4c87337-8c53-41df-8488-8079046e1525", factions = { [WILDBEAST] = true }, sleeps = true,
 		rare_of = "snake", chance = 0.004,
 		bonus = { runes = { 4, 6 }, rune2 = 0.25, gear = 0.10, gear_rarity = "epic" } },
 	{ id = "albino_snake", name = mark("Albino snake"), scale = 1.35, role_health = 1.2, role_damage = 0.9, template = "d4c87337-8c53-41df-8488-8079046e1532",
 		model = "d4c87337-8c53-41df-8488-8079046e1531", pack = PACK, health_mul = 5, plural = mark("albino snakes"),
-		graph = "d4c87337-8c53-41df-8488-8079046e1535", factions = { [WILDBEAST] = true },
+		graph = "d4c87337-8c53-41df-8488-8079046e1535", factions = { [WILDBEAST] = true }, sleeps = true,
 		rare_of = "snake", chance = 0.0025,
 		bonus = { runes = { 6, 10 }, rune2 = 0.50, gear = 0.25, gear_rarity = "legendary" } },
 	-- the pack beasts (EMF issue #48): a llama, a camel and a mule on the game's cat-deer companion (the wilds pack's
