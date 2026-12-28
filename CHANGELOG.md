@@ -37,6 +37,9 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - If the world's beasts could not be saved, it is tried again after 10 seconds.
 - If a beast falls just as you leave, you are told when you come back.
 - Joined players: the beast line comes back by itself when it was lost.
+- Fixed: a beast you had just tamed struck itself with its own bites in a fight, until it was called again. A weak one could kill
+  itself that way.
+- Young wolves, hyenas and jackals: the tail bends as it should. Before, its tip folded inside out when they slept or were stunned.
 
 ## 1.40.0
 

@@ -3393,6 +3393,79 @@ TEST_CASE("beastmaster: a second tame or feed during a channel turns the first c
     CHECK(b.faction(51) == kWildBeast);   // one channel at a time: feeding ends the taming of 51
 }
 
+namespace {
+// The attack of creature `of` (an entity of its own, `id`), on `faction`.
+void attack_body(BeastRig& b, uint32_t id, uint32_t of, int faction) {
+    auto& h = component<ecs::ImpactHierarchy>(b.r.fake, id);
+    h.parentImpactId.id = of;
+    h.rootImpactId.id = of;
+    component<ecs::Faction>(b.r.fake, id).faction = static_cast<emf::gen::FactionType>(faction);
+    add_entity(b.r.fake, id);
+}
+}  // namespace
+
+TEST_CASE("side: a tamed beast's attack changes sides with it, so that its bites do not strike itself; others' stay") {
+    for (const bool feed : {false, true}) {
+        CAPTURE(feed);
+        BeastRig b;
+        b.r.fake.item_names[kLeanMeat] = "Food_T1_raw_bad_meat_LeanMeat";
+        b.look(1, 0, 10.5, 0, 0);
+        b.beast(50, kWolfGraph, 0, 5, kWildBeast, feed ? 100 : 20, 100);
+        b.beast(51, kWolfGraph, 30, 30, kWildBeast, 100, 100);
+        attack_body(b, 60, 50, kWildBeast);
+        attack_body(b, 61, 51, kWildBeast);
+        if (feed) {
+            for (int i = 0; i < 3; ++i) {
+                b.reply("beastmaster.feed");
+                const EmfItemsRequest t = b.r.fake.takes.back();
+                t.cb(kServer, t.entity, t.item, t.count, 1, t.user);
+                b.seconds(1);
+            }
+        } else {
+            b.reply("beastmaster.tame");
+            b.seconds(10);
+        }
+        REQUIRE(b.noted("You tamed a wolf"));
+        CHECK(b.faction(50) == kPlayerAlly);
+        CHECK(b.faction(60) == kPlayerAlly);
+        CHECK(b.faction(61) == kWildBeast);
+    }
+}
+
+TEST_CASE("side: a taming that ends gives the attack its own side back too") {
+    BeastRig b;
+    b.r.fake.item_names[kLeanMeat] = "Food_T1_raw_bad_meat_LeanMeat";
+    b.look(1, 0, 10.5, 0, 0);
+    b.beast(50, kWolfGraph, 0, 5, kWildBeast, 20, 100);
+    b.beast(51, kWolfGraph, 3, -2, kWildBeast, 20, 100);
+    attack_body(b, 60, 50, kWildBeast);
+    CHECK(b.reply("beastmaster.tame").find("Taming") != std::string::npos);
+    CHECK(b.faction(60) == kPlayerAlly);
+    b.look(1, 0, 10.5, 0, 180);
+    CHECK(b.reply("beastmaster.tame").find("Taming") != std::string::npos);
+    CHECK(b.faction(50) == kWildBeast);
+    CHECK(b.faction(60) == kWildBeast);
+}
+
+TEST_CASE("tame: bait offered after the last bite goes back into the bag; what has no room there lies at their feet") {
+    BeastRig b;
+    b.r.fake.item_names[kLeanMeat] = "Food_T1_raw_bad_meat_LeanMeat";
+    b.look(1, 0, 10.5, 0, 0);
+    b.beast(50, kWolfGraph, 0, 5, kWildBeast, 100, 100);
+    for (int i = 0; i < 4; ++i) b.reply("beastmaster.feed");
+    REQUIRE(b.r.fake.takes.size() == 4);
+    const auto takes = b.r.fake.takes;
+    const size_t puts = b.r.fake.puts.size();
+    for (const auto& t : takes) t.cb(kServer, t.entity, t.item, t.count, 1, t.user);
+    REQUIRE(b.r.fake.puts.size() == puts + 1);
+    const EmfItemsRequest p = b.r.fake.puts.back();
+    CHECK(p.item == kLeanMeat);
+    CHECK(p.count == 1u);
+    CHECK(b.r.fake.gives.empty());
+    p.cb(kServer, p.entity, p.item, p.count, 0, p.user);
+    CHECK(b.r.fake.gives.size() == 1);
+}
+
 TEST_CASE("beastmaster: a new world drops the old world's taming channel, and the HUD keeps up when the game clock restarts") {
     BeastRig b;
     b.look(1, 0, 10.5, 0, 0);

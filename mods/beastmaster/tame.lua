@@ -11,6 +11,7 @@
 -- gets more than HOLD_M away from there (a player who walks away does not drag it along: the channel breaks).
 local aim = require("aim")
 local added = require("added")
+local side = require("side")
 local species = require("species")
 local food_word = require("care").food_word  -- a bait as players know it
 local words = require("words")
@@ -229,13 +230,19 @@ end
 -- Whether a taming channel has the beast `id`.
 function T:has(id) return holder(self, id) ~= nil end
 
+-- `n` of `item` back into the player's bag; what has no room there lies at their feet.
+local function give_back(world, player, item, n)
+	local called, queued = pcall(emf.put, world, player, item, n, function(w, got)
+		if (got or 0) < n then pcall(emf.give, w, player, item, n - (got or 0)) end
+	end)
+	if not (called and queued) then pcall(emf.give, world, player, item, n) end
+end
+
 function T:succeed(world, player, ch)
 	self.channels[player] = nil
 	release(self, world, ch)
 	if self.env.let_go then self.env.let_go(world, ch.id) end  -- before its minimum health is guarded below
-	local f = world:get("Faction", ch.id)
-	if not f then return end
-	f.faction = PLAYER_ALLY
+	if not side.turn(world, ch.id, PLAYER_ALLY) then return end
 	-- it stops fighting: the game keeps an aggro entry when its owner turns friendly (seen: a tamed wolf went on
 	-- biting the player), so its aggro and chosen targets are cleared, and kept clear while it is guarded below
 	if self.env.calm then self.env.calm(world, ch.id) end
@@ -278,8 +285,7 @@ function T:drop(world, player)
 		release(self, world, ch)
 	end
 	if ch and ch.wild_faction and world:position(ch.id) then
-		local f = world:get("Faction", ch.id)
-		if f then f.faction = ch.wild_faction end
+		side.turn(world, ch.id, ch.wild_faction)
 	end
 end
 
@@ -315,10 +321,8 @@ function T:tame(world, player)
 	-- the beast calms down for the channel: an ally that comes to the player, so it stops fleeing and the player's
 	-- beasts leave it alone (seen in game: a called bear killed the wolf being tamed); it turns wild again on a break
 	self:drop(world, player)  -- one channel at a time
-	local f = world:get("Faction", id)
-	if f then
-		ch.wild_faction = f.faction
-		f.faction = PLAYER_ALLY
+	ch.wild_faction = side.turn(world, id, PLAYER_ALLY)
+	if ch.wild_faction then
 		if self.env.calm then self.env.calm(world, id) end  -- it stops biting the player for the channel
 		emf.emit("server", "StartGuardingEvent", { guardingEntityId = id, guardedEntityId = player })
 	end
@@ -358,7 +362,7 @@ function T:feed(world, player)
 	local called, ok = pcall(emf.take, world, player, bait, 1, function(w, taken)
 		-- won over, broken off or dead meanwhile (T:step says so): nothing ate it
 		if self.channels[player] ~= ch or self.dead[id] or not alive(w, id) then
-			if (taken or 0) > 0 and w:account(player) == account then pcall(emf.give, w, player, bait, taken) end
+			if (taken or 0) > 0 and w:account(player) == account then give_back(w, player, bait, taken) end
 			return
 		end
 		if (taken or 0) < 1 then

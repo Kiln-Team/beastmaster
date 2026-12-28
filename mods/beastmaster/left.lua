@@ -23,6 +23,7 @@
 -- (replace.lua's lines: a list of {id, text}), wild_again(world, id, text), log(text).
 local added = require("added")
 local health_mod = require("health")
+local turn = require("side").turn
 local species = require("species")
 local M = {}
 local L = {}
@@ -126,7 +127,7 @@ local function free(world, e)
 	local h = e.old and e.floor and world:get("Health", e.id)
 	if h and h.dataStorage and h.dataStorage[2] == e.floor then h.dataStorage[2] = e.old end
 	local f = e.side > 0 and world:get("Faction", e.id)
-	if f and f.faction == PLAYER_ALLY then f.faction = e.side end
+	if f and f.faction == PLAYER_ALLY then turn(world, e.id, e.side) end
 end
 
 -- Every step of the server world, before the parts that spawn: once after a load.
