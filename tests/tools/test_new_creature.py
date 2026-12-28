@@ -313,6 +313,7 @@ class PackTests(unittest.TestCase):
                dict(self.BEAST, new_skeleton=config(roles={GAME_WALK: "run"})),
                dict(self.BEAST, new_skeleton=config(), own_proportions={"sidecar": "x"}),
                dict(self.BEAST, new_skeleton=config(widen=0)), dict(self.BEAST, new_skeleton=config(widen="wide"))]
+        bad.append(dict(self.BEAST, new_skeleton=config(sleep_in_idle="yes")))
         for c in bad:
             with self.assertRaises(SystemExit):
                 make_mod.listing_entry(c)
@@ -326,8 +327,8 @@ STUB_DATA = """return {debugName = "beast_wolf", boundingBox = {}, boundingSpher
 
 @unittest.skipUnless(shutil.which("lua"), "needs lua 5.4 on PATH")
 class ModTests(Fixture):
-    def run_mod(self, env=None, folder="src", **extra):
-        beast = dict(PackTests.BEAST, new_skeleton=config(), **extra)
+    def run_mod(self, env=None, folder="src", cfg=None, **extra):
+        beast = dict(PackTests.BEAST, new_skeleton=cfg or config(), **extra)
         built = nc.build(config(), self.glb)
         d = os.path.join(self.tmp.name, folder)
         os.makedirs(d)
@@ -342,6 +343,29 @@ class ModTests(Fixture):
                              env=dict(os.environ, **(env or {})))
         self.assertEqual(out.returncode, 0, out.stderr)
         return built, out.stdout
+
+    def test_idle_moves_into_the_sleep_states_machine(self):
+        """The machine around stays in one state for the AI's Idle and Sleep_Loop; the one in it lies down and gets up."""
+        _, text = self.run_mod({"MOCK_SLEEP": "1"}, cfg=config(sleep_in_idle=True))
+        self.assertIn("beast_wolf: gets up with the clip that ends its sleep", text)
+        self.assertIn("graph %s machine SM_Alive entry Sleep_Loop states Sleep_Loop Sleep_Loop Sleep_Loop Walk ways  "
+                      "global Sleep_Loop Sleep_Loop Walk" % GRAPH_COPY, text)
+        self.assertIn("graph %s machine StateMachine entry Idle states Idle Start Sleep End ways Start>Sleep 0.2 auto, "
+                      "Sleep>End 0.2 21, Idle>Start 0.4 20, Start>Idle 0.4 21, End>Idle 0.2 auto global " % GRAPH_COPY, text)
+        self.assertNotIn("wakes as the game", text)
+
+    def test_a_graph_that_does_not_take_it_is_as_without(self):
+        for kind, words in (("write", "cannot be written"), ("order", "in another order"), ("none", "no state machine has")):
+            env = {"MOCK_SLEEP": kind}
+            _, plain = self.run_mod(env, folder="plain%s" % kind)
+            _, text = self.run_mod(env, folder="wake%s" % kind, cfg=config(sleep_in_idle=True))
+            told = [line for line in text.splitlines() if "wakes as the game" in line]
+            self.assertEqual(len(told), 1, text)
+            self.assertIn(words, told[0])
+            self.assertIn("added beast_wolf", text)
+            keep = [sorted(x for x in t.splitlines() if x.startswith(("graph ", "model ", "skeleton ", "clip ")))
+                    for t in (plain, text)]
+            self.assertEqual(keep[0], keep[1])
 
     def test_the_skeleton_is_made_whole(self):
         built, text = self.run_mod()

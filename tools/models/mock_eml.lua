@@ -85,6 +85,44 @@ for _, c in ipairs(require("creatures")) do
 		local ik = os.getenv("MOCK_IK")
 		nodes[#nodes + 1] = { type = "keen::anim_graph::runtime_graph::LayerBlendNodeDefinition",
 			value = { blendOptions = { boneMask = ik == "mask" and "88888888-8888-4888-8888-888888888888" or NONE } } }
+		-- MOCK_SLEEP=1|none|write|order: the wolf's sleep states, children first: the machine SM_Alive (9) with Idle (1), Walk
+		-- (2) and Sleep_Loop (3), in which the machine 8 has Start (4), Sleep (5) and End (6); write: the graph cannot be
+		-- written once its nodes are more; none: without them; order: Idle behind the machine 8
+		local asleep = os.getenv("MOCK_SLEEP")
+		if asleep then
+			for i, node in ipairs(nodes) do node.value.id = { value = 1000 + i } end  -- as every node of the game's has
+		end
+		if asleep and asleep ~= "none" then
+			local function add(kind, id, value)
+				value.id, value.type = { value = id }, kind
+				nodes[#nodes + 1] = { type = "keen::anim_graph::runtime_graph::" .. kind .. "NodeDefinition", value = value }
+			end
+			local function state(id, name, machine)
+				add("StateMachineState", id, { debugName = name, parentStateMachineId = { value = machine }, restartOnRetrigger = true })
+			end
+			local function way(id, from, to, condition, auto)
+				add("StateMachineTransition", id, { fromState = { value = from }, toState = { value = to }, duration = 0.2,
+					priority = 127, conditionNode = { value = condition }, autoTransition = auto, rootMotionMode = "r", eventMode = "e",
+					blendCurve = "Linear", blendProfile = NONE })
+			end
+			local function ids(...)
+				local out = {}
+				for i, id in ipairs({ ... }) do out[i] = { value = id } end
+				return out
+			end
+			if asleep ~= "order" then state(1, "Idle", 9) end
+			state(4, "Start", 8) state(5, "Sleep", 8) way(11, 4, 5, 0, true)
+			add("IdEqualsConstant", 20, {}) add("BoolNegate", 21, { input = { value = 20 } })
+			state(6, "End", 8) way(12, 5, 6, 21, false)
+			add("StateMachine", 8, { debugName = "StateMachine", states = ids(4, 5, 6), transitions = ids(11, 12),
+				entryState = { value = 4 }, parentStateMachineStateId = { value = 3 }, numGlobalTransitions = 0, globalTransitions = {} })
+			state(3, "Sleep_Loop", 9) state(2, "Walk", 9)
+			if asleep == "order" then state(1, "Idle", 9) end
+			add("StateMachine", 9, { debugName = "SM_Alive", states = ids(1, 1, 3, 2), transitions = {}, entryState = { value = 1 },
+				parentStateMachineStateId = { value = 0 }, numGlobalTransitions = 3, globalTransitions = {
+					{ toState = { value = 1 }, duration = 0.4 }, { toState = { value = 3 }, duration = 0.4 },
+					{ toState = { value = 2 }, duration = 0.4 }, { toState = { value = 1 }, duration = 0 } } })
+		end
 		local slots = {}
 		for i = 1, 36 do slots[i] = 7 end
 		resources[GRAPH][c.animation.graph] = { guid = c.animation.graph, data = { hierarchy = MOCK_HIERARCHY,
@@ -268,7 +306,12 @@ Buf.__index = Buf
 function Buf:to_string() return self.s end
 function Buf:write_string(x) self.s = self.s .. x end
 -- a record written and read back is the same record, `raw`: it holds no Lua references in EML
-function Buf:write_resource(kind, value) self.kind, self.value = kind, deepcopy(value) end
+function Buf:write_resource(kind, value)
+	for _, node in ipairs(os.getenv("MOCK_SLEEP") == "write" and value.nodeDefinitions or {}) do
+		assert(node.value.id == nil or node.value.id.value < 3000000000, "cannot be written")
+	end
+	self.kind, self.value = kind, deepcopy(value)
+end
 function Buf:read_resource(kind)
 	assert(self.kind == kind, "read_resource: the buffer holds " .. tostring(self.kind) .. ", not " .. tostring(kind))
 	local value = deepcopy(self.value)
@@ -470,6 +513,20 @@ for g, r in pairs(resources[GRAPH]) do
 			if node.value.animationDuration then
 				print(string.format("graph %s node %d %s duration %s", g, i, tostring(node.value.animation),
 					num(node.value.animationDuration)))
+			end
+			if tostring(node.type):find("StateMachineNodeDefinition", 1, true) then
+				local v, names, out = node.value, {}, { states = {}, ways = {}, to = {} }
+				for _, n in ipairs(r.data.nodeDefinitions) do names[n.value.id and n.value.id.value or 0] = n.value end
+				for k, id in ipairs(v.states) do out.states[k] = names[id.value].debugName end
+				for k, id in ipairs(v.transitions) do
+					local w = names[id.value]
+					out.ways[k] = string.format("%s>%s %.1f %s", names[w.fromState.value].debugName, names[w.toState.value].debugName,
+						w.duration, w.autoTransition and "auto" or w.conditionNode.value)
+				end
+				for k = 1, v.numGlobalTransitions do out.to[k] = names[v.globalTransitions[k].toState.value].debugName end
+				print(string.format("graph %s machine %s entry %s states %s ways %s global %s", g, v.debugName,
+					names[v.entryState.value].debugName, table.concat(out.states, " "), table.concat(out.ways, ", "),
+					table.concat(out.to, " ")))
 			end
 			for k, it in ipairs(node.value.items or {}) do
 				print(string.format("graph %s item %d %s duration %s", g, k, tostring(it.animation), num(it.animationDuration)))

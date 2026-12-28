@@ -69,7 +69,9 @@ io.read_to_string, about a third of the size of Lua text):
           "default_role": "walk",                     #   our clip for every other game clip of the graph
           "slots": {"Head": "Head", "Pelvis": "Hips"},#   the graph's slots: our joints (others: the root)
           "model_glb": "wolf_palette.glb",            #   optional: the model from a retextured copy (new_creature.py)
-          "widen": 1.2                                #   optional: the model this much wider across the body
+          "widen": 1.2,                               #   optional: the model this much wider across the body
+          "sleep_in_idle": true                       #   optional: the graph copy gets up with the clip that ends
+                                                      #   the sleep (WAKE_LUA); a graph with the wolf's sleep states
         }
       }
     ],
@@ -911,6 +913,8 @@ def listing_entry(c):
         entry["animation"] = {"graph": cfg["graph"], "graph_guid": cfg["graph_guid"], "roles": roles,
                               "default": default, "zero": new_creature.clip_guid(cfg["skeleton_guid"], new_creature.ZERO),
                               "offsets": new_creature.offsets(cfg)}
+        if cfg.get("sleep_in_idle"):
+            entry["animation"]["sleep_in_idle"] = True
     return entry
 
 
@@ -1395,6 +1399,129 @@ def with_parts(lua, parts):
     return lua
 
 
+# new_skeleton's "sleep_in_idle". In the wolf's graph the state Sleep_Loop holds a machine of its own: Start (lies down),
+# Sleep, End (gets up). End is never seen: as soon as the AI asks for Idle, the machine around it leaves Sleep_Loop for
+# Idle, 0.4 s from the sleeping pose to the standing one. Here Idle moves into that inner machine and both of the AI's
+# words lead to the state around it: the outer machine stays where it is and the inner one goes Sleep, End, Idle. The
+# game's bully does the same with its falls (three words lead to one state, the machine in it tells them apart).
+# Everything else (a hit, a bite, a step, a run) still leaves at once from any of them, in its own time, and Idle is
+# reached from them in its own time as before.
+# A graph the script cannot write would stop every pack: it is written and read back once here, and when anything is not
+# as wanted the copy is as it was before.
+WAKE_LUA = [('''		local g = game.assets.create_resource(gd, GRAPH, c.animation.graph_guid, 0).data
+''',
+             '''		local graph_copy = game.assets.create_resource(gd, GRAPH, c.animation.graph_guid, 0)
+		local g = graph_copy.data
+'''),
+            ('''		for i, j in ipairs(sk.slots) do g.slotBoneIndexMapping[i] = j end
+''', '''		for i, j in ipairs(sk.slots) do g.slotBoneIndexMapping[i] = j end
+		if c.animation.sleep_in_idle then
+			local function kind(node, name) return tostring(node.type):find(name .. "NodeDefinition", 1, true) ~= nil end
+			local function look(graph)
+				local by, machines, at = {}, {}, {}
+				for i, node in ipairs(graph.nodeDefinitions) do
+					by[node.value.id.value], at[node.value.id.value] = node, i
+					if kind(node, "StateMachine") then machines[#machines + 1] = node end
+				end
+				return by, machines, at
+			end
+			local function state(by, machine, name)
+				for _, id in ipairs(machine.value.states) do
+					local s = by[id.value]
+					if s and tostring(s.value.debugName) == name then return s end
+				end
+			end
+			-- "Idle", "Sleep" ...: what a machine's ways are, by the names of their states
+			local function ways(by, machine)
+				local out = {}
+				for _, id in ipairs(machine.value.transitions) do
+					local w = by[id.value]
+					local a, b = by[w.value.fromState.value], by[w.value.toState.value]
+					out[tostring(a.value.debugName) .. ">" .. tostring(b.value.debugName)] = w
+				end
+				return out
+			end
+			local before = buffer.create()
+			local kept = pcall(function() before:write_resource(GRAPH, g) end)
+			local ok, err = pcall(function()
+				if not kept then error("the graph cannot be written to try it") end
+				local by, machines, at = look(g)
+				local outer, inner, around, idle
+				for _, m in ipairs(machines) do
+					local loop = state(by, m, "Sleep_Loop")
+					if loop then outer, around, idle = m, loop, state(by, m, "Idle") end
+				end
+				if not (outer and idle) then error("no state machine has Idle and Sleep_Loop") end
+				for _, m in ipairs(machines) do
+					if m.value.parentStateMachineStateId.value == around.value.id.value then inner = m end
+				end
+				if not inner then error("Sleep_Loop has no state machine in it") end
+				local start, sleep, stop = state(by, inner, "Start"), state(by, inner, "Sleep"), state(by, inner, "End")
+				local has = ways(by, inner)
+				local auto, up = has["Start>Sleep"], has["Sleep>End"]
+				if not (start and sleep and stop and auto and up and auto.value.autoTransition) then
+					error("the machine in Sleep_Loop has other states than Start, Sleep and End")
+				end
+				local awake = by[up.value.conditionNode.value]  -- not asked to sleep
+				if not kind(awake, "BoolNegate") then error("Sleep ends on something else now") end
+				local ids = { idle = idle.value.id.value, inner = inner.value.id.value, around = around.value.id.value,
+					start = start.value.id.value, stop = stop.value.id.value }
+				local list, place, was = g.nodeDefinitions, at[ids.inner], #g.nodeDefinitions
+				if at[ids.idle] >= place or at[awake.value.id.value] >= place then
+					error("the graph's nodes are in another order now")
+				end
+				-- Idle's place: the machine in Sleep_Loop
+				idle.value.parentStateMachineId = { value = ids.inner }
+				table.insert(inner.value.states, 1, { value = ids.idle })
+				inner.value.entryState = { value = ids.idle }
+				for i, id in ipairs(outer.value.states) do
+					if id.value == ids.idle then outer.value.states[i] = { value = ids.around } end
+				end
+				outer.value.entryState = { value = ids.around }
+				for i = 1, outer.value.numGlobalTransitions do
+					local to = outer.value.globalTransitions[i]
+					if to.toState.value == ids.idle then to.toState = { value = ids.around } end
+				end
+				around.value.restartOnRetrigger = false
+				-- the ways that are missing, in front of the machine as the others are: to sleep; up again before it slept;
+				-- and to Idle when the clip that gets up is over
+				local asleep, not_asleep = awake.value.input.value, awake.value.id.value
+				for n, w in ipairs({ { ids.idle, ids.start, 0.4, asleep, false }, { ids.start, ids.idle, 0.4, not_asleep, false },
+						{ ids.stop, ids.idle, 0.2, 0, true } }) do
+					local id = 3000000000 + n
+					if by[id] then error("a node has the number " .. id) end
+					table.insert(list, place, { type = auto.type, value = { id = { value = id }, type = auto.value.type,
+						fromState = { value = w[1] }, toState = { value = w[2] }, duration = w[3], priority = auto.value.priority,
+						conditionNode = { value = w[4] }, rootMotionMode = auto.value.rootMotionMode, eventMode = auto.value.eventMode,
+						autoTransition = w[5], blendCurve = auto.value.blendCurve, blendProfile = auto.value.blendProfile } })
+					table.insert(inner.value.transitions, { value = id })
+				end
+				-- as the game will read it
+				local buf = buffer.create()
+				buf:write_resource(GRAPH, g)
+				local back = buf:read_resource(GRAPH)
+				local b2, _, at2 = look(back)
+				local out2, in2 = b2[outer.value.id.value], b2[ids.inner]
+				local got = ways(b2, in2)
+				for _, name in ipairs({ "Idle>Start", "Start>Sleep", "Start>Idle", "Sleep>End", "End>Idle" }) do
+					if not got[name] then error(name .. " is not in the graph once written") end
+					if at2[got[name].value.id.value] >= at2[ids.inner] then error(name .. " is behind its machine") end
+				end
+				if #back.nodeDefinitions ~= was + 3 or in2.value.entryState.value ~= ids.idle
+					or out2.value.entryState.value ~= ids.around or state(b2, out2, "Idle") then
+					error("the graph is another one once written")
+				end
+				log(c.name .. ": gets up with the clip that ends its sleep")
+			end)
+			if not ok then
+				problem(c.name .. ": wakes as the game's graph does: " .. tostring(err))
+				if kept then graph_copy.data = before:read_resource(GRAPH) end
+			end
+			collectgarbage()
+		end
+''')]
+
+
 # goes in place of the first line of a loop over what the pack adds; %(old)s: [{id, names}] (joined's "old_packs")
 OLD_LUA = r'''-- Packs that are part of this one now. The download has an empty one in the place of each. A player's full one from an
 -- older download adds its things itself, whichever pack comes first: ours are left out (the game data takes a GUID
@@ -1455,6 +1582,8 @@ def write_scripts(src, pack, listing, content_modules=(), props=()):
         lua = with_parts(lua, MORE_LUA)
     if any(e.get("texture", {}).get("maps_of") for e in made):
         lua = with_parts(lua, SHARED_LUA)
+    if any("sleep_in_idle" in e.get("animation", {}) for e in listing):
+        lua = with_parts(lua, WAKE_LUA)
     paced = {}
     for e in listing:
         a = e.get("animation", {})

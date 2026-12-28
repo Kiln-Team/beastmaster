@@ -85,6 +85,8 @@ def check(cfg, creature):
     w = cfg.get("widen", 1.0)
     if isinstance(w, bool) or not isinstance(w, (int, float)) or w <= 0:
         raise SystemExit("%s: new_skeleton widen is %r: a number above 0 (1.2: a fifth wider)" % (creature, w))
+    if not isinstance(cfg.get("sleep_in_idle", False), bool):
+        raise SystemExit("%s: new_skeleton sleep_in_idle is %r: true or false" % (creature, cfg["sleep_in_idle"]))
 
 
 def roles(cfg):

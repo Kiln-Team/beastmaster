@@ -102,6 +102,7 @@
         }
       },
       "new_skeleton": {
+        "sleep_in_idle": true,
         "scale": 1.0,
         "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
         "clips": {
@@ -1862,6 +1863,7 @@
         }
       },
       "new_skeleton": {
+        "sleep_in_idle": true,
         "scale": 1.0,
         "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
         "clips": {
@@ -3622,6 +3624,7 @@
         }
       },
       "new_skeleton": {
+        "sleep_in_idle": true,
         "scale": 1.0,
         "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
         "clips": {
@@ -5382,6 +5385,7 @@
         }
       },
       "new_skeleton": {
+        "sleep_in_idle": true,
         "scale": 1.0,
         "graph": "3180813f-a50d-47fc-be92-29a2383bd47d",
         "clips": {
