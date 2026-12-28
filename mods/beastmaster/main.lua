@@ -161,7 +161,9 @@ local function save()
 		saving.left and saving.left:serialize() or "" }) do
 		if more ~= "" then text = text ~= "" and (text .. "\n" .. more) or more end
 	end
-	saving.pace:write(saving.at or 0, text, emf.save_world_data)
+	if not saving.pace:write(saving.at or 0, text, emf.save_world_data) then
+		saving.soon((saving.at or 0) + 10)  -- not written (the file is held by another program): again then
+	end
 end
 on_stables_changed = function() save() end
 

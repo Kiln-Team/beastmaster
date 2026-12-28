@@ -126,9 +126,13 @@ function R:change_kind(account, beast, kind, old, new)
 	self:met(account, kind)
 end
 
--- By position in the list (1..n) or by name (any case).
+-- By position in the list (1..n) or by name (any case). An older save can hold a name that looks like a number: as text it
+-- is that beast (the window goes by names), not the one at that place.
 function R:find(account, key)
 	local list = self.by[account] or {}
+	for _, b in ipairs(list) do
+		if b.name == key then return b end
+	end
 	local n = tonumber(key)
 	if n then return list[n] end
 	if not key then return nil end

@@ -28,11 +28,11 @@ function S:may(now, soon)
 	return now - self.at >= wait
 end
 
--- write(text), timed. The host leaves out a text that is on the disk already: that says nothing about the disk.
+-- write(text), timed. False when it could not be written. The host leaves out a text that is on the disk already: that says nothing about the disk.
 function S:write(now, text, write)
 	local t0 = self.clock()
 	local ok = write(text)
-	if text == self.text then return end
+	if text == self.text then return true end
 	local took = math.max(0, self.clock() - t0)
 	self.text = ok ~= false and text or nil
 	self.at, self.cost = now, math.max(took, self.cost / 2)
@@ -41,6 +41,7 @@ function S:write(now, text, write)
 		self.log(string.format("saving the beasts took %.1f s, and the game waited for it: the disk is slow or busy. "
 			.. "Beastmaster saves less often for now.", took))
 	end
+	return ok ~= false
 end
 
 return M

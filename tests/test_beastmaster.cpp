@@ -12324,6 +12324,40 @@ struct SlowDisk {
 };
 }  // namespace
 
+TEST_CASE("a save the game could not write is tried again, also when nothing changes any more") {
+    BeastRig b;
+    extra_species(b, "local real, tries = emf.save_world_data, 0\nemf.save_world_data = function(text)\n"
+                     "  if text:find('Max', 1, true) and tries < 3 then tries = tries + 1; emf.log('TRIED') return false end\n"
+                     "  return real(text)\nend\nreturn {}\n");
+    write(b.data, "b 0x00000000000000aa wolf 0 0 Fang\n");
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(1);
+    b.reply("beastmaster.rename Fang Max");
+    b.seconds(2);
+    REQUIRE_FALSE(says(b.saved(), "Max"));
+    b.seconds(120);
+    CHECK(says(b.saved(), "Max"));
+    CHECK(logged(b.r.fake, "TRIED") == 3);
+}
+
+TEST_CASE("a beast an older version let be named with a number is the one its name means, not the one at that place") {
+    BeastRig b;
+    write(b.data, "b 0x00000000000000aa wolf 0 0 2\nb 0x00000000000000aa boar 0 0 Tusk\ns 1\n");
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(1);
+    at_stable(b);
+    press(b, kE);
+    click(b, "beast.2");
+    click(b, "release");
+    click(b, "release");
+    b.seconds(2);
+    CHECK_MESSAGE(says(b.saved(), " Tusk"), b.saved());
+    CHECK_FALSE(says(b.saved(), "wolf 0 0 2"));
+    CHECK(says(b.reply("beastmaster.rename 1 Max"), "Max"));  // a place in the list still works
+}
+
 TEST_CASE("slow disk: a minute of kills makes the game wait a few times, not at every kill, and in the end every point is saved") {
     SlowDisk d("2.5");
     const size_t before = d.writes();
