@@ -62,6 +62,7 @@ local NEAR_M = 8  -- a foe comes this far from a beast or farther
 local ORDER_S, ORDER_AFTER_S, CALM_S, AGAIN_S = 15, 2, 3, 10
 local MOVE_AFTER_S = 2  -- the game does not teleport a creature in its first moments
 local FRESH_S = 5    -- s the game has to set a foe up
+local LATE_S = 1     -- the game tells of the hit that beat a foe a step or two after its health (seen: 0.02 s): it counts this long
 local FLOOR = 1      -- health
 local MARK = 1.013   -- a foe's size against its kind's: no creature of the game or of our packs has it (another mod may change it)
 local SAVE_S = 300   -- s: the hours to the next reward are saved this often
@@ -80,6 +81,7 @@ function T:reset()
 	self.last = {}     -- Training Grounds' key -> the last trial there: {account, at (when it ended)}
 	self.foes = {}     -- entity id -> its foe: {trial, kind, leader, tough, size, x, z (its spot), y, at, stamp, seen, hit_at, order,
 	                   -- again (it was put back)}
+	self.out = {}      -- entity id -> a foe that left just now: {f, at, again (another comes for it, if no hit on it is told)}
 	self.best = {}     -- account -> level -> seconds
 	self.had = {}      -- beast (its roster entry) -> game hours until it may have a reward again
 	self.left = {}     -- the save's foes: {id, stamp, size, x, z}
@@ -356,7 +358,7 @@ function T:stop(world, account)
 	local t = self:of(account)
 	local say = words.of((self.env.present() or {})[account], account)
 	if not t then return say("No trial of yours is under way.") end
-	self:finish(world, t, false)
+	self:finish(world, t, self:cleared(t))
 	return say("You ended the trial.")
 end
 
@@ -536,17 +538,27 @@ local function tend(self, world, t, id, f, now)
 	end
 end
 
--- A HitEvent: the beasts that bite, and the end of a foe's order once it fights.
+-- The foe that left entity `id` within the last LATE_S, while its trial still runs and no other creature is on the id.
+local function left_just_now(self, world, id)
+	local f = self.out[id] and self.out[id].f
+	if not f or self.running[f.trial.key] ~= f.trial then return nil end
+	local stamp = world:position(id) and stamp_of(world, id) or 0
+	return (stamp == 0 or stamp == f.stamp) and f or nil
+end
+
+-- A HitEvent: the beasts that bite, and the end of a foe's order once it fights. The hit that beat a foe comes when the foe is
+-- gone already (LATE_S).
 function T:on_hit(world, source, target)
-	local f = self.foes[target] or self.foes[source]
+	local struck = self.foes[target] or not self.foes[source] and left_just_now(self, world, target) or nil
+	local f = struck or self.foes[source]
 	if not f then return end
 	f.hit_at = self.env.now(world)
-	f.fought = f.fought or self.foes[target] ~= nil
-	local e = self.foes[target] and self.env.ids()[source]
+	f.fought = f.fought or struck ~= nil
+	local e = struck and self.env.ids()[source]
 	local t = f.trial
 	local own = e and e.account == t.account and e.beast
 	if own then t.hit[own] = true end
-	if t.rule and not t.spoiled and self.foes[target] then
+	if t.rule and not t.spoiled and struck then
 		local post = own and self.env.posted(own)
 		local say = words.of(t.player, t.account)
 		local why = day_mod.spoils(say, t.rule, source == t.player, own and own ~= t.list[1] and not (post and post.kind == "stay") and own)
@@ -622,7 +634,7 @@ function T:finish(world, t, won, text)
 		if text and player then self.env.tell(world, player, text .. " " .. words.of(player, t.account)("Your beasts earned nothing.")) end
 		return
 	end
-	local took = math.max(1, math.floor(now - t.began + 0.5))
+	local took = math.max(1, math.floor(t.out_at - t.began + 0.5))
 	local say = words.of(player, t.account)
 	if t.rule then
 		local said, rest, pay = reward(say, self, world, t)
@@ -644,6 +656,23 @@ function T:finish(world, t, won, text)
 	pay()
 end
 
+-- Whether another animal may still come for one of trial `t` that left unbitten just now.
+local function awaited(self, t)
+	for _, o in pairs(self.out) do
+		if o.f.trial == t and o.again and not o.f.fought then return true end
+	end
+	return false
+end
+
+-- Whether the last animal of trial `t` is beaten. (The trial is won LATE_S after: the hit that beat it may still be told.)
+function T:cleared(t)
+	if t.wave < #t.level.waves or not t.out_at then return false end
+	for _, f in pairs(self.foes) do
+		if f.trial == t then return false end
+	end
+	return not awaited(self, t)
+end
+
 -- Why trial `t` is lost now, or nil.
 local function lost(self, world, t, now)
 	local say = words.of(t.player, t.account)
@@ -658,7 +687,7 @@ local function lost(self, world, t, now)
 		up = up + (t.down[b] and 0 or 1)
 	end
 	if up == 0 then return say("Trial lost: none of its beasts is left. They are not harmed for good.") end
-	if t.began and now - t.began >= t.level.limit_s then return say("Trial lost: the time is up.") end
+	if t.began and (self:cleared(t) and t.out_at or now) - t.began >= t.level.limit_s then return say("Trial lost: the time is up.") end
 	if x and dist(x, z, t.g.x, t.g.z) <= FAR_M then
 		t.far_at = nil
 	elseif not t.far_at then
@@ -696,8 +725,10 @@ local function step_trial(self, world, t, now)
 		local x, _, z = world:position(up[1] or t.player)
 		local foe = x and nearest(world, x, z, ids)
 		if foe then self.env.send(world, t.account, foe) end
+	elseif awaited(self, t) then
+		return
 	elseif t.wave >= #t.level.waves then
-		self:finish(world, t, true)
+		if now - (t.out_at or 0) >= LATE_S then self:finish(world, t, true) end
 	else
 		local pause = t.rule and t.rule.pause or PAUSE_S
 		t.wave_at = now + pause
@@ -735,7 +766,14 @@ function T:step(world, now)
 		if done then
 			if not gone then self.env.show(world, "beaten", id) end
 			remove(self, world, id, f, now)
-			if gone and not f.fought and not f.again then again[#again + 1] = f end
+			f.trial.out_at = now
+			self.out[id] = { f = f, at = now, again = gone and not f.again }
+		end
+	end
+	for id, o in pairs(self.out) do
+		if now - o.at >= LATE_S then
+			self.out[id] = nil
+			if o.again and not o.f.fought then again[#again + 1] = o.f end
 		end
 	end
 	for _, f in ipairs(again) do

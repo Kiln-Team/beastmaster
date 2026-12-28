@@ -17,6 +17,10 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
   too, without opening the list. You choose them in Kiln's menu, under Keys; none is set at the start.
 - Fixed: an animal of a trial that another mod had made bigger or changed counted as beaten, stayed behind, could not be killed
   and could be tamed.
+- Fixed: a beast so strong that it beat every animal of a trial with one bite got no points, and the won trial
+  did not count among its deeds. Now it gets both. The end of a trial is told about a second later than before.
+- Your beasts always leave the wild animals of Riders of Embervale alone, and Attack at one says why. That mod protects them from
+  every helper of a player, so your beasts ran at them and did nothing.
 
 ## 1.38.1
 
@@ -28,8 +32,6 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - Several things saved by one kill are written once, not one after the other.
 - Fixed: when Beastmaster's files were loaded anew while you played, a coloured animal or an alpha that had come into the world
   less than half a minute before was forgotten.
-- Your beasts always leave the wild animals of Riders of Embervale alone, and Attack at one says why. That mod protects them from
-  every helper of a player, so your beasts ran at them and did nothing.
 
 ## 1.38.0
 

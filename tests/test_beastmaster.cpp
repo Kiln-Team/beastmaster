@@ -17986,6 +17986,158 @@ TEST_CASE("trial: its end says of every beast what it earned, or why it earned n
     }
 }
 
+// The game tells of the bite that beat an animal a step or two after its health: the trial has taken it away by then.
+namespace {
+void bite_late(TrialRig& b, uint32_t beast, uint32_t foe, int after = 2) {
+    b.r.fake.attrs[{foe, EMF_ATTR_HEALTH}] = 1;
+    b.steps(after);
+    REQUIRE(destroyed(b, foe));
+    deliver(b.r.fake, "HitEvent", hit_event(beast, foe));
+}
+void gone(TrialRig& b, uint32_t foe) {
+    b.r.fake.components.erase({ecs::CurrentTransform::kHash, foe});
+    b.r.fake.components.erase({ecs::ScaleComponent::kHash, foe});
+}
+}  // namespace
+
+TEST_CASE("trial: a beast that beats every animal with one bite earns its points and its deed") {
+    TrialRig b;
+    b.begin();
+    for (int wave = 0; wave < 2; ++wave) {
+        for (uint32_t id : b.foes()) bite_late(b, 1234, id);
+        b.play(12);
+    }
+    CHECK(b.noted("Fang: 3 loyalty points. The Veteran trial is open now. Bit nothing, so no points: Tusk."));
+    CHECK(says(b.saved(), "trials:1 Fang"));
+    CHECK_FALSE(says(b.saved(), "trials:1 Tusk"));
+}
+
+TEST_CASE("trial: one bite counts for the first animal alone and for the very last one alone") {
+    for (const bool last : {false, true}) {
+        CAPTURE(last);
+        TrialRig b;
+        b.begin();
+        if (!last) bite_late(b, 1235, b.foes()[0]);
+        b.beat();
+        b.play(11);
+        auto foes = b.foes();
+        REQUIRE(foes.size() == 3);
+        if (last) {
+            for (size_t i = 0; i < 2; ++i) {
+                deliver(b.r.fake, "HitEvent", hit_event(1234, foes[i]));
+                b.r.fake.attrs[{foes[i], EMF_ATTR_HEALTH}] = 1;
+            }
+            b.play(1);
+            bite_late(b, 1235, foes[2]);
+        }
+        b.win();
+        b.play(3);
+        CHECK(b.noted("Fang and Tusk: 3 loyalty points each."));
+        CHECK_FALSE(b.noted("Bit nothing"));
+    }
+}
+
+TEST_CASE("trial of the day: the hit that beat an animal costs the extra too, when it is told after the animal is gone") {
+    TrialRig b("tr " + kMine + " 60 - -\ntd 5\n");  // Hands off
+    b.begin("day");
+    b.beat();
+    b.play(11);
+    auto foes = b.foes();
+    REQUIRE_FALSE(foes.empty());
+    while (foes.size() > 1) {
+        deliver(b.r.fake, "HitEvent", hit_event(1234, foes.back()));
+        b.r.fake.attrs[{foes.back(), EMF_ATTR_HEALTH}] = 1;
+        foes.pop_back();
+    }
+    b.play(1);
+    bite_late(b, 1, foes[0]);  // the player's own, on the very last one
+    CHECK(b.noted("You struck: no extra from this trial."));
+    b.play(3);
+    CHECK(b.noted("Fang: 3 loyalty points."));
+}
+
+TEST_CASE("trial: a bite told of an animal that left without dying counts, and no other comes for it; a second later it does not") {
+    TrialRig b;
+    b.begin();
+    REQUIRE(b.foes() == std::vector<uint32_t>{1236, 1237});
+    gone(b, 1236);
+    b.steps(2);
+    deliver(b.r.fake, "HitEvent", hit_event(1235, 1236));
+    b.play(3);
+    CHECK(b.foes() == std::vector<uint32_t>{1237});  // it was bitten: beaten
+    gone(b, 1237);
+    b.steps(2);
+    CHECK_FALSE(b.noted("Wave 1 is beaten."));
+    b.play(3);  // nobody bit it: another one
+    REQUIRE(b.foes() == std::vector<uint32_t>{1238});
+    CHECK_FALSE(b.noted("Wave 1 is beaten."));
+    deliver(b.r.fake, "HitEvent", hit_event(1234, 1237));
+    b.r.fake.attrs[{1238, EMF_ATTR_HEALTH}] = 1;
+    b.play(1);
+    CHECK(b.noted("Wave 1 is beaten."));
+    b.play(11);
+    for (uint32_t id : b.foes()) b.r.fake.attrs[{id, EMF_ATTR_HEALTH}] = 1;
+    b.play(3);
+    CHECK(b.noted("Tusk: 3 loyalty points."));
+    CHECK(b.noted("Bit nothing, so no points: Fang."));
+}
+
+TEST_CASE("trial: a late bite on another creature that got the animal's id, or after the trial was ended, counts for nothing") {
+    TrialRig b;
+    b.begin();
+    const uint32_t foe = b.foes()[0];
+    b.r.fake.attrs[{foe, EMF_ATTR_HEALTH}] = 1;
+    b.steps(2);
+    REQUIRE(destroyed(b, foe));
+    SUBCASE("another creature") {
+        b.beast(foe, kWolfGraph, 0, 5, kWildBeast, 100, 100);
+        component<ecs::SpawnTime>(b.r.fake, foe).spawnTime.value = 9000000000000LL;
+        deliver(b.r.fake, "HitEvent", hit_event(1235, foe));
+        b.win();
+        b.play(3);
+        CHECK(b.noted("Bit nothing, so no points: Tusk."));
+    }
+    SUBCASE("ended") {
+        b.reply("beastmaster.trial stop");
+        deliver(b.r.fake, "HitEvent", hit_event(1235, foe));
+        b.play(3);
+        CHECK_FALSE(b.noted("loyalty point"));
+        CHECK_FALSE(says(b.saved(), "y " + kMine));
+    }
+}
+
+TEST_CASE("trial: it is won when its last animal is beaten, also when the time runs out or its player ends it in the second after") {
+    const auto to_last_wave = [](TrialRig& b) {
+        b.begin();
+        b.beat();
+        b.play(11);
+        REQUIRE(b.foes().size() == 3);
+    };
+    int seconds = 0;
+    {
+        TrialRig b;
+        to_last_wave(b);
+        while (!b.noted("the time is up") && seconds < 200) b.play(1), ++seconds;
+        REQUIRE(seconds < 200);
+    }
+    TrialRig b;
+    to_last_wave(b);
+    SUBCASE("the time") {
+        b.play(seconds - 2);
+        b.steps(58);
+        b.beat();
+        b.play(3);
+        CHECK_FALSE(b.noted("the time is up"));
+        CHECK(b.noted("Fang: 3 loyalty points."));
+    }
+    SUBCASE("ended by its player") {
+        for (uint32_t id : b.foes()) bite_late(b, 1234, id);
+        b.reply("beastmaster.trial stop");
+        b.play(1);
+        CHECK(b.noted("Fang: 3 loyalty points."));
+    }
+}
+
 TEST_CASE("trial: refused away from a Training Grounds, without a beast out, under roofs, with the setting off; one at a time there") {
     TrialRig b;
     place(b.r.fake, 1, -12, 10, 0);
@@ -18396,6 +18548,7 @@ TEST_CASE("trial: an animal that is gone though nobody hit it comes again, once"
     CHECK(now_of<ecs::Level>(b, 1238).dataStorage[0] == 10);
     CHECK(says(b.saved(), "\ntf 1238 "));
     CHECK_FALSE(says(b.saved(), "\ntf 1236 "));
+    b.play(1);
     lose(1238);  // a second time: it counts
     CHECK(b.foes() == std::vector<uint32_t>{1237});
     deliver(b.r.fake, "HitEvent", hit_event(1234, 1237));
