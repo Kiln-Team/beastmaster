@@ -12,7 +12,7 @@
 -- optionally (1.21) can_train() (a Training Grounds is known: Train and Back show),
 -- train(world, account, player, beast) and untrain(world, account, beast), and milestones (milestones.lua's: the
 -- Journal tab shows them, and they add places to the stable), where (where.lua's: how a kind is met, for the
--- Journal tab), pack(world, player, account) (calls or dismisses the pack
+-- Journal tab), wanted (wanted.lua's: the button on a kind there), pack(world, player, account) (calls or dismisses the pack
 -- beast; a second result true: the answer comes later, as a message) and harness(world, player) (the kind of pack beast
 -- whose harness they carry, or nil), pack_kinds (optional: pack_kind.lua's, the buttons that change its kind).
 -- M.new(env, screen): where the window is drawn (nil: M.host_screen(), EMF's overlay in this game); a screen has
@@ -186,10 +186,21 @@ function W:where()
 	return where and function(sp) return where:text(say, sp) end
 end
 
+-- The text of the button that marks a kind as wanted, or nil when none of it can come (journal.lua's `mark`).
+function W:mark()
+	local wanted, where, say = self.env.wanted, self.env.where, self:say()
+	if not wanted then return nil end
+	local now = wanted:kind(self.account)
+	return function(sp)
+		if now and now.id == sp.id then return say("Wanted (click: no longer)") end
+		return not where:never(say, sp) and say("Mark as wanted") or nil
+	end
+end
+
 function W:journal_lines(had)
 	local lines = self.env.milestones and self.env.milestones:lines(self:say(), self.account) or {}
 	if self.family then lines = {} end
-	for _, l in ipairs(journal.lines(self:say(), had, self.family, self:where())) do lines[#lines + 1] = l end
+	for _, l in ipairs(journal.lines(self:say(), had, self.family, self:where(), self:mark())) do lines[#lines + 1] = l end
 	return lines
 end
 
@@ -425,7 +436,8 @@ function W:rows(world)
 	tabs(say, rows, sel, tab)
 	if tab == "journal" then
 		for _, row in ipairs(env.milestones and not self.family and env.milestones:rows(say, self.account) or {}) do rows[#rows + 1] = row end
-		for _, row in ipairs(journal.rows(say, env.beasts():kinds(self.account), self.family, self:where())) do rows[#rows + 1] = row end
+		if self.family and self.note then rows[#rows + 1] = { text = self.note } end
+		for _, row in ipairs(journal.rows(say, env.beasts():kinds(self.account), self.family, self:where(), self:mark())) do rows[#rows + 1] = row end
 		return rows
 	end
 	if tab == "guide" then
@@ -784,7 +796,11 @@ function W:on_event(world, ev)
 		self.tab, self.family, self.confirm = "journal", nil, nil
 	elseif self.tab == "journal" and key:sub(1, #journal.KEY) == journal.KEY then
 		local family = journal.family(key:sub(#journal.KEY + 1))
-		self.family, self.confirm = family and family.id, nil
+		self.family, self.confirm, self.note = family and family.id, nil, nil
+	elseif self.tab == "journal" and self.env.wanted and key:sub(1, #journal.WANT) == journal.WANT then
+		local sp = species.by_id(key:sub(#journal.WANT + 1))
+		self.confirm = nil
+		if sp and journal.has(sp) then self.note = self.env.wanted:toggle(self:say(), self.account, sp) end
 	elseif key == "tab.guide" then
 		self.tab, self.confirm = "guide", nil
 	elseif key == "tab.beast" then

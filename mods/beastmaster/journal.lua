@@ -99,14 +99,19 @@ function M.family(id)
 end
 
 -- In the Beasts window the journal is a list of the families; the row "journal.<family>" opens the page of one (`open`:
--- its id), where every kind has a line of its own that says how it is met (`where`: as above).
-M.KEY = "journal."
+-- its id), where every kind has a line of its own that says how it is met (`where`: as above), and under it, when `mark` gives
+-- one, the button "want.<kind>" (`mark`(kind): its text, or nil).
+M.KEY, M.WANT = "journal.", "want."
 
-function M.rows(say, had, open, where)
+function M.rows(say, had, open, where, mark)
 	local f = open and M.family(open)
 	if f then
 		local rows = { { button = M.KEY .. "back", text = say("Back") }, { heading = head(say, f, had) } }
-		for _, k in ipairs(f.kinds) do rows[#rows + 1] = { text = coat(say, k, had, where) } end
+		for _, k in ipairs(f.kinds) do
+			rows[#rows + 1] = { text = coat(say, k, had, where) }
+			local text = mark and mark(k)
+			if text then rows[#rows + 1] = { button = M.WANT .. k.id, text = text } end
+		end
 		return rows
 	end
 	local n, of = count(had)
@@ -121,12 +126,16 @@ function M.rows(say, had, open, where)
 end
 
 -- The same for the window in the game's look ({k, v, tip, head}; `key`: clicked, it sends it).
-function M.lines(say, had, open, where)
+function M.lines(say, had, open, where, mark)
 	local f, lines = open and M.family(open), {}
 	if f then
 		lines[1] = { k = say("Back"), key = M.KEY .. "back" }
 		lines[2] = { k = say.known(f.name), v = share(f, had), head = true }
-		for _, k in ipairs(f.kinds) do lines[#lines + 1] = { k = coat(say, k, had, where) } end
+		for _, k in ipairs(f.kinds) do
+			lines[#lines + 1] = { k = coat(say, k, had, where) }
+			local text = mark and mark(k)
+			if text then lines[#lines + 1] = { k = text, key = M.WANT .. k.id } end
+		end
 		return lines
 	end
 	lines[1] = { k = say("Choose a family to see where its kinds are met.") }
@@ -151,6 +160,16 @@ function M.find(say, word)
 		end
 	end
 	return nil
+end
+
+-- Whether `sp` is a kind of the journal (a pack beast is not).
+function M.has(sp)
+	for _, f in ipairs((all())) do
+		for _, k in ipairs(f.kinds) do
+			if k.id == sp.id then return true end
+		end
+	end
+	return false
 end
 
 -- The page of the family that a kind called `word` belongs to.

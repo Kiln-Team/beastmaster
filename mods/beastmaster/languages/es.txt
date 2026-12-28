@@ -3484,3 +3484,43 @@ to: vive en libertad en el mundo
 # where.lua:91
 en: Bait: {item}.
 to: Cebo: {item}.
+
+# the Beasts window (beasts_window.lua:195)
+en: Wanted (click: no longer)
+to: Se busca (clic: ya no)
+
+# the Beasts window (beasts_window.lua:196)
+en: Mark as wanted
+to: Buscar esta especie
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:57)
+en: {kind}: no longer wanted.
+to: {kind}: ya no se busca.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:60)
+en: {kind} can't be marked as wanted: {why}.
+to: No se puede buscar ({kind}): {why}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:63)
+en: {kind} is wanted now: you are told when a wild one is within {n} m.
+to: Se busca: {kind}. Recibirás un aviso cuando haya un ejemplar salvaje a menos de {n} m.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:69)
+en: No kind is marked as wanted. /beastmaster want <kind> marks one: you are told when a wild one is near.
+to: No buscas ninguna especie. Con /beastmaster want <especie> buscas una: recibirás un aviso cuando haya un ejemplar salvaje cerca.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:70)
+en: Wanted: {kind}.
+to: Se busca: {kind}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:77)
+en: It is no longer marked as wanted.
+to: Ya no buscas esta especie.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:95)
+en: You marked this kind as wanted.
+to: Buscas esta especie.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:123)
+en: Wanted: {kind}, {n} m to the {way}.
+to: Se busca: {kind}, a {n} m al {way}.

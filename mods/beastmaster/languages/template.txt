@@ -109,6 +109,12 @@ to:
 
 # ---- the Beasts window ----
 
+en: Wanted (click: no longer)
+to:
+
+en: Mark as wanted
+to:
+
 en: Stable
 to:
 
@@ -3361,6 +3367,35 @@ to:
 en: Wave {n} is beaten. The next comes in {s} s.
 to:
 
+# ---- a message when a wild one of the kind you look for is near, and the answers to /beastmaster want ----
+
+en: {kind}: no longer wanted.
+to:
+
+en: {kind} can't be marked as wanted: {why}.
+to:
+
+en: {kind} is wanted now: you are told when a wild one is within {n} m.
+to:
+
+en: No kind is marked as wanted. /beastmaster want <kind> marks one: you are told when a wild one is near.
+to:
+
+en: Wanted: {kind}.
+to:
+
+en: It is no longer marked as wanted.
+to:
+
+en: You marked this kind as wanted.
+to:
+
+en: Wanted: {kind}, {n} m to the {way}.
+to:
+
+en: Bait: {item}.
+to:
+
 # ---- a message some seconds after you came into the world ----
 
 en: one of your beasts has finds for you at the Large Stable
@@ -3442,9 +3477,6 @@ en: lives with the Scavengers
 to:
 
 en: lives wild in the world
-to:
-
-en: Bait: {item}.
 to:
 
 # ---- the answer to Whistle ----

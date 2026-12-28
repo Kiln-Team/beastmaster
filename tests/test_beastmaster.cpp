@@ -10813,6 +10813,137 @@ TEST_CASE("wilds swap: a colour version tamed is stronger by its role numbers, n
     CHECK(now_of<ecs::DamageMod>(b, 1234).dataStorage[2] == doctest::Approx(2.0 * 1.35 * 1.25));
 }
 
+namespace {
+// How often player `p` (1: on the host's own screen) was told a text with `part` in it.
+int told_times(BeastRig& b, uint32_t p, const std::string& part) {
+    int n = 0;
+    if (p == 1) for (const auto& note : b.r.fake.notes) n += says(note, part);
+    for (const auto& [player, text] : b.r.fake.tells) n += player == p && says(text, part);
+    return n;
+}
+}  // namespace
+
+TEST_CASE("wanted: the player who marked the kind hears of a wild one within 60 m, once per animal, nobody else does") {
+    BeastRig b;
+    b.r.fake.item_names[0x501] = "Food_T1_raw_bad_meat_LeanMeat";
+    CHECK(says(b.reply("beastmaster.want", 2, 0xBB), "No kind is marked as wanted."));
+    CHECK(b.reply("beastmaster.want wolf", 2, 0xBB) == "Wolf is wanted now: you are told when a wild one is within 60 m.");
+    CHECK(b.reply("beastmaster.want", 2, 0xBB) == "Wanted: Wolf. Lives wild in the world. Bait: Lean Meat.");
+    place(b.r.fake, 2, 0, 10, 0);
+    b.beast(50, kWolfGraph, 0, 75, kWildBeast, 100, 100);
+    b.beast(60, "aed0ecec-8a98-4fd3-a450-ab4c508b0ad4", 0, 20, kWildBeast, 100, 100);  // a boar
+    b.seconds(10);
+    CHECK(told_times(b, 2, "Wanted: ") == 0);
+    place(b.r.fake, 50, 0, 10, 55);
+    b.seconds(20);
+    CHECK(told_times(b, 2, "Wanted: Wolf, 55 m to the north. Bait: Lean Meat.") == 1);
+    CHECK(told_times(b, 2, "Wanted: ") == 1);
+    CHECK(told_times(b, 1, "Wanted: ") == 0);
+    // gone and back again: the same animal
+    place(b.r.fake, 50, 0, 10, 90);
+    b.seconds(5);
+    place(b.r.fake, 50, 0, 10, 40);
+    b.seconds(5);
+    CHECK(told_times(b, 2, "Wanted: ") == 1);
+    // two more at once: one message, of the nearer
+    b.beast(51, kWolfGraph, 30, 0, kWildBeast, 100, 100);
+    b.beast(52, kWolfGraph, 20, 0, kWildBeast, 100, 100);
+    b.seconds(10);
+    CHECK(told_times(b, 2, "Wanted: Wolf, 20 m to the east.") == 1);
+    CHECK(told_times(b, 2, "Wanted: ") == 2);
+    CHECK(b.reply("beastmaster.want wolf", 2, 0xBB) == "Wolf: no longer wanted.");
+    b.beast(53, kWolfGraph, 0, 30, kWildBeast, 100, 100);
+    b.seconds(10);
+    CHECK(told_times(b, 2, "Wanted: ") == 2);
+}
+
+TEST_CASE("wanted: a kind that cannot come is not marked; off and an unknown word") {
+    BeastRig b({{"wild_replace_pct", "0"}});
+    wilds_pack(b);
+    CHECK(b.reply("beastmaster.want fox") ==
+          "Fox can't be marked as wanted: not in the wild: animals in place of the game's are set to 0 % on this world.");
+    CHECK(b.reply("beastmaster.want frost wolf") == "Frost wolf can't be marked as wanted: only born at a Breeding Den.");
+    CHECK(b.reply("beastmaster.want unicorn") == "No kind of beast is called unicorn.");
+    CHECK(says(b.reply("beastmaster.want off"), "No kind is marked as wanted."));
+    CHECK_FALSE(says(b.saved(), "wk "));
+    b.reply("beastmaster.want stormcrest");  // a legend can
+    CHECK(says(b.saved(), "wk 0x00000000000000aa stormcrest"));
+    CHECK(b.reply("beastmaster.want off") == "Stormcrest: no longer wanted.");
+    CHECK_FALSE(says(b.saved(), "wk "));
+}
+
+TEST_CASE("wanted: saved for each player; a world without it loads, and taming one of the kind ends the mark") {
+    BeastRig b;
+    write(b.data, "b 0x00000000000000aa boar 0 0 Tusk\nwk 0x00000000000000aa wolf\nwk 0x00000000000000bb fox\n");
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(1);
+    CHECK(says(b.reply("beastmaster.list"), "Tusk"));
+    CHECK(says(b.reply("beastmaster.want"), "Wanted: Wolf."));
+    CHECK(says(b.reply("beastmaster.want", 2, 0xBB), "Wanted: Fox."));
+    b.look(1, 0, 10.5, 0, 0);
+    b.beast(50, kWolfGraph, 0, 5, kWildBeast, 20, 100);
+    b.reply("beastmaster.tame");
+    b.seconds(4);
+    CHECK(b.noted("You tamed a wolf: Wolf"));
+    CHECK(b.noted("It is no longer marked as wanted."));
+    CHECK(says(b.reply("beastmaster.want"), "No kind is marked as wanted."));
+    CHECK_FALSE(says(b.saved(), "wk 0x00000000000000aa"));
+    CHECK(says(b.saved(), "wk 0x00000000000000bb fox"));
+    write(b.data, "b 0x00000000000000aa boar 0 0 Tusk\n");  // a world of an older version
+    b.r.fake.session = 3;
+    fire_load(1);
+    b.seconds(1);
+    CHECK(says(b.reply("beastmaster.want", 2, 0xBB), "No kind is marked as wanted."));
+    CHECK(says(b.reply("beastmaster.list"), "Tusk"));
+}
+
+TEST_CASE("wanted: an alpha of the kind is told of in one message") {
+    RollRig b;
+    wilds_pack(b);
+    walked(b);
+    CHECK(says(b.reply("beastmaster.want fox"), "Fox is wanted now"));
+    b.roll(0.045);
+    game_wolf(b, 50, 0, -40);
+    component<ecs::ScaleComponent>(b.r.fake, 1234).uniformScale = 0.78f;
+    b.seconds(12);
+    REQUIRE(b.r.fake.spawns.size() == 1);
+    b.beast(1234, kWolfGraph, 0, -40, kWildBeast, 100, 100);
+    b.seconds(25);
+    CHECK(told_times(b, 1, "An alpha fox is near, 40 m to the south") == 1);
+    CHECK(told_times(b, 1, "Tamed, it stays big and has a good quirk. You marked this kind as wanted.") == 1);
+    CHECK(told_times(b, 1, "Wanted: ") == 0);
+}
+
+TEST_CASE("wanted: the button on a kind's page of the journal marks it and takes the mark off") {
+    BeastRig b;
+    wilds_pack(b);
+    three_beasts(b);
+    at_stable(b);
+    press(b, kE);
+    click(b, "want.fox");  // not on its page: nothing
+    click(b, "tab.journal");
+    click(b, "journal.fox");
+    CHECK(text_at(shown(b), "want.fox") == "Mark as wanted");
+    CHECK(row_at(shown(b), "want.frost_wolf") == -1);
+    click(b, "want.fox");
+    CHECK(shows(shown(b), "Fox is wanted now: you are told when a wild one is within 60 m."));
+    CHECK(text_at(shown(b), "want.fox") == "Wanted (click: no longer)");
+    CHECK(says(b.saved(), "wk 0x00000000000000aa fox"));
+    click(b, "want.arctic_fox");  // one kind at a time
+    CHECK(text_at(shown(b), "want.fox") == "Mark as wanted");
+    CHECK(text_at(shown(b), "want.arctic_fox") == "Wanted (click: no longer)");
+    click(b, "want.arctic_fox");
+    CHECK_FALSE(says(b.saved(), "wk "));
+    click(b, "want.packllama");
+    click(b, "want.");
+    CHECK_FALSE(says(b.saved(), "wk "));
+    click(b, "journal.wolf");
+    CHECK(row_at(shown(b), "want.frost_wolf") == -1);  // only born
+    CHECK(row_at(shown(b), "want.wolf") >= 0);
+    CHECK_MESSAGE(b.host->status(b.id) == "running", b.host->status(b.id));
+}
+
 TEST_CASE("wilds alpha: one in ten of our animals comes 1.2 times as big, 1.5 times as tough, and is told of once") {
     RollRig b;
     walked(b);
@@ -17517,7 +17648,7 @@ TEST_CASE("remote: a joined player's window with the biggest stable the settings
         relay_down(b, 2);
     };
     check("list");
-    for (const char* key : {"tab.journal", "tab.guide", "beast.Bartholomew-the-1005", "pair"}) {
+    for (const char* key : {"tab.journal", "journal.wolf", "want.wolf", "tab.guide", "beast.Bartholomew-the-1005", "pair"}) {
         b.look(std::string("ev click ") + key);
         relay_up(b, 2, 0xBB);
         check(key);
@@ -21625,7 +21756,7 @@ TEST_CASE("lang: the Beasts window of a joined player with 16 beasts fits one me
     const auto first = wins(sent_to(b, 2));
     REQUIRE(first.size() == 1u);
     const std::string n = std::to_string(std::atoi(first[0].c_str() + first[0].find("\"n\":") + 4));
-    for (const char* key : {"", "tab.journal", "tab.guide", "tab.stable", "beast.\xD0\x96\xD0\xB6\xD0\xB6\xD0\xB6\xD0\xB6\xD0\xB6\xD0\xB6 1005", "tab.beast", "pair"}) {
+    for (const char* key : {"", "tab.journal", "journal.wolf", "want.wolf", "journal.fox", "tab.guide", "tab.stable", "beast.\xD0\x96\xD0\xB6\xD0\xB6\xD0\xB6\xD0\xB6\xD0\xB6\xD0\xB6 1005", "tab.beast", "pair"}) {
         if (*key) {
             take_sent(b, 2);
             from_player(b, 2, 0xBB, "{\"t\":\"click\",\"n\":" + n + ",\"key\":\"" + key + "\"}");

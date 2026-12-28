@@ -588,6 +588,11 @@ says which of the game's animals it comes in place of, or where it lives, and th
 this world says why: a setting is at 0, the wilds pack is missing, or it never comes on a dedicated server. The legends only
 say that they are legends.
 
+**Mark as wanted**, under a kind on that page, or `/beastmaster want fox`: you get one message for each wild one that comes
+within 60 m of you, with its direction and its bait. Of several that come near at the same time it names the nearest. Nobody
+else gets it. You can look for one kind at a time; it is kept with the world. The mark ends when you tame one of the kind,
+with another click or with `/beastmaster want off`.
+
 **Milestones** are ten goals for a collector. Each is reached once and kept for good. The rewards make life with many beasts
 a little easier; none makes a beast stronger. The last one you reached in this list is your title in the Journal.
 
@@ -1058,6 +1063,7 @@ means within 10 m of one.
 | `/beastmaster untrain <name or number>` | bring a beast in training back to the stable |
 | `/beastmaster pair [<name> with <name>] [odds]` | pair two beasts at a Breeding Den within 50 m; `odds`: only tells what their young one can be; no names: your pairs and young ones |
 | `/beastmaster part <name or number>` | end the pair a beast is in (its treats are gone) |
+| `/beastmaster want [kind or off]` | one message for each wild one of this kind that comes within 60 m of you; the same kind again or `off` ends it, and without a kind it says which one you look for |
 | `/beastmaster journal [kind or milestones]` | the kinds you have had and how far your milestones are; with a kind (`journal wolf`) all its coats, where they are met and which are only born; `journal milestones`: every goal and its reward |
 | `/beastmaster markers <on or off>` | markers over your beasts, for you |
 | `/beastmaster stable_markers <on or off>` | the stables on your map and nearby, for you |

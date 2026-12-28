@@ -23,7 +23,7 @@
 --   R:species_of first, since the server cannot tell a fox from a wolf by anything else.
 -- M.new(env) where env has: setting(key), now(world), altars() (the flame altars' places, {x, z} each, from the
 -- stables' search of the world), and optionally on_spawn(world, id, species, health multiplier),
--- alpha_near(world, player, species, x, z) (a player is near an alpha or a legend for the first time), and
+-- alpha_near(world, player, species, x, z, id) (a player is near an alpha or a legend for the first time), and
 -- creatures_since(world, since) with players(world) (census.lua's: the creatures as a pass begun since then saw them, nil
 -- while there is none; without them a walk copies every entity of the world).
 local added = require("added")
@@ -170,6 +170,12 @@ end
 function R:is_alpha(world, id)
 	local e = self.ours[id]
 	return e ~= nil and e.alpha == true and still_ours(world, id, e)
+end
+
+-- Whether `player` has yet to hear of the alpha or legend on `id` (tell_alphas).
+function R:tells(id, player)
+	local e = self.ours[id]
+	return e ~= nil and (e.alpha or e.legend) and not (e.told and e.told[player]) or false
 end
 
 -- Notes `e` as the animal put into the world on `id`; a walk under way does not have it on its list.
@@ -388,7 +394,7 @@ function tell_alphas(self, world)
 				if not e.told[p] and near(world, { p }, x, z, M.ALPHA_NEAR_M) then
 					e.told[p] = true
 					self.news_at = self.news_at or self.env.now(world)
-					self.env.alpha_near(world, p, species.by_id(e.entry.beast), x, z)
+					self.env.alpha_near(world, p, species.by_id(e.entry.beast), x, z, id)
 				end
 			end
 		end

@@ -3484,3 +3484,43 @@ to: vive solto no mundo
 # where.lua:91
 en: Bait: {item}.
 to: Isca: {item}.
+
+# the Beasts window (beasts_window.lua:195)
+en: Wanted (click: no longer)
+to: Procurado (clique: parar)
+
+# the Beasts window (beasts_window.lua:196)
+en: Mark as wanted
+to: Procurar esta espécie
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:57)
+en: {kind}: no longer wanted.
+to: {kind}: não é mais procurado.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:60)
+en: {kind} can't be marked as wanted: {why}.
+to: Não dá para procurar ({kind}): {why}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:63)
+en: {kind} is wanted now: you are told when a wild one is within {n} m.
+to: Procurado: {kind}. Você recebe um aviso quando houver um selvagem a menos de {n} m.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:69)
+en: No kind is marked as wanted. /beastmaster want <kind> marks one: you are told when a wild one is near.
+to: Você não procura nenhuma espécie. /beastmaster want <espécie> marca uma: você recebe um aviso quando houver um selvagem por perto.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:70)
+en: Wanted: {kind}.
+to: Procurado: {kind}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:77)
+en: It is no longer marked as wanted.
+to: Você não procura mais esta espécie.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:95)
+en: You marked this kind as wanted.
+to: Você procura esta espécie.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:123)
+en: Wanted: {kind}, {n} m to the {way}.
+to: Procurado: {kind}, a {n} m ao {way}.

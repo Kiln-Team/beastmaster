@@ -65,6 +65,7 @@ SHOWN = {
     "training": "messages about Training Grounds",
     "trial_day": "the daily trial: its name and rule",
     "trials": "the trials: messages, and /beastmaster trial",
+    "wanted": "a message when a wild one of the kind you look for is near, and the answers to /beastmaster want",
     "welcome": "a message some seconds after you came into the world",
     "where": "how a kind is met in the wild, behind its name in the Journal (\"Fox: now and then in place of wolves. Bait: Lean Meat.\")",
     "whistle": "the answer to Whistle",

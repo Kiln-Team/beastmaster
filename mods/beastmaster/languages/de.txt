@@ -3486,3 +3486,43 @@ to: lebt wild in der Welt
 # where.lua:91
 en: Bait: {item}.
 to: Köder: {item}.
+
+# the Beasts window (beasts_window.lua:195)
+en: Wanted (click: no longer)
+to: Gesucht (Klick: nicht mehr)
+
+# the Beasts window (beasts_window.lua:196)
+en: Mark as wanted
+to: Diese Art suchen
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:57)
+en: {kind}: no longer wanted.
+to: {kind}: nicht mehr gesucht.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:60)
+en: {kind} can't be marked as wanted: {why}.
+to: Danach kannst du nicht suchen ({kind}): {why}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:63)
+en: {kind} is wanted now: you are told when a wild one is within {n} m.
+to: Gesucht: {kind}. Du bekommst eine Nachricht, sobald ein wildes Tier dieser Art höchstens {n} m entfernt ist.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:69)
+en: No kind is marked as wanted. /beastmaster want <kind> marks one: you are told when a wild one is near.
+to: Du suchst keine Art. Mit /beastmaster want <Art> suchst du eine: Du bekommst eine Nachricht, wenn ein wildes Tier davon in der Nähe ist.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:70)
+en: Wanted: {kind}.
+to: Gesucht: {kind}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:77)
+en: It is no longer marked as wanted.
+to: Du suchst diese Art nicht mehr.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:95)
+en: You marked this kind as wanted.
+to: Du suchst diese Art.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:123)
+en: Wanted: {kind}, {n} m to the {way}.
+to: Gesucht: {kind}, {n} m im {way}.

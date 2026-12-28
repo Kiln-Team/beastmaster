@@ -158,7 +158,7 @@ local function save()
 	for _, more in ipairs({ stables:serialize(), training and training:serialize() or "",
 		training and training.trials and training.trials:serialize() or "", breeding and breeding:serialize() or "",
 		bag and bag:serialize() or "", milestones and milestones:serialize() or "", newcomer.parts and newcomer.parts:serialize() or "",
-		saving.left and saving.left:serialize() or "" }) do
+		saving.left and saving.left:serialize() or "", saving.wanted and saving.wanted:serialize() or "" }) do
 		if more ~= "" then text = text ~= "" and (text .. "\n" .. more) or more end
 	end
 	if not saving.pace:write(saving.at or 0, text, emf.save_world_data) then
@@ -489,19 +489,22 @@ local wild = wild_mod.new({ setting = setting, now = now, on_spawn = spawned, pl
 local replace = replace_mod.new({ setting = setting, now = now, on_spawn = spawned, players = players_now,
 	creatures_since = function(world, since) return census:creatures_since(world, since) end,
 	altars = function() return stables.altars end,
-	alpha_near = function(world, player, sp, x, z)
+	alpha_near = function(world, player, sp, x, z, id)
 		local px, _, pz = world:position(player)
 		if not px then return end
 		local say = require("words").of(player, world:account(player))
 		local it = { n = math.floor(math.sqrt((x - px) ^ 2 + (z - pz) ^ 2) + 0.5), way = say.known(track_mod.way(px, pz, x, z)),
 			kind = species.word(sp, say) }
+		local account = world:account(player)
+		local wanted = account and stable_do.wanted:also(say, world, account, id, sp)
+		wanted = wanted and " " .. wanted or ""
 		if sp.legend then
 			it.name, it.kind, it.item = species.name(sp, say), species.a(sp, say), care.food_word(taming:bait(sp), say)
-			tell(world, player, say("{name} is near, {n} m to the {way}: {kind}. Only food wins it over ({item}).", it))
+			tell(world, player, say("{name} is near, {n} m to the {way}: {kind}. Only food wins it over ({item}).", it) .. wanted)
 			return
 		end
 		tell(world, player, say("An alpha {kind} is near, {n} m to the {way}: bigger and tougher than its kind. Tamed, it stays " ..
-			"big and has a good quirk.", it))
+			"big and has a good quirk.", it) .. wanted)
 	end })
 stable_do.replace = replace
 tame_mod.known = function(world, id)
@@ -515,6 +518,19 @@ stable_do.where = require("where").new({ setting = setting,
 	pack = function() return not replace.off and (not emf.item or require("missing").wilds_pack()) end,
 	brought = function(sp) return not wild.off[sp.rare_of or sp.id] and not wild.off[sp.id] end,
 	dedicated = function() return (emf.local_player() or 0) == 0 end })
+
+-- the kind a player looks for
+stable_do.wanted = require("wanted").new({ now = now, tell = tell, save = save, creatures = creatures.near,
+	present = function() return pack.present end,
+	species_of = function(world, id) return tame_mod.species_of(world, id) end,
+	tells = function(id, player) return replace:tells(id, player) end,
+	never = function(say, sp) return stable_do.where:never(say, sp) end,
+	hint = function(say, sp) return stable_do.where:text(say, sp) end,
+	bait = function(say, sp)
+		local item = taming:bait(sp)
+		return item and item ~= "" and care.food_word(item, say) or nil
+	end })
+saving.wanted = stable_do.wanted
 
 -- the scent a beast has of a wild animal
 local tracking = track_mod.new({ setting = setting, now = now, tell = tell,
@@ -569,6 +585,7 @@ emf.on_world_data(function(world, text)
 	bag:load(text)
 	stable_do.pack_kind:reset()
 	milestones:load(text)
+	stable_do.wanted:load(text)
 	newcomer.parts:load(text)
 	newcomer.first:reset()
 	newcomer.rules_news = nil
@@ -840,6 +857,7 @@ local window_env = {
 	now = now,
 	milestones = milestones,
 	where = stable_do.where,
+	wanted = stable_do.wanted,
 	host = function(player) return player == emf.local_player() end,
 	beasts = function() return beasts end,
 	level = level_of,
@@ -997,6 +1015,16 @@ command("journal", "[kind or milestones]: the kinds of beast you have had; with 
 		or journal.page(say, had, word, function(sp) return stable_do.where:text(say, sp) end))
 end)
 
+command("want", "[kind or off]: you are told when a wild one of this kind is near you; the same kind again or off: no longer", function(world, args)
+	local player, account, say = who(world)
+	if not account then emf.reply(say("Your account is not known yet.")) return end
+	local word, wanted = table.concat(args, " "), stable_do.wanted
+	local now = wanted:kind(account)
+	if word == "" or word:lower() == "off" and not now then emf.reply(wanted:text(say, account)) return end
+	local sp = word:lower() == "off" and now or journal.find(say, word)
+	emf.reply(sp and wanted:toggle(say, account, sp) or say("No kind of beast is called {word}.", { word = word }))
+end)
+
 emf.command("species", "<animation graph guid> <faction number> [scale]: which beast a creature is (for modders)",
 	function(world, args)
 		local s = species.of(args[1], tonumber(args[2] or ""), tonumber(args[3] or ""))
@@ -1055,7 +1083,9 @@ taming = tame_mod.new({
 			pack:dismiss(world, account, b)
 			said = said .. ". " .. say("It goes home: {why}.", { why = full })
 		end
+		local found = stable_do.wanted:tamed(say, account, sp)
 		if character then said = said:gsub("%.$", "") .. ". " .. say("It is {nature}.", { nature = character }) end
+		if found then said = said:gsub("%.$", "") .. ". " .. found end
 		save()
 		tell(world, player, news(said, account, b, player))
 	end,
@@ -2525,6 +2555,7 @@ function saving.world_step(world)
 	run("pack", pack.step, pack, world)
 	run("bag", bag.step, bag, world)
 	run("tracking", tracking.step, tracking, world, pack.present)
+	run("wanted", stable_do.wanted.step, stable_do.wanted, world)
 	run("markers", markers.step, markers, world, pack.present, pack.ids, stables.stables, tracking.scents)
 	run("care", looks_after.step, looks_after, world)
 	run("live", stable_do.live.step, stable_do.live, world, now(world))
