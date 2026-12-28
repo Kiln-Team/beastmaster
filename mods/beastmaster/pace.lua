@@ -4,6 +4,8 @@
 -- With slow steps (longer than EVERY_S) everything has its turn at every step.
 -- M.slice(n, before, now, most): of a work that takes `n` things in a step of 1/60 s, how many in this one, `now` - `before`
 -- seconds long: more in a slower one, at most `most` times as many. In a world's first step (`before` 0) `n`.
+-- M.steady(dt, last): how long a step counts for that share, `last` the length of the step before it: the shorter of the
+-- two, so that after one long step the next has no bigger share (it would be a long one too); only steps that stay slow do.
 -- M.wait(n): s until the next try of what the game refused `n` times in a row (each refusal is a line in its log).
 local M = {}
 local P = {}
@@ -24,6 +26,8 @@ function M.slice(n, before, now, most)
 	if before <= 0 then return n end
 	return math.floor(n * math.max(1, math.min((now - before) * 60, most)))
 end
+
+function M.steady(dt, last) return last and last < dt and last or dt end
 
 -- Whether `id` (a whole number) has its turn at `now`; the first time at once.
 function P:due(id, now)

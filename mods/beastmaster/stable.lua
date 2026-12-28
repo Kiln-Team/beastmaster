@@ -261,6 +261,7 @@ function S:reset()
 	self.found = {}          -- the built stables (in a base): {id, x, y, z, name, model, q (its turn), entity}
 	self.t = 0               -- the server world's last time
 	self.scan = SCAN_PER_STEP  -- entities a search of it looks at in this step
+	self.last_dt = nil       -- how long the step before was (pace.lua)
 	self.stables = {}
 	self.client_server = {}  -- a client world bed's id -> the server world's entity at its place (for its prompt)
 	self.offered = {}        -- server entity -> true: a stable's prompt the game took
@@ -435,6 +436,65 @@ local function nearer(world, best, id, d)
 	return { id = id, d = d }
 end
 
+-- `what` was found on entity `id`, at (x, y, z), by search `w`.
+local function keep(w, id, what, x, y, z)
+	if not w.was[id] then w.keep[#w.keep + 1] = id end
+	w.was[id] = string.format("%s%s %.0f %.0f %.0f;", w.was[id] or "", what, x or 0, y or 0, z or 0)
+end
+
+-- The search's entities from w.i to `last`, read with `get` and `template`; w.i is the next one to look at all along.
+-- `sought`: the places looked for (S:sought).
+local function look_at(world, w, last, sought, get, template)
+	local ids, position, models, places = w.ids, world.position, M.MODELS, #sought
+	while w.i <= last do
+		local id = ids[w.i]
+		local base, t = get(world, "BaseIdComponent", id), template(world, "ModelResource", id)
+		local model = t and t.model
+		local name = model and models[model]
+		local x, y, z
+		if places > 0 or base or name then x, y, z = position(world, id) end
+		if x then
+			for n = 1, places do
+				local s = sought[n]
+				local dx = x - s.x
+				if dx <= SAME_M and dx >= -SAME_M then
+					local p = s.place
+					local d = dist(p, x, y, z)
+					if d <= SAME_M then
+						if s.bed then w.beds[s.key] = true end
+						keep(w, id, "place", p.x, p.y, p.z)
+						s.at[s.key] = nearer(world, s.at[s.key], id, d)
+					end
+				end
+			end
+		end
+		if base then
+			keep(w, id, "altar", x, y, z)
+			if x and not base.wasAbandoned then w.altars[#w.altars + 1] = { x = x, z = z } end  -- (an abandoned one makes no base)
+		end
+		if name then
+			keep(w, id, model, x, y, z)
+			if x then
+				w.found[#w.found + 1] = { id = id, x = x, y = y, z = z, name = name, model = model, q = turn_of(world, id) }
+			end
+		end
+		w.i = w.i + 1
+	end
+end
+
+-- The places search `w` looks for an entity at now: the client world's beds it began with, the marks and the reported
+-- stables: {place, x (its), at, key (what is found there goes to at[key]), bed}.
+function S:sought(w)
+	local out = {}
+	for bed in pairs(w.beds) do
+		local c = self.client_models[bed]
+		if c then out[#out + 1] = { place = c, x = c.x, at = w.bed_at, key = bed, bed = true } end
+	end
+	for _, m in ipairs(self.marks) do out[#out + 1] = { place = m, x = m.x, at = w.mark_at, key = m } end
+	for _, r in ipairs(self.reported) do out[#out + 1] = { place = r, x = r.x, at = w.rep_at, key = r } end
+	return out
+end
+
 -- What a search looks for by its place, as a set of texts: the client world's beds, the marks, the reported stables.
 function S:places()
 	local out = {}
@@ -486,63 +546,12 @@ function S:walk_step(world)
 		end
 		if not w.ids then return end
 	end
-	local id
-	local function keep(what, x, y, z)  -- `what` was found on `id`, at (x, y, z)
-		if not w.was[id] then w.keep[#w.keep + 1] = id end
-		w.was[id] = string.format("%s%s %.0f %.0f %.0f;", w.was[id] or "", what, x or 0, y or 0, z or 0)
-	end
 	local last = math.min(#w.ids, w.i + self.scan - 1)
-	local function look_at(get, template)
-		while w.i <= last do
-			id = w.ids[w.i]
-			local base, t = get(world, "BaseIdComponent", id), template(world, "ModelResource", id)
-			local model = t and t.model
-			if next(w.beds) or #self.marks > 0 or #self.reported > 0 then
-				local x, y, z = world:position(id)
-				if x then
-					for bed in pairs(w.beds) do
-						local c = self.client_models[bed]
-						local d = c and dist(c, x, y, z)
-						if d and d <= SAME_M then
-							w.beds[bed] = true
-							keep("place", c.x, c.y, c.z)
-							w.bed_at[bed] = nearer(world, w.bed_at[bed], id, d)
-						end
-					end
-					for _, m in ipairs(self.marks) do
-						local d = dist(m, x, y, z)
-						if d <= SAME_M then
-							w.mark_at[m] = nearer(world, w.mark_at[m], id, d)
-							keep("place", m.x, m.y, m.z)
-						end
-					end
-					for _, r in ipairs(self.reported) do
-						local d = dist(r, x, y, z)
-						if d <= SAME_M then
-							w.rep_at[r] = nearer(world, w.rep_at[r], id, d)
-							keep("place", r.x, r.y, r.z)
-						end
-					end
-				end
-			end
-			if base then
-				local x, y, z = world:position(id)
-				keep("altar", x, y, z)
-				if x and not base.wasAbandoned then w.altars[#w.altars + 1] = { x = x, z = z } end  -- (an abandoned one makes no base)
-			end
-			if model and M.MODELS[model] then
-				local x, y, z = world:position(id)
-				keep(model, x, y, z)
-				if x then
-					w.found[#w.found + 1] = { id = id, x = x, y = y, z = z, name = M.MODELS[model], model = model,
-						q = turn_of(world, id) }
-				end
-			end
-			w.i = w.i + 1
-		end
-	end
+	local sought = self:sought(w)
 	-- one pcall for the slice, as in scan_slice
-	if not pcall(look_at, world.get, world.template) then look_at(careful_get, careful_template) end
+	if not pcall(look_at, world, w, last, sought, world.get, world.template) then
+		look_at(world, w, last, sought, careful_get, careful_template)
+	end
 	if w.i <= #w.ids then return end
 	if w.part then
 		for had, what in pairs(self.last.was) do
@@ -715,7 +724,9 @@ end
 -- Every step of the server world.
 function S:step(world)
 	local now = self.env.now(world)
-	self.scan = pace.slice(SCAN_PER_STEP, self.t, now, SCAN_LONGER)
+	local dt = now - self.t
+	self.scan = pace.slice(SCAN_PER_STEP, self.t > 0 and now - pace.steady(dt, self.last_dt) or 0, now, SCAN_LONGER)
+	self.last_dt = self.t > 0 and dt or nil
 	self.t = now
 	self.client_steps = 0
 	local v = self.host_view

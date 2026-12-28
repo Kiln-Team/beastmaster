@@ -113,6 +113,7 @@ function I:reset()
 	self.clock = nil     -- the game's time (ns) minus env.now (s) x 10^9, once known
 	self.timed = {}      -- beast entity id -> true: its SpawnTime gave the clock
 	self.stepped = 0     -- when the last step was
+	self.last_dt = nil   -- how long the step before was (pace.lua)
 	self.scan = SCAN_PER_STEP  -- entities a search looks at in this step
 	self.next_look = 0   -- when the players and their beasts are looked at next
 	self.changes = {}    -- beast entity id -> its AI's stateChangeTime as last seen
@@ -295,10 +296,8 @@ local function turn(world, id, tx, tz, still, again)
 	end) == true
 end
 
--- Wakes `id` when it is a player-side creature in the Sleep state with the bit on; true when it was one.
+-- Wakes `id`, a player-side creature, when it is in the Sleep state with the bit on; true when it was.
 local function wake_stray(world, id, get)
-	local f = get(world, "Faction", id)
-	if not (f and f.faction == PLAYER_ALLY) then return false end
 	local ai = get(world, "DynamicEnemy01BehaviorState", id)
 	if not (ai and (ai.enabledFeatures & M.SLEEP_BIT) ~= 0) then return false end
 	ai.enabledFeatures = ai.enabledFeatures & ~M.SLEEP_BIT
@@ -311,9 +310,12 @@ end
 function I:look_at(world, w, last, get, template)
 	while w.i <= last do
 		local id = w.ids[w.i]
-		local sc = self.scenes[id]
-		local kept = self.env.kept and self.env.kept(id)
-		if not (sc and sc.held or self.rising[id]) and not kept and wake_stray(world, id, get) then w.woke = w.woke + 1 end
+		local f = get(world, "Faction", id)
+		if f and f.faction == PLAYER_ALLY then
+			local sc = self.scenes[id]
+			local kept = self.env.kept and self.env.kept(id)
+			if not (sc and sc.held or self.rising[id]) and not kept and wake_stray(world, id, get) then w.woke = w.woke + 1 end
+		end
 		if is_fire(world, id, get, template) then
 			local x, y, z = world:position(id)
 			if x then w.fires[#w.fires + 1] = { x = x, y = y, z = z } end
@@ -624,7 +626,10 @@ end
 function I:run_step(world, owners)
 	local now = self.env.now(world)
 	self:rise_step(world, now)
-	self.scan, self.stepped = pace.slice(SCAN_PER_STEP, self.stepped, now, SCAN_LONGER), now
+	local before = self.stepped
+	local dt = now - before
+	self.scan = pace.slice(SCAN_PER_STEP, before > 0 and now - pace.steady(dt, self.last_dt) or 0, now, SCAN_LONGER)
+	self.last_dt, self.stepped = before > 0 and dt or nil, now
 	if self.walk then
 		if not (self.env.waits and self.env.waits()) then self:walk_step(world) end
 	elseif self.first or self:search_due(now) then

@@ -4,8 +4,10 @@
 -- adds up: the Lua host pauses a mod whose call runs too long (seen in a big world, 1.22). Before
 -- 1.23 Beastmaster looked at every entity of the world for the players once a second and at each hit on a beast, and
 -- for monsters, sleeping beasts and targets in several other places, now and then in the same step.
---   A pass goes over every id once, spread over SPREAD_S (at most SLICE ids and SLICE calls a step of 1/60 s; more in a
--- slower one), and begins at most once every EVERY_S seconds. A world of at most SMALL entities is looked at whole
+--   A pass goes over every id once, spread over SPREAD_S (at most SLICE ids and SLICE calls a step of 1/60 s; more while
+-- steps are slow, up to LONGER times; one long step alone changes nothing), and begins at most once every EVERY_S seconds,
+-- in a world of more than PER_S entities a little less often (up to EVERY_MOST_S: each copy of its ids is work and
+-- memory). A world of at most SMALL entities is looked at whole
 -- whenever it is asked (under a millisecond there, and what is new counts at once, as before).
 --   Since 1.36.0 a pass asks the game only about the ids it does not know: nearly all of a world is props, which never
 -- become creatures. The game lists its entities by their place in its table, so two lists a second apart are the same but
@@ -35,9 +37,10 @@ C.__index = C
 
 M.SMALL = 3000  -- a world of at most this many entities is looked at whole
 M.SLICE = 1500  -- ids gone over per step of 1/60 s in a bigger one at most, and calls into the game for them
-M.SPREAD_S = 0.5  -- seconds a pass is spread over (the first one goes as fast as SLICE allows)
+M.SPREAD_S = 0.8  -- seconds a pass is spread over (the first one goes as fast as SLICE allows)
 M.CALLS = 600   -- calls into the game per step of 1/60 s at most in a later pass
-M.LONGER = 10   -- a slower step has up to so many times as much
+M.COPY_ALONE_S = 0.05  -- s: in a slower step than this the copy of the ids and the first slice are done together
+M.LONGER = 6    -- while steps are slow each has up to so many times as much (10 steps a second: as soon done as at 60)
 M.GROUPS = 4    -- a pass asks anew about one id in so many (a power of two)
 M.NEAR = 32     -- entries of the last list an id is looked for from where the pass stands in it
 M.LOOKUPS = 8   -- times a pass looks for one in the whole list at most
@@ -46,12 +49,15 @@ M.ARRIVED_MAX = 20000  -- and so many at most
 M.LATE_S = 5    -- seconds after its arrival a thing may still get a part of it: a search looks at it once more
 M.WHOLE_EVERY = 2  -- one search in so many looks at the whole world (search)
 M.EVERY_S = 1   -- seconds: a new pass begins at most this often
+M.PER_S = 60000 -- entities: in a bigger world EVERY_S is longer by as much
+M.EVERY_MOST_S = 1.5
+M.PHASE_S = 0.5 -- the third pass begins so much later: off the beat of the checks of each second that began with the first
 M.PLAYER_MAX = 1023  -- players have the lowest entity ids (world:account knows no higher one)
 M.CELL_M = 64   -- metres: the side of a square of the map
 M.SLACK_M = 40  -- metres a creature may have gone since a pass saw it (two seconds and a half at a gallop)
 M.FAST_M = 16   -- metres a second at a gallop: past SLACK_M when the list is older (a very big world, slow steps)
 M.OLD_S = 30    -- seconds: no list counts as older (a clock that jumps would have every square of the map looked up)
-local FAR = 1e7 -- metres: a position past this is none
+local FAR <const> = 1e7 -- metres: a position past this is none
 
 function M.new(env)
 	local c = setmetatable({ env = env }, C)
@@ -76,10 +82,13 @@ function C:reset()
 	self.arrivals = 0
 	self.arrived_from = nil  -- arrivals are known since then
 	self.last_step = nil
+	self.last_dt = nil    -- how long the step before was
 	self.next_pass = 0
 	self.size = nil       -- the world's entities at the last pass
 	self.passes = 0
 end
+
+local pace = require("pace")
 
 local function square(v) return math.floor(v / M.CELL_M) end
 
@@ -90,7 +99,8 @@ local PROP, CREATURE, ONCE = 0, 1, 2
 local function begin(self, world)
 	local now = self.env.now(world)
 	self.copy = { ids = world:entities(), at = now }
-	local w = { ids = self.copy.ids, at = now, i = 1, calls = 0, players = {}, creatures = {}, cells = {}, nowhere = {} }
+	local w = { ids = self.copy.ids, at = now, i = 1, calls = 0, players = {}, creatures = {}, cells = {}, nowhere = {},
+		cell = M.CELL_M }
 	if #w.ids > M.SMALL then
 		w.n = self.passes + 1
 		w.group, w.special, w.j, w.missed, w.miss_at, w.lookups = w.n % M.GROUPS, {}, 1, 0, 0, 0
@@ -100,11 +110,11 @@ end
 
 -- Creature `id` goes on the pass's list, and under the square it stands on.
 local function file(world, id, w)
-	local creatures, list = w.creatures, w.nowhere
+	local creatures, list, cell = w.creatures, w.nowhere, w.cell
 	creatures[#creatures + 1] = id
 	local x, _, z = world:position(id)
 	if x and x > -FAR and x < FAR and z > -FAR and z < FAR then
-		local cx, cz = x // M.CELL_M, z // M.CELL_M  -- (as `square`; as a key 3.0 is 3)
+		local cx, cz = x // cell, z // cell  -- (as `square`; as a key 3.0 is 3)
 		local column = w.cells[cx]
 		if not column then
 			column = {}
@@ -204,15 +214,19 @@ function C:whole(world)
 	finish(self, w)
 end
 
--- Every step of the server world: the next slice of the pass under way, or a new pass once EVERY_S passed.
+-- Every step of the server world: the next slice of the pass under way, or a new pass once EVERY_S passed. In a big world
+-- the copy of its ids is a step's work by itself: the pass goes on from the step after (the first one at once).
 function C:step(world)
 	local now = self.env.now(world)
 	local dt = self.last_step and now > self.last_step and now - self.last_step or 1 / 60
 	self.last_step = now
+	dt, self.last_dt = pace.steady(dt, self.last_dt), dt
 	if not self.walk then
 		if now < self.next_pass then return end
-		self.next_pass = now + M.EVERY_S
 		self.walk = begin(self, world)
+		self.next_pass = now + math.max(M.EVERY_S, math.min(#self.walk.ids / M.PER_S, M.EVERY_MOST_S))
+		if self.walk.n and self.passes == 1 then self.next_pass = self.next_pass + M.PHASE_S end
+		if self.walk.n and self.prev and dt <= M.COPY_ALONE_S then return end
 	end
 	local w = self.walk
 	local ids, i, last = w.ids, w.i, #w.ids
@@ -228,6 +242,10 @@ function C:step(world)
 		local props, most_player = other == PROP, M.PLAYER_MAX
 		for k = i, last do  -- (this loop runs over the whole world once a second: nearly every id takes the first way out)
 			local id = ids[k]
+			if prev[j] == id and id & mask ~= group and not special[id] and props then
+				j = j + 1
+				goto next_id
+			end
 			local at, was = j, nil
 			if prev[j] ~= id then at = place(prev, w, id, j, k) end
 			if at then

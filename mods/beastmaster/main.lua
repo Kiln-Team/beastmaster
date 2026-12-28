@@ -2404,7 +2404,7 @@ end
 local function update_hud(world)
 	local now_s = now(world)
 	if now_s < next_hud then return end
-	next_hud = now_s + 1
+	next_hud = now_s + (next_hud == 0 and 0.4 or 1)  -- off the beat of the checks that began with it
 	tell_natures(world)
 	newcomer.tell_rules(world)
 	local account = world:account(emf.local_player())
