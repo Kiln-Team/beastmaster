@@ -12959,7 +12959,7 @@ TEST_CASE("speed: the searches of the world and the checks of each second stay s
         CHECK(count.parts["stables"].worst.lua < 20000);      // 33400
         CHECK(count.parts["pack: idle"].worst.lua < 20000);   // 31600
         CHECK(each(count, "replace", &StepCost::calls) < 6);  // 11.3
-        CHECK(count.parts["hud"].worst.lua < 14000);          // 15000 with the window open
+        CHECK(count.parts["hud"].worst.lua < 16000);          // 17250 with the window open and its three teams
         CHECK(count.worst.lua < 75000);                       // 102900 with four players
         CHECK(count.average(&StepCost::calls) < 500);  // 554 with 100 000 entities
         CHECK(together == 0);
