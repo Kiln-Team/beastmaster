@@ -453,6 +453,14 @@ function B:pair(world, player, account, a, b)
 	local env = self.env
 	local asked = self.asking  -- a world loaded meanwhile has a table of its own
 	local function over() asked[account] = nil end
+	local function back(w, ...)  -- the treats paid for these beasts; owed when they cannot be given now (their player just left)
+		for _, beast in ipairs({ ... }) do
+			if not env.refund(w, player, beast, M.TREATS) then
+				self:owe(account, beast.species, M.TREATS)
+				env.save()
+			end
+		end
+	end
 	local function start(w)
 		over()
 		local roster = env.beasts()
@@ -460,8 +468,7 @@ function B:pair(world, player, account, a, b)
 		local no, key
 		if own then no, key = self:why_not(w, player, account, a, b) else no = say("They are not both yours any more.") end
 		if no then
-			env.refund(w, player, a, M.TREATS)
-			env.refund(w, player, b, M.TREATS)
+			back(w, a, b)
 			env.tell(w, player, no)
 			return
 		end
@@ -476,11 +483,11 @@ function B:pair(world, player, account, a, b)
 	local no = env.pay(world, player, account, a, M.TREATS, function(w)
 		local second = env.pay(w, player, account, b, M.TREATS, start, function(w2)
 			over()
-			env.refund(w2, player, a, M.TREATS)
+			back(w2, a)
 		end)
 		if second then
 			over()
-			env.refund(w, player, a, M.TREATS)
+			back(w, a)
 			env.tell(w, player, second)
 		end
 	end, over)

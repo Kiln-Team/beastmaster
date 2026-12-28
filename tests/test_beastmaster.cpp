@@ -15019,6 +15019,34 @@ TEST_CASE("breeding: with too few treats nothing begins, and what was paid comes
     b.pair();
 }
 
+TEST_CASE("breeding: treats that cannot be given back at once, as when their player just left, stay owed and come later") {
+    BreedRig b;
+    den(b, 970, 10, 0);
+    b.seconds(32);
+    b.reply("beastmaster.pair Rex with Luna the Grey");
+    b.paid(kLeanMeat, 3);
+    uint32_t owed = 3;
+    SUBCASE("the second beast's treats are missing") {
+        b.r.fake.give_fails.insert(1);
+        b.paid(kLeanMeat, 3, false);
+    }
+    SUBCASE("both are paid, but their player is too far from the Den by now") {
+        owed = 6;
+        place(b.r.fake, 1, 300, 10, 0);
+        b.r.fake.give_fails.insert(1);
+        b.paid(kLeanMeat, 3);
+    }
+    b.seconds(2);
+    CHECK(says(b.saved(), std::string("bt ") + kAcc + " wolf " + std::to_string(owed)));
+    CHECK(b.r.fake.gives.empty());
+    b.r.fake.give_fails.clear();
+    b.seconds(70);
+    uint32_t count = 0;
+    for (const auto& g : b.r.fake.gives) count += g.item == kLeanMeat ? g.count : 0;
+    CHECK(count == owed);
+    CHECK_FALSE(says(b.saved(), "bt "));
+}
+
 TEST_CASE("breeding: a full stable makes the young one wait; one let go ends the pair; a Den taken down too") {
     BreedRig b("", {{"collection_max", "5"}});
     den(b, 970, 10, 0);
