@@ -81,6 +81,7 @@ local saving = {}  -- step: a world step is under way; due: something in it is t
 -- What only the clock changes (a rest, a treat's time, hours in training) is saved by `at`, all of it in one write: the
 -- game waits while the file is written, tens of milliseconds on a busy disk.
 function saving.soon(at) saving.by = math.min(saving.by or at, at) end
+saving.pace = require("save_pace").new(function() return os.clock() end, function(text) emf.log(text) end)  -- slow writes come less often
 -- fn(...) in a game event, before a step: what it wants saved is written once, at the end of that step.
 function saving.during(fn, ...)
 	local was = saving.step
@@ -152,7 +153,7 @@ local function save()
 		saving.due = true
 		return
 	end
-	saving.by = nil
+	saving.by, saving.due = nil, false
 	local text = beasts:serialize()
 	for _, more in ipairs({ stables:serialize(), training and training:serialize() or "",
 		training and training.trials and training.trials:serialize() or "", breeding and breeding:serialize() or "",
@@ -160,7 +161,7 @@ local function save()
 		saving.left and saving.left:serialize() or "" }) do
 		if more ~= "" then text = text ~= "" and (text .. "\n" .. more) or more end
 	end
-	emf.save_world_data(text)
+	saving.pace:write(saving.at or 0, text, emf.save_world_data)
 end
 on_stables_changed = function() save() end
 
@@ -545,6 +546,7 @@ end
 emf.on_world_data(function(world, text)
 	natured, natured_new = {}, false
 	saving.step, saving.due, saving.by = false, false, nil
+	saving.pace:reset()
 	beasts = roster.parse(text)
 	require("words").recall(beasts.langs)
 	stables:load(text)
@@ -596,7 +598,7 @@ end)
 if emf.on_player_joined then emf.on_player_joined(function(world, p) census:on_joined(p.account, p.player) end) end
 if emf.on_player_left then emf.on_player_left(function(world, p)
 	census:on_left(p.account)
-	if saving.by then save() end  -- what waited: a world without players may close
+	if saving.by or saving.due then save() end  -- what waited: a world without players may close
 end) end
 
 local as_player = nil  -- beastmaster.as: the player a word runs as (who answers them while it runs)
@@ -2461,7 +2463,7 @@ local function on_died_event(world, e)
 	training.trials:on_died(e.deadEntityId, fell)
 	replace:on_died(e.deadEntityId)
 end
-emf.on_event("EntityDiedEvent", function(world, e) perf.run("died event", on_died_event, world, e) end)
+emf.on_event("EntityDiedEvent", function(world, e) saving.during(perf.run, "died event", on_died_event, world, e) end)
 
 local client_steps = 0  -- client world steps since the server world's last (more than stable_mod.CLIENT_STEPS: joined)
 emf.on_tick(function(world)
@@ -2483,10 +2485,8 @@ emf.on_tick(function(world)
 	local t = now(world)
 	saving.step, saving.now = true, t
 	local ok, err = pcall(saving.world_step, world)
-	if saving.by and t >= saving.by then saving.due = true end
-	saving.step, saving.now = false, nil
-	if saving.due then
-		saving.due = false
+	saving.step, saving.now, saving.at = false, nil, t
+	if saving.due and saving.pace:may(t, false) or saving.by and t >= saving.by and saving.pace:may(t, true) then
 		perf.run("save", save)
 	end
 	if not ok then error(err, 0) end
@@ -2520,7 +2520,7 @@ function saving.world_step(world)
 	run("denned", denned.step, denned, world)
 	run("wild", wild.step, wild, world)
 	run("replace", replace.step, replace, world)
-	if replace:unsaved(now(world)) then save() end
+	if replace:unsaved(now(world)) then saving.soon(now(world)) end
 	run("health", health.step, health, world)
 	if pending then
 		local p = pending
@@ -2532,6 +2532,12 @@ function saving.world_step(world)
 	run("hud", update_hud, world)
 	run("notes", notes.step, notes, now(world))
 	if t0 then perf.add("whole step", (os.clock() - t0) * 1000) end
+end
+
+-- The host calls this before it loads the script anew (not after an error): what waited for a later save is written now,
+-- once, in that save's place.
+function on_unload()
+	if saving.by or saving.due or replace:unsaved() then save() end
 end
 
 -- Beastmaster's own timings (for a report: the host pauses a mod whose call runs too long).

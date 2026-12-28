@@ -203,9 +203,9 @@ function R:lines()
 	return out
 end
 
--- Whether a save is due for them alone.
+-- Whether a save is due for them alone; without `now`: whether there is anything of them to save.
 function R:unsaved(now)
-	return self.news_at ~= nil and now - self.news_at >= M.SAVE_S
+	return self.news_at ~= nil and (now == nil or now - self.news_at >= M.SAVE_S)
 end
 
 -- After a reload: creature `id` is the animal `text` (R:lines) says, while its SpawnTime and size do and it is not on the

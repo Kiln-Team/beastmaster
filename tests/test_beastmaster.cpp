@@ -11601,6 +11601,70 @@ TEST_CASE("quit: when the host goes back to the menu a second after the last of 
     CHECK_MESSAGE(says(b.saved(), "foes:3,"), b.saved());
 }
 
+// ---- a slow disk (1.38.1): the game waits for each write, so slow ones come less often ----
+namespace {
+// Every write of the world's data that changes something takes `seconds` by the script's clock.
+struct SlowDisk {
+    BeastRig b;
+    explicit SlowDisk(const char* seconds) {
+        write(b.data, "b 0x00000000000000aa wolf 0 0 Fang\n");
+        b.r.fake.session = 2;
+        fire_load(1);
+        b.seconds(1);
+        extra_species(b, std::string("local clock, real, last = 0, emf.save_world_data, nil\n"
+                                     "os.clock = function() return clock end\n"
+                                     "emf.save_world_data = function(text)\n"
+                                     "  if text ~= last then last = text; clock = clock + ") + seconds +
+                             "; emf.log('WROTE') end\n  return real(text)\nend\n"
+                             "local left\nemf.on_player_left = function(fn) left = fn return true end\n"
+                             "emf.command('leave_now', '', function(world) left(world, { player = 2, account = '0x00000000000000bb' }) end)\n"
+                             "return {}\n");
+        REQUIRE_FALSE(says(b.host->status(b.id), "error"));
+        wolf_out(b);
+        b.seconds(130);
+    }
+    size_t writes() { return logged(b.r.fake, "WROTE"); }
+    // `n` kills of the wolf's, one every two seconds.
+    void kills(int n) {
+        for (int i = 0; i < n; ++i, ++foe) {
+            creature(b, foe, 0, 10, kSkeletonFoe);
+            deliver(b.r.fake, "HitEvent", hit_event(1234, foe));
+            deliver(b.r.fake, "EntityDiedEvent", died_event(foe));
+            b.seconds(2);
+        }
+    }
+    uint32_t foe = 300;
+};
+}  // namespace
+
+TEST_CASE("slow disk: a minute of kills makes the game wait a few times, not at every kill, and in the end every point is saved") {
+    SlowDisk d("2.5");
+    const size_t before = d.writes();
+    d.kills(30);
+    MESSAGE("writes in a minute of kills: " << d.writes() - before);
+    CHECK(d.writes() - before >= 1);
+    CHECK(d.writes() - before <= 4);  // 30 in 1.38.0
+    d.b.seconds(125);
+    CHECK_MESSAGE(says(d.b.saved(), "foes:30,"), d.b.saved());
+    CHECK(logged(d.b.r.fake, "the disk is slow or busy") == 1);
+}
+
+TEST_CASE("slow disk: what waits is written when a player leaves and when the script is loaded anew") {
+    SlowDisk d("2.5");
+    d.kills(3);
+    REQUIRE_FALSE(says(d.b.saved(), "foes:3,"));
+    SUBCASE("a player leaves") { d.b.reply("beastmaster.leave_now"); }
+    SUBCASE("a reload") { d.b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n"); }
+    CHECK_MESSAGE(says(d.b.saved(), "foes:3,"), d.b.saved());
+}
+
+TEST_CASE("slow disk: on a good one kills are saved within a second as before, and the log says nothing") {
+    SlowDisk d("0.01");
+    d.kills(3);
+    CHECK_MESSAGE(says(d.b.saved(), "foes:3,"), d.b.saved());
+    CHECK(logged(d.b.r.fake, "the disk is slow or busy") == 0);
+}
+
 TEST_CASE("speed: after a reload with beasts out no step looks at every entity") {
     TimedWorld b(1, false);
     b.step(600);
@@ -19871,6 +19935,7 @@ TEST_CASE("fell: a script reload in the second after a beast fell does not lose 
     b.seconds(3);
     b.r.fake.attrs[{1234, EMF_ATTR_HEALTH}] = 0;
     deliver(b.r.fake, "EntityDiedEvent", died_event(1234));
+    b.steps(1);  // what a death changes is saved once, with the next step
     CHECK(says(b.saved(), "\nx " + kMine + " Wolf fell; it comes back in "));
     SUBCASE("a reload") {
         b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n");
@@ -20836,8 +20901,8 @@ TEST_CASE("fell: a beast without health that is sent home before the game tells 
 
 // ---- 1.38.0: our animals in the wild are known again after a reload of the script ----
 namespace {
-// One of ours (entity 1234, its template's damage 2.0) put in place of a game wolf 40 m from player 1, and saved.
-void wild_out(RollRig& b, double roll, float scale) {
+// One of ours (entity 1234, its template's damage 2.0) put in place of a game wolf 40 m from player 1, `after_s` ago (32: saved).
+void wild_out(RollRig& b, double roll, float scale, int after_s = 32) {
     walked(b);
     b.roll(roll);
     game_wolf(b, 50, 0, -40);
@@ -20848,7 +20913,7 @@ void wild_out(RollRig& b, double roll, float scale) {
     REQUIRE(b.r.fake.spawns.size() == 1);
     b.beast(1234, kWolfGraph, 0, -40, kWildBeast, 100, 100);
     component<ecs::ScaleComponent>(b.r.fake, 1234).uniformScale = scale;
-    b.seconds(32);
+    b.seconds(after_s);
 }
 void load_anew(RollRig& b) { b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n"); }
 void beaten(RollRig& b) {  // in front of player 1
@@ -20917,6 +20982,43 @@ TEST_CASE("reload: a line about a wild animal means nothing for another creature
     component<ecs::DynamicEnemyScaling>(b.r.fake, 1234).lastDamageMultiplier = 3.0f;
     b.seconds(2);
     CHECK(wild_damage(b) == doctest::Approx(3.0));
+}
+
+TEST_CASE("reload: a coloured animal and an alpha are known again from their first second") {
+    for (const bool alpha : {false, true}) {
+        CAPTURE(alpha);
+        RollRig b({{"natures", "1"}});
+        wild_out(b, alpha ? 0.045 : 0.01, alpha ? 0.78f : 0.715f, 1);
+        REQUIRE_FALSE(says(b.saved(), "wild,"));
+        const float damage = wild_damage(b);
+        REQUIRE(damage > 2.0f);
+        load_anew(b);
+        CHECK(says(b.saved(), " 1234 wild,"));
+        live_of<ecs::DamageMod>(b, 1234).dataStorage[2] = 4.0f;  // a rescale
+        component<ecs::DynamicEnemyScaling>(b.r.fake, 1234).lastDamageMultiplier = 4.0f;
+        b.seconds(1);
+        CHECK(wild_damage(b) == doctest::Approx(2 * damage));
+        beaten(b);
+        if (alpha) CHECK(says(b.reply("beastmaster.inspect"), "Alpha fox"));
+        REQUIRE(says(b.reply("beastmaster.tame"), "Taming"));
+        b.seconds(4);
+        CHECK(says(b.reply("beastmaster.list"), alpha ? "fox" : "arctic fox"));
+        if (alpha) CHECK(b.noted("You tamed an alpha fox: Fox"));
+    }
+}
+
+TEST_CASE("reload: what waits to be saved is written at the reload in place of later, and nothing when nothing waits") {
+    RollRig b;
+    wild_out(b, 0.01, 0.715f, 1);
+    const auto file = [&] { return std::filesystem::last_write_time(b.data); };
+    load_anew(b);
+    REQUIRE(says(b.saved(), " 1234 wild,"));
+    const auto written = file();
+    b.seconds(60);
+    CHECK(file() == written);
+    load_anew(b);
+    b.seconds(60);
+    CHECK(file() == written);
 }
 
 TEST_CASE("reload: animals put into the wild are saved with the next save, else within half a minute, and then no more") {

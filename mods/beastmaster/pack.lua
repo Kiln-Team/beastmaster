@@ -1356,7 +1356,7 @@ end
 
 -- What kills change is saved with the next step, but at most every KILL_SAVE_S: a fight has a kill every few seconds, and
 -- the game stands still while the file is written. No longer than a second: nothing tells the script that the host leaves
--- the world, and what is not saved by then is lost.
+-- the world, and what is not saved by then is lost. (On a slow disk it is longer: save_pace.lua.)
 function P:save_kill(now)
 	local at = self.kill_at  -- when the last write for kills was due
 	if not at or now > at or at - now > KILL_SAVE_S then
