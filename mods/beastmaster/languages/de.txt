@@ -2349,6 +2349,12 @@ to: Wildschwein
 en: boars
 to: Wildschweine
 
+en: Shroud Boar
+to: Nebelwildschwein
+
+en: Shroud Boars
+to: Nebelwildschweine
+
 en: Sabretooth
 to: Säbelzahntiger
 

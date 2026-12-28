@@ -322,7 +322,7 @@ print(of(fox.graph, fox.scale, true), of("C0B1", fox.scale, true), of("C0B1", fo
         self.assertEqual(set(legends) | families, set(ours[:first]))
         # then the coats of the animals met most: the snow's and the snakes' come most often, and wolves live near the start
         coats = ["snow_bear", "snow_leopard", "snow_lynx", "crimson_snake", "white_wolf", "black_wolf", "red_wolf",
-                 "arctic_fox", "silver_fox"]
+                 "arctic_fox"]
         self.assertEqual(ours[first:first + len(coats)], coats)
         self.assertLessEqual(first + len(coats), 32 - others)
         self.assertEqual(set(ours[-len(bred):]), bred)

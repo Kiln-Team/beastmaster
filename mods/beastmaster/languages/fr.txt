@@ -2348,6 +2348,12 @@ to: Sanglier
 en: boars
 to: sangliers
 
+en: Shroud Boar
+to: Sanglier du Shroud
+
+en: Shroud Boars
+to: sangliers du Shroud
+
 en: Sabretooth
 to: Dent-de-sabre
 

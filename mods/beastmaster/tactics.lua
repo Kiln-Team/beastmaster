@@ -54,6 +54,7 @@ for _, t in ipairs(M.LIST) do by_id[t.id] = t end
 local BY_GRAPH = {
 	["3180813f-a50d-47fc-be92-29a2383bd47d"] = "canine",
 	["aed0ecec-8a98-4fd3-a450-ab4c508b0ad4"] = "hoof",
+	["42cd3e8b-c06f-4a34-950f-2d26ec600630"] = "hoof",  -- Shroud Boar
 	["9c1b120e-4901-495c-9cc0-5de134fbe140"] = "cat",  -- a tank on it is a bear
 	["57a2f080-1f1e-4d18-8170-2d80b756fe56"] = "snake",
 }

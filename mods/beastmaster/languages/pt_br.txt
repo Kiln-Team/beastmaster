@@ -2347,6 +2347,12 @@ to: Javali
 en: boars
 to: javalis
 
+en: Shroud Boar
+to: Javali da Mortalha
+
+en: Shroud Boars
+to: javalis da Mortalha
+
 en: Sabretooth
 to: Dentes-de-sabre
 

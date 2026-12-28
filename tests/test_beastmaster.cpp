@@ -165,6 +165,8 @@ TEST_CASE("beastmaster: species are known by animation graph and faction") {
     CHECK(b.reply(std::string("beastmaster.species ") + kWolfGraph + " 4") == "hound");  // Scavenger
     CHECK(b.reply(std::string("beastmaster.species ") + kWolfGraph + " 3") == "unknown");
     CHECK(b.reply("beastmaster.species aed0ecec-8a98-4fd3-a450-ab4c508b0ad4 3") == "boar");  // also the Vukah's boars
+    CHECK(b.reply("beastmaster.species 42cd3e8b-c06f-4a34-950f-2d26ec600630 2") == "shroud_boar");  // Fogger
+    CHECK(b.reply("beastmaster.species 42cd3e8b-c06f-4a34-950f-2d26ec600630 6") == "unknown");
     CHECK(b.reply("beastmaster.species 9c1b120e-4901-495c-9cc0-5de134fbe140 6") == "sabretooth");
     CHECK(b.reply("beastmaster.species 00000000-0000-0000-0000-000000000001 6") == "unknown");
     CHECK(b.reply("beastmaster.give dragon").find("no species dragon") != std::string::npos);
@@ -224,7 +226,7 @@ TEST_CASE("beastmaster: a rat of houses and ruins is a beast too: known by its g
 TEST_CASE("beastmaster: with nothing under the crosshair, taming takes another beast before a rat; no beast near names every kind") {
     BeastRig b;
     const std::string none = b.reply("beastmaster.tame");
-    CHECK(none.find("wolf, boar, sabretooth, hound, rat, bear, aurochs or snake") != std::string::npos);
+    CHECK(none.find("wolf, boar, shroud boar, sabretooth, hound, rat, bear, aurochs or snake") != std::string::npos);
     const char* rat_graph = "57a2f080-1f1e-4d18-8170-2d80b756fe56";
     b.look(1, 0, 10.5, 0, 180);  // looking away from both: the nearest one counts
     b.beast(50, rat_graph, 0, 3, kWildBeast, 20, 100);  // rats are many in houses and ruins
@@ -238,7 +240,7 @@ TEST_CASE("pack beast: the pack llama is a kind of its own: given, never wild, n
     BeastRig b;
     CHECK(b.reply("beastmaster.give packllama").find("added Pack llama (pack llama)") != std::string::npos);
     CHECK(b.reply("beastmaster.spawn packllama").find("never wild") != std::string::npos);
-    CHECK(b.reply("beastmaster.tame").find("wolf, boar, sabretooth, hound, rat, bear, aurochs or snake") != std::string::npos);
+    CHECK(b.reply("beastmaster.tame").find("wolf, boar, shroud boar, sabretooth, hound, rat, bear, aurochs or snake") != std::string::npos);
     // its creature (the game's cat-deer companion's graph) is never a beast to tame
     CHECK(b.reply("beastmaster.species 73702659-0000-0000-0000-000000000000 11") == "unknown");
 }
@@ -286,6 +288,7 @@ TEST_CASE("beastmaster: each beast's bait suits it and when you meet it: lean me
     const std::map<std::string, std::string> want = {
         {"wolf", "Food_T1_raw_bad_meat_LeanMeat"},  // wolves are there from level 1: goats, hares and rats drop it
         {"boar", "Food_T1_raw_bad_meat_LeanMeat"},
+        {"shroud_boar", "Food_T1_raw_bad_meat_LeanMeat"},
         {"snake", "Food_T1_raw_bad_meat_LeanMeat"},
         {"hound", "Food_T2_Dog_Bait"},
         {"sabretooth", "Food_T2_Cat_Bait"},
@@ -5029,7 +5032,7 @@ TEST_CASE("beastmaster: mod.json asks EMF for a portrait of every kind, the wild
     const std::regex entry(R"re(\{ id = "([a-z_]+)",[^\n]*template = "([0-9a-f-]{36})")re");
     for (auto it = std::sregex_iterator(species.begin(), species.end(), entry); it != std::sregex_iterator(); ++it)
         kinds[(*it)[1]] = (*it)[2];
-    REQUIRE(kinds.size() == 14u);  // wolf, boar, sabretooth, hound, rat, bear, aurochs, four snakes, the pack llama, camel and mule
+    REQUIRE(kinds.size() == 15u);  // wolf, boar, Shroud Boar, sabretooth, hound, rat, bear, aurochs, four snakes, the pack llama, camel and mule
     // and the wilds pack's fighting animals (species_wilds.lua: an entry spans lines)
     const std::string wilds_file = slurp(std::filesystem::path(dir + "species_wilds.lua").wstring());
     const size_t from = wilds_file.find("M.beasts = {"), to = wilds_file.find("M.kinds = {");
@@ -5039,7 +5042,7 @@ TEST_CASE("beastmaster: mod.json asks EMF for a portrait of every kind, the wild
     const std::regex wild_entry(R"re(\{ id = "([a-z_]+)",[^}]*?template = "([0-9a-f-]{36})")re");
     for (auto it = std::sregex_iterator(wilds.begin(), wilds.end(), wild_entry); it != std::sregex_iterator(); ++it)
         kinds[(*it)[1]] = (*it)[2];
-    REQUIRE(kinds.size() == 59u);  // and 41 of the wilds pack
+    REQUIRE(kinds.size() == 60u);  // and 41 of the wilds pack
     std::vector<std::string> problems;
     const auto items = emf::loader::read_portrait_lists(
         {{"beastmaster", slurp(std::filesystem::path(dir + "mod.json").wstring())}}, &problems);
@@ -14624,16 +14627,19 @@ TEST_CASE("ability: never on a player or a player's ally; a refused debuff does 
     CHECK(b.r.fake.buff_asks.size() == 1u);
 }
 
-TEST_CASE("ability: a boar pins a foe for 2.5 s, but not a boss") {
-    AbilityRig b("boar");
-    component<ecs::Boss>(b.r.fake, 70);
-    b.bite();
-    CHECK(b.r.fake.buff_asks.empty());
-    creature(b, 71, 0, 12, kSkeletonFoe);
-    b.bite(71, -10);
-    REQUIRE(b.r.fake.buff_asks.size() == 1u);
-    CHECK(b.r.fake.buff_asks[0].type == 2202972840u);
-    CHECK(b.r.fake.buff_asks[0].ns == 2'500'000'000LL);
+TEST_CASE("ability: a boar and a Shroud Boar pin a foe for 2.5 s, but not a boss") {
+    for (const char* kind : {"boar", "shroud_boar"}) {
+        CAPTURE(kind);
+        AbilityRig b(kind);
+        component<ecs::Boss>(b.r.fake, 70);
+        b.bite();
+        CHECK(b.r.fake.buff_asks.empty());
+        creature(b, 71, 0, 12, kSkeletonFoe);
+        b.bite(71, -10);
+        REQUIRE(b.r.fake.buff_asks.size() == 1u);
+        CHECK(b.r.fake.buff_asks[0].type == 2202972840u);
+        CHECK(b.r.fake.buff_asks[0].ns == 2'500'000'000LL);
+    }
 }
 
 TEST_CASE("ability: a sabretooth's Rend and a rat's Venom deal 60 % of the bite over 5 and 6 s, one hit a second, and set nothing off") {

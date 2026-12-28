@@ -2347,6 +2347,12 @@ to: Jabalí
 en: boars
 to: jabalíes
 
+en: Shroud Boar
+to: Jabalí del Velo
+
+en: Shroud Boars
+to: jabalíes del Velo
+
 en: Sabretooth
 to: Dientes de sable
 

@@ -74,7 +74,7 @@ its template runs, its faction number and its scale.
 
 **The ids** (for `beastmaster.give`, `beastmaster.spawn`, `like` and `colour_of`):
 
-- the game's: `wolf`, `boar`, `sabretooth`, `hound`, `rat`
+- the game's: `wolf`, `boar`, `shroud_boar`, `sabretooth`, `hound`, `rat`
 - the wilds pack: `bear`, `aurochs`, `snake`, `crimson_snake`, `golden_snake`, `albino_snake`, `fox`, `arctic_fox`, `silver_fox`, `sand_fox`, `white_wolf`, `black_wolf`, `red_wolf`, `brown_bear`,
   `black_bear`, `snow_bear`, `cinnamon_bear`, `wilds_panther`, `black_panther`, `jaguar`, `snow_leopard`, `tiger`, `lynx`,
   `snow_lynx`, `dark_lynx`, `red_lynx`, `hyena`, `brown_hyena`, `pale_hyena`, `jackal`, `dark_jackal`, `silver_jackal`,
