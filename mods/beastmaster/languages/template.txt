@@ -339,7 +339,7 @@ to:
 en: Ability
 to:
 
-en: Team
+en: Tactics
 to:
 
 en: Nature
@@ -977,7 +977,7 @@ to:
 en: Mode on its card gives one beast a mode of its own.
 to:
 
-en: Teams
+en: Pack tactics
 to:
 
 en: It grows with every enemy a beast helps to beat.
@@ -3059,6 +3059,9 @@ en: The {kind} near you can be yours. Beat it below {n} % health and choose Tame
 to:
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
+to:
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
 to:
 
 # ---- the answer to Track ----

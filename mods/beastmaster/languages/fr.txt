@@ -372,8 +372,8 @@ to: État
 en: Ability
 to: Capacité
 
-en: Team
-to: Équipe
+en: Tactics
+to: Tactiques
 
 en: Nature
 to: Nature
@@ -1004,8 +1004,8 @@ to: Regardez une de vos bêtes et choisissez Rester, Garder ici ou Suivre : elle
 en: Mode on its card gives one beast a mode of its own.
 to: Mode, sur sa fiche, donne à une bête son propre mode.
 
-en: Teams
-to: Équipes
+en: Pack tactics
+to: Tactiques de meute
 
 en: It grows with every enemy a beast helps to beat.
 to: Elle grandit avec chaque ennemi qu'une bête aide à vaincre.
@@ -3062,6 +3062,9 @@ to: {kind} tout près : cette bête peut être à vous. Faites passer la bête s
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
 to: {name} vous suit et combat pour vous. {wheel} vous sert à l'appeler, à renvoyer la bête et à choisir sa façon de combattre. À une étable, vous lui donnez des talents.
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
+to: Tapez /beastmaster markers on pour voir où elle est, au-dessus de sa tête et sur la carte.
 
 # ---- the answer to Track ----
 

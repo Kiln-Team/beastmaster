@@ -3,7 +3,7 @@
 -- M.new(env) where env has: setting(key), tell(world, player, text), save(), beasts() (the roster), present() (account ->
 -- player entity), near(world, player) (the kind of a wild beast that can be tamed near them, or nil), bait(kind) (its
 -- bait's name, or nil), host(player) (they play on this game: the
--- keys in the settings are theirs)
+-- keys in the settings are theirs), marked(account) (they see markers over their beasts)
 local species = require("species")
 local words = require("words")
 
@@ -51,8 +51,12 @@ local function pick(self, world, account, player, now, told)
 		else
 			self.out[account] = self.out[account] or now
 			if now - self.out[account] >= M.GAP_S then
-				return "f", say("{name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. " ..
+				local text = say("{name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. " ..
 					"At a stable you give it talents.", { name = b.name, wheel = wheel(self, say, player) })
+				if not self.env.marked(account) then
+					text = text .. " " .. say("Type /beastmaster markers on to see where it is, over its head and on the map.")
+				end
+				return "f", text
 			end
 		end
 	end

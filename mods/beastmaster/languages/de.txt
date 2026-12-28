@@ -373,8 +373,8 @@ to: Zustand
 en: Ability
 to: Fähigkeit
 
-en: Team
-to: Team
+en: Tactics
+to: Taktik
 
 en: Nature
 to: Wesen
@@ -1005,8 +1005,8 @@ to: Sieh eins deiner Tiere an und wähle Bleib, Hier wachen oder Folge mir: Nur 
 en: Mode on its card gives one beast a mode of its own.
 to: Modus auf seiner Karte gibt einem Tier einen eigenen Modus.
 
-en: Teams
-to: Teams
+en: Pack tactics
+to: Rudeltaktik
 
 en: It grows with every enemy a beast helps to beat.
 to: Sie wächst mit jedem Gegner, den ein Tier zu besiegen hilft.
@@ -3063,6 +3063,9 @@ to: {kind} in der Nähe: Dieses Tier kann dir gehören. Bring es unter {n} % Ges
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
 to: {name} folgt dir und kämpft für dich. Mit {wheel} rufst du es, schickst es heim und wählst, wie es kämpft. An einem Stall gibst du ihm Talente.
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
+to: Gib /beastmaster markers on ein, um über seinem Kopf und auf der Karte zu sehen, wo es ist.
 
 # ---- the answer to Track ----
 

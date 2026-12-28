@@ -513,7 +513,7 @@ the stable's chat commands instead.
   undone asks for a second click. Point at a button to read what it does.
 - **Journal:** every kind you have had, and your [milestones](#journal-and-milestones).
 - **Guide:** how everything works in short lines, with the numbers of your settings. In the chat: `/beastmaster guide` names
-  the topics, `/beastmaster guide tame` tells one.
+  the topics, `/beastmaster guide tame` tells one, `/beastmaster guide tactics` the [pack tactics](#pack-tactics).
 
 **How it looks.** Until Kiln 1.0 it is a plain window with the same rules. Kiln 1.0 brings the game's own look: your beasts in
 a list on the left, the selected beast's card on the right, with a box to **rename** it. `/beastmaster rename` works on every
@@ -544,7 +544,8 @@ ones, milestones) comes one long message at a time, each when the one before was
 - **How things stand at home:** about 10 seconds after you come into the world one message says which finds wait, which
   pairs and young ones there are and how many hours they need, and who is training. `/beastmaster news` says it any time.
 - **Tips for new players:** each told once to a player in a world: how to tame, when you have no beast and one is within
-  25 m; and what to do with your first beast, when it was out 30 seconds.
+  25 m; and what to do with your first beast, when it was out 30 seconds, and how to switch its
+  [marker](#markers) on.
 - **What is not installed:** the host is told once when the wilds pack is missing, or older than its buildings, and what it
   would give. On a dedicated server the first player there is told.
 - **While you were away:** if somebody took your beasts' Training Grounds or Breeding Den down, you are told when you come

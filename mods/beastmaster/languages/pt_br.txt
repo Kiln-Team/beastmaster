@@ -371,8 +371,8 @@ to: Estado
 en: Ability
 to: Habilidade
 
-en: Team
-to: Equipe
+en: Tactics
+to: Táticas
 
 en: Nature
 to: Temperamento
@@ -1003,8 +1003,8 @@ to: Olhe para uma das suas feras e escolha Esperar, Vigiar aqui ou Seguir: só e
 en: Mode on its card gives one beast a mode of its own.
 to: Modo, na ficha, dá a uma fera um modo próprio.
 
-en: Teams
-to: Equipes
+en: Pack tactics
+to: Táticas de matilha
 
 en: It grows with every enemy a beast helps to beat.
 to: Cresce com cada inimigo que uma fera ajuda a derrotar.
@@ -3061,6 +3061,9 @@ to: Há uma fera por perto que pode ser sua: {kind}. Deixe-a com menos de {n}% d
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
 to: {name} segue você e luta por você. Abra {wheel} para chamar ou dispensar sua fera e escolher como ela luta. Em um estábulo, você dá talentos a ela.
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
+to: Digite /beastmaster markers on para ver onde ela está, sobre a cabeça dela e no mapa.
 
 # ---- the answer to Track ----
 

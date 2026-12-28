@@ -39,7 +39,7 @@ function M.topics(say, setting, host)
 		say("Look at one of your beasts and choose Stay, Guard here or Follow: only that one does it."),
 		say("Mode on its card gives one beast a mode of its own."),
 	})
-	if setting("tactics") then topic("teams", say("Teams"), require("tactics").guide(say)) end
+	if setting("tactics") then topic("tactics", say("Pack tactics"), require("tactics").guide(say)) end
 	topic("loyalty", say("Loyalty"), {
 		say("It grows with every enemy a beast helps to beat."),
 		say("Each new level gives a talent point: spend it on the beast's card."),
@@ -98,14 +98,20 @@ function M.lines(topics)
 	return lines
 end
 
--- For the chat: the topics, or the one called `word` (its first letters are enough; also the English ones).
+-- For the chat: the topics, or the one called `word` (its first letters are enough; also the English ones; a whole id goes first).
 function M.text(say, topics, word)
 	word = lower(word or "")
 	local names = {}
+	local found
 	for i, t in ipairs(topics) do
-		if word ~= "" and (lower(t.name):sub(1, #word) == word or t.id:sub(1, #word) == word) then return t.name .. ":\n" .. table.concat(t.lines, "\n") end
+		if word == t.id then
+			found = t
+			break
+		end
+		if word ~= "" and (lower(t.name):sub(1, #word) == word or t.id:sub(1, #word) == word) then found = found or t end
 		names[i] = say.small(t.name)
 	end
+	if found then return found.name .. ":\n" .. table.concat(found.lines, "\n") end
 	local list = { topics = table.concat(names, ", ") }
 	return word ~= "" and say("No such topic. /beastmaster guide and one of: {topics}.", list) or say("/beastmaster guide and one of: {topics}.", list)
 end

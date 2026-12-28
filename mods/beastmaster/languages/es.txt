@@ -371,8 +371,8 @@ to: Estado
 en: Ability
 to: Habilidad
 
-en: Team
-to: Equipo
+en: Tactics
+to: Tácticas
 
 en: Nature
 to: Carácter
@@ -1003,8 +1003,8 @@ to: Mira a una de tus bestias y elige Esperar, Vigilar aquí o Seguir: solo ella
 en: Mode on its card gives one beast a mode of its own.
 to: Modo, en su ficha, le da a una bestia un modo propio.
 
-en: Teams
-to: Equipos
+en: Pack tactics
+to: Tácticas de manada
 
 en: It grows with every enemy a beast helps to beat.
 to: Crece con cada enemigo que una bestia ayuda a derrotar.
@@ -3061,6 +3061,9 @@ to: Hay una bestia cerca que puede ser tuya: {kind}. Baja su salud a menos del {
 
 en: {name} follows you and fights for you. Hold {wheel} to call or dismiss it and to choose how it fights. At a stable you give it talents.
 to: {name} te sigue y lucha por ti. Abre {wheel} para llamar o retirar a tu bestia y elegir cómo lucha. En un establo le das talentos.
+
+en: Type /beastmaster markers on to see where it is, over its head and on the map.
+to: Escribe /beastmaster markers on para ver dónde está, sobre su cabeza y en el mapa.
 
 # ---- the answer to Track ----
 

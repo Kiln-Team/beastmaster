@@ -562,7 +562,7 @@ function W:model(world)
 				{ k = say("Monsters"), v = f.threat, tip = f.threat_tip }, { k = say("State"), v = f.state } },
 			talents_head = f.talents_head, talents_sum = f.talents_sum, talents = {}, reset_off = f.reset_off }
 		if f.ability then card.lines[#card.lines + 1] = { k = say("Ability"), v = f.ability } end
-		for _, t in ipairs(f.teams) do card.lines[#card.lines + 1] = { k = say("Team"), v = t.text, tip = t.tip } end
+		for _, t in ipairs(f.teams) do card.lines[#card.lines + 1] = { k = say("Tactics"), v = t.text, tip = t.tip } end
 		if f.nature then card.lines[#card.lines + 1] = { k = say("Nature"), v = f.nature } end
 		for _, q in ipairs(f.quirks) do card.lines[#card.lines + 1] = { k = say("Quirk"), v = q } end
 		if f.origin then card.lines[#card.lines + 1] = { k = say("Origin"), v = f.origin } end

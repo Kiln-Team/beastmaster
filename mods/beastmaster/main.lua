@@ -283,6 +283,7 @@ local tips = tips_mod.new({ setting = setting, tell = newcomer.tell, save = func
 		return item and care.food_word(item, say)
 	end,
 	host = function(player) return player == emf.local_player() end,
+	marked = function(account) return markers:wants(account, "markers") end,
 })
 
 -- what a player hears when they come: what they missed, and how things stand at home

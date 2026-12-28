@@ -8261,7 +8261,8 @@ TEST_CASE("tips: a first beast brings a tip once it was out 30 s, a second beast
     CHECK_FALSE(noted(b, "follows you and fights for you"));
     b.seconds(20);
     CHECK(noted(b, "Wolf follows you and fights for you. Hold the beast wheel (F3) to call or dismiss it and to choose how it "
-                   "fights. At a stable you give it talents."));
+                   "fights. At a stable you give it talents. Type /beastmaster markers on to see where it is, over its head and on "
+                   "the map."));
     b.r.fake.notes.clear();
     b.reply("beastmaster.give wolf");
     b.seconds(80);
@@ -8272,6 +8273,17 @@ TEST_CASE("tips: a first beast brings a tip once it was out 30 s, a second beast
     fire_load(1);
     c.seconds(90);
     CHECK_FALSE(noted(c, "follows you and fights for you"));
+}
+
+TEST_CASE("tips: the first beast's tip does not name the markers to a player who has them on") {
+    BeastRig b({{"tips", "1"}, {"beast_markers", "1"}});
+    b.seconds(8);
+    b.reply("beastmaster.give wolf");
+    b.spawnable(2);
+    REQUIRE(b.reply("beastmaster.call Wolf").find("comes") != std::string::npos);
+    b.seconds(40);
+    CHECK(noted(b, "At a stable you give it talents."));
+    CHECK_FALSE(noted(b, "markers on"));
 }
 
 TEST_CASE("tips: a pack beast is no first beast: the taming tip still comes, and it is not said to fight") {
@@ -16206,7 +16218,7 @@ TEST_CASE("guide: /beastmaster guide names its topics, and tells one; a joined p
 }
 
 TEST_CASE("first pack beast: the guide has a topic for pack beasts: what makes one and where to call it") {
-    BeastRig b;
+    BeastRig b({{"tactics", "1"}});  // with the topic Pack tactics before it
     CHECK(says(b.reply("beastmaster.guide"), "pack beasts"));
     const std::string t = b.reply("beastmaster.guide pack");
     CHECK(says(t, "Harness"));
@@ -17689,7 +17701,9 @@ TEST_CASE("tactics: /beastmaster list and talents say who helps whom") {
     CHECK_FALSE(says(b.reply("beastmaster.list"), "Pack hunt"));
     CHECK(says(b.reply("beastmaster.talents B1"), "Pack hunt: when out with B2"));
     CHECK(says(b.reply("beastmaster.talents B3"), "Side by side: needs another of its kind"));
-    CHECK(says(b.reply("beastmaster.guide teams"), "takes 10 % more from the others for 5 s"));
+    CHECK(says(b.reply("beastmaster.guide"), "pack tactics"));
+    CHECK(says(b.reply("beastmaster.guide tactics"), "Pack tactics:\n"));
+    CHECK(says(b.reply("beastmaster.guide tactics"), "takes 10 % more from the others for 5 s"));
 }
 
 TEST_CASE("tactics: the card says it, and Make active says with whom") {
@@ -18192,7 +18206,7 @@ TEST_CASE("tactics: the guide says who gets Hold and bite and the most they add"
     TeamRig b({"boar", "aurochs"});
     b.bite(1234);
     CHECK(b.bite(1235) == 0);  // another tank gets nothing from it
-    const std::string s = b.reply("beastmaster.guide teams");
+    const std::string s = b.reply("beastmaster.guide tactics");
     CHECK(says(s, "takes 5 % more from your beasts that are none of these for 5 s"));
     CHECK(says(s, "Together they add at most 15 % to a bite."));
 }
