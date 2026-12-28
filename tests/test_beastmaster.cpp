@@ -24027,10 +24027,13 @@ void bait_taken(BeastRig& b, size_t i, int32_t taken = 1) {
     t.cb(kServer, t.entity, t.item, t.count, taken, t.user);
     REQUIRE_MESSAGE(b.host->status(b.id) == "running", b.host->status(b.id));
 }
+// Into the bag, or at their feet.
 int32_t given_back(BeastRig& b, uint32_t player, uint32_t item) {
     int32_t n = 0;
     for (const auto& g : b.r.fake.gives)
         if (g.player == player && g.item == item) n += g.count;
+    for (const auto& p : b.r.fake.puts)
+        if (p.entity == player && p.item == item) n += p.count;
     return n;
 }
 void feeding(BeastRig& b) {
