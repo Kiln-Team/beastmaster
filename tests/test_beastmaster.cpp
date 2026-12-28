@@ -6072,6 +6072,49 @@ TEST_CASE("pack beast review: a fallen llama, or its id taken by something else,
     CHECK(b.saved().find("2457 3") == std::string::npos);
 }
 
+TEST_CASE("pack beast review: a bag the game does not show for a moment never replaces what is kept") {
+    const std::string kept = "c 0x00000000000000aa 273 7 0 0";
+    BeastRig b({{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
+    llama_with_bag(b);
+    SUBCASE("its inventory is gone while the pack beast is there") {
+        b.r.fake.components.erase({ecs::Inventory::kHash, 5000});
+        b.seconds(2);
+        CHECK(says(b.saved(), kept));
+        component<ecs::Inventory>(b.r.fake, 5000);  // back, and empty: its owner took the things out
+        b.seconds(2);
+        CHECK_FALSE(says(b.saved(), kept));
+    }
+    SUBCASE("it links no inventory") {
+        live_of<ecs::InventorySetup>(b, 1234).linksEntities[0].id = 0;
+        b.seconds(2);
+        CHECK(says(b.saved(), kept));
+    }
+    SUBCASE("its inventory is not there at the first look after its things went back in") {
+        b.reply("beastmaster.pack");
+        REQUIRE(says(b.reply("beastmaster.pack"), "comes"));  // 1235
+        bag_of(b, 1235, 5010);
+        b.seconds(1);
+        const EmfItemsRequest p = b.r.fake.puts.back();
+        b.r.fake.components.erase({ecs::Inventory::kHash, 5010});
+        p.cb(kServer, p.entity, p.item, p.count, 7, p.user);
+        b.seconds(2);
+        CHECK(says(b.saved(), kept));
+        REQUIRE(says(b.reply("beastmaster.pack"), "goes home"));
+        CHECK(says(b.saved(), kept));
+    }
+    SUBCASE("a sword's own entity is gone: its level and rarity stay known") {
+        in_bag(b, 5000, 1, 0x222, 1, 5001);
+        auto& sword = component<ecs::ItemState>(b.r.fake, 5001);
+        sword.itemLevelUi = 12;
+        sword.itemRarityUi = static_cast<emf::gen::ItemRarity>(3);
+        b.seconds(2);
+        REQUIRE(says(b.saved(), "c 0x00000000000000aa 546 1 12 3"));
+        b.r.fake.components.erase({ecs::ItemState::kHash, 5001});
+        b.seconds(2);
+        CHECK(says(b.saved(), "c 0x00000000000000aa 546 1 12 3"));
+    }
+}
+
 TEST_CASE("pack beast review: an item that does not all go back in is given to its owner; the bag is not offered while another player is near") {
     BeastRig b({{"call_cooldown_s", "0"}, {"call_mana_pct", "0"}});
     llama_with_bag(b);
