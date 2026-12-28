@@ -18571,6 +18571,30 @@ TEST_CASE("trial: it is won when its last animal is beaten, also when the time r
     }
 }
 
+TEST_CASE("trial: a player who falls or leaves in the second after its last animal was beaten has won it") {
+    TrialRig b;
+    b.begin();
+    b.beat();
+    b.play(11);
+    REQUIRE(b.foes().size() == 3);
+    for (uint32_t id : b.foes()) bite_late(b, 1234, id);
+    b.steps(6);
+    REQUIRE_FALSE(b.noted("Novice trial won"));
+    SUBCASE("falls") {
+        b.r.fake.attrs[{1, EMF_ATTR_HEALTH}] = 0;
+        b.play(3);
+        CHECK_FALSE(b.noted("Trial lost"));
+        CHECK(b.noted("Fang: 3 loyalty points."));
+    }
+    SUBCASE("leaves") {
+        remove_entity(b.r.fake, 1);
+        b.play(3);
+    }
+    CHECK(b.foes().empty());
+    CHECK_MESSAGE(says(b.saved(), "y " + kMine + " 3 Fang"), b.saved());
+    CHECK(says(b.saved(), "\ntb " + kMine + " "));
+}
+
 TEST_CASE("slow disk: a won trial's points, its rest, its deed and its best time are saved together, within 20 seconds or at a reload") {
     TrialRig b;
     extra_species(b, "local clock, real, last = 0, emf.save_world_data, nil\n"

@@ -680,7 +680,7 @@ local function lost(self, world, t, now)
 	if not self.env.grounds():at(t.key) then return say("The trial ends: its Training Grounds is gone.") end
 	local x, _, z = world:position(t.player)
 	local cur = emf.health(world, t.player)
-	if cur and cur <= 0 then return say("Trial lost: you fell.") end
+	if cur and cur <= 0 and not self:cleared(t) then return say("Trial lost: you fell.") end
 	local up = 0
 	for _, b in ipairs(t.list) do
 		if b.rest > 0 or not b.out then t.down[b] = true end
@@ -700,7 +700,7 @@ end
 
 local function step_trial(self, world, t, now)
 	local player = (self.env.present() or {})[t.account]
-	if not player then return self:finish(world, t, false) end
+	if not player then return self:finish(world, t, self:cleared(t)) end
 	t.player = player
 	local why = lost(self, world, t, now)
 	if why then return self:finish(world, t, false, why) end
