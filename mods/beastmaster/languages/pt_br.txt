@@ -120,6 +120,12 @@ to: Guia
 en: Make active
 to: Ativar
 
+en: No free active slot: which beast goes to the stable for {name}?
+to: Não há vaga ativa livre: qual fera vai para o estábulo no lugar de {name}?
+
+en: {name} goes to the stable, {other} becomes active
+to: {name} vai para o estábulo e {other} vira fera ativa
+
 en: Store
 to: Guardar
 
@@ -1281,8 +1287,14 @@ to: {name} tem uma vaga própria: chame quando quiser.
 en: {name} is active already.
 to: {name} já é fera ativa.
 
-en: No free active slot: store a beast first.
-to: Não há vaga ativa livre: guarde uma fera antes.
+en: {name} is not active: name one of your active beasts.
+to: {name} não é fera ativa: diga uma das suas feras ativas.
+
+en: No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}
+to: Não há vaga ativa livre. Para trocar, diga qual fera vai para o estábulo no lugar dela: /beastmaster active {name} for {other}
+
+en: {name} is active, {other} goes to the stable.
+to: {name} agora é fera ativa e {other} vai para o estábulo.
 
 en: {name} is active.
 to: {name} agora é fera ativa.
@@ -1293,8 +1305,8 @@ to: Juntas em campo: {tactics}.
 en: {name} is in the stable already.
 to: {name} já está no estábulo.
 
-en: Your stable is full ({n} beasts): release one first.
-to: Seu estábulo está cheio ({n} feras): liberte uma antes.
+en: Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.
+to: Seu estábulo está cheio ({n} feras). Torne uma delas ativa no lugar de {name} (Ativar troca as duas) ou liberte uma antes.
 
 en: {name} goes to the stable.
 to: {name} vai para o estábulo.

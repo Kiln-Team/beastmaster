@@ -6,7 +6,7 @@
 -- M.new(env) where env has: setting(key), now(world), beasts() (the roster), level(world, player), state(beast, account, say)
 -- ("out", "at home", "rests 1:20"), mode(account, beast) (how it fights), wind_left(world, beast) (seconds before Second
 -- Wind works again), and the stable's
--- actions, each returning what it did: make_active(world, account, player, beast), store(world, account, beast),
+-- actions, each returning what it did: make_active(world, account, player, beast, other) (`other`: the active one that goes to the stable for it), store(world, account, beast),
 -- release(world, account, beast), spend(world, account, beast, talent), reset_talents(world, account, beast),
 -- title(beast) (its next title: deeds.lua; day(): the world's day), and
 -- optionally (1.21) can_train() (a Training Grounds is known: Train and Back show),
@@ -143,6 +143,7 @@ function W:reset()
 	self.tab = "stable"  -- "stable", "beast" (the selected beast's), "journal" or "guide"
 	self.confirm = nil   -- {name, at}: Release clicked once
 	self.pairing = nil   -- the beast whose partner is being picked (its name)
+	self.swapping = nil  -- the stored beast that the player picks an active one for, to swap the two (its name)
 	self.note = nil      -- the line under the buttons: what the last click did
 	self.drawn = nil     -- what the window shows now (to draw it again only when that changed)
 	self.drawn_full = nil  -- the same with its countdowns (a screen that counts them down)
@@ -199,9 +200,18 @@ local function tabs(say, rows, sel, open)
 	rows[#rows + 1] = { separator = true }
 end
 
--- Make active, Store and Release for the selection, and the line saying what the last click did.
+-- Make active, Store and Release for the selection, and the line saying what the last click did. While the player picks who
+-- leaves its slot for the selection: the active beasts, and Cancel.
 function W:actions(sel)
 	local out, say = {}, self:say()
+	if sel and self.swapping == sel.name and not sel.active then
+		for _, b in ipairs(self:active_list()) do
+			out[#out + 1] = { key = "swap.with." .. b.name, text = b.name, off = false,
+				tip = say("{name} goes to the stable, {other} becomes active", { name = b.name, other = sel.name }) }
+		end
+		out[#out + 1] = { key = "swap.cancel", text = say("Cancel"), off = false }
+		return out
+	end
 	local busy = sel and self.env.busy and self.env.busy(sel, say)  -- young, or paired
 	out[#out + 1] = { key = "make_active", text = say("Make active"), off = not (sel and not sel.active) or busy ~= nil,
 		tip = busy or sel and not sel.active and self.env.team_hint and self.env.team_hint(say, self.account, sel) or nil }
@@ -222,7 +232,7 @@ end
 function W:action_rows(rows, sel)
 	local all = self:actions(sel)
 	for i, a in ipairs(all) do  -- four are too wide for one line: Release has its own then
-		rows[#rows + 1] = { button = a.key, text = a.text, same_line = i > 1 and (i < 4 or nil) or nil, disabled = a.off, tooltip = a.tip }
+		rows[#rows + 1] = { button = a.key, text = a.text, same_line = i % 3 ~= 1 or nil, disabled = a.off, tooltip = a.tip }
 	end
 	if self.note then rows[#rows + 1] = { text = self.note } end
 end
@@ -673,6 +683,7 @@ function W:select(b)
 	self.tab = b and "beast" or "stable"
 	self.confirm = nil
 	self.pairing = nil
+	self.swapping = nil
 	self.note = nil
 end
 
@@ -748,6 +759,27 @@ function W:pair_click(world, sel, key)
 	end
 end
 
+-- Make active for `b`, and the buttons that pick who leaves its slot for it when none is free.
+function W:activate(world, b, key)
+	local other = key:match("^swap%.with%.(.+)$")
+	self.confirm = nil
+	if other then
+		if self.swapping ~= b.name then return end
+		other = self.env.beasts():find(self.account, other)
+		if not other then return end
+	elseif key == "swap.cancel" then
+		self.swapping, self.note = nil, nil
+		return
+	elseif not b.active and not species.is_carrier(b.species) and not (self.env.busy and self.env.busy(b, self:say()))
+		and #self:active_list() >= self:open_slots(world) then
+		self.swapping = b.name
+		self.note = self:say()("No free active slot: which beast goes to the stable for {name}?", { name = b.name })
+		return
+	end
+	self.swapping = nil
+	self.note = self.env.make_active(world, self.account, self.player, b, other)
+end
+
 function W:on_event(world, ev)
 	if ev.kind == "closed" then
 		self.open = false
@@ -756,7 +788,7 @@ function W:on_event(world, ev)
 	if ev.kind == "rename" and self.open then  -- a screen with a name box (kiln_screen.lua)
 		local b = self:selection()
 		if b and self.env.rename then
-			self.confirm = nil
+			self.confirm, self.swapping = nil, nil
 			self.note = self.env.rename(world, self.account, b, ev.text)
 			self.selected = b.name
 			self:refresh(world, true)
@@ -789,9 +821,8 @@ function W:on_event(world, ev)
 		self.note = not later and text or nil
 	elseif key:sub(1, #pack_kind.KEY) == pack_kind.KEY and self.env.pack_kinds then
 		self:change_pack(world, key:sub(#pack_kind.KEY + 1))
-	elseif sel and key == "make_active" then
-		self.confirm = nil
-		self.note = self.env.make_active(world, self.account, self.player, sel)
+	elseif sel and (key == "make_active" or key:match("^swap%.")) then
+		self:activate(world, sel, key)
 	elseif sel and key == "store" then
 		self.confirm = nil
 		self.note = self.env.store(world, self.account, sel)

@@ -509,7 +509,7 @@ the stable's chat commands instead.
   [pack tactics](#pack-tactics), nature, quirks, origin, parents, mood and armour; and its talents with a **+** each.
 - **Buttons on the card,** the daily ones first: Treat and Repair, its own Mode, what it brings from home, Shared, Pair or
   End pair, better armour than it wears, Retrain and Reset talents. Under the card: Make active (into a free slot, so it can
-  be called), Store (out of its slot; a beast that is out goes home), Train or End training, and Release. What cannot be
+  be called; with no slot free you pick the active beast that [swaps](#active-slots-and-the-stable) with it), Store (out of its slot; a beast that is out goes home), Train or End training, and Release. What cannot be
   undone asks for a second click. Point at a button to read what it does.
 - **Journal:** every kind you have had, and your [milestones](#journal-and-milestones).
 - **Guide:** how everything works in short lines, with the numbers of your settings. In the chat: `/beastmaster guide` names
@@ -643,6 +643,10 @@ farm alone changes nothing, and a bed that is a stable keeps working for your fa
 - A beast you tame takes a free active slot. With none free it goes to your stable.
 - The stable holds **8** beasts besides the active ones, more with milestones. Before a stable that is your whole
   collection. A full stable takes no beast you store.
+
+**Swapping, also with everything full.** Select a beast in the stable and choose **Make active**. With no slot free, your
+active beasts show as buttons: the one you click goes to the stable (home first, when it is out), and the selected one takes
+its slot. In the chat: `/beastmaster active Rex for Fang`.
 
 By chat within 10 m of a stable: `/beastmaster active`, `store` and `release`, each with a name or number.
 
@@ -1034,7 +1038,7 @@ means within 10 m of one.
 | `/beastmaster accept` | take the beast a player beside you offers, within a minute |
 | `/beastmaster rename <name or number> <new name>` | rename a beast (1 to 20 characters) |
 | `/beastmaster slots` | your active slots, the level that opens the next one, and the server's limits |
-| `/beastmaster active <name or number>` | at a stable: put a beast into a free active slot, so it can be called |
+| `/beastmaster active <name or number> [for <name or number>]` | at a stable: put a beast into a free active slot, so it can be called; `for`: into the slot of that active beast, which goes to the stable |
 | `/beastmaster store <name or number>` | at a stable: put a beast into the stable (one that is out goes home) |
 | `/beastmaster release <name or number>` | at a stable: let a beast go for good (type it again within 10 seconds) |
 | `/beastmaster talents <name or number> [reset]` | a beast's talents and points, nature, quirks, mood, armour and pack tactics; `reset`, at a stable: every point back, free |

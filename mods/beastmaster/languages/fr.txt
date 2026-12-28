@@ -121,6 +121,12 @@ to: Guide
 en: Make active
 to: Activer
 
+en: No free active slot: which beast goes to the stable for {name}?
+to: Aucun emplacement actif libre : quelle bête va à l'étable à la place de {name} ?
+
+en: {name} goes to the stable, {other} becomes active
+to: {name} va à l'étable, {other} devient active
+
 en: Store
 to: Ranger
 
@@ -1282,8 +1288,14 @@ to: {name} a son propre emplacement : vous pouvez l'appeler à tout moment.
 en: {name} is active already.
 to: {name} fait déjà partie de vos bêtes actives.
 
-en: No free active slot: store a beast first.
-to: Aucun emplacement actif libre : rangez d'abord une bête.
+en: {name} is not active: name one of your active beasts.
+to: {name} n'est pas une bête active : nommez une de vos bêtes actives.
+
+en: No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}
+to: Aucun emplacement actif libre. Pour échanger, nommez la bête qui va à l'étable à sa place : /beastmaster active {name} for {other}
+
+en: {name} is active, {other} goes to the stable.
+to: {name} rejoint vos bêtes actives, {other} va à l'étable.
 
 en: {name} is active.
 to: {name} rejoint vos bêtes actives.
@@ -1294,8 +1306,8 @@ to: Ensemble dehors : {tactics}.
 en: {name} is in the stable already.
 to: {name} est déjà à l'étable.
 
-en: Your stable is full ({n} beasts): release one first.
-to: Votre étable est pleine ({n} bêtes) : relâchez-en d'abord une.
+en: Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.
+to: Votre étable est pleine ({n} bêtes). Rendez l'une d'elles active à la place de {name} (Activer les échange), ou relâchez-en d'abord une.
 
 en: {name} goes to the stable.
 to: {name} va à l'étable.

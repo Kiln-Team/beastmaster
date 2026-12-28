@@ -118,6 +118,12 @@ to:
 en: Guide
 to:
 
+en: {name} goes to the stable, {other} becomes active
+to:
+
+en: Cancel
+to:
+
 en: Make active
 to:
 
@@ -158,9 +164,6 @@ en: Pick a partner: a young one, for {n} treats each
 to:
 
 en: {name}, {kind}, loyalty {n}
-to:
-
-en: Cancel
 to:
 
 en: {kind}, level {n}
@@ -373,6 +376,9 @@ en: Click End pair again within {n} s: the pair ends, its treats are gone.
 to:
 
 en: Pick a partner for {name}: point at one to see what their young one can be.
+to:
+
+en: No free active slot: which beast goes to the stable for {name}?
 to:
 
 # ---- messages about pairs and young ones, and their state on a card ----
@@ -1255,7 +1261,13 @@ to:
 en: {name} is active already.
 to:
 
-en: No free active slot: store a beast first.
+en: {name} is not active: name one of your active beasts.
+to:
+
+en: No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active {name} for {other}
+to:
+
+en: {name} is active, {other} goes to the stable.
 to:
 
 en: {name} is active.
@@ -1267,7 +1279,7 @@ to:
 en: {name} is in the stable already.
 to:
 
-en: Your stable is full ({n} beasts): release one first.
+en: Your stable is full ({n} beasts). Make one of them active instead of {name} (Make active swaps them), or release one first.
 to:
 
 en: {name} goes to the stable.

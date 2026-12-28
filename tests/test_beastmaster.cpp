@@ -1995,7 +1995,7 @@ TEST_CASE("stable: Make active puts the selected beast into a free slot; Store t
     CHECK(b.saved().find("a 0x00000000000000aa Tusk") != std::string::npos);
     click(b, "beast.Rex");  // both slots taken
     click(b, "make_active");
-    CHECK(shows(shown(b), "No free active slot: store a beast first."));
+    CHECK(shows(shown(b), "No free active slot: which beast goes to the stable for Rex?"));
     CHECK(b.saved().find("a 0x00000000000000aa Rex") == std::string::npos);
     click(b, "tab.stable");
     click(b, "active.1");  // a slot selects its beast and opens its tab
@@ -2130,7 +2130,8 @@ TEST_CASE("stable: a full stable takes no more stored beasts, but a beast can st
     three_beasts(b);
     b.r.fake.settings["beastmaster.collection_max"] = "2";
     at_stable(b);
-    CHECK(b.reply("beastmaster.store Fang") == "Your stable is full (2 beasts): release one first.");
+    CHECK(b.reply("beastmaster.store Fang") ==
+          "Your stable is full (2 beasts). Make one of them active instead of Fang (Make active swaps them), or release one first.");
     CHECK(b.saved().find("a 0x00000000000000aa Fang") != std::string::npos);  // still active
     CHECK(b.reply("beastmaster.give wolf") == "your stable is full (2 beasts)");
     tame_wolf(b);  // the second slot is free: it joins as active
@@ -2139,6 +2140,110 @@ TEST_CASE("stable: a full stable takes no more stored beasts, but a beast can st
     b.look(1, 0, 10.5, 0, 0);
     b.beast(51, kWolfGraph, 0, 5, kWildBeast, 20, 100);
     CHECK(b.reply("beastmaster.tame") == "Your stable is full (2 beasts): release one at a stable first.");  // both slots taken and the stable full
+}
+
+namespace {
+// How many beasts of player 1's save are active, and how many are in the stable.
+std::pair<size_t, size_t> places_taken(BeastRig& b) {
+    const std::string s = "\n" + b.saved();
+    size_t all = 0, active = 0;
+    for (size_t at = 0; (at = s.find("\nb 0x00000000000000aa ", at)) != std::string::npos; ++at) ++all;
+    for (size_t at = 0; (at = s.find("\na 0x00000000000000aa ", at)) != std::string::npos; ++at) ++active;
+    return {active, all - active};
+}
+bool active_in_save(BeastRig& b, const std::string& name) {
+    return ("\n" + b.saved() + "\n").find("\na 0x00000000000000aa " + name + "\n") != std::string::npos;
+}
+}  // namespace
+
+TEST_CASE("stable: with every slot and the stable full, Make active swaps a stored beast with the active one the player picks") {
+    BeastRig b;  // two slots; Fang and Tusk active, Rex stored: both full
+    three_beasts(b);
+    b.r.fake.settings["beastmaster.collection_max"] = "1";
+    b.spawnable(1);
+    at_stable(b);
+    REQUIRE(b.reply("beastmaster.active Tusk").rfind("Tusk is active.", 0) == 0);
+    REQUIRE(b.reply("beastmaster.call Fang").find("comes") != std::string::npos);
+    b.seconds(1);
+    REQUIRE(places_taken(b) == std::pair<size_t, size_t>(2, 1));
+    press(b, kE);
+    click(b, "beast.Rex");
+    click(b, "make_active");
+    CHECK(shows(shown(b), "No free active slot: which beast goes to the stable for Rex?"));
+    CHECK(text_at(shown(b), "swap.with.Fang") == "Fang");
+    CHECK(text_at(shown(b), "swap.with.Tusk") == "Tusk");
+    CHECK(row_at(shown(b), "make_active") == -1);
+    CHECK_FALSE(active_in_save(b, "Rex"));  // nothing changed yet
+    SUBCASE("the picked one goes to the stable, and home when it is out") {
+        const size_t gone = b.r.fake.destroyed.size();
+        click(b, "swap.with.Fang");
+        CHECK(shows(shown(b), "Rex is active, Fang goes to the stable."));
+        CHECK(active_in_save(b, "Rex"));
+        CHECK_FALSE(active_in_save(b, "Fang"));
+        CHECK(active_in_save(b, "Tusk"));
+        CHECK(b.r.fake.destroyed.size() == gone + 1);
+        CHECK(row_at(shown(b), "swap.with.Tusk") == -1);
+        CHECK(row_at(shown(b), "make_active") != -1);
+        click(b, "swap.with.Fang");  // the second of two quick clicks
+        click(b, "swap.with.Tusk");
+        CHECK(active_in_save(b, "Rex"));
+        CHECK(active_in_save(b, "Tusk"));
+        CHECK(places_taken(b) == std::pair<size_t, size_t>(2, 1));
+    }
+    SUBCASE("Cancel leaves everything as it was") {
+        click(b, "swap.cancel");
+        CHECK(row_at(shown(b), "swap.with.Fang") == -1);
+        CHECK(row_at(shown(b), "make_active") != -1);
+        CHECK(active_in_save(b, "Fang"));
+        CHECK_FALSE(active_in_save(b, "Rex"));
+    }
+    SUBCASE("another beast selected ends it") {
+        click(b, "active.1");
+        CHECK(row_at(shown(b), "swap.with.Tusk") == -1);
+        click(b, "swap.with.Tusk");
+        CHECK(active_in_save(b, "Tusk"));
+    }
+    SUBCASE("a slot that came free meanwhile: Make active again, no swap") {
+        b.r.fake.settings["beastmaster.collection_max"] = "8";
+        REQUIRE(b.reply("beastmaster.store Fang") == "Fang goes to the stable.");
+        click(b, "swap.with.Fang");
+        CHECK_FALSE(active_in_save(b, "Rex"));
+        CHECK(row_at(shown(b), "make_active") != -1);
+        click(b, "make_active");
+        CHECK(shows(shown(b), "Rex is active."));
+    }
+    CHECK_MESSAGE(b.host->status(b.id) == "running", b.host->status(b.id));
+}
+
+TEST_CASE("stable: a swap keeps the counts when more beasts are active than the settings allow now") {
+    BeastRig b;
+    three_beasts(b);
+    at_stable(b);
+    REQUIRE(b.reply("beastmaster.active Tusk").rfind("Tusk is active.", 0) == 0);
+    b.r.fake.settings["beastmaster.slot2_level"] = "50";  // one slot, two active
+    CHECK(b.reply("beastmaster.active Rex for Tusk").rfind("Rex is active, Tusk goes to the stable.", 0) == 0);
+    CHECK(places_taken(b) == std::pair<size_t, size_t>(2, 1));
+}
+
+TEST_CASE("stable: by chat, active <beast> for <active beast> swaps the two") {
+    BeastRig b;
+    three_beasts(b);
+    b.r.fake.settings["beastmaster.collection_max"] = "1";
+    at_stable(b);
+    REQUIRE(b.reply("beastmaster.active Tusk").rfind("Tusk is active.", 0) == 0);
+    CHECK(b.reply("beastmaster.active Rex") ==
+          "No free active slot. To swap, name the beast that goes to the stable for it: /beastmaster active Rex for Fang");
+    CHECK(b.reply("beastmaster.active Rex for Rex") == "Rex is not active: name one of your active beasts.");
+    CHECK(b.reply("beastmaster.active Tusk for Fang") == "Tusk is active already.");
+    CHECK(b.reply("beastmaster.active Rex for Nobody") == "No such beast (/beastmaster list shows yours).");
+    CHECK(b.reply("beastmaster.active 3 for 1") == "Rex is active, Fang goes to the stable.");
+    CHECK(places_taken(b) == std::pair<size_t, size_t>(2, 1));
+    CHECK(b.reply("beastmaster.rename Tusk Food for Rex") == "Tusk is now called Food for Rex.");
+    CHECK(b.reply("beastmaster.active Food for Rex") == "Food for Rex is active already.");  // a name with "for" in it
+    CHECK(b.reply("beastmaster.active Fang for Food for Rex") == "Fang is active, Food for Rex goes to the stable.");
+    b.look(1, 0, 60, 0, 0);
+    place(b.r.fake, 1, 0, 60, 0);
+    CHECK(b.reply("beastmaster.active Food for Rex for Fang") == "Go to a stable (within 10 m) to do that.");
 }
 
 TEST_CASE("stable: two wolves can be out with two slots; one slot allows one beast out") {
@@ -12865,6 +12970,22 @@ struct LookRig : BeastRig {
 };
 }  // namespace
 
+TEST_CASE("game look: Make active with no free slot shows the active beasts as buttons, and one of them swaps") {
+    LookRig b;
+    three_beasts(b);
+    b.r.fake.settings["beastmaster.slot2_level"] = "50";
+    at_stable(b);
+    press(b, kE);
+    b.look("ev click beast.Rex");
+    b.look("ev click make_active");
+    CHECK(kiln_has(b.look("end"), "actions swap.with.Fang=Fang,swap.cancel=Cancel"));
+    CHECK(kiln_has(b.look("at 1"), "-=No free active slot: which beast goes to the stable for Rex?"));
+    b.look("ev click swap.with.Fang");
+    CHECK(kiln_has(b.look("at 1"), "-=Rex is active, Fang goes to the stable."));
+    CHECK(kiln_has(b.look("end"), "make_active=Make active~"));
+    CHECK(kiln_has(b.look(), "active.1=Rex*!Active"));
+}
+
 TEST_CASE("game look: on a host that draws it, E at a stable opens the Beasts window with look = game: list, card and actions") {
     LookRig b;
     three_beasts(b);
@@ -21457,6 +21578,27 @@ TEST_CASE("lang: the Beasts window of a joined player with 16 beasts fits one me
     b.seconds(5);
     CHECK_MESSAGE(b.host->status(b.id) == "running", b.host->status(b.id));
     for (const auto& l : b.r.fake.log) CHECK_MESSAGE(l.find("is over the channel's") == std::string::npos, l);
+}
+
+TEST_CASE("beastmaster net: a joined player swaps a stored beast with an active one; the same click twice does it once") {
+    BeastRig b({}, true);
+    set_level(b, 2, 1);
+    joined_at_stable(b);
+    const auto first = wins(sent_to(b, 2));
+    REQUIRE(first.size() == 1u);
+    const std::string n = std::to_string(std::atoi(first[0].c_str() + first[0].find("\"n\":") + 4));
+    const auto click_there = [&](const std::string& key) {
+        take_sent(b, 2);
+        from_player(b, 2, 0xBB, "{\"t\":\"click\",\"n\":" + n + ",\"key\":\"" + key + "\"}");
+        const auto sent = wins(sent_to(b, 2));
+        return sent.empty() ? std::string() : sent.back();
+    };
+    click_there("beast.Tusk");
+    CHECK(click_there("make_active").find("\"swap.with.Grey\"") != std::string::npos);
+    CHECK(click_there("swap.with.Grey").find("Tusk is active, Grey goes to the stable.") != std::string::npos);
+    click_there("swap.with.Grey");
+    CHECK(b.saved().find("a 0x00000000000000bb Tusk") != std::string::npos);
+    CHECK(b.saved().find("a 0x00000000000000bb Grey") == std::string::npos);
 }
 
 // ---- 1.37.0: a beast sent at a creature goes at once (go_for.lua) ----
