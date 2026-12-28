@@ -1563,7 +1563,11 @@ function actions.trial(world, player, account, key)
 	local say = require("words").of(player, account)
 	if not account then return say("Your account is not known yet.") end
 	if not key or key == "" then return training.trials:text(require("words").of(player, account), account) end
-	if tostring(key):lower() == "stop" then return training.trials:stop(world, account) end
+	if tostring(key):lower() == "stop" then
+		local answer
+		saving.during(function() answer = training.trials:stop(world, account) end)  -- a won one pays several things: one write
+		return answer
+	end
 	return training.trials:start(world, player, account, key)
 end
 command("trial", "[1, 2, 3, day or stop]: a fight for your beasts out against waves of wild animals, at a Training Grounds; stop ends "

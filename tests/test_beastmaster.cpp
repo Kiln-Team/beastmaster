@@ -18164,6 +18164,16 @@ TEST_CASE("slow disk: a won trial's points, its rest, its deed and its best time
     bite_late(b, fang, b.r.fake.next_spawn_id - 1);
     b.play(12);
     bite_late(b, fang, b.r.fake.next_spawn_id - 1);
+    bool stopped = false;
+    SUBCASE("won") {}
+    SUBCASE("stopped in the second after its last animal") {
+        stopped = true;
+        b.steps(6);
+        REQUIRE_FALSE(b.noted("Novice trial won"));
+        const size_t before = logged(b.r.fake, "WROTE");
+        b.reply("beastmaster.trial stop");
+        CHECK(logged(b.r.fake, "WROTE") <= before + 1);
+    }
     for (int i = 0; i < 40 && !b.noted("Novice trial won"); ++i) b.steps(6);
     REQUIRE(b.noted("Fang: 3 loyalty points."));
     const auto kept = [&] {
@@ -18173,6 +18183,7 @@ TEST_CASE("slow disk: a won trial's points, its rest, its deed and its best time
         CHECK_MESSAGE((n == 0 || n == 4), saved);
         return n == 4;
     };
+    CAPTURE(stopped);
     SUBCASE("in time") {
         int seconds = 0;
         for (; seconds < 30 && !kept(); ++seconds) b.play(1);
