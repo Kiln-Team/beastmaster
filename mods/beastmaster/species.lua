@@ -38,7 +38,7 @@ local mark = words.mark
 
 local M = {}
 
-local WILDBEAST, SCAVENGER = 6, 4
+local WILDBEAST, SCAVENGER, FOGGER = 6, 4, 2
 local WOLF_GRAPH = "3180813f-a50d-47fc-be92-29a2383bd47d"
 local BOAR_GRAPH = "aed0ecec-8a98-4fd3-a450-ab4c508b0ad4"
 local SABRE_GRAPH = "9c1b120e-4901-495c-9cc0-5de134fbe140"
@@ -52,6 +52,11 @@ M.list = {
 		graph = WOLF_GRAPH, factions = { [WILDBEAST] = true }, max_scale = BEAR_SCALE, sleeps = true },
 	{ id = "boar", name = mark("Boar"), plural = mark("boars"), tank = true, role_health = 1.7, role_damage = 0.9, template = "255fd8d9-4447-445d-8ffc-4d9dc0afdd16",
 		graph = BOAR_GRAPH, max_scale = AUROCHS_SCALE },
+	-- the Shroud's boar (Enemy_Fogger_Wildbeast_InfestedBoar): the boar's base health and damage, its own graph and a
+	-- cloud that hurts its enemies, not its owner
+	{ id = "shroud_boar", name = mark("Shroud Boar"), plural = mark("Shroud Boars"), tank = true, role_health = 1.7, role_damage = 0.9, template = "e7236eab-7bed-47e0-b9d7-ada7e983d9ce",
+		graph = "42cd3e8b-c06f-4a34-950f-2d26ec600630",
+		factions = { [FOGGER] = true } },
 	{ id = "sabretooth", name = mark("Sabretooth"), plural = mark("sabretooths"), role_health = 1.15, role_damage = 1.25, template = "50b96064-3ffc-47a2-8c7d-1d592a3c459c",
 		graph = SABRE_GRAPH, max_scale = BEAR_SCALE },
 	{ id = "hound", name = mark("Hound"), plural = mark("hounds"), role_health = 1.3, role_damage = 1.1, template = "87575915-bc75-4611-ab71-0cd4e79535b1",

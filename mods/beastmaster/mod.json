@@ -12,6 +12,7 @@
   "portraits": [
     {"key": "beastmaster.wolf", "template": "478381c5-585f-4264-b373-dbb1ea596eca", "frames": 24, "size": 192},
     {"key": "beastmaster.boar", "template": "255fd8d9-4447-445d-8ffc-4d9dc0afdd16", "frames": 24, "size": 192},
+    {"key": "beastmaster.shroud_boar", "template": "e7236eab-7bed-47e0-b9d7-ada7e983d9ce", "frames": 24, "size": 192},
     {"key": "beastmaster.sabretooth", "template": "50b96064-3ffc-47a2-8c7d-1d592a3c459c", "frames": 24, "size": 192},
     {"key": "beastmaster.hound", "template": "87575915-bc75-4611-ab71-0cd4e79535b1", "frames": 24, "size": 192},
     {"key": "beastmaster.rat", "template": "927e63d6-a53e-4eda-af44-c7a229ac22a1", "frames": 24, "size": 192},
@@ -155,6 +156,7 @@
     {"key": "bait_wolf", "type": "text", "default": "Food_T1_raw_bad_meat_LeanMeat", "label": "Bait for wolves", "live": true, "group": "Baits"},
     {"key": "bait_hound", "type": "text", "default": "Food_T2_Dog_Bait", "label": "Bait for hounds", "live": true, "group": "Baits"},
     {"key": "bait_boar", "type": "text", "default": "Food_T1_raw_bad_meat_LeanMeat", "label": "Bait for boars", "live": true, "group": "Baits"},
+    {"key": "bait_shroud_boar", "type": "text", "default": "Food_T1_raw_bad_meat_LeanMeat", "label": "Bait for Shroud Boars", "live": true, "group": "Baits"},
     {"key": "bait_sabretooth", "type": "text", "default": "Food_T2_Cat_Bait", "label": "Bait for sabretooths", "live": true, "group": "Baits"},
     {"key": "bait_bear", "type": "text", "default": "Food_T1_raw_fruit_Red_Berries", "label": "Bait for bears", "live": true, "group": "Baits"},
     {"key": "bait_aurochs", "type": "text", "default": "Food_T1_Goat_Bait", "label": "Bait for aurochs", "live": true, "group": "Baits"},

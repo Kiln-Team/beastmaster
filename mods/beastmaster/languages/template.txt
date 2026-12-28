@@ -2346,6 +2346,12 @@ to:
 en: boars
 to:
 
+en: Shroud Boar
+to:
+
+en: Shroud Boars
+to:
+
 en: Sabretooth
 to:
 

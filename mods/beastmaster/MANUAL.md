@@ -36,7 +36,7 @@ leave it alone meanwhile, unless you give Attack. Each time takes one bait from 
 
 | Beast | Bait | Where from |
 |---|---|---|
-| Wolves, boars, snakes, foxes, hyenas, jackals | raw lean meat | goats, hophares and rats |
+| Wolves, boars, Shroud Boars, snakes, foxes, hyenas, jackals | raw lean meat | goats, hophares and rats |
 | Bears, rats | red berries | |
 | Hounds | dog bait | the Farmer |
 | Sabretooths, panthers, lions, lionesses, lynxes | cat bait | the Farmer |
@@ -64,7 +64,7 @@ The setting **Help with a player's first beast** turns this off for the world.
 cannot fall while you tame it by defeat, nor for 5 seconds after. If your slots are full it goes home; if your stable is full too you cannot tame
 another.
 
-Beasts of these kinds can be tamed: wolf, hound, boar, sabretooth and rat from the game; and from
+Beasts of these kinds can be tamed: wolf, hound, boar, Shroud Boar, sabretooth and rat from the game; and from
 Beastmaster's pack, Beastmaster: wilds, the bear, aurochs, snakes, foxes, jackals, hyenas, more bears, panthers, lynxes, lions
 and coloured wolves.
 
@@ -223,7 +223,7 @@ Each beast draws a share of them:
 
 | Beasts | Draws | With Menace (3 points) |
 |---|---|---|
-| Tanks: boar, aurochs and bears | 50 % | 80 % |
+| Tanks: boar, Shroud Boar, aurochs and bears | 50 % | 80 % |
 | All other beasts | 20 % | 50 % |
 
 The shares of several beasts add up, and you keep the rest. Your beasts draw at most 90 % of the monsters in all, and at
@@ -258,6 +258,7 @@ at that level, changed by its role, its loyalty, its talents and nature, and two
 | Snake | quick biter | x1.2 | x1.15 |
 | Crimson, golden king, albino snake | their bites are strong already | x1.2 | x1, x0.95, x0.9 |
 | Boar | tank | x1.7 | x0.9 |
+| Shroud Boar | tank; its Shroud cloud hurts its enemies, never you | x1.7 | x0.9 |
 | Aurochs | charging tank | x2.0 | x1.0 |
 | Bear | heavy tank | x2.2 | x1.1 |
 
@@ -371,7 +372,7 @@ button and no talent point to spend. The beast's card names it.
 |---|---|---|
 | Wolves, hound, foxes, hyenas, jackals | Hamstring | the foe is slowed for 6 seconds |
 | Sabretooth, panthers, lynxes, lions | Rend | the foe bleeds for 5 seconds: 60 % of the bite's damage |
-| Boar, aurochs | Pin | the foe cannot walk for 2.5 seconds; not a boss |
+| Boar, Shroud Boar, aurochs | Pin | the foe cannot walk for 2.5 seconds; not a boss |
 | Bears | Sunder | the foe takes 20 % more damage from all beasts for 5 seconds |
 | Snake, rat | Venom | the foe is poisoned for 6 seconds: 60 % of the bite's damage |
 
@@ -395,7 +396,7 @@ itself:
 | Group | Tactic | What it does |
 |---|---|---|
 | Wolves, hounds, foxes, hyenas, jackals | Pack hunt | a foe that one of them bites takes 10 % more damage from the others for 5 seconds |
-| Boars, aurochs | Side by side | each takes 10 % less damage while another is within 8 m of it |
+| Boars, Shroud Boars, aurochs | Side by side | each takes 10 % less damage while another is within 8 m of it |
 | Sabretooths, panthers, lynxes, lions | Pounce | a foe that goes for another of your beasts takes 15 % more from a cat, for 6 seconds from the cat's first bite; again after 10 seconds without a bite |
 | Bears | Shared rage | when one is hit, the others deal 10 % more for 5 seconds |
 | Snakes, rats | Slow poison | their poison (Venom or Poison Breath) lasts 2 seconds longer |
@@ -1241,6 +1242,7 @@ The item a beast is fed, by its debug name (`items meat` in the console finds th
 | Bait for wolves (`bait_wolf`) | `Food_T1_raw_bad_meat_LeanMeat` | Lean Meat |
 | Bait for hounds (`bait_hound`) | `Food_T2_Dog_Bait` | Dog Bait |
 | Bait for boars (`bait_boar`) | `Food_T1_raw_bad_meat_LeanMeat` | Lean Meat |
+| Bait for Shroud Boars (`bait_shroud_boar`) | `Food_T1_raw_bad_meat_LeanMeat` | Lean Meat |
 | Bait for sabretooths (`bait_sabretooth`) | `Food_T2_Cat_Bait` | Cat Bait |
 | Bait for bears (`bait_bear`) | `Food_T1_raw_fruit_Red_Berries` | Red Berries |
 | Bait for aurochs (`bait_aurochs`) | `Food_T1_Goat_Bait` | Goat Bait |
