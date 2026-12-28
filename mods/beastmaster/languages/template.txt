@@ -109,6 +109,12 @@ to:
 
 # ---- the Beasts window ----
 
+en: Wanted (click: no longer)
+to:
+
+en: Mark as wanted
+to:
+
 en: Stable
 to:
 
@@ -1119,7 +1125,13 @@ to:
 en: {kind} (legendary)
 to:
 
+en: Back
+to:
+
 en: Journal: {n} of {all} kinds
+to:
+
+en: Choose a family to see where its kinds are met.
 to:
 
 en: {n} of {all} kinds
@@ -2107,9 +2119,6 @@ to:
 en: You look at {name} ({n} % health).
 to:
 
-en: Back
-to:
-
 en: {n} choices
 to:
 
@@ -2749,6 +2758,12 @@ en: Thornveil
 to:
 
 en: thornveils
+to:
+
+en: desert scorpions
+to:
+
+en: snow sabretooths
 to:
 
 # ---- messages about stables, and what to build ----
@@ -3444,6 +3459,35 @@ to:
 en: Wave {n} is beaten. The next comes in {s} s.
 to:
 
+# ---- a message when a wild one of the kind you look for is near, and the answers to /beastmaster want ----
+
+en: {kind}: no longer wanted.
+to:
+
+en: {kind} can't be marked as wanted: {why}.
+to:
+
+en: {kind} is wanted now: you are told when a wild one is within {n} m.
+to:
+
+en: No kind is marked as wanted. /beastmaster want <kind> marks one: you are told when a wild one is near.
+to:
+
+en: Wanted: {kind}.
+to:
+
+en: It is no longer marked as wanted.
+to:
+
+en: You marked this kind as wanted.
+to:
+
+en: Wanted: {kind}, {n} m to the {way}.
+to:
+
+en: Bait: {item}.
+to:
+
 # ---- a message some seconds after you came into the world ----
 
 en: one of your beasts has finds for you at the Large Stable
@@ -3478,6 +3522,53 @@ en: While you were away: {news}
 to:
 
 en: Welcome back. At home: {news}.
+to:
+
+# ---- how a kind is met in the wild, behind its name in the Journal ("Fox: now and then in place of wolves. Bait: Lean Meat.") ----
+
+en: only born at a Breeding Den
+to:
+
+en: never met in the wild
+to:
+
+en: not in the wild: the wilds pack is missing here
+to:
+
+en: not in the wild: animals in place of the game's are set to 0 % on this world
+to:
+
+en: not in the wild: rare colours are set to 0 % on this world
+to:
+
+en: not in the wild: legends are set to 0 % on this world
+to:
+
+en: on a dedicated server only born at a Breeding Den
+to:
+
+en: never on a dedicated server
+to:
+
+en: not in the wild: rare wild beasts are off on this world
+to:
+
+en: now and then in place of {kinds}
+to:
+
+en: rarely in place of {kinds}
+to:
+
+en: now and then one comes near you out in the open
+to:
+
+en: lives wild in the Shroud
+to:
+
+en: lives with the Scavengers
+to:
+
+en: lives wild in the world
 to:
 
 # ---- the answer to Whistle ----

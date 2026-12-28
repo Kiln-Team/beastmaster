@@ -27,6 +27,7 @@
 --   stays:      false: the Sleep state never holds it while its owner stands still (it only turns, and roams)
 --   small:      a critter that is everywhere (the rat): taming with nothing under the crosshair takes any other kind
 --               near first
+--   in_shroud:  true: a wild one lives in the Shroud (the journal says so: where.lua)
 --   carrier:    a pack beast (the llama): it carries a bag and never fights, has a slot of its own (one out per player)
 --               and is never wild nor tamed (it has no graph to be known by)
 --   armoured:   { [tier of armour] = template }: its bodies with armour on, on the same graph at the same scale (look.lua)
@@ -56,7 +57,7 @@ M.list = {
 	-- cloud that hurts its enemies, not its owner
 	{ id = "shroud_boar", name = mark("Shroud Boar"), plural = mark("Shroud Boars"), tank = true, role_health = 1.7, role_damage = 0.9, template = "e7236eab-7bed-47e0-b9d7-ada7e983d9ce",
 		graph = "42cd3e8b-c06f-4a34-950f-2d26ec600630",
-		factions = { [FOGGER] = true } },
+		factions = { [FOGGER] = true }, in_shroud = true },
 	{ id = "sabretooth", name = mark("Sabretooth"), plural = mark("sabretooths"), role_health = 1.15, role_damage = 1.25, template = "50b96064-3ffc-47a2-8c7d-1d592a3c459c",
 		graph = SABRE_GRAPH, max_scale = BEAR_SCALE },
 	{ id = "hound", name = mark("Hound"), plural = mark("hounds"), role_health = 1.3, role_damage = 1.1, template = "87575915-bc75-4611-ab71-0cd4e79535b1",

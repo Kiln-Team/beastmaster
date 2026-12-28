@@ -3499,3 +3499,119 @@ en: {names} keeps its spot (Stay or Guard).
 en: {names} keep their spots (Stay or Guard).
 one: {names} tient son poste (Rester ou Garder ici).
 many: {names} tiennent leur poste (Rester ou Garder ici).
+
+# the Journal page and /beastmaster journal (journal.lua:114)
+en: Choose a family to see where its kinds are met.
+to: Choisissez une famille pour voir où rencontrer ses espèces.
+
+# the names of the kinds; they also stand inside sentences (species_wilds.lua:395)
+en: desert scorpions
+to: scorpions du désert
+
+# the names of the kinds; they also stand inside sentences (species_wilds.lua:399)
+en: snow sabretooths
+to: dents-de-sabre des neiges
+
+# where.lua:37
+en: only born at a Breeding Den
+to: seulement par l'élevage
+
+# where.lua:38
+en: not in the wild: the wilds pack is missing here
+to: pas à l'état sauvage : le pack « wilds » manque ici
+
+# where.lua:42
+en: not in the wild: animals in place of the game's are set to 0 % on this world
+to: pas à l'état sauvage : les animaux à la place de ceux du jeu sont réglés sur 0 % dans ce monde
+
+# where.lua:44
+en: not in the wild: rare colours are set to 0 % on this world
+to: pas à l'état sauvage : les couleurs rares sont réglées sur 0 % dans ce monde
+
+# where.lua:45
+en: not in the wild: legends are set to 0 % on this world
+to: pas à l'état sauvage : les légendes sont réglées sur 0 % dans ce monde
+
+# where.lua:47
+en: on a dedicated server only born at a Breeding Den
+to: sur un serveur dédié, seulement par l'élevage
+
+# where.lua:47
+en: never on a dedicated server
+to: jamais sur un serveur dédié
+
+# where.lua:50
+en: not in the wild: rare wild beasts are off on this world
+to: pas à l'état sauvage : les bêtes sauvages rares sont désactivées dans ce monde
+
+# where.lua:52
+en: never met in the wild
+to: jamais à l'état sauvage
+
+# where.lua:77
+en: now and then in place of {kinds}
+to: prend parfois la place des {kinds}
+
+# where.lua:77
+en: rarely in place of {kinds}
+to: prend rarement la place des {kinds}
+
+# where.lua:80
+en: now and then one comes near you out in the open
+to: apparaît parfois près de vous en plein air
+
+# where.lua:81
+en: lives wild in the Shroud
+to: vit à l'état sauvage dans le Shroud
+
+# where.lua:82
+en: lives with the Scavengers
+to: vit avec les Pillards
+
+# where.lua:83
+en: lives wild in the world
+to: vit à l'état sauvage dans le monde
+
+# where.lua:91
+en: Bait: {item}.
+to: Appât : {item}.
+
+# the Beasts window (beasts_window.lua:195)
+en: Wanted (click: no longer)
+to: Recherché (clic : arrêter)
+
+# the Beasts window (beasts_window.lua:196)
+en: Mark as wanted
+to: Rechercher cette espèce
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:57)
+en: {kind}: no longer wanted.
+to: {kind} : plus recherché.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:60)
+en: {kind} can't be marked as wanted: {why}.
+to: Impossible à rechercher ({kind}) : {why}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:63)
+en: {kind} is wanted now: you are told when a wild one is within {n} m.
+to: Recherché : {kind}. Vous serez prévenu quand une bête sauvage de cette espèce sera à moins de {n} m.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:69)
+en: No kind is marked as wanted. /beastmaster want <kind> marks one: you are told when a wild one is near.
+to: Vous ne recherchez aucune espèce. /beastmaster want <espèce> en marque une : vous serez prévenu quand une bête sauvage sera proche.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:70)
+en: Wanted: {kind}.
+to: Recherché : {kind}.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:77)
+en: It is no longer marked as wanted.
+to: Vous ne recherchez plus cette espèce.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:95)
+en: You marked this kind as wanted.
+to: Vous recherchez cette espèce.
+
+# a message when a wild one of the kind you look for is near, and the answers to /beastmaster want (wanted.lua:123)
+en: Wanted: {kind}, {n} m to the {way}.
+to: Recherché : {kind}, à {n} m {way}.

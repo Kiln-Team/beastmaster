@@ -13,7 +13,7 @@
 --   kinds: the game creatures that are now and then one of ours instead (replace.lua): a wild creature on `graph` in
 --     `faction`; `model` is the game's render model, read on the host's client world (it shares the server's entity
 --     ids); a kind with `needs_model` is only known by it (otherwise the first kind of its graph and faction stands in:
---     a dedicated server has no client world). `animals` come at wild_replace_pct, `coats` (stronger colour
+--     a dedicated server has no client world); `plural`: how the journal names it (where.lua; the kinds with beasts). `animals` come at wild_replace_pct, `coats` (stronger colour
 --     versions) at wild_coat_pct, and wild_legend_pct of either is one of `legends`; `beast` names a beasts entry (none: the goat, ram, deer and elk run the wildlife AI
 --     and cannot fight, so they are never tamed).
 local mark = require("words").mark
@@ -338,7 +338,7 @@ local CAT_LEGENDS = { { name = "wilds_legend_mossback", template = "1f7ded1e-f06
 local DESERT_LEGENDS = { { name = "wilds_legend_sunmane", template = "b2f62933-f28c-477c-953c-8cbfd96a679d", scale = 1.07, beast = "sunmane" } }
 
 M.kinds = {
-	{ id = "wolf", graph = WOLF_GRAPH, faction = WILDBEAST, model = "91e2d4cc-01c9-4203-a92e-b08769364522",
+	{ id = "wolf", plural = mark("wolves"), graph = WOLF_GRAPH, faction = WILDBEAST, model = "91e2d4cc-01c9-4203-a92e-b08769364522",
 		legends = WOLF_LEGENDS,
 		animals = {
 			{ name = "wilds_fox", template = "2e377d42-ff1e-4e6e-b77a-1596e9404afd", scale = 0.65, beast = "fox" },
@@ -363,7 +363,7 @@ M.kinds = {
 				beast = "silver_jackal" },
 		},
 	},
-	{ id = "sabretooth", graph = SABRE_GRAPH, faction = WILDBEAST, model = "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
+	{ id = "sabretooth", plural = mark("sabretooths"), graph = SABRE_GRAPH, faction = WILDBEAST, model = "5a45d5a3-c91f-4a96-bc75-ec80f2b18ae8",
 		legends = CAT_LEGENDS,
 		animals = {
 			{ name = "wilds_bear", template = "ebb758bf-64b9-4b77-ad45-931e2dcfa78c", scale = 1.0,
@@ -392,11 +392,11 @@ M.kinds = {
 	-- the desert's animals where the game's desert scorpions live: a scorpion (WildBeast) can be a lion, lioness or
 	-- hyena instead; no wolf or sabretooth lives in the desert. The game has two scorpions on that graph, each with its
 	-- own model (a hosted game names it): one kind each, the same pool
-	{ id = "scorpion", graph = SCORPION_GRAPH, faction = WILDBEAST, model = "008cb5a3-aa21-4932-a77b-14017e6089ff",
+	{ id = "scorpion", plural = mark("desert scorpions"), graph = SCORPION_GRAPH, faction = WILDBEAST, model = "008cb5a3-aa21-4932-a77b-14017e6089ff",
 		animals = DESERT_ANIMALS, coats = DESERT_COATS, legends = DESERT_LEGENDS },
-	{ id = "fire_scorpion", graph = SCORPION_GRAPH, faction = WILDBEAST, model = "ace9ce59-fd58-4f12-b05d-2209db6cbf70",
+	{ id = "fire_scorpion", plural = mark("desert scorpions"), graph = SCORPION_GRAPH, faction = WILDBEAST, model = "ace9ce59-fd58-4f12-b05d-2209db6cbf70",
 		animals = DESERT_ANIMALS, coats = DESERT_COATS, legends = DESERT_LEGENDS },
-	{ id = "snow_sabretooth", graph = SABRE_GRAPH, faction = WILDBEAST, model = "3d555869-f7ef-4462-b341-06cad1b2d7e6",
+	{ id = "snow_sabretooth", plural = mark("snow sabretooths"), graph = SABRE_GRAPH, faction = WILDBEAST, model = "3d555869-f7ef-4462-b341-06cad1b2d7e6",
 		legends = CAT_LEGENDS,
 		needs_model = true,
 		animals = {
