@@ -92,6 +92,13 @@ def test_the_controller_mod_runs_words_that_exist():
         word = key["does"]["command"].split()
         assert word[0] == "beastmaster" and word[1] in commands()
         assert key["does"]["commandTarget"] == "server"
+    words = {key["does"]["command"].split(" ", 1)[1] for key in keys.values()}
+    assert words >= {"attack", "follow", "stay", "guard", "go", "inspect"}  # the orders in a fight, without the list
+    for name, key in keys.items():  # only the page has a button at the start: the game uses the others
+        assert key["key"] == "None" and (name == "orders" or key["additionalKeys"]["controller"] == "None"), name
+    rows = re.findall(r"^\| ([^|]+) \| ([^|]+) \| `/beastmaster ([a-z ]+)` \|$", (pack / "README.md").read_text(encoding="utf-8"), re.M)
+    assert [(b == "none", w) for _, b, w in rows] == [
+        (k["additionalKeys"]["controller"] == "None", k["does"]["command"].split(" ", 1)[1]) for k in keys.values()]
 
 
 def test_the_readme_stays_short_and_names_the_keys():

@@ -13,6 +13,43 @@
       "additionalKeys": { "controller": "None" },
       "description": "Whistle: your beasts come to you",
       "does": { "command": "beastmaster whistle", "commandTarget": "server" }
+    },
+    "attack": {
+      "key": "None",
+      "additionalKeys": { "controller": "None" },
+      "description": "Attack: your beasts go for the creature you look at",
+      "help": "At nothing: the nearest monster where you look, else what hit you last.",
+      "does": { "command": "beastmaster attack", "commandTarget": "server" }
+    },
+    "follow": {
+      "key": "None",
+      "additionalKeys": { "controller": "None" },
+      "description": "Follow: the beast you look at, else all of them, follow you again",
+      "does": { "command": "beastmaster follow", "commandTarget": "server" }
+    },
+    "stay": {
+      "key": "None",
+      "additionalKeys": { "controller": "None" },
+      "description": "Stay: the beast you look at, else all of them, stay where they are",
+      "does": { "command": "beastmaster stay", "commandTarget": "server" }
+    },
+    "guard": {
+      "key": "None",
+      "additionalKeys": { "controller": "None" },
+      "description": "Guard here: as Stay, and they go at monsters that come near",
+      "does": { "command": "beastmaster guard", "commandTarget": "server" }
+    },
+    "go": {
+      "key": "None",
+      "additionalKeys": { "controller": "None" },
+      "description": "Go there: your beasts go to the ground you look at and guard it",
+      "does": { "command": "beastmaster go", "commandTarget": "server" }
+    },
+    "inspect": {
+      "key": "None",
+      "additionalKeys": { "controller": "None" },
+      "description": "Inspect the creature you look at",
+      "does": { "command": "beastmaster inspect", "commandTarget": "server" }
     }
   }
 }

@@ -483,7 +483,8 @@ The wheel follows the mouse only. The **Orders page** has the same choices as a 
 **Open it with a button.** Key settings of a mod like this one take a keyboard key only (Page Down for this page). So either:
 
 - switch on **Beastmaster Controller**, the small extra mod in the same download: **LB + Back** opens the page. In Kiln's menu
-  under **Keys**, in the Controller column, you can choose another button, and one for the whistle. The server you
+  under **Keys**, in the Controller column, you can choose another button, and one each for the whistle, Attack, Follow, Stay, Guard here,
+  Go there and Inspect: none of these has one at the start. An order is for what you look at as you press. The server you
   play on needs Kiln too; or
 - let Steam's controller layout for the game press **Page Down** with a button of your choice. Whistle and Inspect have
   keys for that too.
