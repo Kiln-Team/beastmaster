@@ -1,7 +1,7 @@
 {
  "id": "emf_beastmaster_wilds",
  "title": "Beastmaster: wilds",
- "version": "2.2.1",
+ "version": "2.2.2",
  "packs": [
   "beastmaster_bear.json",
   "beastmaster_beasts.json"
@@ -216,7 +216,7 @@
   },
   {
    "name": "wilds_wolf",
-   "glb": "../../../analysis/models/bodies139b/wolf.glb",
+   "glb": "../../../analysis/models/bodies142/wolf.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -251,7 +251,7 @@
   },
   {
    "name": "wilds_wolf_white",
-   "glb": "../../../analysis/models/bodies139b/wolf.glb",
+   "glb": "../../../analysis/models/bodies142/wolf.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -283,7 +283,7 @@
   },
   {
    "name": "wilds_wolf_black",
-   "glb": "../../../analysis/models/bodies139b/wolf.glb",
+   "glb": "../../../analysis/models/bodies142/wolf.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -315,7 +315,7 @@
   },
   {
    "name": "wilds_wolf_red",
-   "glb": "../../../analysis/models/bodies139b/wolf.glb",
+   "glb": "../../../analysis/models/bodies142/wolf.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3024,7 +3024,7 @@
   },
   {
    "name": "wilds_wolf_young",
-   "glb": "../../../analysis/models/bodies141/wolf_cub.glb",
+   "glb": "../../../analysis/models/bodies142/wolf_cub.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3050,7 +3050,7 @@
   },
   {
    "name": "wilds_wolf_young_white",
-   "glb": "../../../analysis/models/bodies141/wolf_cub.glb",
+   "glb": "../../../analysis/models/bodies142/wolf_cub.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3076,7 +3076,7 @@
   },
   {
    "name": "wilds_wolf_young_black",
-   "glb": "../../../analysis/models/bodies141/wolf_cub.glb",
+   "glb": "../../../analysis/models/bodies142/wolf_cub.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3102,7 +3102,7 @@
   },
   {
    "name": "wilds_wolf_young_red",
-   "glb": "../../../analysis/models/bodies141/wolf_cub.glb",
+   "glb": "../../../analysis/models/bodies142/wolf_cub.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3847,7 +3847,7 @@
   },
   {
    "name": "wilds_wolf_frost",
-   "glb": "../../../analysis/models/bodies139b/wolf.glb",
+   "glb": "../../../analysis/models/bodies142/wolf.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4192,7 +4192,7 @@
   },
   {
    "name": "wilds_wolf_young_frost",
-   "glb": "../../../analysis/models/bodies141/wolf_cub.glb",
+   "glb": "../../../analysis/models/bodies142/wolf_cub.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4453,7 +4453,7 @@
   },
   {
    "name": "wilds_legend_stormcrest",
-   "glb": "../../../analysis/models/bodies139b/legend_stormcrest.glb",
+   "glb": "../../../analysis/models/bodies142/legend_stormcrest.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
