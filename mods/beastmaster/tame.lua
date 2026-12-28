@@ -354,8 +354,13 @@ function T:feed(world, player)
 	local need = self:feeds(sp)
 	-- emf.take raises an error for an item name the game does not know (a typo in the setting, a game update): that
 	-- must not stop the mod
+	local account = world:account(player)
 	local called, ok = pcall(emf.take, world, player, bait, 1, function(w, taken)
-		if self.channels[player] ~= ch then return end  -- broken off meanwhile
+		-- won over, broken off or dead meanwhile (T:step says so): nothing ate it
+		if self.channels[player] ~= ch or self.dead[id] or not alive(w, id) then
+			if (taken or 0) > 0 and w:account(player) == account then pcall(emf.give, w, player, bait, taken) end
+			return
+		end
 		if (taken or 0) < 1 then
 			self:stop(w, player, say("You have no {item} to feed {beast}.", { item = food_word(bait, say), beast = species.the(sp, say) }))
 			return

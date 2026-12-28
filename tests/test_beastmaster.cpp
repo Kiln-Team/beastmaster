@@ -22722,3 +22722,183 @@ TEST_CASE("riders: Attack at a wild animal of Riders of Embervale says why your 
     CHECK(b.reply("beastmaster.attack") == "Your beasts attack (1).");
     CHECK(ordered(b, 1234) == 73u);
 }
+
+// --- beasts in the world with their owner: what a reused id, a late answer or a leaving player must not change ----------
+TEST_CASE("ability: a foe's id given out again after its death is a new foe: no wound, no Sunder") {
+    AbilityRig cat("sabretooth");
+    cat.bite();
+    cat.seconds(2);
+    REQUIRE_FALSE(cat.r.fake.damages.empty());
+    deliver(cat.r.fake, "EntityDiedEvent", died_event(70));  // and a new creature has the id before the next step
+    cat.clear();
+    cat.seconds(5);
+    CHECK(cat.r.fake.damages.empty());
+
+    AbilityRig bear("bear");
+    bear.bite();
+    deliver(bear.r.fake, "EntityDiedEvent", died_event(70));
+    bear.bite();
+    CHECK(bear.r.fake.damages.empty());
+}
+
+namespace {
+void bait_taken(BeastRig& b, size_t i, int32_t taken = 1) {
+    const EmfItemsRequest t = b.r.fake.takes.at(i);
+    t.cb(kServer, t.entity, t.item, t.count, taken, t.user);
+    REQUIRE_MESSAGE(b.host->status(b.id) == "running", b.host->status(b.id));
+}
+int32_t given_back(BeastRig& b, uint32_t player, uint32_t item) {
+    int32_t n = 0;
+    for (const auto& g : b.r.fake.gives)
+        if (g.player == player && g.item == item) n += g.count;
+    return n;
+}
+void feeding(BeastRig& b) {
+    b.r.fake.item_names[kLeanMeat] = "Food_T1_raw_bad_meat_LeanMeat";
+    b.look(1, 0, 10.5, 0, 0);
+    b.beast(50, kWolfGraph, 0, 5, kWildBeast, 100, 100);
+}
+}  // namespace
+
+TEST_CASE("feeding: a bait taken after the beast is won over, or after the feeding broke off, comes back") {
+    BeastRig b;
+    feeding(b);
+    for (int i = 0; i < 4; ++i) b.reply("beastmaster.feed");  // pressed fast: all four are asked for before one is taken
+    REQUIRE(b.r.fake.takes.size() == 4u);
+    for (size_t i = 0; i < 4; ++i) bait_taken(b, i);
+    CHECK(b.noted("You tamed a wolf"));
+    CHECK(given_back(b, 1, kLeanMeat) == 1);
+
+    BeastRig gone;
+    feeding(gone);
+    gone.reply("beastmaster.feed");
+    gone.reply("beastmaster.feed");
+    place(gone.r.fake, 1, 0, 10, -30);
+    gone.seconds(4);
+    REQUIRE(gone.noted("too far"));
+    bait_taken(gone, 0);
+    CHECK(given_back(gone, 1, kLeanMeat) == 1);
+    bait_taken(gone, 1, 0);  // nothing was taken: nothing comes back
+    CHECK(given_back(gone, 1, kLeanMeat) == 1);
+}
+
+TEST_CASE("feeding: a beast that died before the last bait was taken is not tamed, and the bait comes back") {
+    BeastRig b;
+    feeding(b);
+    for (int i = 0; i < 3; ++i) b.reply("beastmaster.feed");
+    REQUIRE(b.r.fake.takes.size() == 3u);
+    bait_taken(b, 0);
+    bait_taken(b, 1);
+    b.r.fake.attrs[{50, EMF_ATTR_HEALTH}] = 0;
+    deliver(b.r.fake, "EntityDiedEvent", died_event(50));
+    bait_taken(b, 2);
+    b.seconds(2);
+    CHECK_FALSE(b.noted("You tamed a wolf"));
+    CHECK(b.noted("died: taming stopped"));
+    CHECK(says(b.reply("beastmaster.list"), "no beasts"));
+    CHECK(given_back(b, 1, kLeanMeat) == 1);
+}
+
+TEST_CASE("beastmaster orders: an order the game refuses leaves the beast on the post it has") {
+    BeastRig b;
+    wolf_out(b);
+    REQUIRE(says(b.reply("beastmaster.stay"), "stays here"));
+    const uint32_t mark = b.guards().back().second;
+    b.r.fake.spawn_fails = true;
+    CHECK(says(b.reply("beastmaster.guard"), "no beast can stand there"));
+    b.r.fake.spawn_fails = false;
+    b.seconds(1);
+    CHECK_FALSE(was_destroyed(b.r.fake, mark));
+    CHECK(says(b.reply("beastmaster.list"), "out, stays"));
+    CHECK(b.guards().back() == std::make_pair(1234u, mark));
+}
+
+TEST_CASE("welcome: a beast that fell as its owner left is told when they come back") {
+    BeastRig b;
+    write(b.data, "b 0x00000000000000bb wolf 0 1 Grey\n");
+    b.spawnable(3);
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(3);
+    REQUIRE(b.r.fake.spawns.size() == 1u);
+    b.r.fake.attrs[{1234, EMF_ATTR_HEALTH}] = 0;
+    deliver(b.r.fake, "EntityDiedEvent", died_event(1234));
+    remove_entity(b.r.fake, 2);
+    b.seconds(20);
+    CHECK(says(b.saved(), "\nx 0x00000000000000bb Grey fell"));
+    b.r.fake.tells.clear();
+    add_player(b.r.fake, 2, 0xBB, 30, 10, 0);
+    component<ecs::Level>(b.r.fake, 2).dataStorage[0] = 10;
+    add_entity(b.r.fake, 2);
+    b.seconds(40);
+    int heard = 0;
+    for (const auto& [player, text] : b.r.fake.tells) heard += player == 2 && says(text, "While you were away: Grey fell");
+    CHECK(heard == 1);
+}
+
+TEST_CASE("beastmaster net: a joined player's game that lost the line gets it again when it says its language") {
+    BeastRig b({}, true);
+    b.r.fake.net_peer_version = 1;
+    write(b.data, "b 0x00000000000000bb wolf 80 0 Grey\n");
+    b.r.fake.session = 2;
+    fire_load(1);
+    from_player(b, 2, 0xBB, R"({"t":"lang","code":"en_us"})");
+    b.seconds(3);
+    take_sent(b, 2);
+    b.seconds(3);
+    REQUIRE(take_sent(b, 2).empty());
+    from_player(b, 2, 0xBB, R"({"t":"lang","code":"en_us"})");  // its script was loaded anew: it has no line
+    b.seconds(1);
+    const auto again = take_sent(b, 2);
+    REQUIRE(again.size() == 1u);
+    CHECK(says(again[0], "\"t\":\"line\""));
+    b.seconds(3);
+    CHECK(take_sent(b, 2).empty());  // once
+    b.seconds(80);  // rested
+    b.spawnable(1);
+    REQUIRE(says(b.reply("beastmaster.as #2 call Grey"), "comes"));
+    b.seconds(1);
+    take_sent(b, 2);
+    REQUIRE(says(b.reply("beastmaster.as #2 dismiss Grey"), "goes home"));
+    from_player(b, 2, 0xBB, R"({"t":"lang","code":"en_us"})");
+    b.seconds(1);
+    bool cleared = false;  // a line that is empty by now still goes there: the one shown there goes away
+    for (const auto& m : take_sent(b, 2)) cleared = cleared || (says(m, "\"t\":\"line\"") && !says(m, "Grey"));
+    CHECK(cleared);
+}
+
+TEST_CASE("names: 20 characters in any script; a joined player's line has at most the 40 bytes of one their game takes") {
+    BeastRig b({}, true);
+    b.r.fake.net_peer_version = 1;
+    b.reply("beastmaster.as #2 give wolf");
+    std::string twenty, wolves;
+    for (int i = 0; i < 20; ++i) twenty += "ж", wolves += "狼";  // 40 and 60 bytes
+    CHECK(says(b.reply("beastmaster.as #2 rename 1 " + twenty), twenty));
+    CHECK(says(b.reply("beastmaster.as #2 rename 1 " + twenty + "a"), "1-20"));
+    CHECK(says(b.reply("beastmaster.as #2 list"), "1. " + twenty + " - wolf"));
+    CHECK(says(b.reply("beastmaster.as #2 rename 1 " + wolves), wolves));
+    b.seconds(2);
+    b.r.fake.session = 2;
+    fire_load(1);
+    b.seconds(1);
+    CHECK(says(b.reply("beastmaster.as #2 list"), "1. " + wolves + " - wolf"));  // kept with the world
+    b.spawnable(1);
+    take_sent(b, 2);
+    REQUIRE(says(b.reply("beastmaster.as #2 call 1"), "comes"));
+    b.seconds(1);
+    relay_down(b, 2);
+    client_steps(b, 181 + 60);
+    CHECK(says(b.hud("out"), "狼狼狼狼"));
+    CHECK(says(b.hud("out"), "(out)"));
+
+    write(b.data, "b 0x00000000000000aa wolf 0 0 " + twenty + "\nb 0x00000000000000bb wolf 0 0 " + twenty + "\n");
+    b.r.fake.session = 3;
+    fire_load(1);
+    place(b.r.fake, 2, 3, 10, 0);
+    b.seconds(1);
+    b.reply("beastmaster.gift 1");
+    b.reply("beastmaster.as #2 accept");
+    std::string cut;  // a name taken there gets a number, and 20 characters in all
+    for (int i = 0; i < 16; ++i) cut += "ж";
+    CHECK(says(b.reply("beastmaster.as #2 list"), "2. " + cut + ".. 2 - wolf"));
+}
