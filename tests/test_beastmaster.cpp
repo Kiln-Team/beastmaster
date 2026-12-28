@@ -18138,6 +18138,55 @@ TEST_CASE("trial: it is won when its last animal is beaten, also when the time r
     }
 }
 
+TEST_CASE("slow disk: a won trial's points, its rest, its deed and its best time are saved together, within 20 seconds or at a reload") {
+    TrialRig b;
+    extra_species(b, "local clock, real, last = 0, emf.save_world_data, nil\n"
+                     "os.clock = function() return clock end\n"
+                     "emf.save_world_data = function(text)\n"
+                     "  if text ~= last then last = text; clock = clock + 2.5; emf.log('WROTE') end\n  return real(text)\nend\n"
+                     "return {}\n");
+    REQUIRE_FALSE(says(b.host->status(b.id), "error"));
+    b.play(33);
+    b.reply("beastmaster.dismiss all");  // (one of them the reload left at home)
+    b.play(5);
+    b.spawnable(1);
+    const uint32_t fang = b.r.fake.next_spawn_id;
+    b.reply("beastmaster.call Fang");
+    b.play(5);
+    REQUIRE(says(b.reply("beastmaster.trial 1"), "trial for Fang:"));
+    b.spawnable(20);
+    for (uint32_t id = b.r.fake.next_spawn_id; id < b.r.fake.next_spawn_id + 20; ++id) {
+        component<ecs::Health>(b.r.fake, id).dataStorage[2] = 100;
+        component<ecs::SpawnTime>(b.r.fake, id).spawnTime.value = 7000000000000LL + id;
+    }
+    b.grounds_at(10);
+    b.play(7);
+    bite_late(b, fang, b.r.fake.next_spawn_id - 1);
+    b.play(12);
+    bite_late(b, fang, b.r.fake.next_spawn_id - 1);
+    for (int i = 0; i < 40 && !b.noted("Novice trial won"); ++i) b.steps(6);
+    REQUIRE(b.noted("Fang: 3 loyalty points."));
+    const auto kept = [&] {
+        const std::string saved = b.saved();
+        const int n = says(saved, "y " + kMine + " 3 Fang") + says(saved, "\ntb " + kMine + " 24.00 Fang") +
+                      says(saved, "trials:1 Fang") + says(saved, "\ntr " + kMine + " ");
+        CHECK_MESSAGE((n == 0 || n == 4), saved);
+        return n == 4;
+    };
+    SUBCASE("in time") {
+        int seconds = 0;
+        for (; seconds < 30 && !kept(); ++seconds) b.play(1);
+        CHECK(seconds <= 21);
+        const size_t writes = logged(b.r.fake, "WROTE");
+        b.play(30);
+        CHECK(logged(b.r.fake, "WROTE") <= writes + 1);
+    }
+    SUBCASE("a reload") {
+        b.edit_main("local wild_mod = require(\"wild\")\n", "-- reloaded\n");
+        CHECK(kept());
+    }
+}
+
 TEST_CASE("trial: refused away from a Training Grounds, without a beast out, under roofs, with the setting off; one at a time there") {
     TrialRig b;
     place(b.r.fake, 1, -12, 10, 0);
