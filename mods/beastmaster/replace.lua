@@ -43,6 +43,7 @@ M.ASK_S = 1          -- s the host's client world has to name a creature's model
 M.ALPHA_STRENGTH = 1.5
 M.ALPHA_NEAR_M = 60
 M.SAVE_S = 30        -- s a new animal waits for a save of something else before one is made for it
+local PLAYER_MAX = 1023  -- players have the lowest entity ids (census.lua)
 local SIZE_EPS = 0.005
 local FRESH_STEPS = 60   -- server steps the game has to place an animal it was asked for
 
@@ -411,11 +412,12 @@ local function walk_slice(self, world, now)
 	for k = w.i, last do
 		local id = w.ids[k]
 		w.present[id] = true
-		local f = get(world, "Faction", id)
+		-- (one looked at before is let be: nothing is asked about it; players have the lowest ids)
+		local f = not self.seen[id] and not self.ours[id] and get(world, "Faction", id)
 		if f then
-			if get(world, "PlayerState", id) then
+			if id <= PLAYER_MAX and get(world, "PlayerState", id) then
 				w.players[#w.players + 1] = id
-			elseif not self.seen[id] and not self.ours[id] then
+			else
 				local graph = kind_graph(world, id, f)
 				if graph then
 					self.seen[id] = true

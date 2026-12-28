@@ -652,7 +652,7 @@ function W:refresh(world, force)
 	local def = self:def(world)
 	local counts = self.screen.counts_down
 	local sig = def_signature(def, counts, countdown.leads(self:say()))
-	local full = def_signature(def)
+	local full = counts and def_signature(def) or sig  -- (the same text on a screen that does not count)
 	local now = self.env.now(world)
 	if not force and sig == self.drawn then
 		if not counts or full == self.drawn_full then return end

@@ -1,6 +1,8 @@
 // Beastmaster (mods/beastmaster), run by the Lua host from a copy of the shipped folder, with fake engine events,
 // components and commands (tests/lua_mod_rig.h).
 #include "game_bindings.h"
+#include <utility>
+
 #include "lua_mod_rig.h"
 #include "lua_step_count.h"
 
@@ -11681,6 +11683,47 @@ TEST_CASE("census: at 10 steps a second a creature in a big world is known as so
     }
 }
 
+TEST_CASE("census: after one long step the next ones go over no more of the world than any other") {
+    BeastRig b;
+    crowd(b, 24000);
+    b.steps(600);
+    StepCount count(*b.host, b.id);
+    auto most = [&](bool hitch) {  // calls and instructions of the census in one step, over ten seconds
+        count.clear();
+        for (int i = 0; i < 600; ++i) {
+            b.steps(1, hitch && i % 47 == 0 ? 24 : 1);  // 0.4 s
+            count.end_step();
+        }
+        return count.parts["census"].worst;
+    };
+    const StepCost even = most(false), torn = most(true);
+    CAPTURE(even.calls);
+    CAPTURE(torn.calls);
+    CHECK(torn.calls < even.calls * 3 / 2);
+    CHECK(torn.lua < even.lua * 3 / 2);
+}
+
+TEST_CASE("census: the world's ids are copied in a step of their own, and in a very big world less often") {
+    for (const uint32_t n : {24000u, 100000u}) {
+        CAPTURE(n);
+        BeastRig b;
+        crowd(b, n);
+        b.steps(900);
+        StepCount count(*b.host, b.id);
+        int copies = 0;
+        for (int i = 0; i < 1800; ++i) {
+            b.steps(1);
+            const StepCost c = count.parts["census"].now;
+            count.end_step();
+            if (c.ids < n) continue;
+            ++copies;
+            CHECK(c.calls <= 3);  // the clock and the copy: nothing asked about an entity
+        }
+        CHECK(copies >= (n > 60000 ? 19 : 28));
+        CHECK(copies <= (n > 60000 ? 21 : 31));
+    }
+}
+
 TEST_CASE("census: in a big world whose list changes its order, loses a long run and gets a new one every creature stays known") {
     BeastRig b;
     crowd(b, 12000);
@@ -11975,12 +12018,14 @@ struct TimedWorld : BusyWorld {
     static constexpr uint32_t kFight = 85000;
     uint32_t players;
     bool fight;
+    int out, each;  // beasts out for each player (five: a pack llama too), monsters by each player in a fight
     uint32_t next_foe = kFight;
     std::vector<uint32_t> foes;
     static double x_of(uint32_t p) { return 12.0 + 6.0 * (p % 4); }
     static double z_of(uint32_t p) { return p < 5 ? 14.0 : 24.0; }
 
-    TimedWorld(uint32_t n, bool f) : BusyWorld(21000, 2200, 800), players(n), fight(f) {
+    TimedWorld(uint32_t n, bool f, int beasts = 5, int monsters = 3, uint32_t props = 21000, uint32_t animals = 2200)
+        : BusyWorld(props, animals, 800), players(n), fight(f), out(beasts), each(monsters) {
         r.fake.net_peer_version = 1;
         for (uint32_t p = 1; p <= 4; ++p)
             if (p > n) leave_player(p);
@@ -11997,9 +12042,9 @@ struct TimedWorld : BusyWorld {
             const unsigned accounts[] = {0xAA, 0xBB, 0xCC, 0xDD};
             std::snprintf(a, sizeof a, "0x%016x", p <= 4 ? accounts[p - 1] : 0xA0 + p);
             for (int i = 0; i < 16; ++i) {
-                const bool out = i < 5;
+                const bool called = i < out;
                 const std::string name = "B" + std::to_string(p) + "x" + std::to_string(i);
-                save += std::string("b ") + a + " " + kinds[out ? i : i % 4] + " 0 " + (out ? "1 " : "0 ") + name + "\n";
+                save += std::string("b ") + a + " " + kinds[called ? i : i % 4] + " 0 " + (called ? "1 " : "0 ") + name + "\n";
                 save += std::string("y ") + a + " 100 " + name + "\n";
                 if (i < 4) save += std::string("a ") + a + " " + name + "\nh " + a + " 1700 1 50 " + name + "\n";
             }
@@ -12009,14 +12054,15 @@ struct TimedWorld : BusyWorld {
         fire_load(1);
         ready(4000);
         step(180);
-        for (uint32_t p = 1; p <= n; ++p) {  // five beasts each
+        for (uint32_t p = 1; p <= n && out; ++p) {
             CAPTURE(p);
-            REQUIRE(beast_of(p, 4) != p);
-            REQUIRE(beast_of(p, 4) != beast_of(p, 3));
+            const uint32_t last = static_cast<uint32_t>(out) - 1;
+            REQUIRE(beast_of(p, last) != p);
+            if (last) REQUIRE(beast_of(p, last) != beast_of(p, last - 1));
         }
         if (fight)
             for (uint32_t p = 1; p <= n; ++p)
-                for (int k = 0; k < 3; ++k) foe(p, k);
+                for (int k = 0; k < each; ++k) foe(p, k);
     }
     void leave_player(uint32_t p) {
         leave(p);
@@ -12046,7 +12092,9 @@ struct TimedWorld : BusyWorld {
         if (!foes.empty()) {
             for (size_t i = 0; i < foes.size(); ++i) {
                 if ((t + i * 7) % 30) continue;
-                const uint32_t p = static_cast<uint32_t>(i / 3) + 1, id = foes[i], k = t / 30 % 6, target = k == 5 ? p : beast_of(p, k);
+                const uint32_t p = static_cast<uint32_t>(i / static_cast<size_t>(each)) + 1, id = foes[i];
+                const uint32_t k = (t / 30 + static_cast<uint32_t>(i % static_cast<size_t>(each)) / 3) % static_cast<uint32_t>(out + 1);
+                const uint32_t target = k == static_cast<uint32_t>(out) ? p : beast_of(p, k);
                 game_picks(*this, id, target);
                 f.attrs[{id, EMF_ATTR_HEALTH}] = 100;
                 hits.push_back({id, target});
@@ -12054,10 +12102,10 @@ struct TimedWorld : BusyWorld {
             }
             if (t % 120 == 0) {
                 const size_t i = t / 120 % foes.size();
-                const uint32_t old = foes[i], p = static_cast<uint32_t>(i / 3) + 1;
+                const uint32_t old = foes[i], p = static_cast<uint32_t>(i / static_cast<size_t>(each)) + 1;
                 f.attrs[{old, EMF_ATTR_HEALTH}] = 0;
                 dead = old;
-                wild(next_foe, "00000000-0000-0000-0000-000000000098", x_of(p) + 2 + static_cast<double>(i % 3), z_of(p) + 3, kSkeletonFoe);
+                wild(next_foe, "00000000-0000-0000-0000-000000000098", x_of(p) + 2 + static_cast<double>(i % static_cast<size_t>(each)), z_of(p) + 3, kSkeletonFoe);
                 foes[i] = next_foe++;
             }
         }
@@ -12217,6 +12265,142 @@ TEST_CASE("speed, timed: what a server step takes" * doctest::skip()) {
 }
 
 namespace {
+// What the script's own allocator gives out: bytes and pieces since the last take().
+struct Garbage {
+    lua_State* L;
+    lua_Alloc was;
+    void* ud;
+    uint64_t bytes = 0;
+    explicit Garbage(lua_State* l) : L(l) {
+        was = lua_getallocf(L, &ud);
+        lua_setallocf(L, &Garbage::alloc, this);
+    }
+    ~Garbage() { lua_setallocf(L, was, ud); }
+    Garbage(const Garbage&) = delete;
+    Garbage& operator=(const Garbage&) = delete;
+    static void* alloc(void* self, void* p, size_t had, size_t want) {
+        auto* g = static_cast<Garbage*>(self);
+        const size_t old = p ? had : 0;
+        if (want > old) g->bytes += want - old;
+        return g->was(g->ud, p, had, want);
+    }
+    uint64_t take() { return std::exchange(bytes, 0); }
+};
+// The scenes a player meets most, one after the other; `each_step` moves the players.
+struct SpeedScene {
+    const char* name;
+    uint32_t players;
+    bool fight;
+    int out, foes;
+    bool walk;
+    int animals_near;
+    bool window;
+    uint32_t props = 21000, animals = 2200;
+};
+const SpeedScene kSpeedScenes[] = {
+    {"4 beasts follow a player who walks", 1, false, 4, 0, true, 0, false},
+    {"4 beasts fight 10 monsters", 1, true, 4, 10, false, 0, false},
+    {"8 beasts at home in a Large Stable", 1, false, 0, 0, false, 0, false},
+    {"4 players walk with 4 beasts each, 100 animals near", 4, false, 4, 0, true, 100, false},
+    {"the Beasts window is open", 1, false, 4, 0, false, 0, true},
+    {"a world of 100 000 entities, 4 beasts out", 1, false, 4, 0, true, 0, false, 100000, 200},
+};
+struct SceneWorld : TimedWorld {
+    const SpeedScene& scene;
+    explicit SceneWorld(const SpeedScene& s) : TimedWorld(s.players, s.fight, s.out, s.foes ? s.foes : 3, s.props, s.animals), scene(s) {
+        for (int i = 0; i < s.animals_near; ++i)
+            wild(90000 + static_cast<uint32_t>(i), i % 2 ? kWolfGraph : "00000000-0000-0000-0000-000000000099", -30 + 6 * (i % 10),
+                 -10 + 5 * (i / 10), i % 2 ? kWildBeast : kWildlifeAnimal);
+        TimedWorld::step(1800);
+        if (s.window) {
+            const std::string said = reply("beastmaster.as #1 open");
+            REQUIRE_MESSAGE(says(said, "Opened"), said);
+        }
+    }
+    template <class F>
+    void scene_step(F&& timed) {
+        if (scene.walk)  // 60 m there and back at 4 m a second; their beasts a little behind them
+            for (uint32_t p = 1; p <= players; ++p) {
+                const int at = static_cast<int>(r.fake.tick % 1800);
+                const double x = x_of(p) + (at < 900 ? at : 1800 - at) / 15.0;
+                place(r.fake, p, x, 10, z_of(p));
+                for (uint32_t k = 0; k < static_cast<uint32_t>(out); ++k)
+                    if (const uint32_t id = beast_of(p, k); id != p) place(r.fake, id, x - 3 - k * 0.5, 10, z_of(p) + k);
+            }
+        one(timed);
+    }
+};
+}  // namespace
+
+// BM_SCENES=<steps>: a table of what a step costs in each scene (instructions, calls, bytes made, milliseconds).
+TEST_CASE("speed, scenes: the cost of a step in each" * doctest::skip()) {
+    const char* how = std::getenv("BM_SCENES");
+    const int steps = how ? std::atoi(how) : 3600;
+    const bool more = std::getenv("BM_SCENES_MORE") != nullptr;
+    int nr = 0;
+    for (const SpeedScene& s : kSpeedScenes) {
+        ++nr;
+        if (const char* only = std::getenv("BM_SCENE"); only && std::atoi(only) != nr) continue;
+        SceneWorld b(s);
+        lua_State* L = impl_of(*b.host).find(b.id)->L;
+        double per_ms = 0;
+        for (int i = 0; i < 100; ++i) {
+            const uint64_t c0 = cycles();
+            const double m0 = qpc_ms();
+            while (qpc_ms() - m0 < 1) {}
+            per_ms = (std::max)(per_ms, static_cast<double>(cycles() - c0) / (qpc_ms() - m0));
+        }
+        std::vector<double> own, made;
+        {
+            Garbage g(L);
+            for (int i = 0; i < steps; ++i) {
+                b.scene_step([&](auto&& go) {
+                    g.take();
+                    const uint64_t c = cycles();
+                    go();
+                    own.push_back(static_cast<double>(cycles() - c) / per_ms);
+                    made.push_back(static_cast<double>(g.take()));
+                });
+            }
+        }
+        if (more) {
+            PartTimes parts(L);
+            for (int i = 0; i < steps; ++i) {
+                b.scene_step([](auto&& go) { go(); });
+                parts.end_step();
+            }
+            for (const auto& [name, p] : parts.parts)
+                std::printf("  time %-22s mean %.5f worst %.4f ms\n", name.c_str(), static_cast<double>(p.total) / per_ms / steps,
+                            static_cast<double>(p.worst) / per_ms);
+        }
+        StepCount count(*b.host, b.id);
+        count.watch = more;
+        for (int i = 0; i < steps; ++i) {
+            b.scene_step([&](auto&& go) {
+                count.skip();
+                go();
+            });
+            count.end_step();
+        }
+        auto mean = [](const std::vector<double>& v) { double sum = 0; for (double x : v) sum += x; return sum / static_cast<double>(v.size()); };
+        std::sort(own.begin(), own.end());
+        std::sort(made.begin(), made.end());
+        std::printf("scene %d | %s | lua %.0f / %llu | calls %.0f / %llu | fields %.0f / %llu | bytes %.0f / %.0f | ms %.4f p99 %.4f max %.4f\n", nr,
+                    s.name, count.average(&StepCost::lua), static_cast<unsigned long long>(count.worst.lua), count.average(&StepCost::calls),
+                    static_cast<unsigned long long>(count.worst.calls), count.average(&StepCost::fields),
+                    static_cast<unsigned long long>(count.worst.fields), mean(made), made.back(), mean(own), own[own.size() * 99 / 100], own.back());
+        if (more) {
+            std::printf("%s", count.text(s.name).c_str());
+            std::vector<std::pair<uint64_t, std::string>> most;
+            for (const auto& [where, n] : count.all_lines) most.push_back({n, where});
+            std::sort(most.rbegin(), most.rend());
+            for (size_t i = 0; i < most.size() && i < 25; ++i)
+                std::printf("  function %s: %.1f instructions a step\n", most[i].second.c_str(), static_cast<double>(most[i].first) / steps);
+        }
+    }
+}
+
+namespace {
 // Per part and step, `n` steps of `b`.
 void counted(TimedWorld& b, StepCount& count, int n) {
     count.clear();
@@ -12233,6 +12417,33 @@ double each(const StepCount& count, const char* part, uint64_t StepCost::* what)
     return p == count.parts.end() ? 0 : static_cast<double>(p->second.total.*what) / static_cast<double>(count.steps);
 }
 }  // namespace
+
+// The limits lie between what a step took before 1.41 (in the comments) and what it takes now.
+TEST_CASE("speed: the searches of the world and the checks of each second stay small in every scene") {
+    for (const SpeedScene& s : kSpeedScenes) {
+        SceneWorld b(s);
+        StepCount count(*b.host, b.id);
+        int together = 0;  // steps with the screen's line and the milestones on the beat of the beasts' check
+        for (int i = 0; i < 2400; ++i) {
+            b.scene_step([&](auto&& go) {
+                count.skip();
+                go();
+            });
+            const bool check = count.parts["pack: players"].now.calls > 0;
+            if (check && (count.parts["hud"].now.calls > 1 || count.parts["milestones"].now.calls > 0)) ++together;
+            count.end_step();
+        }
+        const std::string text = count.text(s.name);
+        INFO(text);
+        CHECK(count.parts["stables"].worst.lua < 20000);      // 33400
+        CHECK(count.parts["pack: idle"].worst.lua < 20000);   // 31600
+        CHECK(each(count, "replace", &StepCost::calls) < 6);  // 11.3
+        CHECK(count.parts["hud"].worst.lua < 14000);          // 15000 with the window open
+        CHECK(count.worst.lua < 75000);                       // 102900 with four players
+        CHECK(count.average(&StepCost::calls) < 500);  // 554 with 100 000 entities
+        CHECK(together == 0);
+    }
+}
 
 TEST_CASE("speed: in a fight at a stable the beasts at home are looked after once a second, not at each hit") {
     TimedWorld b(8, true);

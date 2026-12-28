@@ -19,6 +19,7 @@ local G = {}
 G.__index = G
 
 M.EVERY_S = 2
+M.PHASE_S = 1.2  -- from the first look to the second
 M.WAIT_S = 15      -- after a player came: what they have done so far comes after the welcome (welcome.lua)
 M.LEAST_COATS = 3  -- a family counts with this many coats or more
 M.NAMED = 3        -- so many milestones are named in one message; the rest is counted
@@ -277,7 +278,7 @@ end
 -- Every step of the server world; every EVERY_S for the players in it.
 function G:step(world, now)
 	if now < self.next_t then return end
-	self.next_t = now + M.EVERY_S
+	self.next_t = now + (self.next_t == 0 and M.PHASE_S or M.EVERY_S)  -- off the beat of the checks that began with it
 	local present = self.env.present() or {}
 	for account in pairs(self.came) do
 		if not present[account] then self.came[account] = nil end
