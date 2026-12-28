@@ -231,8 +231,8 @@ local pack = pack_mod.new({
 		home:leave(world, b)
 		trainees:leave(world, b)
 		denned:leave(world, b)
-		training:back(b)  -- called: its training ends
 	end,
+	came = function(b) training:back(b) end,  -- called: its training ends
 	at_home = function(id) return home:has(id) or trainees:has(id) or denned:has(id) end,
 	apart = function(id) return training.trials:has(id) end,
 })

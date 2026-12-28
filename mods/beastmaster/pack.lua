@@ -16,7 +16,7 @@
 -- slots(world, owner) (how many beasts the owner may have out: their active slots), stabled() (the world has had a
 -- stable: only active beasts are called), and optionally on_spawn(world, id, species, health_mul) after a beast was
 -- put into the world or its loyalty grew, leave_home(world, beast) before a beast is put into the world (it leaves the
--- Large Stable: home.lua) and at_home(id) (a beast at home in a Large Stable: idle.lua leaves it asleep).
+-- Large Stable: home.lua), came(beast) once it is there, and at_home(id) (a beast at home in a Large Stable: idle.lua leaves it asleep).
 local added = require("added")
 local species = require("species")
 local words = require("words")
@@ -464,6 +464,7 @@ function P:spawn(world, owner, account, beast, at)
 	self:strengthen(world, id, beast)
 	beast.entity = id
 	beast.out = true
+	if self.env.came then self.env.came(beast) end
 	self.limits:place(beast)
 	-- until its SpawnTime is known (the next check) the save knows it by this: left.lua
 	self.ids[id] = { account = account, beast = beast, born = { species = sp.id, x = x, y = y, z = z,

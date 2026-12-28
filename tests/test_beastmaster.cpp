@@ -9949,6 +9949,24 @@ TEST_CASE("training: a beast that is out is not sent; calling a beast in trainin
     CHECK(says(b.reply("beastmaster.train Fang"), "Fang is out: dismiss it first"));
 }
 
+TEST_CASE("training: a call the game refuses does not end a beast's training, nor lose what it trained") {
+    BeastRig b;
+    write(b.data, "b " + kMine + " wolf 0 0 Fang\ng " + kMine + " 0.7500 10.0,10.0,0.0 Fang\nq 10.0 10.0 0.0\n");
+    b.r.fake.session = 2;
+    fire_load(1);
+    training_grounds(b, 960, 10, 0);
+    b.seconds(35);
+    b.r.fake.spawn_fails = true;
+    CHECK(says(b.reply("beastmaster.call Fang"), "no beast can stand here"));
+    b.r.fake.spawn_fails = false;
+    b.seconds(2);
+    CHECK_MESSAGE(says(b.saved(), "g " + kMine + " 0.7500 10.0,10.0,0.0 Fang"), b.saved());
+    b.spawnable(1);
+    b.reply("beastmaster.call Fang");
+    b.seconds(2);
+    CHECK_FALSE(says(b.saved(), "g " + kMine));
+}
+
 TEST_CASE("training: 3 loyalty points a game day by the game's clock while its owner is in the world; a night slept through counts, a jump over 12 h not") {
     BeastRig b;
     three_beasts(b);
