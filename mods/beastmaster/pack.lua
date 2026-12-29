@@ -72,6 +72,7 @@ local REFUSALS = 3      -- a pack beast's call-back refused this many checks in 
 -- called, its AI's home; so the post is written as its home too (homeZonePosition), as a finished move order does.
 M.POST_MARK = "6d71f70d-602c-4d55-9de2-73e5b84133b5"
 local JOIN_S, JOIN_GAP_S = 8, 0.3  -- on defending: a second hit of the owner on one foe within this many s, no sooner than this, calls them
+local ASSIST_SAME_S = 2  -- on assist: a foe left stays left while the one fought was hit this lately
 local ASSIST_LEFT_S = 8  -- on assist: how long a foe the player left does not call the beasts back
 local HURT_S = 10        -- a beast told to Stay or on assist fights back this long after something hit it
 local REST_SAVE_S, KILL_SAVE_S = 30, 1   -- the rests left, and the points from kills, are saved this often
@@ -238,14 +239,14 @@ function P:reset()
 	self.paces = {}      -- account -> {id, x, z, t, last, v}: how fast its player goes (P:owner_pace)
 	self.look_up = {}    -- entity id -> when a standing beast may be told again to look after its owner (P:look_after)
 	self.joins = {}      -- account -> {foe -> when the player last hit it} (P:join)
-	self.left_foes = {}  -- foe -> until when no beast is sent there by itself: one found no way
+	self.left_foes = {}  -- account -> {foe -> until when none of their beasts is sent there by itself: one found no way}
 	self.credited = {}   -- foe -> until when its killing blow counts as an owner's
 	self.strays = {}     -- entity id -> checks in a row it guarded someone else
 	self.walked = {}     -- entity id -> true: on another mod's move at the last check
 	self.refused = {}    -- beast -> checks in a row the game refused to bring it back
 	self.sent = {}       -- entity id -> until when Attack's order holds (a passive beast fights it until then)
 	self.orders = {}     -- entity id -> the creature Attack sent it at (written as its pick until the order ends)
-	self.assists = {}    -- account -> {target, left = {foe -> until when it does not call them back}}: what it hit last (P:assist)
+	self.assists = {}    -- account -> {target, at = when it was hit last, left = {foe -> until when it does not call them back}}: what it hit last (P:assist)
 	self.pressed = {}    -- entity id -> when its order may be told to the game again (go_for.lua)
 	self.hunts = {}      -- entity id -> true while its order is aggressive mode's hunt (not the player's Attack)
 	self.gone = {}       -- entity id -> {account, beast, until_s}: a beast whose creature the game removed lately
@@ -554,8 +555,11 @@ function P:tidy(now)
 			if not self.ids[id] then t[id] = nil end
 		end
 	end
-	for foe, until_s in pairs(self.left_foes) do
-		if now >= until_s then self.left_foes[foe] = nil end
+	for account, foes in pairs(self.left_foes) do
+		for foe, until_s in pairs(foes) do
+			if now >= until_s then foes[foe] = nil end
+		end
+		if next(foes) == nil then self.left_foes[account] = nil end
 	end
 	for account, hit in pairs(self.joins) do
 		for foe, at in pairs(hit) do
@@ -1146,6 +1150,7 @@ function P:end_order(world, id)
 	self.sent[id] = nil
 	self.hunts[id] = nil
 	self.pressed[id] = nil
+	self.no_reach[id] = nil
 	local target = self.orders[id]
 	if not target then return end
 	self.orders[id] = nil
@@ -1192,14 +1197,19 @@ function P:assist(world, source, target)
 	-- it goes on hitting in the player's name)
 	local now, a = self.env.now(world), self.assists[account]
 	if a and a.target ~= target then
-		if now < (a.left[target] or 0) and M.fightable(world, a.target) then return end
+		if now < (a.left[target] or 0) and M.fightable(world, a.target) then
+			if now - a.at <= ASSIST_SAME_S then a.left[target] = now + ASSIST_LEFT_S end  -- both are still struck
+			return
+		end
 		local left = { [a.target] = now + ASSIST_LEFT_S }  -- all that were left lately: a wide swing strikes several
 		for id, until_s in pairs(a.left) do
 			if id ~= target and id ~= a.target and now < until_s then left[id] = until_s end
 		end
 		a = { target = target, left = left }
 	end
-	self.assists[account] = a or { target = target, left = {} }
+	a = a or { target = target, left = {} }
+	a.at = now
+	self.assists[account] = a
 	self:attack(world, account, target, false, "assist")
 end
 
@@ -1208,7 +1218,7 @@ function P:defend(world, source, target)
 	if not source or source == 0 or source == target or not world:get("PlayerState", target) then return end
 	local account, now = world:account(target), self.env.now(world)
 	if not account or self.quiet:is(account) or now < (self.heel[account] or 0) or M.pacified(world, source)
-		or self:spared(world, source, now) or now < (self.left_foes[source] or 0) or not M.fightable(world, source) then return end
+		or self:spared(world, source, now) or self:leaves(account, source, now) or not M.fightable(world, source) then return end
 	local x, y, z = world:position(source)
 	local px, py, pz = world:position(target)
 	if not (x and px) or (x - px) ^ 2 + (y - py) ^ 2 + (z - pz) ^ 2 > DEFEND_M ^ 2 or not self:in_chase(world, target, source) then return end
@@ -1225,7 +1235,7 @@ function P:join(world, source, target, change)
 	if not (account and self:any_in(account, "defending")) or world:get("PlayerState", target) then return end
 	local now, f = self.env.now(world), world:get("Faction", target)
 	if self.quiet:is(account) or now < (self.heel[account] or 0) or not (f and HOSTILE[f.faction]) or M.pacified(world, target)
-		or self:spared(world, target, now) or now < (self.left_foes[target] or 0) or not M.fightable(world, target) then return end
+		or self:spared(world, target, now) or self:leaves(account, target, now) or not M.fightable(world, target) then return end
 	local hit = self.joins[account] or {}
 	self.joins[account] = hit
 	local before = hit[target]
@@ -1273,6 +1283,12 @@ function P:attack(world, account, target, hunting, mode)
 	return n
 end
 
+-- Whether the beasts of `account` leave `foe` alone for now: one of them found no way to it.
+function P:leaves(account, foe, now)
+	local foes = self.left_foes[account]
+	return foes ~= nil and now < (foes[foe] or 0)
+end
+
 -- Whether beast `id`, in the game's Combat state, has found no way to `foe` for NO_WAY_FOE_S (it stands on a rock, a roof or
 -- behind a wall): not while it walks, bites it, or is beside it.
 function P:cannot_reach(world, id, foe, now)
@@ -1305,8 +1321,11 @@ function P:keep_order(world, id, now)
 		or (self.hunts[id] and (M.pacified(world, target) or self:spared(world, target, now))) then
 		self:end_order(world, id)
 	elseif self.hunts[id] and self:cannot_reach(world, id, target, now) then
-		self.left_foes[target] = now + LEAVE_FOE_S
-		self.no_reach[id] = nil
+		local account = self.ids[id] and self.ids[id].account
+		if account then
+			self.left_foes[account] = self.left_foes[account] or {}
+			self.left_foes[account][target] = now + LEAVE_FOE_S
+		end
 		self:end_order(world, id)
 		calm(world, id)  -- free for another, or back to its owner
 	else
@@ -1342,7 +1361,7 @@ function P:hunt(world, account, owner)
 	local now = self.env.now(world)
 	local ox, oy, oz = world:position(owner)
 	local range = self.env.setting("aggro_m")
-	local foe = nearest_foe(world, ox, oy, oz, range, function(id) return now < (self.left_foes[id] or 0) or self:spared(world, id, now) end,
+	local foe = nearest_foe(world, ox, oy, oz, range, function(id) return self:leaves(account, id, now) or self:spared(world, id, now) end,
 		ox and self.env.census and self.env.census:creatures(world, ox, oz, range))
 	if foe then self:attack(world, account, foe, true, "aggressive") end
 end
@@ -1537,7 +1556,8 @@ function P:on_died(id, world)
 			end
 		end
 	end
-	self.credited[id], self.left_foes[id] = nil, nil
+	self.credited[id] = nil
+	for _, foes in pairs(self.left_foes) do foes[id] = nil end
 	if world then
 		for beast, target in pairs(self.orders) do
 			if target == id then self:end_order(world, beast) end  -- the game gives the id out again
@@ -1750,7 +1770,7 @@ function P:hold(world, b, post, mark, now)
 		if not tx or math.sqrt((post.x - tx) ^ 2 + (post.y - ty) ^ 2 + (post.z - tz) ^ 2) > guard_m * 2 then back() end
 	elseif post.kind == "guard" and not species.is_carrier(b.species) and now >= (self.recall[id] or 0) then
 		local foe = nearest_foe(world, post.x, post.y, post.z, guard_m,
-			function(e) return now < (self.left_foes[e] or 0) or self:spared(world, e, now) end,
+			function(e) return self:leaves((self.ids[id] or {}).account, e, now) or self:spared(world, e, now) end,
 			self.env.census and self.env.census:creatures(world, post.x, post.z, guard_m))
 		if foe then
 			self.hunts[id] = true

@@ -24533,7 +24533,7 @@ TEST_CASE("fights: on assist a swing that strikes three foes again and again doe
     b.reply("beastmaster.mode assist");
     int turns = 0;
     uint32_t last = 0;
-    for (int swing = 0; swing < 7; ++swing) {
+    for (int swing = 0; swing < 25; ++swing) {  // a long fight
         for (uint32_t foe : {70u, 71u, 72u}) {
             deliver(b.r.fake, "HitEvent", hit_event(1, foe));
             b.steps(1);
@@ -24660,6 +24660,59 @@ TEST_CASE("fights: a beast that finds no way to a foe leaves it after 3 s for on
     deliver(b.r.fake, "HitEvent", hit(71, 1, -5));
     b.seconds(2);
     CHECK(ordered(b, 1234) == 71u);
+}
+
+TEST_CASE("fights: a foe one player's beast finds no way to is left alone by that player's beasts only") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    add_player(b.r.fake, 2, 0xBB, 3, 10, 0);
+    add_entity(b.r.fake, 2);
+    next_beast(b, 1235);
+    b.reply("beastmaster.as 2 give boar");
+    b.reply("beastmaster.as 2 call Boar");
+    b.seconds(2);
+    REQUIRE(b.r.fake.spawns.size() >= 2u);
+    armed(b, 1235);
+    place(b.r.fake, 70, 0, 14, 12);
+    b.reply("beastmaster.mode defending");
+    b.reply("beastmaster.as 2 mode defending");
+    deliver(b.r.fake, "HitEvent", hit(70, 1, -5));
+    b.steps(1);
+    REQUIRE(ordered(b, 1234) == 70u);
+    for (int i = 0; i < 6 && ordered(b, 1234) == 70u; ++i) {
+        below_the_rock(b);
+        b.seconds(1);
+    }
+    REQUIRE(ordered(b, 1234) != 70u);
+    deliver(b.r.fake, "HitEvent", hit(70, 1, -5));
+    b.steps(1);
+    CHECK(ordered(b, 1234) != 70u);
+    deliver(b.r.fake, "HitEvent", hit(70, 2, -5));  // now it shoots the other player
+    b.steps(1);
+    CHECK(ordered(b, 1235) == 70u);
+}
+
+TEST_CASE("fights: a new order at a foe has its full 3 s to find a way, whatever the last one found") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    place(b.r.fake, 70, 0, 14, 12);
+    b.reply("beastmaster.mode defending");
+    deliver(b.r.fake, "HitEvent", hit(70, 1, -5));
+    b.steps(1);
+    REQUIRE(ordered(b, 1234) == 70u);
+    for (int i = 0; i < 2; ++i) {
+        below_the_rock(b);
+        b.seconds(1);
+    }
+    REQUIRE(ordered(b, 1234) == 70u);
+    b.reply("beastmaster.mode passive");  // called off before it was left
+    b.seconds(6);
+    REQUIRE(ordered(b, 1234) != 70u);
+    b.reply("beastmaster.mode defending");
+    deliver(b.r.fake, "HitEvent", hit(70, 1, -5));
+    below_the_rock(b);
+    b.seconds(1);
+    CHECK(ordered(b, 1234) == 70u);
 }
 
 TEST_CASE("fights: a foe is not left while there is a way, it is near, bites fall, or the player gave Attack") {
