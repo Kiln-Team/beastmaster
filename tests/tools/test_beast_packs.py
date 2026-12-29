@@ -41,7 +41,7 @@ class Textures(unittest.TestCase):
                     remade = Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
                     # fromsculpt: the lion of 60,000 triangles, in four coats
                     detailed = c["name"] in LIONS
-                    self.assertEqual(Path(c["glb"]).parent.name, "bodies139" if remade else "fromsculpt" if detailed else "cat_paws", c["name"])
+                    self.assertEqual(Path(c["glb"]).parent.name, "bodies139" if remade else "fromsculpt" if detailed else "sunmane" if c["name"] == "wilds_legend_sunmane" else "cat_paws", c["name"])
                     self.assertEqual(Path(c["glb"]).stem == "lion_fit", detailed, c["name"])
                     self.assertIn("own_proportions", c, c["name"])
                     used.append(c["name"])
@@ -59,6 +59,12 @@ class Textures(unittest.TestCase):
             self.assertIn(f"/{folder}/tex/", c["texture"]["albedo_dir"], c["name"])
             painted.append(c["name"])
         self.assertEqual(len(painted), 14)
+
+    def test_sunmane_wears_the_lions_new_body_with_a_relief_of_its_own(self):
+        c = next(c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["name"] == "wilds_legend_sunmane")
+        self.assertTrue(c["glb"].endswith("/lionhd/sunmane/sunmane_fit.glb"), c["glb"])
+        self.assertTrue(c["texture"]["albedo_dir"].endswith("/lionhd/sunmane/tex/sunmane_fit"), c["texture"]["albedo_dir"])
+        self.assertNotIn("maps_of", c["texture"])  # its horns have a place in all three pictures
 
     def test_the_lions_four_coats_share_one_body_and_its_relief(self):
         lions = {c["name"]: c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["name"] in LIONS}
@@ -282,7 +288,7 @@ class Textures(unittest.TestCase):
             self.assertEqual(folder == "bodies142b" and camel, c["name"] == "wilds_camel", c["name"])
             bear = "bear" in c["name"] or "mossback" in c["name"]
             cat = folder == "bodies139" and Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
-            self.assertEqual((folder in ("mouths2", "cat_paws", "fromsculpt") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox_pale_lids", "fox_cub_pale_lids", "lizard")) and not bear, kind is not None, c["name"])
+            self.assertEqual((folder in ("mouths2", "cat_paws", "fromsculpt", "sunmane") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox_pale_lids", "fox_cub_pale_lids", "lizard")) and not bear, kind is not None, c["name"])
             if kind == "lizard":  # one material: the mouth is in the lizard's own picture, in every coat
                 self.assertNotIn("more_textures", c)
                 self.assertRegex(c["texture"]["albedo_dir"], "/mouths2/tex/lizard$|/sharper/tex/lizard_[a-z]+$")
