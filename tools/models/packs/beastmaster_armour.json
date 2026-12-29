@@ -819,7 +819,7 @@
    "template_guid": "48617f47-5be4-5ed3-8351-06606b3cd790",
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/mouths/tex/metal_wolf",
+     "albedo_dir": "../../../analysis/models/detailed/wolf/armour/tex/metal_wolf_iron",
      "blocks": true,
      "slot": 1,
      "flat_size": 64,
@@ -1854,7 +1854,7 @@
    "texture_of": "wolf_white_hide",
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/worn/tex/wolf_metal",
+     "albedo_dir": "../../../analysis/models/detailed/wolf/armour/tex/wolf_metal_worn_iron",
      "size": 512,
      "maps_of": "wolf_white_metal",
      "blocks": true,
