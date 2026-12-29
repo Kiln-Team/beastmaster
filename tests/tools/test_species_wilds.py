@@ -133,8 +133,8 @@ end""" % ((REPO / "mods" / "beastmaster").as_posix(), " ".join((game, bear, wild
         first = mules["wilds_mule"]
         self.assertEqual(len(mules), 4)
         wild = [c for n, c in mules.items() if n != "wilds_packmule"]
-        self.assertEqual({pathlib.PurePosixPath(c["glb"]).name for c in wild}, {"mule_bare.glb"})  # no gear on a wild one
-        self.assertEqual(pathlib.PurePosixPath(mules["wilds_packmule"]["glb"]).name, "mule_3.glb")
+        self.assertEqual({pathlib.PurePosixPath(c["glb"]).name for c in wild}, {"mule.glb"})  # no gear on a wild one
+        self.assertEqual(pathlib.PurePosixPath(mules["wilds_packmule"]["glb"]).name, "packmule.glb")
         self.assertEqual({pathlib.PurePosixPath(c["texture"]["albedo_dir"]).name for c in wild},
                          {"wild_mule", "wild_mule_grey", "wild_mule_black"})
         games = {c["clip_speeds"]["graph_guid"] for c in pack["creatures"] if "clip_speeds" in c}
@@ -146,6 +146,21 @@ end""" % ((REPO / "mods" / "beastmaster").as_posix(), " ".join((game, bear, wild
                 if c is not first:
                     self.assertEqual(own["of"], "wilds_mule")
         self.assertNotEqual(mules["wilds_packmule"]["own_proportions"]["graph_guid"], first["own_proportions"]["graph_guid"])
+
+    def test_antelopes_and_mules_wear_the_mended_bodies(self):
+        """All coats of a kind share one body, and the mules' knees fold outwards when they lie."""
+        pack = json.loads((REPO / "tools" / "models" / "packs" / "beastmaster_wilds.json").read_text(encoding="utf-8"))
+        glbs = {c["name"]: pathlib.PurePosixPath(c["glb"]).parts[-2:] for c in pack["creatures"]}
+        for name in ("antelope", "mule", "packmule"):
+            ours = {g for n, g in glbs.items() if n.startswith("wilds_" + name)}
+            self.assertEqual(ours, {("bodies142b", name + ".glb")})
+        side = next(c for c in pack["creatures"] if c["name"] == "wilds_mule")["own_proportions"]["sidecar"]
+        self.assertEqual(pathlib.PurePosixPath(side).parts[-2:], ("bodies142b", "mule_own.json"))
+        path = REPO / "tools" / "models" / "packs" / side
+        if not path.exists():
+            self.skipTest("the bodies are not in the public repository")
+        legs = json.loads(path.read_text(encoding="utf-8"))["motion"]["legs"]
+        self.assertEqual([leg["lying"][0] for leg in legs if "lying" in leg], [-1, 1])
 
     def test_a_beast_on_a_graph_copy_of_its_own_is_no_other_kind(self):
         """`also`: the pack's own copy of the game's graph. By graph and size a wilds beast is nothing (replace.lua knows

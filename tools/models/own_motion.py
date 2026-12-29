@@ -13,6 +13,8 @@ the hooves go where the game creature's feet go, and the legs between body and h
     "swing": 0.5,              how far the lead turns to the foot (more when the leg would not reach)
     "bones": [9, 10, 11],      the two bones that are worked out: their upper joint, the one that bends, the lower one
     "bend": [0, 0, 1],         where the middle joint goes when the leg folds (game space, the creature standing)
+    "lying": [1, 0, 0],        optional: where it goes when the creature lies: outwards, or a drawn up knee stands above
+                               the back. In between while the leg's upper joint is at 3/4 to 1/2 of its standing height
     "below": [[11, 0.8]],      the joints under them down to the hoof, with their share of the foot's turn
     "hoof": 12,                the joint that carries the hoof
     "slide": 0.05,             how far the leg's upper joint may leave its place to reach the foot
@@ -202,6 +204,10 @@ def leg_pose(leg, turn, place, stand, pose_w, ref_w, trunk, shift=(0.0, 0.0), ah
     # which way it folds: the standing leg's, turned with the body and then with the leg
     along0 = unit(sub(P[c], P[a]))
     bend0 = tuple(leg["bend"])
+    if leg.get("lying"):
+        sunk = max(0.0, min(1.0, (0.75 - pa[1] / P[a][1]) / 0.25))
+        sunk = sunk * sunk * (3 - 2 * sunk)
+        bend0 = add(mul(bend0, 1 - sunk), mul(leg["lying"], sunk))
     bend0 = unit(sub(bend0, mul(along0, dot(bend0, along0))))
     t0 = osk.qmul(between(osk.qrot(trunk, along0), d), trunk)
     side = osk.qrot(t0, bend0)

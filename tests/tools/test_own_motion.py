@@ -115,6 +115,21 @@ class Fit(unittest.TestCase):
         w = osk.world(om.fit(posed({}, (0, -.2, 0)), REF, BIND, PARENTS, motion), PARENTS)
         self.assertAlmostEqual(w[1][1][1], .8, places=6)
 
+    def test_a_leg_that_lies_folds_outwards_and_a_standing_one_does_not(self):
+        plain, lying = {"legs": [leg()]}, {"legs": [leg(lying=[1, 0, 0])]}
+        for down in (0.0, -.15):  # the shoulder still over 3/4 of its height
+            pose = posed({}, (0, down, 0))
+            for a, b in zip(om.fit(pose, REF, BIND, PARENTS, plain), om.fit(pose, REF, BIND, PARENTS, lying)):
+                self.near(a[0], b[0])
+                self.near(a[1], b[1])
+        pose = posed({}, (0, -.5, 0))
+        a = osk.world(om.fit(pose, REF, BIND, PARENTS, plain), PARENTS)
+        b = osk.world(om.fit(pose, REF, BIND, PARENTS, lying), PARENTS)
+        self.assertAlmostEqual(a[3][1][0], 0, delta=1e-6)
+        self.assertGreater(b[3][1][0], .15)
+        self.assertLess(b[3][1][1], a[3][1][1] + 1e-6)
+        self.near(b[5][1], a[5][1], 1e-6)  # the hoof stays where it was
+
     def test_a_clip_from_standing_starts_with_the_creatures_own_stance(self):
         stand = posed({2: about_x(.15)})
         motion = {"legs": [leg(ahead=.1, slide=.1)]}
