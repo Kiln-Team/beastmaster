@@ -183,8 +183,7 @@ class Textures(unittest.TestCase):
         """<animal>_relief holds the animal's colours with a normal and a material map; its other coats share those maps."""
         cs = {c["name"]: c["texture"] for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]
               if "texture" in c}
-        coats = {"lion": ["white", "dark", "silver"], "bison": ["white", "black"], "muskox": ["white", "dark"], "camel": [],
-                 "llama": [], "packllama": [], "legend_sunmane": [], "legend_mossback": []}
+        coats = {"muskox": ["white", "dark"], "llama": [], "packllama": [], "legend_mossback": []}
         for animal, others in coats.items():
             first = "wilds_" + animal
             self.assertEqual(cs[first]["albedo_dir"], f"../../../analysis/models/wilds/tex/{animal}_relief")

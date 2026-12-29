@@ -15,6 +15,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - A beast whose foe just fell goes at once for the next one that hits you.
 - A beast that finds no way to a foe, such as an archer on a rock, leaves it after 3 seconds and helps where it can.
 - No beast is brought back beside you while you swim or climb. It comes as soon as you stand.
+- Aurochs: the horns grow out of the sides of the head, one on each side, and no longer curl round the ears.
+- Musk oxen, llamas and pack llamas: the fur has depth and looks crisper.
 
 ## 1.43.0
 
