@@ -1,7 +1,7 @@
 {
  "id": "emf_beastmaster_wilds",
  "title": "Beastmaster: wilds",
- "version": "2.2.3",
+ "version": "2.2.4",
  "packs": [
   "beastmaster_bear.json",
   "beastmaster_beasts.json"
@@ -1442,7 +1442,7 @@
    "model_guid": "8655d53d-2e0e-4fab-ba5f-623af84a12e9",
    "template_guid": "53770260-cd3e-4517-8773-0ef84170e831",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/llama",
+    "albedo_dir": "../../../analysis/models/wilds/tex/llama_relief",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -1473,7 +1473,7 @@
    "model_guid": "a4d67d50-7277-487f-80bf-9e41845bbcfc",
    "template_guid": "50004771-332b-42c1-a130-76aee596e821",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/lion",
+    "albedo_dir": "../../../analysis/models/wilds/tex/lion_relief",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1511,6 +1511,7 @@
    "template_guid": "56c94c24-6ebb-4aa8-976c-76ecd340533e",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/lion_white",
+    "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1548,6 +1549,7 @@
    "template_guid": "5039b748-2ed9-42c0-abed-a23e2ca49791",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/lion_dark",
+    "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1999,7 +2001,7 @@
    "model_guid": "d94f06fb-7897-4efc-861d-c7e158c65e94",
    "template_guid": "5bdc9808-e08d-419e-81c9-7b9f37507135",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/bison",
+    "albedo_dir": "../../../analysis/models/wilds/tex/bison_relief",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2026,6 +2028,7 @@
    "template_guid": "2854fd7c-225f-4050-8136-7eb893a1fcd1",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/bison_white",
+    "maps_of": "wilds_bison",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2052,6 +2055,7 @@
    "template_guid": "66621bdc-0ea0-4b95-882c-cc9fa501ee10",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/bison_black",
+    "maps_of": "wilds_bison",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2077,7 +2081,7 @@
    "model_guid": "4aaf979f-e342-40fd-b4e5-567566014a6f",
    "template_guid": "80998139-d86b-4945-bf7c-d3e9c2c3d9c3",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/muskox",
+    "albedo_dir": "../../../analysis/models/wilds/tex/muskox_relief",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2104,6 +2108,7 @@
    "template_guid": "d165becc-b1ef-4a56-ac13-4df2fafb7c85",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/muskox_white",
+    "maps_of": "wilds_muskox",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2130,6 +2135,7 @@
    "template_guid": "d66cdcd1-d982-4d59-a3e6-a83e86c9d5c1",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/muskox_dark",
+    "maps_of": "wilds_muskox",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2519,7 +2525,7 @@
    "model_guid": "0fbee1de-3576-4a82-bf43-feb9c007b4b1",
    "template_guid": "c692014d-0902-47b2-b885-dd2a8727b32d",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/camel",
+    "albedo_dir": "../../../analysis/models/wilds/tex/camel_relief",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2760,7 +2766,7 @@
    "model_guid": "ebb344e5-9619-471d-a7dd-ee75ddc7ec65",
    "template_guid": "d9da8d97-981f-4e72-86ac-ec81ff70b6d2",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/packllama",
+    "albedo_dir": "../../../analysis/models/wilds/tex/packllama_relief",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -4137,6 +4143,7 @@
    "template_guid": "de33d295-71bc-4e74-a27d-c658065cdedc",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/lion_silver",
+    "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -4502,7 +4509,7 @@
    "model_guid": "5a52025e-9711-4ccb-a2b9-50aad260cc95",
    "template_guid": "1f7ded1e-f064-41c3-a804-d61093513d13",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/legend_mossback",
+    "albedo_dir": "../../../analysis/models/wilds/tex/legend_mossback_relief",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -4543,7 +4550,7 @@
    "model_guid": "ee681830-cace-40f1-8680-cfc471738871",
    "template_guid": "b2f62933-f28c-477c-953c-8cbfd96a679d",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/legend_sunmane",
+    "albedo_dir": "../../../analysis/models/wilds/tex/legend_sunmane_relief",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,

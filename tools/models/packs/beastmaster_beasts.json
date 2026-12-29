@@ -1,7 +1,7 @@
 {
   "id": "emf_beastmaster_beasts",
   "title": "Beastmaster: beasts and buildings",
-  "version": "2.8.0",
+  "version": "2.8.1",
   "empty_version": "3.0.0",
  "binary": true,
   "out": "../../../analysis/models/mods/emf_beastmaster_beasts",
@@ -23,7 +23,7 @@
   "creatures": [
     {
       "name": "beastmaster_aurochs",
-      "glb": "../../../analysis/models/aurochs2/aurochs_2.glb",
+      "glb": "../../../analysis/models/bodies144/aurochs.glb",
       "hierarchy": "../../../analysis/model_survey/dump/enemy_wildboar_01.hierarchy.json",
       "source_model_guid": "f58abca2-8332-48eb-99a3-79c9f8e94a1f",
       "source_model_json": "../../../analysis/model_survey/dump/enemy_wildboar_01.json",

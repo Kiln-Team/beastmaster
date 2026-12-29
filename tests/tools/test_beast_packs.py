@@ -178,6 +178,19 @@ class Textures(unittest.TestCase):
             self.assertEqual(own.pop(first)["albedo_dir"], relief, pack)
             self.assertEqual({n: t.get("maps_of") for n, t in own.items()}, dict.fromkeys(own, first), pack)
 
+    def test_the_shaggy_animals_have_the_relief_of_their_fur(self):
+        """<animal>_relief holds the animal's colours with a normal and a material map; its other coats share those maps."""
+        cs = {c["name"]: c["texture"] for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]
+              if "texture" in c}
+        coats = {"lion": ["white", "dark", "silver"], "bison": ["white", "black"], "muskox": ["white", "dark"], "camel": [],
+                 "llama": [], "packllama": [], "legend_sunmane": [], "legend_mossback": []}
+        for animal, others in coats.items():
+            first = "wilds_" + animal
+            self.assertEqual(cs[first]["albedo_dir"], f"../../../analysis/models/wilds/tex/{animal}_relief")
+            self.assertEqual({n for n in cs if n.startswith(first + "_")}, {f"{first}_{c}" for c in others}, animal)
+            for c in others:
+                self.assertEqual(cs[f"{first}_{c}"].get("maps_of"), first)
+
     def test_a_worn_body_is_the_whole_one_with_new_colours_only(self):
         pack = json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"]
         whole = {c["name"]: c for c in pack if not c["name"].endswith("_worn")}
