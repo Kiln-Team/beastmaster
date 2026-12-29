@@ -1678,7 +1678,7 @@
   },
   {
    "name": "wilds_hyena",
-   "glb": "../../../analysis/models/bodies141/hyena.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1710,7 +1710,7 @@
   },
   {
    "name": "wilds_hyena_brown",
-   "glb": "../../../analysis/models/bodies141/hyena.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1742,7 +1742,7 @@
   },
   {
    "name": "wilds_hyena_pale",
-   "glb": "../../../analysis/models/bodies141/hyena.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1774,7 +1774,7 @@
   },
   {
    "name": "wilds_jackal",
-   "glb": "../../../analysis/models/bodies140/jackal.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1819,7 +1819,7 @@
   },
   {
    "name": "wilds_jackal_dark",
-   "glb": "../../../analysis/models/bodies140/jackal.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1864,7 +1864,7 @@
   },
   {
    "name": "wilds_jackal_silver",
-   "glb": "../../../analysis/models/bodies140/jackal.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3559,7 +3559,7 @@
   },
   {
    "name": "wilds_hyena_young",
-   "glb": "../../../analysis/models/bodies141/hyena_cub_tail.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3585,7 +3585,7 @@
   },
   {
    "name": "wilds_hyena_young_brown",
-   "glb": "../../../analysis/models/bodies141/hyena_cub_tail.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3611,7 +3611,7 @@
   },
   {
    "name": "wilds_hyena_young_pale",
-   "glb": "../../../analysis/models/bodies141/hyena_cub_tail.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3637,7 +3637,7 @@
   },
   {
    "name": "wilds_jackal_young",
-   "glb": "../../../analysis/models/bodies141/jackal_cub.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3676,7 +3676,7 @@
   },
   {
    "name": "wilds_jackal_young_dark",
-   "glb": "../../../analysis/models/bodies141/jackal_cub.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3715,7 +3715,7 @@
   },
   {
    "name": "wilds_jackal_young_silver",
-   "glb": "../../../analysis/models/bodies141/jackal_cub.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4041,7 +4041,7 @@
   },
   {
    "name": "wilds_hyena_ink",
-   "glb": "../../../analysis/models/bodies141/hyena.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4073,7 +4073,7 @@
   },
   {
    "name": "wilds_jackal_copper",
-   "glb": "../../../analysis/models/bodies140/jackal.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4357,7 +4357,7 @@
   },
   {
    "name": "wilds_hyena_young_ink",
-   "glb": "../../../analysis/models/bodies141/hyena_cub_tail.glb",
+   "glb": "../../../analysis/models/bodies143/hyena_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4383,7 +4383,7 @@
   },
   {
    "name": "wilds_jackal_young_copper",
-   "glb": "../../../analysis/models/bodies141/jackal_cub.glb",
+   "glb": "../../../analysis/models/bodies143/jackal_cub_lids.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",

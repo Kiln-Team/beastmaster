@@ -65,11 +65,11 @@ class Textures(unittest.TestCase):
         used = []
         for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]:
             if any(k in c["name"] for k in ("wolf", "hyena", "jackal", "stormcrest")):
-                # the models of mouths; bodies139b: the wolves with a whole elbow and a shin that does not fold; bodies140: the
-                # jackals with a shin that does not open; bodies141: the hyenas without a hole at the armpit
-                # and the young ones whose tail lies on its bones; bodies142: the wolves with a whole tail asleep, the young ones without the hanging belly
+                # the models of mouths; bodies142: the wolves with a whole tail asleep, the young ones without the hanging belly;
+                # bodies143: the hyenas (made from bodies141, no hole at the armpit) and the jackals (grown from bodies140, a
+                # shin that does not open; young from bodies141, the tail on its bones), with lids
                 wolf = "wolf" in c["name"] or "stormcrest" in c["name"]
-                self.assertEqual(Path(c["glb"]).parent.name, "bodies142" if wolf else "bodies141" if "hyena" in c["name"] or "young" in c["name"] else "bodies140", c["name"])
+                self.assertEqual(Path(c["glb"]).parent.name, "bodies142" if wolf else "bodies143", c["name"])
                 (inside,) = c["more_textures"]
                 self.assertEqual(inside["slot"], 1, c["name"])
                 self.assertEqual("albedo_dir" in inside, c["name"] == "wilds_wolf")  # the others wear the first wolf's
@@ -94,7 +94,7 @@ class Textures(unittest.TestCase):
                  if "young" in c["name"] and "wolf_01" in c["hierarchy"]}
         self.assertEqual(len(young), 18)
         self.assertEqual({p.parent.name + "/" + p.name for p in young.values()}, {
-            "bodies143/fox_cub_pale_lids.glb", "bodies141/fox_cub_lids.glb", "bodies142/wolf_cub_lids.glb", "bodies141/hyena_cub_tail.glb", "bodies141/jackal_cub.glb"})
+            "bodies143/fox_cub_pale_lids.glb", "bodies141/fox_cub_lids.glb", "bodies142/wolf_cub_lids.glb", "bodies143/hyena_cub_lids.glb", "bodies143/jackal_cub_lids.glb"})
 
     def test_every_body_with_the_wolfs_legs_has_the_shin_that_does_not_fold(self):
         """bodies139b: the skin before the shin no longer turns under itself as the knee closes, asleep and in the walk; in bodies139 it does; bodies142 is made from it"""
@@ -119,7 +119,7 @@ class Textures(unittest.TestCase):
 
     def test_goat_ram_and_deer_can_close_their_eyes(self):
         lids = [Path(c["glb"]).name for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["glb"].endswith("_lids.glb")]
-        hoofed = [n for n in lids if not n.startswith(("fox", "wolf", "legend_stormcrest"))]
+        hoofed = [n for n in lids if not n.startswith(("fox", "wolf", "legend_stormcrest", "hyena", "jackal"))]
         self.assertEqual({n: hoofed.count(n) for n in hoofed}, {"goat_lids.glb": 4, "ram_lids.glb": 4, "deer_lids.glb": 4})
 
     def test_every_fox_can_close_its_eyes(self):
@@ -129,6 +129,14 @@ class Textures(unittest.TestCase):
         want = {"wilds_fox" + coat: "fox_lids.glb" for coat in ("", "_shadow")} | {"wilds_fox_" + coat: "fox_pale_lids.glb" for coat in ("arctic", "silver", "sand")}
         want |= {"wilds_fox_young" + n[len("wilds_fox"):]: g.replace("fox_", "fox_cub_") for n, g in want.items()}
         self.assertEqual(foxes, want)
+
+    def test_every_hyena_and_jackal_can_close_its_eyes(self):
+        """One lid for all four coats of each, the young ones too."""
+        used = {}
+        for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]:
+            if "hyena" in c["name"] or "jackal" in c["name"]:
+                used.setdefault(Path(c["glb"]).name, []).append("young" in c["name"])
+        self.assertEqual(used, {"hyena_lids.glb": [False] * 4, "hyena_cub_lids.glb": [True] * 4, "jackal_lids.glb": [False] * 4, "jackal_cub_lids.glb": [True] * 4})
 
     def test_every_wolf_can_close_its_eyes(self):
         """All coats, young, Stormcrest and in armour: one model each, its lids reach over the eye of every coat's picture."""
