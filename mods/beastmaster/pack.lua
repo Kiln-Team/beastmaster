@@ -86,6 +86,13 @@ local FRESH_S = 5        -- a called beast without health this long after its sp
 local CATCH_M, CAUGHT_M = 12, 8  -- a beast that follows from farther than the first catches up until within the second,
 local CATCH_RUN = 6      -- at a run of at least this many m/s (the game's wolves run 6),
 local CATCH_MOST = 2     -- at most this many times the game's own speed
+-- Behind an owner who runs (OWNER_RUNS m/s and more: a player runs 5 and sprints 8, the game's wolves run 6) it starts from
+-- RUN_M on, at KEEP_UP times their speed, and from CAUGHT_M to BESIDE_M at their speed, so that it is not fast and slow by turns.
+-- For that at most LOOKS_RIGHT times the game's run (as fast as the game itself lets it run on a path).
+local OWNER_RUNS, RUN_M, BESIDE_M = 4, 10, 5
+local KEEP_UP, LOOKS_RIGHT = 1.15, 1.5
+local PACE_S, PACE_MOST = 0.25, 20  -- an owner's speed is read this often; faster than the second: a teleport
+local LOOK_S = 0.5       -- a beast that stands while its owner runs off is told to look after them this often
 local NO_WAY_S = 5         -- a beast that finds no way to its owner this long is brought beside them,
 local NO_WAY_AGAIN_S = 30  -- and when that did not help, not again for this long
 local WAY_FOUND, WALKS = 1, 2  -- the game's DynamicPathWalker: lastPathfindingResult (2 and up: no way), state
@@ -228,6 +235,8 @@ function P:reset()
 	self.moved = {}      -- entity id -> when it was last teleported back
 	self.no_way = {}     -- entity id -> {since, again}: since when it finds no way to its owner, when to help it again
 	self.no_reach = {}   -- entity id -> {foe, since}: since when it finds no way to the foe of its order
+	self.paces = {}      -- account -> {id, x, z, t, last, v}: how fast its player goes (P:owner_pace)
+	self.look_up = {}    -- entity id -> when a standing beast may be told again to look after its owner (P:look_after)
 	self.joins = {}      -- account -> {foe -> when the player last hit it} (P:join)
 	self.left_foes = {}  -- foe -> until when no beast is sent there by itself: one found no way
 	self.credited = {}   -- foe -> until when its killing blow counts as an owner's
@@ -537,7 +546,7 @@ function P:dress(world, owner, account, b, now)
 end
 
 -- What is kept by the entity of a beast out goes with it, however it went (once a second).
-local BY_BEAST = { "base", "called", "far", "fought", "hunts", "hurt", "looks", "moved", "no_reach", "no_way", "orders", "recall", "sent", "stamp", "strays", "unlooked", "walked" }
+local BY_BEAST = { "base", "called", "far", "fought", "hunts", "hurt", "look_up", "looks", "moved", "no_reach", "no_way", "orders", "recall", "sent", "stamp", "strays", "unlooked", "walked" }
 function P:tidy(now)
 	for _, name in ipairs(BY_BEAST) do
 		local t = self[name]
@@ -641,17 +650,49 @@ function P:behind(world, id, e)
 	if ox and x then return owner, math.sqrt((ox - x) ^ 2 + (oy - y) ^ 2 + (oz - z) ^ 2) end
 end
 
--- Whether beast `id`, `d` m from its owner (P:behind), catches up with them (kept in self.catching): it follows them (the
--- game's guard state, and nothing but its owner guarded: so not in a fight, on a stroll, standing, or on another mod's
--- move) from farther than CATCH_M, until it is within CAUGHT_M.
-function P:catch_up(world, id, owner, d)
-	local on = false
-	if owner and d > (self.catching[id] and CAUGHT_M or CATCH_M) then
+-- How fast (m/s, over the ground) player `owner` of `account` goes: the lower of the last two readings, so that one jump or a
+-- late step on a server is no speed.
+function P:owner_pace(world, account, owner, now)
+	local p = self.paces[account]
+	if p and p.id == owner and now >= p.t and now - p.t < PACE_S then return p.v end
+	local x, _, z = world:position(owner)
+	if not x then return 0 end
+	if not p or p.id ~= owner or now < p.t or now - p.t > 2 then
+		self.paces[account] = { id = owner, x = x, z = z, t = now, last = 0, v = 0 }
+		return 0
+	end
+	local v = math.sqrt((x - p.x) ^ 2 + (z - p.z) ^ 2) / (now - p.t)
+	if v > PACE_MOST then v = 0 end
+	p.v, p.last = math.min(v, p.last), v
+	p.x, p.z, p.t = x, z, now
+	return p.v
+end
+
+-- Whether beast `id`, `d` m from its owner (P:behind) who goes at `v` m/s, catches up with them (kept in self.catching: the
+-- m/s it should run): it follows them (the game's guard state, and nothing but its owner guarded: so not in a fight, on a
+-- stroll, standing, or on another mod's move) from farther than CATCH_M, until it is within CAUGHT_M; behind one who runs
+-- from RUN_M until within BESIDE_M.
+function P:catch_up(world, id, owner, d, v)
+	local on, goal = false, nil
+	local runs = owner ~= nil and v >= OWNER_RUNS
+	if owner and d > (self.catching[id] and (runs and BESIDE_M or CAUGHT_M) or runs and RUN_M or CATCH_M) then
 		local ai = world:get("DynamicEnemy01BehaviorState", id)
 		on = ai ~= nil and ai.state == GUARDS and ai.guardEntityId == owner
+		goal = d <= CAUGHT_M and v or math.max(CATCH_RUN, runs and v * KEEP_UP or 0)
 	end
-	self.catching[id] = on or nil
+	self.catching[id] = on and goal or nil
 	return on
+end
+
+-- A beast that stands while its owner runs off (`d` m away, at `v` m/s) looks after them at once: the game does so from about
+-- 10 m on, but at times of its own (seen: 1.5 s late, 8 m farther). Not in or just after a fight, nor one at home.
+function P:look_after(world, id, owner, d, v, now)
+	if v < OWNER_RUNS or d <= RUN_M or now < (self.look_up[id] or 0) or now - (self.fought[id] or -math.huge) < CALM_S
+		or self.env.at_home and self.env.at_home(id) then return end
+	local ai = world:get("DynamicEnemy01BehaviorState", id)
+	if not ai or ai.state ~= AI_IDLE or ai.guardEntityId ~= owner then return end
+	self.look_up[id] = now + LOOK_S
+	ai.nextCheckGuardTime = 0
 end
 
 -- The time of beast `id`'s next stroll back as the game had it, unless the game set one since.
@@ -661,15 +702,15 @@ local function give_back_stroll(ai, s)
 end
 
 -- Ends the stroll of beast `id` (the game's Roaming state, its owner the one it guards), `d` m from its owner (P:behind),
--- when that is more than CATCH_M: the game looks whether a creature must follow on a stroll too, but starts the follow
+-- when that is more than CATCH_M (RUN_M when they run, at `v` m/s): the game looks whether a creature must follow on a stroll too, but starts the follow
 -- only from Idle. Written as the game's own change of state leaves it: Idle, no place to go, no path. The time of its next
 -- stroll is long past by then and the game looks at that first, so it is 0 (none) until the follow is seen or STROLL_S is
 -- over; the game's next look at the follow is due at once. Once in STROLL_S; after STROLL_TRIES that no follow came of,
 -- not again until it follows. Never while it fought lately (CALM_S) or is at home. self.keep_strolls (only for tests)
 -- turns it off.
-function P:end_stroll(world, id, owner, d, now)
+function P:end_stroll(world, id, owner, d, now, v)
 	local s = self.strolls[id]
-	local far = owner and d > CATCH_M and not self.keep_strolls
+	local far = owner and d > (v >= OWNER_RUNS and RUN_M or CATCH_M) and not self.keep_strolls
 	if not s and not far then return end
 	local ai = world:get("DynamicEnemy01BehaviorState", id)
 	if not ai then return end
@@ -689,7 +730,7 @@ function P:end_stroll(world, id, owner, d, now)
 	end
 end
 
--- A beast out at its Swiftness, its nature and, while it catches up (catch_up), a run of at least CATCH_RUN: the one
+-- A beast out at its Swiftness, its nature and, while it catches up (catch_up), a run as fast as that says: the one
 -- place its speed is worked out. The Movement entries talents.SPEED_ENTRIES are the game's part of them times that speed:
 -- the game adds to them and takes off again for the ground under the beast (a path +0.5, slow ground -0.5) and for
 -- effects, so what is kept is the amount we added (added.lua), looked at ten times a second. A beast without any of them
@@ -717,8 +758,9 @@ function P:set_speed(world, id, beast)
 		local game = added.game(kept[i], m.dataStorage[i])
 		local want = math.max(0, game * factor)  -- stopped by the game: it stands
 		local run = m.dataStorage[talents.RUN_ENTRY]
-		if catching and want > 0 and run > 0 and run * want < CATCH_RUN then
-			want = math.max(want, math.min(CATCH_RUN / run, CATCH_MOST))
+		if catching and want > 0 and run > 0 and run * want < catching then
+			local most = math.max(math.min(CATCH_RUN / run, CATCH_MOST), LOOKS_RIGHT * math.max(factor, 1))
+			want = math.max(want, math.min(catching / run, most))
 		end
 		added.put(kept[i], m.dataStorage, i, want, game)
 		ours_on = ours_on or added.any(kept[i])
@@ -2000,8 +2042,10 @@ function P:step(world)
 		end
 		if not off then self:press(world, id, now) end
 		local owner, d = self:behind(world, id, e)
-		if owner and d > CATCH_M or self.strolls[id] then self:end_stroll(world, id, owner, d, now) end
-		if self:catch_up(world, id, owner, d) or self.speeds[id] then self:set_speed(world, id, e.beast) end
+		local v = owner and self:owner_pace(world, e.account, owner, now) or 0
+		if owner and d > RUN_M or self.strolls[id] then self:end_stroll(world, id, owner, d, now, v) end
+		if owner then self:look_after(world, id, owner, d, v, now) end
+		if self:catch_up(world, id, owner, d, v) or self.speeds[id] then self:set_speed(world, id, e.beast) end
 		::next_beast::
 	end
 	-- ids that left (sent home, fallen, aside, not ours): the game's speeds, damage and minimum health back

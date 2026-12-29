@@ -5,6 +5,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 
 ## 1.44.0
 
+- Beasts keep up when you sprint: a beast that falls behind runs a little faster than you until it is near. Before, a wolf was 30 m
+  behind after 10 seconds. It also starts to follow sooner.
 - On Defending your beasts join in when you hit the same enemy twice. Before, they stood and watched until something hit you or them.
 - On Assist your beasts stay with one foe when your swing strikes several. Before, they ran from one to the next at every swing.
 - On Assist they no longer run back and forth when you shoot at something far away: they wait until it is within 45 m of you.

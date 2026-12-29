@@ -103,8 +103,10 @@ name another of your beasts has.
 **They stay close.** A beast that chases something more than 45 m from you drops the chase and runs back, unless you sent it at a foe near you. One more than
 60 m away for 3 seconds, or 120 m away at once, is brought to you. One that the game took out of the world (after a long
 glide or a fast travel) comes back beside you by itself.
-A slow beast (a snake, or one that is Stubborn) that follows you from more than 12 m behind runs faster, as fast as a
-wolf, until it is within 8 m. A beast on a stroll of its own ends it when you are more than 12 m away, and follows you.
+When you run or sprint, a beast more than 10 m behind runs a little faster than you do until it is near, and then at your
+pace: up to half again its usual run, so a wolf keeps up with a sprint and a snake falls back more slowly than before.
+Behind a player who walks, a slow beast (a snake, or one that is Stubborn) runs as fast as a wolf from 12 m on, until it is
+within 8 m. A beast on a stroll of its own ends it when you are more than 12 m away (10 m when you run), and follows you.
 One that finds no way to you for 5 seconds (you stand on a roof or a rock) is put beside you. While you climb or swim no beast
 is put beside you, not by the whistle either; a far one comes as soon as you stand again.
 

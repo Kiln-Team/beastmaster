@@ -24735,3 +24735,120 @@ TEST_CASE("fights: beasts on defending join in at their owner's second hit on a 
     b.steps(1);
     CHECK((ordered(b, 1234) == static_cast<uint32_t>(second)) == goes);
 }
+
+// ---- 1.44.0: beasts keep up with a player who runs or sprints ----
+namespace {
+// Player 1 goes along +z at `mps` for `tenths` tenths of a second, beast 1234 following `gap` m behind.
+void owner_goes(BeastRig& b, double mps, int tenths, double gap, uint8_t state = kGuardState, bool idle = false) {
+    static double z = 100;  // goes on from call to call
+    for (int i = 0; i < tenths; ++i) {
+        z += mps * 0.1;
+        place(b.r.fake, 1, 0, 10, z);
+        if (idle) place(b.r.fake, 1234, 0, 10, z - gap);
+        else follows_from(b, 1234, z - gap, state);
+        a_tenth(b);
+    }
+}
+}  // namespace
+
+TEST_CASE("keep up: behind a sprinting owner a beast runs a little faster than they do, and at their pace once near") {
+    BeastRig b(kNatures);
+    slow_out(b, "calm", 6.0f);
+    owner_goes(b, 7, 12, 15);
+    CHECK(speed_of(b, 1234) == doctest::Approx(7 * 1.15 / 6).epsilon(0.02));
+    CHECK(run_from(b, 1234) == doctest::Approx(6 * 0.967));  // the run's limit as it was
+    owner_goes(b, 7, 6, 11);  // sooner than behind one who walks (12 m)
+    CHECK(speed_of(b, 1234) == doctest::Approx(7 * 1.15 / 6).epsilon(0.02));
+    owner_goes(b, 7, 6, 7);  // near: no faster and slower by turns
+    CHECK(speed_of(b, 1234) == doctest::Approx(7.0 / 6).epsilon(0.02));
+    owner_goes(b, 7, 6, 4);
+    CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
+}
+
+TEST_CASE("keep up: never more than half again the game's run, a slow kind 6 m/s as before, a Swift one a little more") {
+    SUBCASE("a wolf behind a sprint") {
+        BeastRig b(kNatures);
+        slow_out(b, "calm", 6.0f);
+        owner_goes(b, 8, 12, 15);
+        CHECK(speed_of(b, 1234) == doctest::Approx(1.5));
+    }
+    SUBCASE("a mount as fast as anything") {
+        BeastRig b(kNatures);
+        slow_out(b, "calm", 6.0f);
+        owner_goes(b, 14, 12, 15);
+        CHECK(speed_of(b, 1234) == doctest::Approx(1.5));
+    }
+    SUBCASE("a snake") {
+        BeastRig b(kNatures);
+        slow_out(b);
+        owner_goes(b, 8, 12, 15);
+        CHECK(speed_of(b, 1234) == doctest::Approx(1.5));  // 6.75 m/s
+    }
+    SUBCASE("slower than that") {
+        BeastRig b(kNatures);
+        slow_out(b, "calm", 3.0f);
+        owner_goes(b, 8, 12, 15);
+        CHECK(speed_of(b, 1234) == doctest::Approx(2.0));  // 6 m/s, as before
+    }
+    SUBCASE("a Swift one") {
+        BeastRig b(kNatures);
+        slow_out(b, "swift", 6.0f);
+        owner_goes(b, 8, 12, 15);
+        CHECK(speed_of(b, 1234) == doctest::Approx(8 * 1.15 / 6).epsilon(0.02));
+    }
+}
+
+TEST_CASE("keep up: once the owner stands the beast is on its usual run within 8 m, and a jump of theirs is no speed") {
+    BeastRig b(kNatures);
+    slow_out(b, "calm", 6.0f);
+    owner_goes(b, 8, 12, 20);
+    REQUIRE(speed_of(b, 1234) == doctest::Approx(1.5));
+    owner_goes(b, 0, 10, 7);
+    CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
+    owner_goes(b, 0, 10, 20);  // behind one who stands: a run is enough
+    CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
+    place(b.r.fake, 1, 0, 10, 500);  // a teleport
+    follows_from(b, 1234, 480);
+    a_tenth(b);
+    a_tenth(b);
+    a_tenth(b);
+    CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
+}
+
+TEST_CASE("keep up: not in a fight, on Stay, with an order, nor held still; a passive one keeps up too") {
+    BeastRig b(kNatures);
+    slow_out(b, "calm", 6.0f);
+    owner_goes(b, 8, 12, 20, kCombatState);
+    CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
+    b.reply("beastmaster.mode passive");
+    owner_goes(b, 8, 12, 20);
+    CHECK(speed_of(b, 1234) == doctest::Approx(1.5));
+    live_of<ecs::Movement>(b, 1234).dataStorage[1] = 0.0f;
+    a_tenth(b);
+    CHECK(speed_of(b, 1234) == 0.0f);
+}
+
+TEST_CASE("keep up: a beast that stands or strolls while its owner runs off is told to look at once, from 10 m on") {
+    BeastRig b(kNatures);
+    stroller_out(b);
+    SUBCASE("standing") {
+        strolls_from(b, 1234, 3);
+        in_state(b, 1234, kIdleState);
+        owner_goes(b, 8, 12, 9, 0, true);
+        CHECK(ai_of(b, 1234).nextCheckGuardTime.value == kNextStroll);
+        owner_goes(b, 8, 6, 11, 0, true);
+        CHECK(ai_of(b, 1234).nextCheckGuardTime.value == 0);
+        CHECK(state_of(b, 1234) == kIdleState);
+    }
+    SUBCASE("standing beside one who walks: as the game has it") {
+        strolls_from(b, 1234, 3);
+        in_state(b, 1234, kIdleState);
+        owner_goes(b, 2, 12, 11, 0, true);
+        CHECK(ai_of(b, 1234).nextCheckGuardTime.value == kNextStroll);
+    }
+    SUBCASE("on a stroll") {
+        strolls_from(b, 1234, 3);
+        owner_goes(b, 8, 12, 11, 0, true);
+        CHECK(state_of(b, 1234) == kIdleState);
+    }
+}
