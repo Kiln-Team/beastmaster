@@ -1702,7 +1702,10 @@ function P:leash(world, owner, b, now, account)
 	local d = math.sqrt((ox - bx) ^ 2 + (oy - by) ^ 2 + (oz - bz) ^ 2)
 	local s = self.env.setting
 	-- beyond chase_m it drops its chase and runs back: it fights nothing for RECALL_S and guards its owner again
-	if d > s("chase_m") and d <= s("leash_m") and now >= (self.recall[b.entity] or 0) then
+	-- (an order at a foe near its owner is no chase: it comes back on the way there)
+	local order_at = self.orders[b.entity]
+	if d > s("chase_m") and d <= s("leash_m") and now >= (self.recall[b.entity] or 0)
+		and not (order_at and self:in_chase(world, owner, order_at)) then
 		self.recall[b.entity] = now + RECALL_S
 		self:end_order(world, b.entity)  -- an Attack order ends there too
 		calm(world, b.entity)

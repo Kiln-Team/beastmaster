@@ -24588,3 +24588,16 @@ TEST_CASE("fights: an aggressive beast that gives up a chase is sent at nothing 
     b.seconds(4);
     CHECK(ordered(b, 1234) == 70u);
 }
+
+TEST_CASE("fights: a beast far from its owner keeps an order at a foe that is near them; one at a foe far away ends") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    b.reply("beastmaster.attack");
+    REQUIRE(ordered(b, 1234) == 70u);
+    place(b.r.fake, 1234, 0, 10, 50);
+    bool beside = false;
+    SUBCASE("near") { beside = true; }
+    SUBCASE("far") { place(b.r.fake, 70, 0, 10, 55); }
+    b.seconds(2);
+    CHECK((ordered(b, 1234) == 70u) == beside);
+}
