@@ -71,7 +71,7 @@ local REFUSALS = 3      -- a pack beast's call-back refused this many checks in 
 -- creatures guard. Seen in game (2026-12-23): a beast told to guard a Base_Door_Collision walked back to where it was
 -- called, its AI's home; so the post is written as its home too (homeZonePosition), as a finished move order does.
 M.POST_MARK = "6d71f70d-602c-4d55-9de2-73e5b84133b5"
-local ASSIST_LEFT_S = 8  -- on assist: how long the foe the player left does not call the beasts back
+local ASSIST_LEFT_S = 8  -- on assist: how long a foe the player left does not call the beasts back
 local HURT_S = 10        -- a beast told to Stay or on assist fights back this long after something hit it
 local REST_SAVE_S, KILL_SAVE_S = 30, 1   -- the rests left, and the points from kills, are saved this often
 local LET_GO = 500                       -- entities looked at in one step (P:let_go)
@@ -230,7 +230,7 @@ function P:reset()
 	self.refused = {}    -- beast -> checks in a row the game refused to bring it back
 	self.sent = {}       -- entity id -> until when Attack's order holds (a passive beast fights it until then)
 	self.orders = {}     -- entity id -> the creature Attack sent it at (written as its pick until the order ends)
-	self.assists = {}    -- account -> {target, left, left_until}: what it hit last, and the foe before that (P:assist)
+	self.assists = {}    -- account -> {target, left = {foe -> until when it does not call them back}}: what it hit last (P:assist)
 	self.pressed = {}    -- entity id -> when its order may be told to the game again (go_for.lua)
 	self.hunts = {}      -- entity id -> true while its order is aggressive mode's hunt (not the player's Attack)
 	self.gone = {}       -- entity id -> {account, beast, until_s}: a beast whose creature the game removed lately
@@ -1127,10 +1127,14 @@ function P:assist(world, source, target)
 	-- it goes on hitting in the player's name)
 	local now, a = self.env.now(world), self.assists[account]
 	if a and a.target ~= target then
-		if a.left == target and now < a.left_until and M.fightable(world, a.target) then return end
-		a = { target = target, left = a.target, left_until = now + ASSIST_LEFT_S }
+		if now < (a.left[target] or 0) and M.fightable(world, a.target) then return end
+		local left = { [a.target] = now + ASSIST_LEFT_S }  -- all that were left lately: a wide swing strikes several
+		for id, until_s in pairs(a.left) do
+			if id ~= target and id ~= a.target and now < until_s then left[id] = until_s end
+		end
+		a = { target = target, left = left }
 	end
-	self.assists[account] = a or { target = target }
+	self.assists[account] = a or { target = target, left = {} }
 	self:attack(world, account, target, false, "assist")
 end
 

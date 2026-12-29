@@ -24514,3 +24514,30 @@ TEST_CASE("easy: the whistle's default keys leave a key alone that the player ga
         }
     }
 }
+
+// ---- 1.44.0: what looked clumsy in a fight and on the way ----
+TEST_CASE("fights: on assist a swing that strikes three foes again and again does not turn the beasts from one to the next") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    creature(b, 71, 2, 5, kSkeletonFoe);
+    creature(b, 72, -2, 5, kSkeletonFoe);
+    b.reply("beastmaster.mode assist");
+    int turns = 0;
+    uint32_t last = 0;
+    for (int swing = 0; swing < 7; ++swing) {
+        for (uint32_t foe : {70u, 71u, 72u}) {
+            deliver(b.r.fake, "HitEvent", hit_event(1, foe));
+            b.steps(1);
+            if (ordered(b, 1234) != last && swing > 0) ++turns;
+            last = ordered(b, 1234);
+        }
+        b.seconds(1);
+    }
+    CHECK(last != 0u);
+    CHECK(turns == 0);
+    b.r.fake.attrs[{last, EMF_ATTR_HEALTH}] = 0;  // it falls: the next one hit is gone for at once
+    b.seconds(1);
+    deliver(b.r.fake, "HitEvent", hit_event(1, last == 70u ? 71u : 70u));
+    b.steps(1);
+    CHECK(ordered(b, 1234) == (last == 70u ? 71u : 70u));
+}
