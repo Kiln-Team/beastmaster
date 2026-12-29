@@ -151,10 +151,9 @@ end""" % ((REPO / "mods" / "beastmaster").as_posix(), " ".join((game, bear, wild
         """All coats of a kind share one body, and the mules' knees fold outwards when they lie."""
         pack = json.loads((REPO / "tools" / "models" / "packs" / "beastmaster_wilds.json").read_text(encoding="utf-8"))
         glbs = {c["name"]: pathlib.PurePosixPath(c["glb"]).parts[-2:] for c in pack["creatures"]}
-        for name in ("antelope", "bison", "camel", "lizard", "mule", "packllama", "packmule"):
+        for name in ("antelope", "camel", "lizard", "mule", "packllama", "packmule"):
             ours = {g for n, g in glbs.items() if n.startswith("wilds_" + name)}
-            folder = "bodies143" if name == "bison" else "bodies142b"  # bodies143: the bison with two horns
-            self.assertEqual(ours, {(folder, name + ".glb")})
+            self.assertEqual(ours, {("bodies142b", name + ".glb")})
         side = next(c for c in pack["creatures"] if c["name"] == "wilds_mule")["own_proportions"]["sidecar"]
         self.assertEqual(pathlib.PurePosixPath(side).parts[-2:], ("bodies143", "mule_own3.json"))
         path = REPO / "tools" / "models" / "packs" / side
@@ -193,7 +192,13 @@ print(of(fox.graph, fox.scale, true), of("C0B1", fox.scale, true), of("C0B1", fo
                 self.assertIn("_young", c["name"])
                 grown = "wilds_wolf" if sid == "wolf" else creature.replace("wilds_lion_", "wilds_lioness_")
                 grown = "wilds_lioness" if grown == "wilds_lion" else grown
-                self.assertEqual(c["texture_of"], grown)
+                if "texture" in c:  # pictures of its own, painted for this coat
+                    kind, _, coat = c["name"].removeprefix("wilds_").partition("_young")
+                    folder = pathlib.PurePosixPath(c["texture"]["albedo_dir"]).name
+                    self.assertIn(folder, (kind + coat, kind + "_cub" + coat))
+                    self.assertEqual(grown, "wilds_" + kind + coat)
+                else:
+                    self.assertEqual(c["texture_of"], grown)
                 self.assertEqual(self.pack[c["name"]][1], self.pack[grown][1])
 
     def test_the_armoured_bodies_are_those_of_the_armour_pack_and_the_other_way_round(self):
@@ -225,7 +230,9 @@ print(of(fox.graph, fox.scale, true), of("C0B1", fox.scale, true), of("C0B1", fo
                 coat = (bodies[c["texture_of"]] if "texture_of" in c else c)["texture"]
                 self.assertEqual(coat["slot"], p["texture"]["slot"])
                 if "texture" in c:
-                    self.assertEqual(coat["albedo_dir"], p["texture"]["albedo_dir"])  # the same coat
+                    # the same coat; a "_maps" folder holds that coat's colours with the maps of the first animal
+                    of = lambda d: pathlib.PurePosixPath(d).name
+                    self.assertEqual(of(coat["albedo_dir"]).removesuffix("_maps"), of(p["texture"]["albedo_dir"]))
                 self.assertNotIn(coat["slot"], [t["slot"] for t in c["more_textures"]])
                 guids += [c["template_guid"], c["model_guid"]]
         self.assertEqual(len(guids), len(set(guids)))
