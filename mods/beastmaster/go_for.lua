@@ -90,12 +90,13 @@ function M.over(world, id, target, drop)
 end
 
 -- Whether beast `id` is in a fight as the game has it, its foe alive (the state may last a while after the foe fell).
-function M.fighting(world, id)
+-- `besides` (or nil): a fight with that one doesn't count (the state alone may be a beast that stands and looks at it).
+function M.fighting(world, id, besides)
 	local ai = world:get("DynamicEnemy01BehaviorState", id)
 	if not ai or ai.state ~= COMBAT then return false end
 	local s = world:get("SelectedTargets", id)
 	local foe = s and s.targets and s.targets[1].targetEntityId or 0
-	return foe ~= 0 and world:position(foe) ~= nil and (emf.health(world, foe) or 0) > 0
+	return foe ~= 0 and foe ~= besides and world:position(foe) ~= nil and (emf.health(world, foe) or 0) > 0
 end
 
 return M

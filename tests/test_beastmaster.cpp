@@ -24736,6 +24736,29 @@ TEST_CASE("fights: beasts on defending join in at their owner's second hit on a 
     CHECK((ordered(b, 1234) == static_cast<uint32_t>(second)) == goes);
 }
 
+TEST_CASE("fights: a beast on defending that only looks at the foe gets the order for it too; one that fights another stays with that") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    in_state(b, 1234, kCombatState);
+    creature(b, 71, 4, 4, kSkeletonFoe);
+    int has = 70;
+    bool by_owner = true;
+    SUBCASE("its own, the owner hits it twice") {}
+    SUBCASE("its own, it hits the owner") { by_owner = false; }
+    SUBCASE("another, the owner hits twice") { has = 71; }
+    SUBCASE("another, the owner is hit") { has = 71; by_owner = false; }
+    slot_of(b, 1234).targetEntityId.id = static_cast<uint32_t>(has);
+    ai_looks(b, 1234);
+    for (int i = 0; i < 2; ++i) {
+        if (i > 0) b.seconds(1);
+        deliver(b.r.fake, "HitEvent", by_owner ? hit(1, 70, -5) : hit(70, 1, -5));
+        b.steps(1);
+    }
+    CHECK((alarmed_at(b, 1234, 70) != nullptr) == (has == 70));
+    CHECK(ordered(b, 1234) == static_cast<uint32_t>(has));
+    CHECK_FALSE(ai_looks(b, 1234));  // no new count: what it does goes on
+}
+
 // ---- 1.44.0: beasts keep up with a player who runs or sprints ----
 namespace {
 // Player 1 goes along +z at `mps` for `tenths` tenths of a second, beast 1234 following `gap` m behind.

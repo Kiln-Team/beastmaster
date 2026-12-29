@@ -1242,7 +1242,7 @@ end
 -- `hunting` (aggressive mode): a beast with an order keeps it (the player's Attack, or the foe it hunts already).
 -- `hunting` "trial" (trials.lua): the same, and the order holds as the player's own does (whatever the mode, on a creature
 -- the game keeps pacified too).
--- `hunting` "defend" (P:defend): the same, and one that is in a fight stays with it.
+-- `hunting` "defend" (P:defend, P:join): the same, and one that is in a fight with another stays with it.
 -- `mode`: only the beasts that fight in it.
 -- Returns how many went: none at a creature that is protected (M.protected).
 function P:attack(world, account, target, hunting, mode)
@@ -1260,7 +1260,7 @@ function P:attack(world, account, target, hunting, mode)
 			and not (mode and self.env.mode(account, b) ~= mode)
 			and not (hunting and self.orders[b.entity])
 			and not (hunting == true and now < (self.recall[b.entity] or 0))  -- a hunt waits until it came back
-			and not (hunting == "defend" and go_for.fighting(world, b.entity)) then
+			and not (hunting == "defend" and go_for.fighting(world, b.entity, target)) then
 			if n == 0 then self.idle:stop(world, account) end  -- every beast of theirs gets up
 			self.sidestep:stop(b.entity)
 			-- on its way back from a chase, or whistled back: what its owner needs now comes first
