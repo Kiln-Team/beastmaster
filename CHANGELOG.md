@@ -26,6 +26,7 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - Bears have a new body: long rough fur, a heavy head and front paws with strong claws. All five coats, the bear of the
   bear pack, and all three armours laid on the new body.
 - Bear cubs and lion cubs have bodies of their own: a round head, big dark eyes, short soft fur.
+- Bison have a new body: deep curls on the hump, head and front legs, a sharp face and horns with pale tips. All three coats.
 - Sunmane has the lion's new body, heavy ridged ram's horns and a mane that turns from ember red to gold.
 - Wolves have a new body: thick fur in separate locks, a real wolf's face, and paws with toes and claws. All five coats, the young
   ones and wolves in armour. The armour plates are rounder and lie closer. Wolves no longer close their eyes when they sleep.

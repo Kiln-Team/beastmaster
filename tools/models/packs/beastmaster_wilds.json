@@ -2008,7 +2008,7 @@
   },
   {
    "name": "wilds_bison",
-   "glb": "../../../analysis/models/bodies143/bison.glb",
+   "glb": "../../../analysis/models/detailed/bison/fit/bison_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2017,7 +2017,8 @@
    "model_guid": "d94f06fb-7897-4efc-861d-c7e158c65e94",
    "template_guid": "5bdc9808-e08d-419e-81c9-7b9f37507135",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/bison",
+    "albedo_dir": "../../../analysis/models/detailed/bison/fit/tex/bison_fit",
+    "size": 1024,
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2034,7 +2035,7 @@
   },
   {
    "name": "wilds_bison_white",
-   "glb": "../../../analysis/models/bodies143/bison.glb",
+   "glb": "../../../analysis/models/detailed/bison/fit/bison_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2043,7 +2044,9 @@
    "model_guid": "191a7746-cf5b-4903-b6d3-de1d00f301b3",
    "template_guid": "2854fd7c-225f-4050-8136-7eb893a1fcd1",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bison_white",
+    "albedo_dir": "../../../analysis/models/detailed/bison/fit/tex/bison_fit_white",
+    "size": 1024,
+    "maps_of": "wilds_bison",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2060,7 +2063,7 @@
   },
   {
    "name": "wilds_bison_black",
-   "glb": "../../../analysis/models/bodies143/bison.glb",
+   "glb": "../../../analysis/models/detailed/bison/fit/bison_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2069,7 +2072,9 @@
    "model_guid": "e72ac7c6-4af0-40cf-91cb-b024320482ec",
    "template_guid": "66621bdc-0ea0-4b95-882c-cc9fa501ee10",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bison_black",
+    "albedo_dir": "../../../analysis/models/detailed/bison/fit/tex/bison_fit_black",
+    "size": 1024,
+    "maps_of": "wilds_bison",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,

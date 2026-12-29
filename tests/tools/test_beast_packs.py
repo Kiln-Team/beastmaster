@@ -249,6 +249,17 @@ class Textures(unittest.TestCase):
                 self.assertEqual([t["slot"] for t in c["more_textures"]], [0], c["name"])  # the mouth
             self.assertEqual(sum(n.startswith(first) for n in cs), 5 if animal == "bear" else 4)
 
+    def test_the_bison_has_a_body_and_pictures_of_its_own(self):
+        cs = {c["name"]: c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]}
+        first = "wilds_bison"
+        self.assertEqual({n for n in cs if n.startswith(first)}, {first, first + "_white", first + "_black"})
+        for coat in ("", "_white", "_black"):
+            c = cs[first + coat]
+            self.assertTrue(c["glb"].endswith("/detailed/bison/fit/bison_fit.glb"), c["name"])
+            self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/bison/fit/tex/bison_fit{coat}"), c["name"])
+            self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 0), c["name"])
+            self.assertEqual(c["texture"].get("maps_of"), first if coat else None, c["name"])
+
     def test_the_shaggy_animals_have_the_relief_of_their_fur(self):
         """<animal>_relief holds the animal's colours with a normal and a material map; its other coats share those maps."""
         cs = {c["name"]: c["texture"] for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]
