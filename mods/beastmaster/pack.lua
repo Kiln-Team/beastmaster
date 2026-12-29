@@ -2191,7 +2191,8 @@ function P:step(world)
 						if b.entity then self:dress(world, owner, account, b, now) end
 					end
 				end
-			elseif b.out and owner and b.rest == 0 and not (away and not holds_post(post, why)) then
+			elseif b.out and owner and b.rest == 0 and not (away and not holds_post(post, why))
+				and (post or not (self.aside:climbs(owner) or self.aside:aloft(owner))) then  -- (as P:leash: once they stand)
 				-- after a reload, its owner came back, it stepped aside, or it rested after a fall
 				local id, why, refused = self:spawn(world, owner, account, b)
 				local sp = species.by_id(b.species)

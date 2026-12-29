@@ -24673,3 +24673,36 @@ TEST_CASE("fights: a foe is not left while there is a way, it is near, bites fal
     }
     CHECK(ordered(b, 1234) == 70u);
 }
+
+TEST_CASE("follow: a beast that has no body now does not appear beside an owner who climbs or swims, but once they stand") {
+    for (const uint8_t state : {7, 8, 9, 10}) {
+        CAPTURE(state);
+        BeastRig b(kNatures);
+        roof_out(b);
+        moving_as(b.r.fake, 1, state);
+        b.seconds(1);
+        const size_t before = b.r.fake.spawns.size();
+        b.spawnable(1);
+        remove_entity(b.r.fake, 1234);  // left far behind: the game took it out of the world
+        b.seconds(6);
+        CHECK(b.r.fake.spawns.size() == before);
+        CHECK(says(b.reply("beastmaster.list"), "Wolf - wolf, loyalty 1, out"));
+        moving_as(b.r.fake, 1, 0);
+        b.seconds(2);
+        CHECK(b.r.fake.spawns.size() == before + 1);
+    }
+}
+
+TEST_CASE("follow: the whistle puts no beast beside an owner who climbs or swims") {
+    BeastRig b(kNatures);
+    roof_out(b);
+    moving_as(b.r.fake, 1, 9);
+    b.seconds(1);
+    place(b.r.fake, 1234, 0, 10, 40);
+    b.reply("beastmaster.whistle");
+    CHECK(teleports_of(b.r.fake, 1234) == 0u);
+    moving_as(b.r.fake, 1, 0);
+    b.seconds(3);
+    b.reply("beastmaster.whistle");
+    CHECK(teleports_of(b.r.fake, 1234) == 1u);
+}

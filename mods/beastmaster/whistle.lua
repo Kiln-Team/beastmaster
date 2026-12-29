@@ -1,6 +1,7 @@
 -- The whistle (1.34.0; its key, the wheel, /beastmaster whistle): the beasts out that follow their owner come to their
 -- side at once. An Attack order or a hunt ends, one on a chase turns back, and for HEEL_S they fight nothing and go
--- after nothing by themselves (Attack ends that). One farther than FAR_M is put behind its owner, as the leash does.
+-- after nothing by themselves (Attack ends that). One farther than FAR_M is put behind its owner, as the leash does (not
+-- while they climb or swim).
 -- A beast on Stay or Guard keeps its post; beasts that stepped aside by the command come back.
 local words = require("words")
 
@@ -38,7 +39,7 @@ function M.blow(pack, calm, world, owner, account)
 			pack.recall[id] = now + M.HEEL_S
 			calm(world, id)
 			if (x - ox) ^ 2 + (y - oy) ^ 2 + (z - oz) ^ 2 > FAR_M * FAR_M and emf.teleport
-				and not pack.aside:aloft(owner) then
+				and not pack.aside:aloft(owner) and not pack.aside:climbs(owner) then
 				local tx, ty, tz = pack.beside:spot(world, owner, pack:number(account, b))
 				if emf.teleport(world, id, tx, ty + 0.5, tz, { ground = true }) then pack.moved[id] = now end
 			end
