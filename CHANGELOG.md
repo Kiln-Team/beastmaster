@@ -3,6 +3,20 @@
 What every version changed for players is on the [Nexus page](https://www.nexusmods.com/enshrouded/mods/412); what older versions
 did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-changed-when).
 
+## 1.43.0
+
+- Bears: the fur has depth, so light falls softly on it and the hard dark patches are gone. Every coat, the young ones and bears
+  in armour.
+- Foxes, hyenas and jackals of every coat, grown and young, close their eyes when they sleep.
+- Bison: the third horn in the middle of the forehead is gone, and the beard moves as one piece.
+- Mules and pack mules: the muzzle rests on the ground when they sleep and graze instead of sinking in, the legs no longer come
+  through the back, the tail is whole and the pack mule's bag has no hole.
+- Antelopes: a better tail and muzzle, cloven hooves, and no legs through the back when they sleep.
+- Camels: neck, hump and bags hold together when they move, and the feet have two toes.
+- Pack llamas: a better tail, feet with two toes, and no legs through the back when they sleep.
+- Monitor lizards: no more holes at the elbows and shoulders.
+- Fixed: a beast could get a loyalty point for a creature it never fought, when an enemy had vanished without dying.
+
 ## 1.42.0
 
 - The wheel shows the beasts you cannot call yet as one entry. Pick it to read how to make them active and where their cards and talents are.

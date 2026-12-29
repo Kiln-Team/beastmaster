@@ -1,7 +1,7 @@
 {
  "id": "emf_beastmaster_wilds",
  "title": "Beastmaster: wilds",
- "version": "2.2.2",
+ "version": "2.2.3",
  "packs": [
   "beastmaster_bear.json",
   "beastmaster_beasts.json"
