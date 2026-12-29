@@ -1987,7 +1987,7 @@
   },
   {
    "name": "wilds_bison",
-   "glb": "../../../analysis/models/wilds/bison.glb",
+   "glb": "../../../analysis/models/bodies142b/bison.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2013,7 +2013,7 @@
   },
   {
    "name": "wilds_bison_white",
-   "glb": "../../../analysis/models/wilds/bison.glb",
+   "glb": "../../../analysis/models/bodies142b/bison.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2039,7 +2039,7 @@
   },
   {
    "name": "wilds_bison_black",
-   "glb": "../../../analysis/models/wilds/bison.glb",
+   "glb": "../../../analysis/models/bodies142b/bison.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2261,7 +2261,7 @@
     }
    ],
    "own_proportions": {
-    "sidecar": "../../../analysis/models/bodies142b/mule_own.json",
+    "sidecar": "../../../analysis/models/bodies142b/mule_own2.json",
     "skeleton_guid": "6d0c2b57-3f1e-4c8a-b9a4-71e5d20c8f36",
     "reference_clip": "rest",
     "stand_clip": "../../../analysis/models/anim/export_2026-11-23/clips/catdeer_ad15f9f4-437a-49ef-9716-36be66289b27.json",
@@ -2351,7 +2351,7 @@
   },
   {
    "name": "wilds_lizard",
-   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "glb": "../../../analysis/models/bodies142b/lizard.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
    "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
@@ -2390,7 +2390,7 @@
   },
   {
    "name": "wilds_lizard_green",
-   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "glb": "../../../analysis/models/bodies142b/lizard.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
    "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
@@ -2429,7 +2429,7 @@
   },
   {
    "name": "wilds_lizard_sand",
-   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "glb": "../../../analysis/models/bodies142b/lizard.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
    "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
@@ -2468,7 +2468,7 @@
   },
   {
    "name": "wilds_lizard_black",
-   "glb": "../../../analysis/models/mouths2/lizard_2.glb",
+   "glb": "../../../analysis/models/bodies142b/lizard.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.hierarchy.json",
    "source_model_guid": "a6b635d6-c44e-4f5d-a582-a6b59d1bb79b",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_crocodile_02.json",
@@ -2507,7 +2507,7 @@
   },
   {
    "name": "wilds_camel",
-   "glb": "../../../analysis/models/mouths3/camel_4.glb",
+   "glb": "../../../analysis/models/bodies142b/camel.glb",
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
    "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
@@ -2748,7 +2748,7 @@
   },
   {
    "name": "wilds_packllama",
-   "glb": "../../../analysis/models/wilds/packllama.glb",
+   "glb": "../../../analysis/models/bodies142b/packllama.glb",
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
    "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",

@@ -232,14 +232,15 @@ class Textures(unittest.TestCase):
             # cat_paws: the cats' models of mouths2, and of mouths3 (the lion and Sunmane: the head at the height of its joint, so
             # that the whole jaw opens), with paws that roll; the bears there have no mouth with an inside
             folder = Path(c["glb"]).parent.name
-            self.assertEqual(folder == "mouths3", c["name"] == "wilds_camel", c["name"])
+            camel = Path(c["glb"]).stem == "camel"  # made from the one of mouths3
+            self.assertEqual(folder == "bodies142b" and camel, c["name"] == "wilds_camel", c["name"])
             bear = "bear" in c["name"] or "mossback" in c["name"]
             cat = folder == "bodies139" and Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
-            self.assertEqual((folder in ("mouths2", "cat_paws") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox", "fox_cub")) and not bear, kind is not None, c["name"])
+            self.assertEqual((folder in ("mouths2", "cat_paws") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox", "fox_cub", "lizard")) and not bear, kind is not None, c["name"])
             if kind == "lizard":  # one material: the mouth is in the lizard's own picture, in every coat
                 self.assertNotIn("more_textures", c)
                 self.assertRegex(c["texture"]["albedo_dir"], "/mouths2/tex/lizard$|/sharper/tex/lizard_[a-z]+$")
-                self.assertEqual(Path(c["glb"]).name, "lizard_2.glb")  # shut in the crocodile's walk and run
+                self.assertEqual(Path(c["glb"]).name, "lizard.glb")  # shut in the crocodile's walk and run
             elif kind:
                 (inside,) = c["more_textures"]
                 self.assertEqual(inside["slot"], 1 if kind == "fox" else 0, c["name"])  # a cat's skin wears slot 1
