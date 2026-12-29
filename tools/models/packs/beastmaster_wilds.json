@@ -495,7 +495,7 @@
   },
   {
    "name": "wilds_panther",
-   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "glb": "../../../analysis/models/detailed/panther/fit/panther_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -514,7 +514,8 @@
    "model_guid": "8dd7c62f-0bed-415f-b0c7-6df9127cebdb",
    "template_guid": "e7503d65-67fc-4bc6-a61e-9c3330a96c67",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/panther",
+    "albedo_dir": "../../../analysis/models/detailed/panther/fit/tex/panther_fit",
+    "size": 1024,
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -540,7 +541,7 @@
   },
   {
    "name": "wilds_panther_black",
-   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "glb": "../../../analysis/models/detailed/panther/fit/panther_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -554,7 +555,9 @@
    "model_guid": "4e55501f-582f-44d0-944a-c7df3e97a098",
    "template_guid": "96ae9a28-0684-4a01-b7fc-37be9c05622e",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/panther_black",
+    "albedo_dir": "../../../analysis/models/detailed/panther/fit/tex/panther_fit_black",
+    "size": 1024,
+    "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -577,7 +580,7 @@
   },
   {
    "name": "wilds_panther_golden",
-   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "glb": "../../../analysis/models/detailed/panther/fit/panther_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -591,7 +594,9 @@
    "model_guid": "fa195384-6f29-4645-9d9e-bd29f2d264d7",
    "template_guid": "faadafd6-add1-4fb2-963d-63918576e805",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/panther_golden",
+    "albedo_dir": "../../../analysis/models/detailed/panther/fit/tex/panther_fit_golden",
+    "size": 1024,
+    "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -614,7 +619,7 @@
   },
   {
    "name": "wilds_panther_snow",
-   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "glb": "../../../analysis/models/detailed/panther/fit/panther_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -628,7 +633,9 @@
    "model_guid": "91b086f0-07ff-4d67-ad6a-053666888b02",
    "template_guid": "a5bb5bae-429d-43f7-9e0f-4cf2a4c066a9",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/panther_snow",
+    "albedo_dir": "../../../analysis/models/detailed/panther/fit/tex/panther_fit_snow",
+    "size": 1024,
+    "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -651,7 +658,7 @@
   },
   {
    "name": "wilds_panther_tiger",
-   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "glb": "../../../analysis/models/detailed/panther/fit/panther_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -665,9 +672,10 @@
    "model_guid": "23eaa9de-c4de-438d-a50f-ab503c187834",
    "template_guid": "741654d6-1e0f-43f2-8c7f-c03c721be9fc",
    "texture": {
-    "albedo_dir": "../../../analysis/models/cat_paws/tex/panther_tiger",
-     "size": 1024,
-    "blocks": true,
+    "albedo_dir": "../../../analysis/models/detailed/panther/fit/tex/panther_fit_tiger",
+    "size": 1024,
+    "maps_of": "wilds_panther",
+     "blocks": true,
     "slot": 1,
     "flat_size": 64,
     "material_guid": "eb723fb2-e214-466b-aa04-1dda78f86271"
@@ -3332,7 +3340,13 @@
    "template_name": "Wilds_Panther_Young",
    "model_guid": "e68ed194-1b4c-49da-b7b2-a271d3bf85af",
    "template_guid": "dab34e06-c8f0-4885-9a7c-cb881465ddda",
-   "texture_of": "wilds_panther",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/wilds/tex/panther",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "d87bbf3a-927a-431c-b786-bcb0117396f6"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -3363,7 +3377,13 @@
    "template_name": "Wilds_Panther_Black_Young",
    "model_guid": "867b8098-ea83-4050-a0c6-77119a90716f",
    "template_guid": "9efb8577-b686-4d73-90ed-692a4e39a25c",
-   "texture_of": "wilds_panther_black",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_black",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "e8157a6f-da2d-4425-a3c3-8c01d7f98fc2"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -3394,7 +3414,13 @@
    "template_name": "Wilds_Panther_Golden_Young",
    "model_guid": "9a930cde-6c25-4908-843a-c8b91f907cb4",
    "template_guid": "1dc6a88f-b2b4-4fd5-aca9-d3c49556bf47",
-   "texture_of": "wilds_panther_golden",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_golden",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "4b77df2f-3df1-4b7a-85f5-860865e30f9d"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -3425,7 +3451,13 @@
    "template_name": "Wilds_Panther_Snow_Young",
    "model_guid": "42ec282e-0312-4a0f-9e0c-4e0f4054d87b",
    "template_guid": "38b58229-f389-41ad-b3cc-18b05cbcc18b",
-   "texture_of": "wilds_panther_snow",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_snow",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "17fe9ce3-42b4-440f-bde2-4b3d1ebd2d81"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -3456,7 +3488,14 @@
    "template_name": "Wilds_Panther_Tiger_Young",
    "model_guid": "93f3e4eb-be78-4ed2-9e6d-931d556da7d5",
    "template_guid": "8d6238fb-4f3f-48f9-ae07-5cdc5f414f2b",
-   "texture_of": "wilds_panther_tiger",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/cat_paws/tex/panther_tiger",
+     "size": 1024,
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "60fdf0ec-8246-4cb9-90ff-2fbae41e618b"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -4070,7 +4109,7 @@
   },
   {
    "name": "wilds_panther_smoke",
-   "glb": "../../../analysis/models/cat_paws/panther.glb",
+   "glb": "../../../analysis/models/detailed/panther/fit/panther_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -4084,7 +4123,9 @@
    "model_guid": "3ebb3708-0160-41b9-a92f-341625122af7",
    "template_guid": "9c718f24-ece8-4f71-a729-f58b7e8b094d",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/panther_smoke",
+    "albedo_dir": "../../../analysis/models/detailed/panther/fit/tex/panther_fit_smoke",
+    "size": 1024,
+    "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -4427,7 +4468,13 @@
    "template_name": "Wilds_Panther_Smoke_Young",
    "model_guid": "58647034-f055-4376-bfc5-15ba56c70995",
    "template_guid": "8fbae879-e512-49f7-8218-ebccbf1b4ed0",
-   "texture_of": "wilds_panther_smoke",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/sharper/tex/panther_smoke",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "0f5f26b1-865a-478d-8b48-d7b048122254"
+   },
    "more_textures": [
     {
      "slot": 0,

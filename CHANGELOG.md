@@ -23,6 +23,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - Lions have a new body: a full mane of separate locks, a sterner face, muscles under the skin. All four coats.
 - Lionesses have a new body: a lean, strong build, a broad face, and front paws with toes that stand flat and fold as they walk.
   All four coats.
+- Panthers have a new body: smooth muscles, a sharp face and front paws with toes and claws that stand flat. All six coats, the
+  tiger among them.
 - Bears have a new body: long rough fur, a heavy head and front paws with strong claws. All five coats, the bear of the
   bear pack, and all three armours laid on the new body.
 - Bear cubs and lion cubs have bodies of their own: a round head, big dark eyes, short soft fur.
