@@ -2143,7 +2143,7 @@
   },
   {
    "name": "wilds_antelope",
-   "glb": "../../../analysis/models/wilds/antelope.glb",
+   "glb": "../../../analysis/models/bodies142b/antelope.glb",
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
    "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
@@ -2174,7 +2174,7 @@
   },
   {
    "name": "wilds_antelope_sable",
-   "glb": "../../../analysis/models/wilds/antelope.glb",
+   "glb": "../../../analysis/models/bodies142b/antelope.glb",
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
    "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
@@ -2205,7 +2205,7 @@
   },
   {
    "name": "wilds_antelope_white",
-   "glb": "../../../analysis/models/wilds/antelope.glb",
+   "glb": "../../../analysis/models/bodies142b/antelope.glb",
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
    "source_model_json": "../../../analysis/model_survey/dump/animal_catdeer.json",
@@ -2236,7 +2236,7 @@
   },
   {
    "name": "wilds_mule",
-   "glb": "../../../analysis/models/mule4/mule_bare.glb",
+   "glb": "../../../analysis/models/bodies142b/mule.glb",
    "closed": 1.0,
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
@@ -2261,7 +2261,7 @@
     }
    ],
    "own_proportions": {
-    "sidecar": "../../../analysis/models/mule3/own.json",
+    "sidecar": "../../../analysis/models/bodies142b/mule_own.json",
     "skeleton_guid": "6d0c2b57-3f1e-4c8a-b9a4-71e5d20c8f36",
     "reference_clip": "rest",
     "stand_clip": "../../../analysis/models/anim/export_2026-11-23/clips/catdeer_ad15f9f4-437a-49ef-9716-36be66289b27.json",
@@ -2273,7 +2273,7 @@
   },
   {
    "name": "wilds_mule_grey",
-   "glb": "../../../analysis/models/mule4/mule_bare.glb",
+   "glb": "../../../analysis/models/bodies142b/mule.glb",
    "closed": 1.0,
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
@@ -2312,7 +2312,7 @@
   },
   {
    "name": "wilds_mule_black",
-   "glb": "../../../analysis/models/mule4/mule_bare.glb",
+   "glb": "../../../analysis/models/bodies142b/mule.glb",
    "closed": 1.0,
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
@@ -2627,7 +2627,7 @@
   },
   {
    "name": "wilds_packmule",
-   "glb": "../../../analysis/models/mule3/mule_3.glb",
+   "glb": "../../../analysis/models/bodies142b/packmule.glb",
    "closed": 1.0,
    "hierarchy": "../../../analysis/model_survey/dump/animal_catdeer.hierarchy.json",
    "source_model_guid": "882f5388-0547-4588-8d20-5e2383e99d6a",
