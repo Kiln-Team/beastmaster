@@ -17,6 +17,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - No beast is brought back beside you while you swim or climb. It comes as soon as you stand.
 - Boars, Shroud Boars and aurochs bite Scavengers and other foes on two legs. Before, they stood beside them and hardly ever bit.
   Wild boars are to you what they were.
+- Lions have a new body: a full mane of separate locks, a sterner face, muscles under the skin. All four coats; lionesses, cubs
+  and Sunmane are as they were.
 - Aurochs: the horns grow out of the sides of the head, one on each side, and no longer curl round the ears.
 - Musk oxen, llamas and pack llamas: the fur has depth and looks crisper.
 

@@ -16,6 +16,7 @@
   "The models, textures and the game's data named below are not in the repository (README.md): the paths point to a local folder, analysis/. The GUIDs are fixed for ever: the mod and players' saves refer to them.",
   "The animals: made with Meshy from pictures of the game animal's body in its rest pose, then fitted straight onto that animal's skeleton (blender/fit_to_game_skeleton.py --keep-uvs --material <slot>), so the game's own clips and graph play. Fox, wolf, hyena and jackal stand on the wolf; bear, panther, lynx, lion and lioness on the sabretooth; goat, ram, deer, elk, ibex and llama on the goat; wild ox, bison and musk ox on the yak; antelope and mule on the wild cat-deer; the pack camel and the pack mule on the cat-deer companion; the monitor lizard on the crocodile.",
   "Coats: a coat is the same model with another texture, 1024 px. The coats that are only born are recoloured from the pack's own.",
+  "The lion (four coats): a dense sculpt made with Meshy from pictures of the lion, laid on the old lion's joints, brought down to about 60,000 triangles with colour, normal and material baked at 1024; the coats share its normal and material (maps_of).",
   "The young: the grown model reshaped by blender/young.py with every joint left in place, so it plays the same clips and wears the same texture (texture_of). Bear, panther, lynx and lioness: paw=1.15 leg=1.3 muzzle=0.6; the others the script's defaults. Beastmaster sets their size as they grow.",
   "Front paws (bears, cats, their young and the three legends on the sabretooth): made anew from the animal's own hind paws, because the sabretooth's front toes hang at rest, and bound to forearm, hand and toes. paw_motion.py makes them roll. One skeleton copy, set of clips and graph for all cats (the first panther owns it), one for all bears (the brown bear).",
   "Mouths: mouth.py cuts the lips open and builds lips, gums, palate, tongue and teeth; mouth_texture.py paints them, one 256 px picture shared by all (more_textures). The jaw of a short muzzle turns with a part of its bone only, or the teeth come through the snout.",
@@ -1460,7 +1461,7 @@
   },
   {
    "name": "wilds_lion",
-   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "glb": "../../../analysis/models/lionhd/fromsculpt/lion_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1474,7 +1475,7 @@
    "model_guid": "a4d67d50-7277-487f-80bf-9e41845bbcfc",
    "template_guid": "50004771-332b-42c1-a130-76aee596e821",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/lion",
+    "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1497,7 +1498,7 @@
   },
   {
    "name": "wilds_lion_white",
-   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "glb": "../../../analysis/models/lionhd/fromsculpt/lion_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1511,7 +1512,7 @@
    "model_guid": "c6571a8b-fc43-4d95-b577-47c9ca9f88fa",
    "template_guid": "56c94c24-6ebb-4aa8-976c-76ecd340533e",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/lion_white",
+    "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit_white", "size": 1024, "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1534,7 +1535,7 @@
   },
   {
    "name": "wilds_lion_dark",
-   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "glb": "../../../analysis/models/lionhd/fromsculpt/lion_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1548,7 +1549,7 @@
    "model_guid": "b2642dd5-0d26-498e-ad9c-cf6febaa2329",
    "template_guid": "5039b748-2ed9-42c0-abed-a23e2ca49791",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/lion_dark",
+    "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit_dark", "size": 1024, "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -4125,7 +4126,7 @@
   },
   {
    "name": "wilds_lion_silver",
-   "glb": "../../../analysis/models/cat_paws/lion.glb",
+   "glb": "../../../analysis/models/lionhd/fromsculpt/lion_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -4139,7 +4140,7 @@
    "model_guid": "2c0df20a-1837-4b49-854b-76ec0751c98e",
    "template_guid": "de33d295-71bc-4e74-a27d-c658065cdedc",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/lion_silver",
+    "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit_silver", "size": 1024, "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,

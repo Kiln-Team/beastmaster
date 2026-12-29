@@ -13,6 +13,9 @@ import own_skeleton as osk  # noqa: E402
 import serpent_clips as sc  # noqa: E402
 
 
+LIONS = ("wilds_lion", "wilds_lion_white", "wilds_lion_dark", "wilds_lion_silver")  # one body, made from a detailed sculpt
+
+
 class Textures(unittest.TestCase):
     def test_every_texture_is_written_as_blocks(self):
         for name in ("beastmaster_armour", "beastmaster_bear", "beastmaster_beasts", "beastmaster_wilds"):
@@ -36,7 +39,10 @@ class Textures(unittest.TestCase):
                     # cat_paws: the models with a mouth and, in armour, those with no fur through it, their paws bound to roll
                     # bodies139: those of cat_paws, the lioness with a smooth throat, the lynx with a short tail
                     remade = Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
-                    self.assertEqual(Path(c["glb"]).parent.name, "bodies139" if remade else "cat_paws", c["name"])
+                    # fromsculpt: the lion of 60,000 triangles, in four coats
+                    detailed = c["name"] in LIONS
+                    self.assertEqual(Path(c["glb"]).parent.name, "bodies139" if remade else "fromsculpt" if detailed else "cat_paws", c["name"])
+                    self.assertEqual(Path(c["glb"]).stem == "lion_fit", detailed, c["name"])
                     self.assertIn("own_proportions", c, c["name"])
                     used.append(c["name"])
         self.assertEqual(len(used), 84)  # 25 grown ones, 20 young, three legends; six bears in three armours, whole and worn
@@ -52,7 +58,16 @@ class Textures(unittest.TestCase):
             folder = {"wilds_lynx": "mouths2", "wilds_lioness": "hind_paws", "wilds_panther_tiger": "cat_paws"}.get(c["name"], "sharper")
             self.assertIn(f"/{folder}/tex/", c["texture"]["albedo_dir"], c["name"])
             painted.append(c["name"])
-        self.assertEqual(len(painted), 17)
+        self.assertEqual(len(painted), 14)
+
+    def test_the_lions_four_coats_share_one_body_and_its_relief(self):
+        lions = {c["name"]: c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["name"] in LIONS}
+        self.assertEqual(sorted(lions), sorted(LIONS))
+        for name, c in lions.items():
+            texture = c["texture"]
+            self.assertTrue(texture["albedo_dir"].endswith("/fromsculpt/tex/" + name.replace("wilds_lion", "lion_fit")), name)
+            self.assertEqual(texture["size"], 1024, name)
+            self.assertEqual(texture.get("maps_of"), None if name == "wilds_lion" else "wilds_lion", name)
 
     def test_the_aurochs_wears_the_body_whose_legs_stand_on_the_boars_bones(self):
         beasts = json.loads((PACKS / "beastmaster_beasts.json").read_text(encoding="utf-8"))["creatures"]
@@ -267,7 +282,7 @@ class Textures(unittest.TestCase):
             self.assertEqual(folder == "bodies142b" and camel, c["name"] == "wilds_camel", c["name"])
             bear = "bear" in c["name"] or "mossback" in c["name"]
             cat = folder == "bodies139" and Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
-            self.assertEqual((folder in ("mouths2", "cat_paws") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox_pale_lids", "fox_cub_pale_lids", "lizard")) and not bear, kind is not None, c["name"])
+            self.assertEqual((folder in ("mouths2", "cat_paws", "fromsculpt") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox_pale_lids", "fox_cub_pale_lids", "lizard")) and not bear, kind is not None, c["name"])
             if kind == "lizard":  # one material: the mouth is in the lizard's own picture, in every coat
                 self.assertNotIn("more_textures", c)
                 self.assertRegex(c["texture"]["albedo_dir"], "/mouths2/tex/lizard$|/sharper/tex/lizard_[a-z]+$")
