@@ -153,9 +153,10 @@ end""" % ((REPO / "mods" / "beastmaster").as_posix(), " ".join((game, bear, wild
         glbs = {c["name"]: pathlib.PurePosixPath(c["glb"]).parts[-2:] for c in pack["creatures"]}
         for name in ("antelope", "bison", "camel", "lizard", "mule", "packllama", "packmule"):
             ours = {g for n, g in glbs.items() if n.startswith("wilds_" + name)}
-            self.assertEqual(ours, {("bodies142b", name + ".glb")})
+            folder = "bodies143" if name == "bison" else "bodies142b"  # bodies143: the bison with two horns
+            self.assertEqual(ours, {(folder, name + ".glb")})
         side = next(c for c in pack["creatures"] if c["name"] == "wilds_mule")["own_proportions"]["sidecar"]
-        self.assertEqual(pathlib.PurePosixPath(side).parts[-2:], ("bodies142b", "mule_own2.json"))
+        self.assertEqual(pathlib.PurePosixPath(side).parts[-2:], ("bodies143", "mule_own3.json"))
         path = REPO / "tools" / "models" / "packs" / side
         if not path.exists():
             self.skipTest("the bodies are not in the public repository")
