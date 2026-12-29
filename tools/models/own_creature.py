@@ -4,7 +4,7 @@ clip of the game creature's animation graph retargeted to it.
 The creature's pack entry has "own_proportions":
   sidecar          the fitter's sidecar (blender/fit_to_game_skeleton.py --own-proportions): every game joint moved
                    into the creature's shape; or "game": a creature fitted to the game skeleton as it is, whose
-                   clips stay the game's but for "paws"
+                   clips stay the game's but for "paws" and "lids"
   skeleton_guid    the skeleton copy's GUID (fixed forever, like the model's)
   reference_clip   a game clip whose first frame is the game creature standing (its idle): motions are taken
                    relative to it and put onto the creature standing in its own shape; or "rest": the game skeleton's
@@ -15,6 +15,7 @@ The creature's pack entry has "own_proportions":
   stand_clip       optional, with "motion" in the sidecar (own_motion.py: legs that fold otherwise than the game
                    creature's): the game clip whose first frame is the game creature standing
   paws             optional, on the sabretooth's skeleton: true or paw_motion.py's settings: front paws that roll
+  lids             optional: lid_motion.py's settings: eyes that shut in the sleep, on lid joints the game never moves
 
 The skeleton copy keeps the game skeleton's joints and names (so its hash, and the clips' link to it, stay) and every
 bone's frame (the rest rotations); only the joints move, to where the creature stands in its own shape, and its
@@ -31,6 +32,7 @@ import re
 import uuid
 
 import joint_animation as ja
+import lid_motion
 import own_motion as om
 import own_skeleton as osk
 import paw_motion
@@ -74,6 +76,9 @@ def build(cfg, hier):
     bind = rest if game else osk.rest_from_world(rest, parents, [osk.blender_to_game(j["own"]) for j in joints])
     ref = rest if cfg["reference_clip"] == "rest" else ja.sample(load_clip(cfg["reference_clip"]), 0, rest)
     stand = ja.sample(load_clip(cfg["stand_clip"]), 0, rest) if motion and cfg.get("stand_clip") else None
+    lids, seen = cfg.get("lids"), set()
+    if lids:
+        lid_motion.check(lids, parents)
     clips = []
     for path in sorted(glob.glob(cfg["clips"])):
         clip = load_clip(path)
@@ -81,6 +86,9 @@ def build(cfg, hier):
         if not m:
             raise SystemExit("own_proportions: %s: the file name does not end in the clip's GUID" % path)
         source = m.group(1)
+        seen.add(source)
+        if lids and game and not cfg.get("paws") and source not in lids["clips"]:
+            continue  # nothing of it would be ours: the graph copy plays the game's
         frames = clip["frameCount"]
         poses = [ja.sample(clip, f, rest) for f in range(frames)]
         if all(abs(s) < 0.01 for _, _, scale in poses[0] for s in scale):
@@ -94,8 +102,13 @@ def build(cfg, hier):
         if cfg.get("paws"):
             poses = paw_motion.apply(poses, bind, parents, clip["flags"] == 1,
                                      cfg["paws"] if isinstance(cfg["paws"], dict) else None)
+        if lids:
+            poses = lid_motion.apply(poses, source, clip["fps"], bind, parents, lids)
         enc = ja.encode(poses, bind, fps=clip["fps"], loop=clip["flags"] == 1, hierarchy_hash=clip["hierarchyHash"])
         clips.append({"source": source, "guid": str(uuid.uuid5(uuid.UUID(cfg["skeleton_guid"]), source)), "clip": enc})
+    gone = sorted(set(lids["clips"]) - seen) if lids else []
+    if gone:
+        raise SystemExit("own_proportions: lids: no clip %s among %s" % (", ".join(gone), cfg["clips"]))
     if not clips:
         raise SystemExit("own_proportions: no clips match %s" % cfg["clips"])
     skeleton = {"source": hier["hierarchyId"], "guid": cfg["skeleton_guid"], "rest": bind,
