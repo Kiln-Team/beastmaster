@@ -43,7 +43,8 @@ class Joined(unittest.TestCase):
                                                                "beastmaster_training_grounds", "beastmaster_breeding_den"])
         self.assertEqual(whole["icons"], parts[1]["icons"])
         self.assertEqual(sorted(whole["content_scripts"]),
-                         ["beastmaster_breaths.lua", "beastmaster_harness.lua", "beastmaster_stable.lua"])
+                         ["beastmaster_bites.lua", "beastmaster_breaths.lua", "beastmaster_harness.lua",
+                          "beastmaster_stable.lua"])
         bear, beasts = whole["old_packs"]
         self.assertEqual(bear, {"id": "emf_beastmaster_bear", "names": ["beastmaster_bear"]})
         self.assertEqual((beasts["id"], len(beasts["names"]), beasts["names"][-1]),

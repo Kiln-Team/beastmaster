@@ -28,7 +28,8 @@
  ],
  "content_scripts": [
   "beastmaster_harness.lua",
-  "beastmaster_breaths.lua"
+  "beastmaster_breaths.lua",
+  "beastmaster_bites.lua"
  ],
  "creatures": [
   {
