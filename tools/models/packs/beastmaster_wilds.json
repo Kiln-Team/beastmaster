@@ -2099,7 +2099,7 @@
   },
   {
    "name": "wilds_muskox",
-   "glb": "../../../analysis/models/wilds/muskox.glb",
+   "glb": "../../../analysis/models/detailed/muskox/fit/muskox_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2108,7 +2108,8 @@
    "model_guid": "4aaf979f-e342-40fd-b4e5-567566014a6f",
    "template_guid": "80998139-d86b-4945-bf7c-d3e9c2c3d9c3",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/muskox_relief",
+    "albedo_dir": "../../../analysis/models/detailed/muskox/fit/tex/muskox_fit",
+    "size": 1024,
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -2125,7 +2126,7 @@
   },
   {
    "name": "wilds_muskox_white",
-   "glb": "../../../analysis/models/wilds/muskox.glb",
+   "glb": "../../../analysis/models/detailed/muskox/fit/muskox_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2134,7 +2135,8 @@
    "model_guid": "c7da1c5f-a7e0-4b72-8e18-19f4ead52145",
    "template_guid": "d165becc-b1ef-4a56-ac13-4df2fafb7c85",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/muskox_white",
+    "albedo_dir": "../../../analysis/models/detailed/muskox/fit/tex/muskox_fit_white",
+    "size": 1024,
     "maps_of": "wilds_muskox",
     "blocks": true,
     "slot": 0,
@@ -2152,7 +2154,7 @@
   },
   {
    "name": "wilds_muskox_dark",
-   "glb": "../../../analysis/models/wilds/muskox.glb",
+   "glb": "../../../analysis/models/detailed/muskox/fit/muskox_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/Enemy_yak_01.hierarchy.json",
    "source_model_guid": "d0211f52-8b8f-4090-89b0-4b853d67d320",
    "source_model_json": "../../../analysis/model_survey/dump/Enemy_yak_01.json",
@@ -2161,7 +2163,8 @@
    "model_guid": "ba6a1e9a-3b40-4271-91d7-3a4b20305d3d",
    "template_guid": "d66cdcd1-d982-4d59-a3e6-a83e86c9d5c1",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/muskox_dark",
+    "albedo_dir": "../../../analysis/models/detailed/muskox/fit/tex/muskox_fit_dark",
+    "size": 1024,
     "maps_of": "wilds_muskox",
     "blocks": true,
     "slot": 0,

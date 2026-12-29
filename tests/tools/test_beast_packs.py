@@ -262,11 +262,23 @@ class Textures(unittest.TestCase):
             self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 0), c["name"])
             self.assertEqual(c["texture"].get("maps_of"), first if coat else None, c["name"])
 
+    def test_the_musk_ox_has_a_body_and_pictures_of_its_own(self):
+        """All three coats wear the detailed body; the white and the dark one share the first one's relief."""
+        cs = {c["name"]: c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]}
+        first = "wilds_muskox"
+        self.assertEqual({n for n in cs if n.startswith(first)}, {first, first + "_white", first + "_dark"})
+        for coat in ("", "_white", "_dark"):
+            c = cs[first + coat]
+            self.assertTrue(c["glb"].endswith("/detailed/muskox/fit/muskox_fit.glb"), c["name"])
+            self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/muskox/fit/tex/muskox_fit{coat}"), c["name"])
+            self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 0), c["name"])
+            self.assertEqual(c["texture"].get("maps_of"), first if coat else None, c["name"])
+
     def test_the_shaggy_animals_have_the_relief_of_their_fur(self):
         """<animal>_relief holds the animal's colours with a normal and a material map; its other coats share those maps."""
         cs = {c["name"]: c["texture"] for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]
               if "texture" in c}
-        coats = {"muskox": ["white", "dark"], "llama": [], "packllama": [], "legend_mossback": []}
+        coats = {"llama": [], "packllama": [], "legend_mossback": []}
         for animal, others in coats.items():
             first = "wilds_" + animal
             self.assertEqual(cs[first]["albedo_dir"], f"../../../analysis/models/wilds/tex/{animal}_relief")
