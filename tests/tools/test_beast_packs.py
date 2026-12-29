@@ -16,6 +16,11 @@ import serpent_clips as sc  # noqa: E402
 LIONS = ("wilds_lion", "wilds_lion_white", "wilds_lion_dark", "wilds_lion_silver")  # one body, made from a detailed sculpt
 
 
+def fit_folder(animal):
+    """fit2: the lioness with a smooth throat and strokes of fur in her coat."""
+    return "fit2" if animal == "lioness" else "fit"
+
+
 def detailed_names(animal):
     """The grown animals that wear detailed/<animal>/fit."""
     coats = {"bear": ("", "_black", "_snow", "_cinnamon", "_honey"), "lioness": ("", "_white", "_dark", "_silver"),
@@ -48,11 +53,11 @@ class Textures(unittest.TestCase):
                     remade = Path(c["glb"]).stem in ("lynx", "lynx_cub")
                     # fromsculpt: the lion of 60,000 triangles, in four coats
                     detailed = c["name"] in LIONS
-                    # detailed/<animal>/fit: the grown bears, lionesses and panthers of 60,000 triangles
+                    # detailed/<animal>/fit (the lioness: fit2): the grown bears, lionesses and panthers of 60,000 triangles
                     fit = next((k for k in ("bear", "lioness", "panther") if c["name"] in detailed_names(k)), None)
                     if fit:
-                        self.assertTrue(c["glb"].endswith(f"/detailed/{fit}/fit/{fit}_fit.glb"), c["name"])
-                    self.assertEqual(Path(c["glb"]).parent.name, "fit" if fit else "cub" if c["name"].startswith("wilds_bear_young") else "cub2" if c["name"].startswith("wilds_lioness_young") else "armour" if name == "beastmaster_armour" else "bodies139" if remade else "fromsculpt" if detailed else "sunmane" if c["name"] == "wilds_legend_sunmane" else "cat_paws", c["name"])
+                        self.assertTrue(c["glb"].endswith(f"/detailed/{fit}/{fit_folder(fit)}/{fit}_fit.glb"), c["name"])
+                    self.assertEqual(Path(c["glb"]).parent.name, fit_folder(fit) if fit else "cub" if c["name"].startswith("wilds_bear_young") else "cub2" if c["name"].startswith("wilds_lioness_young") else "armour" if name == "beastmaster_armour" else "bodies139" if remade else "fromsculpt" if detailed else "sunmane" if c["name"] == "wilds_legend_sunmane" else "cat_paws", c["name"])
                     self.assertEqual(Path(c["glb"]).stem == "lion_fit", detailed, c["name"])
                     self.assertIn("own_proportions", c, c["name"])
                     used.append(c["name"])
@@ -230,8 +235,8 @@ class Textures(unittest.TestCase):
             self.assertEqual(len(own), coats, pack)
             for name, c in own.items():
                 coat = name[len(first):]
-                self.assertTrue(c["glb"].endswith(f"/detailed/{animal}/fit/{animal}_fit.glb"), name)
-                self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/{animal}/fit/tex/{animal}_fit{coat}"), name)
+                self.assertTrue(c["glb"].endswith(f"/detailed/{animal}/{fit_folder(animal)}/{animal}_fit.glb"), name)
+                self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/{animal}/{fit_folder(animal)}/tex/{animal}_fit{coat}"), name)
                 self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 1), name)
                 self.assertEqual(c["texture"].get("maps_of"), first if coat else None, name)
                 self.assertEqual([t["slot"] for t in c["more_textures"]], [0], name)  # the mouth

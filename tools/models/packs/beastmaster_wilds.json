@@ -1594,7 +1594,7 @@
   },
   {
    "name": "wilds_lioness",
-   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit2/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1608,7 +1608,7 @@
    "model_guid": "d70514ce-cc95-421c-8f47-1fe40a2a52ea",
    "template_guid": "8c80ab00-2569-4462-adf2-bbeb937eefdc",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit", "size": 1024,
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit2/tex/lioness_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1631,7 +1631,7 @@
   },
   {
    "name": "wilds_lioness_white",
-   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit2/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1645,7 +1645,7 @@
    "model_guid": "65c5e1e0-04d5-42da-9255-d7afee9cabbf",
    "template_guid": "49f2aaa6-437d-4e06-a792-2ff9872c55b1",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit_white", "size": 1024,
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit2/tex/lioness_fit_white", "size": 1024,
     "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
@@ -1669,7 +1669,7 @@
   },
   {
    "name": "wilds_lioness_dark",
-   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit2/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1683,7 +1683,7 @@
    "model_guid": "cb9c759d-f89f-4852-920e-c5a402f76343",
    "template_guid": "77914bf9-e046-47a7-a5bd-135049b8d5d3",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit_dark", "size": 1024,
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit2/tex/lioness_fit_dark", "size": 1024,
     "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
@@ -4314,7 +4314,7 @@
   },
   {
    "name": "wilds_lioness_silver",
-   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit2/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -4328,7 +4328,7 @@
    "model_guid": "6ae2b5d7-ec18-4341-974a-64bc120aa034",
    "template_guid": "4eee2074-3af9-470e-b602-841c6d6de7df",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit_silver", "size": 1024,
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit2/tex/lioness_fit_silver", "size": 1024,
     "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
