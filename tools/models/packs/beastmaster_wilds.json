@@ -3040,7 +3040,13 @@
    "template_name": "Wilds_Wolf_Young",
    "model_guid": "a3f0f7f6-e7b0-4a69-bed7-64987393e3e3",
    "template_guid": "2a1ff4a4-f1c7-4fab-88a6-5461806c9151",
-   "texture_of": "wilds_wolf",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub", "size": 1024,
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "4c232ba9-1cfe-4017-aeb4-08081207a9f3"
+   },
    "more_textures": [
     {
      "slot": 1,
@@ -3066,7 +3072,13 @@
    "template_name": "Wilds_Wolf_White_Young",
    "model_guid": "944e2591-22d1-4904-a631-6cf4854dcad8",
    "template_guid": "74948d75-ef5e-4357-ab48-99b600cea61f",
-   "texture_of": "wilds_wolf_white",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_white", "size": 1024, "maps_of": "wilds_wolf_young",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "5af42671-5e91-43d2-a12d-2dd80f92b01f"
+   },
    "more_textures": [
     {
      "slot": 1,
@@ -3092,7 +3104,13 @@
    "template_name": "Wilds_Wolf_Black_Young",
    "model_guid": "8185b286-5b0b-48fd-810e-3789e4026bbb",
    "template_guid": "cf14fda7-1f7c-45fa-b3c2-ee0820d991de",
-   "texture_of": "wilds_wolf_black",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_black", "size": 1024, "maps_of": "wilds_wolf_young",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "530bfeb2-431e-4301-a20e-4c2efdc0d375"
+   },
    "more_textures": [
     {
      "slot": 1,
@@ -3118,7 +3136,13 @@
    "template_name": "Wilds_Wolf_Red_Young",
    "model_guid": "f7a43c5f-8893-4560-a267-fd53a3876ff2",
    "template_guid": "08c1ecb6-2622-4a50-a8cb-2cd5b1334296",
-   "texture_of": "wilds_wolf_red",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_red", "size": 1024, "maps_of": "wilds_wolf_young",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "975326df-3d8d-43c0-ae7e-d4a1e5bce97d"
+   },
    "more_textures": [
     {
      "slot": 1,
@@ -4209,7 +4233,13 @@
    "template_name": "Wilds_Wolf_Frost_Young",
    "model_guid": "14dcde57-addb-4e29-aebd-1336f4a508cb",
    "template_guid": "cad103e1-700b-41e5-8365-9f60d640c7e4",
-   "texture_of": "wilds_wolf_frost",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_frost", "size": 1024, "maps_of": "wilds_wolf_young",
+    "blocks": true,
+    "slot": 0,
+    "flat_size": 64,
+    "material_guid": "7495617e-acd1-471d-ac5b-e359d6c39c60"
+   },
    "more_textures": [
     {
      "slot": 1,

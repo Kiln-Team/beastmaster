@@ -86,7 +86,7 @@ def save(im, path):
 
 
 def into(src, out, x, y, s):
-    """every map of src with the mouth in a square of it: flat in the normal map, wet and no metal in the material map"""
+    """every map of src with the mouth in a square of it: flat in the normal map, wet, open and no metal in the material map"""
     for path in sorted(glob.glob(os.path.join(src, "*_mip*.png"))):
         name = os.path.basename(path)
         with Image.open(path) as p:
@@ -101,7 +101,7 @@ def into(src, out, x, y, s):
         elif name.startswith("normal"):
             q = np.tile(np.array([128., 128., 255.]), (w, w, 1))
         elif name.startswith("material"):
-            q = np.tile(np.array([255., 115., 0.]), (w, w, 1))
+            q = np.tile(np.array([0., 115., 255.]), (w, w, 1))
         else:
             q = np.zeros((w, w, 3))
         im[b:b + w, a:a + w, :3] = q

@@ -116,9 +116,11 @@ class Textures(unittest.TestCase):
             self.assertTrue(grown["glb"].endswith("/detailed/wolf/fit/wolf_fit.glb"), coat)
             self.assertTrue(grown["texture"]["albedo_dir"].endswith("/detailed/wolf/fit/tex/wolf_fit" + coat), coat)
             self.assertEqual(grown["texture"].get("maps_of"), "wilds_wolf" if coat else None)
-            # the young body is grown from the same one: the same uv, so it wears the grown wolf's pictures
+            # the grown wolf's relief would draw its muscles and stern eyes on the pup
             self.assertTrue(young["glb"].endswith("/detailed/wolf/cub/wolf_cub_fit.glb"), coat)
-            self.assertEqual(young["texture_of"], "wilds_wolf" + coat)
+            self.assertTrue(young["texture"]["albedo_dir"].endswith("/detailed/wolf/cub/tex/wolf_cub" + coat), coat)
+            self.assertEqual(young["texture"].get("maps_of"), "wilds_wolf_young" if coat else None)
+            self.assertNotIn("texture_of", young)
 
     def test_stormcrest_wears_the_wolfs_new_body_with_a_relief_of_its_own(self):
         c = next(c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["name"] == "wilds_legend_stormcrest")
@@ -188,7 +190,10 @@ class Textures(unittest.TestCase):
             self.assertIn("/detailed/wolf/armour/", c["glb"], c["name"])
             for t in c["more_textures"]:
                 if "albedo_dir" in t and "maps_of" not in t:
-                    self.assertIn("/mouths/tex/", t["albedo_dir"], c["name"])
+                    if "_metal" in c["name"]:  # iron.py's: metal_wolf's plates made anew, its mouth as it was
+                        self.assertIn(t["albedo_dir"].split("/")[-1], ("metal_wolf_iron", "wolf_metal_worn_iron"), c["name"])
+                    else:
+                        self.assertIn("/mouths/tex/", t["albedo_dir"], c["name"])
         self.assertEqual(sum("albedo_dir" in t for c in wolves for t in c["more_textures"]), 6)  # three whole, three worn
 
     def test_a_bear_in_armour_wears_the_body_no_fur_shows_through(self):

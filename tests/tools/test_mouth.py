@@ -260,6 +260,19 @@ class Texture(unittest.TestCase):
         self.assertEqual(int((a[..., 3] > 0).sum()), 16 * 16)
         self.assertGreater(a[32:48, 32:48, 0].mean(), 60)
 
+    def test_a_mouth_in_a_material_map_is_wet_open_and_no_metal(self):
+        """red is metal, green roughness, blue how open a place is: (255, 115, 0) was a metal mouth in full shade"""
+        d = tempfile.mkdtemp()
+        self.addCleanup(shutil.rmtree, d, True)
+        src, out = os.path.join(d, "src"), os.path.join(d, "out")
+        os.makedirs(src)
+        mouth_texture.save(np.full((64, 64, 3), 200.), os.path.join(src, "material_mip00.png"))
+        mouth_texture.main([out, "--into=" + src, "--at=0.5,0.5,0.25"])
+        with mouth_texture.Image.open(os.path.join(out, "material_mip00.png")) as im:
+            a = np.array(im)
+        self.assertEqual(np.unique(a[32:48, 32:48].reshape(-1, 3), axis=0).tolist(), [[0, 115, 255]])
+        self.assertTrue((a[:32] == 200).all())
+
 
 if __name__ == "__main__":
     unittest.main()
