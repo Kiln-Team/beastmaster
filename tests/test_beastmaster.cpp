@@ -24615,3 +24615,61 @@ TEST_CASE("fights: a beast left in the game's Combat state without a living foe 
     b.steps(1);
     CHECK((ordered(b, 1234) == 70u) == goes);
 }
+
+namespace {
+// The wolf fights what stands on a rock 12 m away: the game finds no way there.
+void below_the_rock(BeastRig& b) {
+    auto& w = component<ecs::DynamicPathWalker>(b.r.fake, 1234);
+    w.state = static_cast<ecs::PathWalkerState>(9);
+    w.lastPathfindingResult = static_cast<ecs::PathfindingResult>(2);
+    in_state(b, 1234, kCombatState);
+}
+}  // namespace
+
+TEST_CASE("fights: a beast that finds no way to a foe leaves it after 3 s for one it can reach") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    place(b.r.fake, 70, 0, 14, 12);  // an archer on a rock
+    creature(b, 71, 0, 20, kSkeletonFoe);
+    std::string mode;
+    SUBCASE("aggressive") { mode = "aggressive"; }
+    SUBCASE("defending") { mode = "defending"; }
+    b.reply("beastmaster.mode " + mode);
+    deliver(b.r.fake, "HitEvent", hit(70, 1, -5));
+    b.seconds(1);
+    REQUIRE(ordered(b, 1234) == 70u);
+    for (int i = 0; i < 5; ++i) {
+        below_the_rock(b);
+        b.seconds(1);
+        if (i == 1) CHECK(ordered(b, 1234) == 70u);
+        if (ordered(b, 1234) != 70u) break;
+    }
+    CHECK(ordered(b, 1234) != 70u);
+    deliver(b.r.fake, "HitEvent", hit(70, 1, -5));  // it shoots again: not back at once
+    b.steps(1);
+    CHECK(ordered(b, 1234) != 70u);
+    deliver(b.r.fake, "HitEvent", hit(71, 1, -5));
+    b.seconds(2);
+    CHECK(ordered(b, 1234) == 71u);
+}
+
+TEST_CASE("fights: a foe is not left while there is a way, it is near, bites fall, or the player gave Attack") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    place(b.r.fake, 70, 0, 14, 12);
+    int what = 0;
+    SUBCASE("a way") { what = 1; }
+    SUBCASE("near") { what = 2; place(b.r.fake, 70, 0, 10, 5); }
+    SUBCASE("bites") { what = 3; }
+    SUBCASE("Attack") { what = 4; }
+    if (what == 4) b.reply("beastmaster.attack");
+    else deliver(b.r.fake, "HitEvent", hit(70, 1, -5));
+    REQUIRE(ordered(b, 1234) == 70u);
+    for (int i = 0; i < 8; ++i) {
+        below_the_rock(b);
+        if (what == 1) live_of<ecs::DynamicPathWalker>(b, 1234).state = static_cast<ecs::PathWalkerState>(2);
+        if (what == 3) deliver(b.r.fake, "HitEvent", hit(1234, 70, -1));
+        b.seconds(1);
+    }
+    CHECK(ordered(b, 1234) == 70u);
+}

@@ -88,6 +88,8 @@ local CATCH_MOST = 2     -- at most this many times the game's own speed
 local NO_WAY_S = 5         -- a beast that finds no way to its owner this long is brought beside them,
 local NO_WAY_AGAIN_S = 30  -- and when that did not help, not again for this long
 local WAY_FOUND, WALKS = 1, 2  -- the game's DynamicPathWalker: lastPathfindingResult (2 and up: no way), state
+local NO_WAY_FOE_S, NO_WAY_FOE_M = 3, 4  -- a beast that finds no way to a foe it was not sent at by hand, farther than this, for so long
+local LEAVE_FOE_S = 8      -- leaves it, and its owner's beasts are not sent there by themselves for this long
 local STROLLS, PATH_NONE = 15, 15  -- the game's states of a creature on a stroll, and of a path walker without a path
 local STROLL_S, STROLL_TRIES = 3, 3  -- a stroll is ended once in this many s; so many in a row without a follow: no more
 local SLEEPS = 25        -- the game's state of a creature that lies down (idle.lua)
@@ -224,6 +226,8 @@ function P:reset()
 	self.far = {}        -- entity id -> when it was first seen beyond leash_m
 	self.moved = {}      -- entity id -> when it was last teleported back
 	self.no_way = {}     -- entity id -> {since, again}: since when it finds no way to its owner, when to help it again
+	self.no_reach = {}   -- entity id -> {foe, since}: since when it finds no way to the foe of its order
+	self.left_foes = {}  -- foe -> until when no beast is sent there by itself: one found no way
 	self.credited = {}   -- foe -> until when its killing blow counts as an owner's
 	self.strays = {}     -- entity id -> checks in a row it guarded someone else
 	self.walked = {}     -- entity id -> true: on another mod's move at the last check
@@ -488,7 +492,7 @@ function P:fresh(id)
 	self.speeds[id], self.called[id], self.catching[id], self.strolls[id] = nil, nil, nil, nil
 	self.stamp[id] = nil
 	self.looks[id], self.unlooked[id] = nil, nil
-	self.no_way[id] = nil
+	self.no_way[id], self.no_reach[id] = nil, nil
 	self.fight:forget(id)
 end
 
@@ -531,13 +535,16 @@ function P:dress(world, owner, account, b, now)
 end
 
 -- What is kept by the entity of a beast out goes with it, however it went (once a second).
-local BY_BEAST = { "base", "called", "far", "fought", "hunts", "hurt", "looks", "moved", "no_way", "orders", "recall", "sent", "stamp", "strays", "unlooked", "walked" }
+local BY_BEAST = { "base", "called", "far", "fought", "hunts", "hurt", "looks", "moved", "no_reach", "no_way", "orders", "recall", "sent", "stamp", "strays", "unlooked", "walked" }
 function P:tidy(now)
 	for _, name in ipairs(BY_BEAST) do
 		local t = self[name]
 		for id in pairs(t) do
 			if not self.ids[id] then t[id] = nil end
 		end
+	end
+	for foe, until_s in pairs(self.left_foes) do
+		if now >= until_s then self.left_foes[foe] = nil end
 	end
 	for foe, until_s in pairs(self.credited) do
 		if now >= until_s then self.credited[foe] = nil end
@@ -1151,7 +1158,7 @@ function P:defend(world, source, target)
 	if not source or source == 0 or source == target or not world:get("PlayerState", target) then return end
 	local account, now = world:account(target), self.env.now(world)
 	if not account or self.quiet:is(account) or now < (self.heel[account] or 0) or M.pacified(world, source)
-		or self:spared(world, source, now) or not M.fightable(world, source) then return end
+		or self:spared(world, source, now) or now < (self.left_foes[source] or 0) or not M.fightable(world, source) then return end
 	local x, y, z = world:position(source)
 	local px, py, pz = world:position(target)
 	if not (x and px) or (x - px) ^ 2 + (y - py) ^ 2 + (z - pz) ^ 2 > DEFEND_M ^ 2 or not self:in_chase(world, target, source) then return end
@@ -1195,6 +1202,28 @@ function P:attack(world, account, target, hunting, mode)
 	return n
 end
 
+-- Whether beast `id`, in the game's Combat state, has found no way to `foe` for NO_WAY_FOE_S (it stands on a rock, a roof or
+-- behind a wall): not while it walks, bites it, or is beside it.
+function P:cannot_reach(world, id, foe, now)
+	local ai, walker = world:get("DynamicEnemy01BehaviorState", id), world:get("DynamicPathWalker", id)
+	local x, y, z = world:position(id)
+	local fx, fy, fz = world:position(foe)
+	local bites = self.hits[foe]
+	local stands = ai and walker and x and fx and ai.state == AI_COMBAT and walker.state ~= WALKS
+		and walker.lastPathfindingResult > WAY_FOUND and now - (bites and bites[id] or -math.huge) >= NO_WAY_FOE_S
+		and (x - fx) ^ 2 + (y - fy) ^ 2 + (z - fz) ^ 2 > NO_WAY_FOE_M ^ 2
+	local n = self.no_reach[id]
+	if not stands then
+		self.no_reach[id] = nil
+		return false
+	end
+	if not n or n.foe ~= foe then
+		n = { foe = foe, since = now }
+		self.no_reach[id] = n
+	end
+	return now - n.since >= NO_WAY_FOE_S
+end
+
 -- Each check: an order holds while its time runs and its target may be fought (alive, and not turned friendly: a
 -- creature being tamed becomes an ally at once); a hunt also ends when the game pacifies its quarry or its quarry is a
 -- critter the beasts spare again (the player's own Attack on either holds).
@@ -1204,6 +1233,11 @@ function P:keep_order(world, id, now)
 	if now >= (self.sent[id] or 0) or not M.fightable(world, target)
 		or (self.hunts[id] and (M.pacified(world, target) or self:spared(world, target, now))) then
 		self:end_order(world, id)
+	elseif self.hunts[id] and self:cannot_reach(world, id, target, now) then
+		self.left_foes[target] = now + LEAVE_FOE_S
+		self.no_reach[id] = nil
+		self:end_order(world, id)
+		calm(world, id)  -- free for another, or back to its owner
 	else
 		order(world, id, target)
 	end
@@ -1237,7 +1271,7 @@ function P:hunt(world, account, owner)
 	local now = self.env.now(world)
 	local ox, oy, oz = world:position(owner)
 	local range = self.env.setting("aggro_m")
-	local foe = nearest_foe(world, ox, oy, oz, range, function(id) return self:spared(world, id, now) end,
+	local foe = nearest_foe(world, ox, oy, oz, range, function(id) return now < (self.left_foes[id] or 0) or self:spared(world, id, now) end,
 		ox and self.env.census and self.env.census:creatures(world, ox, oz, range))
 	if foe then self:attack(world, account, foe, true, "aggressive") end
 end
@@ -1431,7 +1465,7 @@ function P:on_died(id, world)
 			end
 		end
 	end
-	self.credited[id] = nil
+	self.credited[id], self.left_foes[id] = nil, nil
 	if world then
 		for beast, target in pairs(self.orders) do
 			if target == id then self:end_order(world, beast) end  -- the game gives the id out again
@@ -1643,7 +1677,8 @@ function P:hold(world, b, post, mark, now)
 		local tx, ty, tz = world:position(target)
 		if not tx or math.sqrt((post.x - tx) ^ 2 + (post.y - ty) ^ 2 + (post.z - tz) ^ 2) > guard_m * 2 then back() end
 	elseif post.kind == "guard" and not species.is_carrier(b.species) and now >= (self.recall[id] or 0) then
-		local foe = nearest_foe(world, post.x, post.y, post.z, guard_m, function(e) return self:spared(world, e, now) end,
+		local foe = nearest_foe(world, post.x, post.y, post.z, guard_m,
+			function(e) return now < (self.left_foes[e] or 0) or self:spared(world, e, now) end,
 			self.env.census and self.env.census:creatures(world, post.x, post.z, guard_m))
 		if foe then
 			self.hunts[id] = true
