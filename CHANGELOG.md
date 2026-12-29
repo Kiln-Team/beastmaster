@@ -3,6 +3,18 @@
 What every version changed for players is on the [Nexus page](https://www.nexusmods.com/enshrouded/mods/412); what older versions
 did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-changed-when).
 
+## 1.42.0
+
+- The wheel shows the beasts you cannot call yet as one entry. Pick it to read how to make them active and where their cards and talents are.
+- Feed on the wheel names the bait of the animal in front of you.
+- The whistle's key is now End, because many small keyboards have no number pad. A key you already have in your settings stays.
+- Training and trials say what is missing when you cannot start one.
+- A beast is now "out", "ready to call" or "at home" everywhere.
+- Inspecting your own beast tells you when it has talent points to spend.
+- Wolves close their eyes when they sleep: every coat, the young ones, Stormcrest and wolves in armour.
+- Young wolves: the belly fur no longer hangs down and swings between the legs when they run.
+- Wolves, Stormcrest and wolves in armour: the tail no longer shows a hole while they sleep.
+
 ## 1.41.0
 
 - **Shroud Boars can be tamed**, beaten down or with raw lean meat, like the boar. They are as strong as a boar, and the cloud
