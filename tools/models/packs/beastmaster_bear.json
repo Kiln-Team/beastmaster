@@ -19,7 +19,7 @@
  "creatures": [
   {
    "name": "beastmaster_bear",
-   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "glb": "../../../analysis/models/detailed/bear/fit/bear_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -38,12 +38,16 @@
    "model_guid": "b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f01",
    "template_guid": "b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f02",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/bear_relief",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
     "material_guid": "b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f03"
    },
+   "more_textures": [
+    {"albedo_dir": "../../../analysis/models/mouths/tex/mouth", "blocks": true, "slot": 0, "flat_size": 64,
+     "material_guid": "fd80a096-84a9-40f3-bd54-53f3268baddd"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",

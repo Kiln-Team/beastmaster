@@ -350,7 +350,7 @@
   },
   {
    "name": "wilds_bear",
-   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "glb": "../../../analysis/models/detailed/bear/fit/bear_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -369,12 +369,16 @@
    "model_guid": "cc614235-c979-4abc-8a95-520900197e80",
    "template_guid": "ebb758bf-64b9-4b77-ad45-931e2dcfa78c",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/bear_relief",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
     "material_guid": "281a3d94-d10a-4d94-a873-25a9fc1bc974"
    },
+   "more_textures": [
+    {"albedo_dir": "../../../analysis/models/mouths/tex/mouth", "blocks": true, "slot": 0, "flat_size": 64,
+     "material_guid": "40fe03fb-a774-4533-8011-5361c3581afd"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -386,7 +390,7 @@
   },
   {
    "name": "wilds_bear_black",
-   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "glb": "../../../analysis/models/detailed/bear/fit/bear_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -400,13 +404,16 @@
    "model_guid": "3dd313a9-b12f-4a6e-b294-52cbb8c36e8e",
    "template_guid": "797eac81-cf61-413b-8ae4-81297aac0ae6",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_black",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_black", "size": 1024,
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
     "material_guid": "b3138076-b486-432a-b322-a4465d899bb0"
    },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -418,7 +425,7 @@
   },
   {
    "name": "wilds_bear_snow",
-   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "glb": "../../../analysis/models/detailed/bear/fit/bear_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -432,13 +439,16 @@
    "model_guid": "f6fb2cac-4a40-487f-944d-ff3470100a83",
    "template_guid": "8027e2cc-db55-4242-9977-a0dcf5fabbb6",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_snow",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_snow", "size": 1024,
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
     "material_guid": "5d051c6e-737e-46a6-b903-7747aaf350ff"
    },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -450,7 +460,7 @@
   },
   {
    "name": "wilds_bear_cinnamon",
-   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "glb": "../../../analysis/models/detailed/bear/fit/bear_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -464,13 +474,16 @@
    "model_guid": "b7e4fe8a-64b7-4d4f-aa64-8fa4698412ff",
    "template_guid": "ffa09987-f202-43c0-915c-cbcee5fe02c8",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_cinnamon",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_cinnamon", "size": 1024,
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
     "material_guid": "a093d16f-de12-47ef-adba-80de95160eb0"
    },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1573,7 +1586,7 @@
   },
   {
    "name": "wilds_lioness",
-   "glb": "../../../analysis/models/bodies139/lioness.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1587,7 +1600,7 @@
    "model_guid": "d70514ce-cc95-421c-8f47-1fe40a2a52ea",
    "template_guid": "8c80ab00-2569-4462-adf2-bbeb937eefdc",
    "texture": {
-    "albedo_dir": "../../../analysis/models/hind_paws/tex/lioness",
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1610,7 +1623,7 @@
   },
   {
    "name": "wilds_lioness_white",
-   "glb": "../../../analysis/models/bodies139/lioness.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1624,7 +1637,8 @@
    "model_guid": "65c5e1e0-04d5-42da-9255-d7afee9cabbf",
    "template_guid": "49f2aaa6-437d-4e06-a792-2ff9872c55b1",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/lioness_white",
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit_white", "size": 1024,
+    "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -1647,7 +1661,7 @@
   },
   {
    "name": "wilds_lioness_dark",
-   "glb": "../../../analysis/models/bodies139/lioness.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -1661,7 +1675,8 @@
    "model_guid": "cb9c759d-f89f-4852-920e-c5a402f76343",
    "template_guid": "77914bf9-e046-47a7-a5bd-135049b8d5d3",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/lioness_dark",
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit_dark", "size": 1024,
+    "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -3160,7 +3175,7 @@
   },
   {
    "name": "wilds_bear_young",
-   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "glb": "../../../analysis/models/detailed/bear/cub/bear_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3173,7 +3188,16 @@
    "template_name": "Wilds_Bear_Young",
    "model_guid": "730fd362-ec35-49e7-a05e-fb68504c619f",
    "template_guid": "653309d8-f976-498a-b37b-d8defb107fea",
-   "texture_of": "wilds_bear",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/bear/cub/tex/bear_cub", "size": 1024,
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "9f8a4aff-e88f-4d18-8405-d0b0f5674ff8"
+   },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -3185,7 +3209,7 @@
   },
   {
    "name": "wilds_bear_young_black",
-   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "glb": "../../../analysis/models/detailed/bear/cub/bear_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3198,7 +3222,17 @@
    "template_name": "Wilds_Bear_Black_Young",
    "model_guid": "cab3ca08-445f-4765-9a03-7b976fef271b",
    "template_guid": "c3c46b87-d24d-4c85-ac14-a63806dcfdb6",
-   "texture_of": "wilds_bear_black",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/bear/cub/tex/bear_cub_black", "size": 1024,
+    "maps_of": "wilds_bear_young",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "11f5111d-4b98-42db-8c09-8d2c615115bf"
+   },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -3210,7 +3244,7 @@
   },
   {
    "name": "wilds_bear_young_snow",
-   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "glb": "../../../analysis/models/detailed/bear/cub/bear_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3223,7 +3257,17 @@
    "template_name": "Wilds_Bear_Snow_Young",
    "model_guid": "e775538e-fcf8-4e29-bfa2-ac0e37f47a4e",
    "template_guid": "58c0288a-cfed-4204-8e90-8967139c0065",
-   "texture_of": "wilds_bear_snow",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/bear/cub/tex/bear_cub_snow", "size": 1024,
+    "maps_of": "wilds_bear_young",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "db1381ce-548e-47eb-ae8d-6efbfe3b6ffd"
+   },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -3235,7 +3279,7 @@
   },
   {
    "name": "wilds_bear_young_cinnamon",
-   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "glb": "../../../analysis/models/detailed/bear/cub/bear_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3248,7 +3292,17 @@
    "template_name": "Wilds_Bear_Cinnamon_Young",
    "model_guid": "1012a31d-6497-4603-93d5-b8cfd59d8e39",
    "template_guid": "509862cc-527f-448c-a08b-1cd994cc2b94",
-   "texture_of": "wilds_bear_cinnamon",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/bear/cub/tex/bear_cub_cinnamon", "size": 1024,
+    "maps_of": "wilds_bear_young",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "50e1de74-86d3-4ad9-a851-d39cefcdaabe"
+   },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -3786,7 +3840,7 @@
   },
   {
    "name": "wilds_lioness_young",
-   "glb": "../../../analysis/models/bodies139/lioness_cub.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3799,7 +3853,13 @@
    "template_name": "Wilds_Lioness_Young",
    "model_guid": "b7b7f6b7-7e90-4e3f-8eb1-44e66b47ac38",
    "template_guid": "e8d0c034-1e4d-4b7b-833c-7d179e83bfb3",
-   "texture_of": "wilds_lioness",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/lioness/cub/tex/lioness_cub", "size": 1024,
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "7f0e2706-4310-4fe0-b610-62de107ad6bd"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -3817,7 +3877,7 @@
   },
   {
    "name": "wilds_lioness_young_white",
-   "glb": "../../../analysis/models/bodies139/lioness_cub.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3830,7 +3890,14 @@
    "template_name": "Wilds_Lioness_White_Young",
    "model_guid": "de2495bd-b974-45ce-957a-a937e52e1cf3",
    "template_guid": "dde40571-302f-4dd6-99d5-e5629cb13ac3",
-   "texture_of": "wilds_lioness_white",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/lioness/cub/tex/lioness_cub_white", "size": 1024,
+    "maps_of": "wilds_lioness_young",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "3adf89e3-3abf-43e3-9563-f67999c14c8a"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -3848,7 +3915,7 @@
   },
   {
    "name": "wilds_lioness_young_dark",
-   "glb": "../../../analysis/models/bodies139/lioness_cub.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3861,7 +3928,14 @@
    "template_name": "Wilds_Lioness_Dark_Young",
    "model_guid": "12125099-aff0-4393-b3f5-84227e4e4aed",
    "template_guid": "ffec7ca9-3ef8-4daf-b0eb-d1da16bee866",
-   "texture_of": "wilds_lioness_dark",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/lioness/cub/tex/lioness_cub_dark", "size": 1024,
+    "maps_of": "wilds_lioness_young",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "3c693675-dbc3-4110-945e-8bfbfeab7cb6"
+   },
    "more_textures": [
     {
      "slot": 0,
@@ -3956,7 +4030,7 @@
   },
   {
    "name": "wilds_bear_honey",
-   "glb": "../../../analysis/models/cat_paws/bear.glb",
+   "glb": "../../../analysis/models/detailed/bear/fit/bear_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3970,13 +4044,16 @@
    "model_guid": "da766e07-91d5-402a-8d55-29e4de9355b3",
    "template_guid": "7773ad89-5e94-4f3e-ad0e-5aa124c91a1a",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_honey",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_honey", "size": 1024,
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
     "material_guid": "5cfdc849-1b1b-4473-8153-0396fffbe652"
    },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -4188,7 +4265,7 @@
   },
   {
    "name": "wilds_lioness_silver",
-   "glb": "../../../analysis/models/bodies139/lioness.glb",
+   "glb": "../../../analysis/models/detailed/lioness/fit/lioness_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -4202,7 +4279,8 @@
    "model_guid": "6ae2b5d7-ec18-4341-974a-64bc120aa034",
    "template_guid": "4eee2074-3af9-470e-b602-841c6d6de7df",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/lioness_silver",
+    "albedo_dir": "../../../analysis/models/detailed/lioness/fit/tex/lioness_fit_silver", "size": 1024,
+    "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -4296,7 +4374,7 @@
   },
   {
    "name": "wilds_bear_young_honey",
-   "glb": "../../../analysis/models/cat_paws/bear_cub.glb",
+   "glb": "../../../analysis/models/detailed/bear/cub/bear_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -4309,7 +4387,17 @@
    "template_name": "Wilds_Bear_Honey_Young",
    "model_guid": "a87215a8-cbe8-494a-aeb3-3c219438aed7",
    "template_guid": "1f2f7dd8-faf6-4597-8b5a-db293555f3e3",
-   "texture_of": "wilds_bear_honey",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/bear/cub/tex/bear_cub_honey", "size": 1024,
+    "maps_of": "wilds_bear_young",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "6e9c3324-90a0-4a22-8661-47d3cad9adc3"
+   },
+   "more_textures": [
+    {"slot": 0, "texture_of": "wilds_bear"}
+   ],
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -4461,7 +4549,7 @@
   },
   {
    "name": "wilds_lioness_young_silver",
-   "glb": "../../../analysis/models/bodies139/lioness_cub.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -4474,7 +4562,14 @@
    "template_name": "Wilds_Lioness_Silver_Young",
    "model_guid": "b299f040-63cf-4603-aa23-d132ac736acf",
    "template_guid": "eb1c90a9-15aa-46ef-ae39-224437734493",
-   "texture_of": "wilds_lioness_silver",
+   "texture": {
+    "albedo_dir": "../../../analysis/models/detailed/lioness/cub/tex/lioness_cub_silver", "size": 1024,
+    "maps_of": "wilds_lioness_young",
+    "blocks": true,
+    "slot": 1,
+    "flat_size": 64,
+    "material_guid": "99346fa3-4f8a-4f6e-9a47-632be4338022"
+   },
    "more_textures": [
     {
      "slot": 0,

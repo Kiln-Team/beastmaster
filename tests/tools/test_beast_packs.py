@@ -16,6 +16,12 @@ import serpent_clips as sc  # noqa: E402
 LIONS = ("wilds_lion", "wilds_lion_white", "wilds_lion_dark", "wilds_lion_silver")  # one body, made from a detailed sculpt
 
 
+def detailed_names(animal):
+    """The grown animals that wear detailed/<animal>/fit."""
+    coats = {"bear": ("", "_black", "_snow", "_cinnamon", "_honey"), "lioness": ("", "_white", "_dark", "_silver")}[animal]
+    return (["beastmaster_bear"] if animal == "bear" else []) + [f"wilds_{animal}{c}" for c in coats]
+
+
 class Textures(unittest.TestCase):
     def test_every_texture_is_written_as_blocks(self):
         for name in ("beastmaster_armour", "beastmaster_bear", "beastmaster_beasts", "beastmaster_wilds"):
@@ -38,10 +44,14 @@ class Textures(unittest.TestCase):
                 if "sabretooth" in c["source_model_json"]:
                     # cat_paws: the models with a mouth and, in armour, those with no fur through it, their paws bound to roll
                     # bodies139: those of cat_paws, the lioness with a smooth throat, the lynx with a short tail
-                    remade = Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
+                    remade = Path(c["glb"]).stem in ("lynx", "lynx_cub")
                     # fromsculpt: the lion of 60,000 triangles, in four coats
                     detailed = c["name"] in LIONS
-                    self.assertEqual(Path(c["glb"]).parent.name, "bodies139" if remade else "fromsculpt" if detailed else "sunmane" if c["name"] == "wilds_legend_sunmane" else "cat_paws", c["name"])
+                    # detailed/<animal>/fit: the grown bears and lionesses of 60,000 triangles
+                    fit = next((k for k in ("bear", "lioness") if c["name"] in detailed_names(k)), None)
+                    if fit:
+                        self.assertTrue(c["glb"].endswith(f"/detailed/{fit}/fit/{fit}_fit.glb"), c["name"])
+                    self.assertEqual(Path(c["glb"]).parent.name, "fit" if fit else "cub" if c["name"].startswith(("wilds_bear_young", "wilds_lioness_young")) else "armour" if name == "beastmaster_armour" else "bodies139" if remade else "fromsculpt" if detailed else "sunmane" if c["name"] == "wilds_legend_sunmane" else "cat_paws", c["name"])
                     self.assertEqual(Path(c["glb"]).stem == "lion_fit", detailed, c["name"])
                     self.assertIn("own_proportions", c, c["name"])
                     used.append(c["name"])
@@ -55,10 +65,10 @@ class Textures(unittest.TestCase):
             if not c.get("texture") or body not in ("panther", "lynx", "lion", "lioness") or c["name"] in ("wilds_panther", "wilds_lion"):
                 continue
             # the lynx's picture in mouths2 is that of hind_paws with the line between the lips; sharper: cat_coats.py's
-            folder = {"wilds_lynx": "mouths2", "wilds_lioness": "hind_paws", "wilds_panther_tiger": "cat_paws"}.get(c["name"], "sharper")
+            folder = {"wilds_lynx": "mouths2", "wilds_panther_tiger": "cat_paws"}.get(c["name"], "sharper")
             self.assertIn(f"/{folder}/tex/", c["texture"]["albedo_dir"], c["name"])
             painted.append(c["name"])
-        self.assertEqual(len(painted), 14)
+        self.assertEqual(len(painted), 10)
 
     def test_sunmane_wears_the_lions_new_body_with_a_relief_of_its_own(self):
         c = next(c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["name"] == "wilds_legend_sunmane")
@@ -199,18 +209,45 @@ class Textures(unittest.TestCase):
     def test_a_bear_in_armour_wears_the_body_no_fur_shows_through(self):
         bears = [c for c in json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"] if "bear" in c["name"]]
         self.assertEqual(len(bears), 36)
-        for c in bears:  # cat_paws/bear_*.glb: those of mouths, with paws that roll
-            self.assertEqual(Path(c["glb"]).name, f"bear_{c['name'].removesuffix('_worn').rsplit('_', 1)[1]}.glb", c["name"])
+        for c in bears:  # detailed/bear/armour: the armour laid on the bear of 60,000 triangles
+            kind = c["name"].removesuffix("_worn").rsplit("_", 1)[1]
+            self.assertTrue(c["glb"].endswith(f"/detailed/bear/armour/bear_fit_{kind}.glb"), c["name"])
+            own = [t for t in c["more_textures"] if "albedo_dir" in t]  # the armour's picture, the first bear's in each state
+            self.assertEqual([Path(t["albedo_dir"]).parts[-3:-1] for t in own],
+                             [("armour", "tex")] if c["name"] in (f"bear_{kind}", f"bear_{kind}_worn") else [], c["name"])
+        coats = {c["name"]: c["texture"] for c in bears if "texture" in c}
+        self.assertEqual({n: (Path(t["albedo_dir"]).parts[-3:], t["size"], t.get("maps_of")) for n, t in coats.items()},
+                         {f"bear{k}_hide": (("fit", "tex", f"bear_fit{k}"), 1024, "bear_hide" if k else None)
+                          for k in ("", "_black", "_snow", "_cinnamon", "_honey")})
 
-    def test_every_bear_has_the_relief_of_its_fur(self):
-        """bear_relief holds the first bear's colours with a normal and a material map; the other coats share those maps."""
-        relief = "../../../analysis/models/wilds/tex/bear_relief"
-        for pack, first, coats in (("bear", "beastmaster_bear", 1), ("wilds", "wilds_bear", 5), ("armour", "bear_hide", 5)):
-            own = {c["name"]: c["texture"] for c in json.loads((PACKS / f"beastmaster_{pack}.json").read_text(encoding="utf-8"))["creatures"]
-                   if "bear" in c["name"] and "texture" in c}
+    def test_every_grown_bear_and_lioness_has_the_detailed_body_and_the_relief_of_its_fur(self):
+        """<animal>_fit holds the first coat's colours with a normal and a material map; the other coats share those maps."""
+        for pack, animal, first, coats in (("bear", "bear", "beastmaster_bear", 1), ("wilds", "bear", "wilds_bear", 5),
+                                           ("wilds", "lioness", "wilds_lioness", 4)):
+            all_ = json.loads((PACKS / f"beastmaster_{pack}.json").read_text(encoding="utf-8"))["creatures"]
+            own = {c["name"]: c for c in all_ if c["name"] in detailed_names(animal)}
             self.assertEqual(len(own), coats, pack)
-            self.assertEqual(own.pop(first)["albedo_dir"], relief, pack)
-            self.assertEqual({n: t.get("maps_of") for n, t in own.items()}, dict.fromkeys(own, first), pack)
+            for name, c in own.items():
+                coat = name[len(first):]
+                self.assertTrue(c["glb"].endswith(f"/detailed/{animal}/fit/{animal}_fit.glb"), name)
+                self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/{animal}/fit/tex/{animal}_fit{coat}"), name)
+                self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 1), name)
+                self.assertEqual(c["texture"].get("maps_of"), first if coat else None, name)
+                self.assertEqual([t["slot"] for t in c["more_textures"]], [0], name)  # the mouth
+
+    def test_the_young_of_bear_and_lioness_have_a_body_and_pictures_of_their_own(self):
+        cs = {c["name"]: c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]}
+        for animal in ("bear", "lioness"):
+            first = f"wilds_{animal}_young"
+            for coat in (n[len(f"wilds_{animal}"):] for n in detailed_names(animal) if n.startswith("wilds_")):
+                c = cs[first + coat]
+                self.assertTrue(c["glb"].endswith(f"/detailed/{animal}/cub/{animal}_cub_fit.glb"), c["name"])
+                self.assertNotIn("texture_of", c)
+                self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/{animal}/cub/tex/{animal}_cub{coat}"), c["name"])
+                self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 1), c["name"])
+                self.assertEqual(c["texture"].get("maps_of"), first if coat else None, c["name"])
+                self.assertEqual([t["slot"] for t in c["more_textures"]], [0], c["name"])  # the mouth
+            self.assertEqual(sum(n.startswith(first) for n in cs), 5 if animal == "bear" else 4)
 
     def test_the_shaggy_animals_have_the_relief_of_their_fur(self):
         """<animal>_relief holds the animal's colours with a normal and a material map; its other coats share those maps."""
@@ -314,7 +351,7 @@ class Textures(unittest.TestCase):
             self.assertEqual(folder == "bodies142b" and camel, c["name"] == "wilds_camel", c["name"])
             bear = "bear" in c["name"] or "mossback" in c["name"]
             cat = folder == "bodies139" and Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
-            self.assertEqual((folder in ("mouths2", "cat_paws", "fromsculpt", "sunmane") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox_pale_lids", "fox_cub_pale_lids", "lizard")) and not bear, kind is not None, c["name"])
+            self.assertEqual((folder in ("mouths2", "cat_paws", "fromsculpt", "sunmane") or c["name"] in detailed_names("lioness") or c["name"].startswith("wilds_lioness_young") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox_pale_lids", "fox_cub_pale_lids", "lizard")) and not bear, kind is not None, c["name"])
             if kind == "lizard":  # one material: the mouth is in the lizard's own picture, in every coat
                 self.assertNotIn("more_textures", c)
                 self.assertRegex(c["texture"]["albedo_dir"], "/mouths2/tex/lizard$|/sharper/tex/lizard_[a-z]+$")

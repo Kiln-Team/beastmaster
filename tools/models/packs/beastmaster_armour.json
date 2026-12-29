@@ -181,7 +181,7 @@
   },
   {
    "name": "bear_hide",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "sidecar": "game",
@@ -199,7 +199,7 @@
    "model_guid": "29a3154e-08c0-50f7-9cd1-84ff4fdf5078",
    "template_guid": "c041d7b9-8149-53b5-9c9d-70fd21b9e2da",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/bear_relief",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -207,7 +207,7 @@
    },
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/armour/tex/hide_bear",
+     "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/hide_bear",
      "blocks": true,
      "slot": 0,
      "flat_size": 64,
@@ -231,7 +231,7 @@
   },
   {
    "name": "bear_black_hide",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -244,7 +244,7 @@
    "model_guid": "bf9cd567-d738-594b-ba14-ce6464f26429",
    "template_guid": "8e6492fd-74f5-5f9e-af20-d6153df6139c",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_black",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_black", "size": 1024,
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
@@ -274,7 +274,7 @@
   },
   {
    "name": "bear_snow_hide",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -287,7 +287,7 @@
    "model_guid": "3f6eb42e-c0cb-5d21-837a-782fe0739391",
    "template_guid": "77de76fc-8ddc-5db8-873b-b014efc93e50",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_snow",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_snow", "size": 1024,
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
@@ -317,7 +317,7 @@
   },
   {
    "name": "bear_cinnamon_hide",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -330,7 +330,7 @@
    "model_guid": "146d6d2c-f640-5c7a-a032-db7bd57e9a7b",
    "template_guid": "80d3caad-6cc0-556d-b6d6-bf03c69f85ef",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_cinnamon",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_cinnamon", "size": 1024,
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
@@ -360,7 +360,7 @@
   },
   {
    "name": "bear_honey_hide",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -373,7 +373,7 @@
    "model_guid": "2f612366-9889-5550-afa9-6f78455d1af0",
    "template_guid": "addea06b-6401-57b6-ae04-edeb336cce8b",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/bear_honey",
+    "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit_honey", "size": 1024,
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
@@ -403,7 +403,7 @@
   },
   {
    "name": "beastmaster_bear_hide",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -578,7 +578,7 @@
   },
   {
    "name": "bear_bone",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -592,7 +592,7 @@
    "template_guid": "9a8ad95b-89c5-5297-99c8-1fdaf580bd85",
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/armour/tex/bone_bear",
+     "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/bone_bear",
      "blocks": true,
      "slot": 0,
      "flat_size": 64,
@@ -619,7 +619,7 @@
   },
   {
    "name": "bear_black_bone",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -657,7 +657,7 @@
   },
   {
    "name": "bear_snow_bone",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -695,7 +695,7 @@
   },
   {
    "name": "bear_cinnamon_bone",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -733,7 +733,7 @@
   },
   {
    "name": "bear_honey_bone",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -771,7 +771,7 @@
   },
   {
    "name": "beastmaster_bear_bone",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -956,7 +956,7 @@
   },
   {
    "name": "bear_metal",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -970,7 +970,7 @@
    "template_guid": "78e8b58e-02fc-52b0-b9f4-357b81fca3a6",
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/armour/tex/metal_bear",
+     "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/metal_bear_iron",
      "blocks": true,
      "slot": 0,
      "flat_size": 64,
@@ -999,7 +999,7 @@
   },
   {
    "name": "bear_black_metal",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1039,7 +1039,7 @@
   },
   {
    "name": "bear_snow_metal",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1079,7 +1079,7 @@
   },
   {
    "name": "bear_cinnamon_metal",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1119,7 +1119,7 @@
   },
   {
    "name": "bear_honey_metal",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1159,7 +1159,7 @@
   },
   {
    "name": "beastmaster_bear_metal",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1307,7 +1307,7 @@
   },
   {
    "name": "bear_hide_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1322,7 +1322,7 @@
    "texture_of": "bear_hide",
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/worn/tex/bear",
+     "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/hide_bear_worn",
      "size": 512,
      "maps_of": "bear_hide",
      "blocks": true,
@@ -1341,7 +1341,7 @@
   },
   {
    "name": "bear_black_hide_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1371,7 +1371,7 @@
   },
   {
    "name": "bear_snow_hide_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1401,7 +1401,7 @@
   },
   {
    "name": "bear_cinnamon_hide_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1431,7 +1431,7 @@
   },
   {
    "name": "bear_honey_hide_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1461,7 +1461,7 @@
   },
   {
    "name": "beastmaster_bear_hide_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_hide.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1623,7 +1623,7 @@
   },
   {
    "name": "bear_bone_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1638,7 +1638,7 @@
    "texture_of": "bear_hide",
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/worn/tex/bear_bone",
+     "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/bone_bear_worn",
      "size": 512,
      "maps_of": "bear_bone",
      "blocks": true,
@@ -1663,7 +1663,7 @@
   },
   {
    "name": "bear_black_bone_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1699,7 +1699,7 @@
   },
   {
    "name": "bear_snow_bone_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1735,7 +1735,7 @@
   },
   {
    "name": "bear_cinnamon_bone_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1771,7 +1771,7 @@
   },
   {
    "name": "bear_honey_bone_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1807,7 +1807,7 @@
   },
   {
    "name": "beastmaster_bear_bone_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_bone.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1983,7 +1983,7 @@
   },
   {
    "name": "bear_metal_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -1998,7 +1998,7 @@
    "texture_of": "bear_hide",
    "more_textures": [
     {
-     "albedo_dir": "../../../analysis/models/worn/tex/bear_metal",
+     "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/metal_bear_worn_iron",
      "size": 512,
      "maps_of": "bear_metal",
      "blocks": true,
@@ -2025,7 +2025,7 @@
   },
   {
    "name": "bear_black_metal_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -2063,7 +2063,7 @@
   },
   {
    "name": "bear_snow_metal_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -2101,7 +2101,7 @@
   },
   {
    "name": "bear_cinnamon_metal_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -2139,7 +2139,7 @@
   },
   {
    "name": "bear_honey_metal_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",
@@ -2177,7 +2177,7 @@
   },
   {
    "name": "beastmaster_bear_metal_worn",
-   "glb": "../../../analysis/models/cat_paws/bear_metal.glb",
+   "glb": "../../../analysis/models/detailed/bear/armour/bear_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "own_proportions": {
     "of": "bear_hide",

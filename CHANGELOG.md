@@ -20,8 +20,12 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - Wolves, foxes, hyenas, jackals and snakes bite foes that stand a step higher or on a slope. Before, they could give up the bite.
 - Armour steadies wolves and bears (with the new armour pack): in hide a light hit no longer interrupts them, in bone a medium one
   doesn't either, and in metal a heavy hit staggers them only briefly. Worn armour is one step weaker.
-- Lions have a new body: a full mane of separate locks, a sterner face, muscles under the skin. All four coats; lionesses and
-  cubs are as they were.
+- Lions have a new body: a full mane of separate locks, a sterner face, muscles under the skin. All four coats.
+- Lionesses have a new body: a lean, strong build, a broad face, and front paws with toes that stand flat and fold as they walk.
+  All four coats.
+- Bears have a new body: long rough fur, a heavy head and front paws with strong claws. All five coats, the bear of the
+  bear pack, and all three armours laid on the new body.
+- Bear cubs and lion cubs have bodies of their own: a round head, big dark eyes, short soft fur.
 - Sunmane has the lion's new body, heavy ridged ram's horns and a mane that turns from ember red to gold.
 - Wolves have a new body: thick fur in separate locks, a real wolf's face, and paws with toes and claws. All five coats, the young
   ones and wolves in armour. The armour plates are rounder and lie closer. Wolves no longer close their eyes when they sleep.
