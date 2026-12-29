@@ -3,6 +3,16 @@
 What every version changed for players is on the [Nexus page](https://www.nexusmods.com/enshrouded/mods/412); what older versions
 did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-changed-when).
 
+## 1.44.0
+
+- On Assist your beasts stay with one foe when your swing strikes several. Before, they ran from one to the next at every swing.
+- On Assist they no longer run back and forth when you shoot at something far away: they wait until it is within 45 m of you.
+- A beast that comes back from a chase, or was just put beside you, obeys Attack and helps you at once, not 3 seconds later.
+- A beast far from you goes on to the foe near you that you sent it at, instead of dropping it on the way.
+- A beast whose foe just fell goes at once for the next one that hits you.
+- A beast that finds no way to a foe, such as an archer on a rock, leaves it after 3 seconds and helps where it can.
+- No beast is brought back beside you while you swim or climb. It comes as soon as you stand.
+
 ## 1.43.0
 
 - Bears: the fur has depth, so light falls softly on it and the hard dark patches are gone. Every coat, the young ones and bears

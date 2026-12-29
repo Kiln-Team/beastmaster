@@ -22976,7 +22976,13 @@ TEST_CASE("go for: a beast in a fight stays with its foe when another hits you; 
     BeastRig b(kNatures);
     wolf_and_foe(b);
     uint32_t by = 70;
-    SUBCASE("in a fight") { in_state(b, 1234, kCombatState); }
+    uint32_t foe = 0;
+    SUBCASE("in a fight") {
+        in_state(b, 1234, kCombatState);
+        creature(b, 71, 4, 4, kSkeletonFoe);
+        slot_of(b, 1234).targetEntityId.id = foe = 71;
+        ai_looks(b, 1234);
+    }
     SUBCASE("peaceful") { component<ecs::PacifiedState>(b.r.fake, 70).isPacified = true; }
     SUBCASE("far") { place(b.r.fake, 70, 0, 10, 45); }
     SUBCASE("a player") {
@@ -22987,7 +22993,7 @@ TEST_CASE("go for: a beast in a fight stays with its foe when another hits you; 
     SUBCASE("whistled back") { b.reply("beastmaster.whistle"); }
     deliver(b.r.fake, "HitEvent", hit(by, 1, -5));
     b.steps(1);
-    CHECK(ordered(b, 1234) == 0u);
+    CHECK(ordered(b, 1234) == foe);
     CHECK_FALSE(ai_looks(b, 1234));
 }
 

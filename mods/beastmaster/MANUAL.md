@@ -100,13 +100,13 @@ name another of your beasts has.
 
 ## Following you
 
-**They stay close.** A beast that chases something more than 45 m from you drops the chase and runs back. One more than
+**They stay close.** A beast that chases something more than 45 m from you drops the chase and runs back, unless you sent it at a foe near you. One more than
 60 m away for 3 seconds, or 120 m away at once, is brought to you. One that the game took out of the world (after a long
 glide or a fast travel) comes back beside you by itself.
 A slow beast (a snake, or one that is Stubborn) that follows you from more than 12 m behind runs faster, as fast as a
 wolf, until it is within 8 m. A beast on a stroll of its own ends it when you are more than 12 m away, and follows you.
 One that finds no way to you for 5 seconds (you stand on a roof or a rock) is put beside you. While you climb or swim no beast
-is put beside you; a far one comes as soon as you stand again.
+is put beside you, not by the whistle either; a far one comes as soon as you stand again.
 
 **Whistle.** Press **End**, choose **Whistle** on the wheel, or type `/beastmaster whistle`: the beasts that
 follow you come to your side at once.
@@ -199,12 +199,16 @@ A mode says how your beasts fight. **Mode** on the wheel or `/beastmaster mode <
   still sends them at a creature, for 20 seconds or until it falls or they drop the chase; then they are calm again. Good
   for weakening an animal you want to tame.
 - **Assist:** they hold back, and draw no monsters, until you hit something. Then they all go for it, and for the next thing
-  you hit. A beast that is bitten defends itself. Good for sneaking, and for one foe at a time.
+  you hit. A swing that strikes several keeps them on one foe, and one more than 45 m from you is too far to send them at.
+  A beast that is bitten defends itself. Good for sneaking, and for one foe at a time.
 - **Aggressive:** they also go after hostile creatures within 25 m of you. Never wildlife, farm animals, bosses or players.
 
 **One beast its own way.** The **Mode** button on a beast's card, or `/beastmaster mode Fang passive`, gives one beast a
 mode of its own, whatever the others do. "As the others" on the button, or `/beastmaster mode Fang pack`, ends it. On a
 wheel with rings, look at the beast: the **Mode** ring is then that beast's own. A beast you give away loses it.
+
+**Out of reach.** A beast that finds no way to a foe for 3 seconds (an archer on a rock) leaves it for 8 seconds and fights
+another one or comes back to you. It does not leave what you send it at with Attack or hit yourself on Assist.
 
 **Peaceful creatures.** In every mode your beasts leave alone creatures the game keeps peaceful toward you, such as the
 Vukah after the game's Vukah Language skill, or wild beasts near you after its Elf skill. A creature you hit loses its peace
