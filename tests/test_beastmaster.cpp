@@ -24541,3 +24541,17 @@ TEST_CASE("fights: on assist a swing that strikes three foes again and again doe
     b.steps(1);
     CHECK(ordered(b, 1234) == (last == 70u ? 71u : 70u));
 }
+
+TEST_CASE("fights: on assist no beast is sent at a foe so far from its owner that it would give up the chase on the way") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    b.reply("beastmaster.mode assist");
+    place(b.r.fake, 70, 0, 10, 55);  // an arrow's hit; a chase is dropped 45 m from the owner
+    deliver(b.r.fake, "HitEvent", hit_event(1, 70));
+    b.steps(1);
+    CHECK(ordered(b, 1234) == 0u);
+    place(b.r.fake, 70, 0, 10, 40);  // it comes nearer
+    deliver(b.r.fake, "HitEvent", hit_event(1, 70));
+    b.steps(1);
+    CHECK(ordered(b, 1234) == 70u);
+}

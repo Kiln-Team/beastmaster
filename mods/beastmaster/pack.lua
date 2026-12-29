@@ -1116,6 +1116,13 @@ function P:any_in(account, mode)
 	return false
 end
 
+-- Whether creature `id` is near enough to player `owner` that a beast there does not drop its chase (chase_m).
+function P:in_chase(world, owner, id)
+	local x, y, z = world:position(owner)
+	local tx, ty, tz = world:position(id)
+	return x ~= nil and tx ~= nil and (x - tx) ^ 2 + (y - ty) ^ 2 + (z - tz) ^ 2 <= self.env.setting("chase_m") ^ 2
+end
+
 -- Assist: what the player hits, their beasts on assist go for (an animal too). Not a foe the mod's own killing blow in their name
 -- just struck (P:credit).
 function P:assist(world, source, target)
@@ -1123,6 +1130,7 @@ function P:assist(world, source, target)
 	local account = world:get("PlayerState", source) and world:account(source)
 	if not (account and self:any_in(account, "assist") and M.fightable(world, target)) or M.protected(world, target) then return end
 	if self.env.now(world) < (self.heel[account] or 0) then return end  -- whistled back a moment ago
+	if not self:in_chase(world, source, target) then return end  -- (an arrow's hit) they would turn back on the way, and go again
 	-- a foe the player left for another a moment ago does not call them back while that one stands (a bleed or a burn on
 	-- it goes on hitting in the player's name)
 	local now, a = self.env.now(world), self.assists[account]
