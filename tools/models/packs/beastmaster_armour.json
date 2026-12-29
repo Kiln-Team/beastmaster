@@ -14,6 +14,7 @@
   "_worn: the same mesh and coat with the armour's colours worn (512 px, taken from level 01 on); its normal and material maps are the whole armour's (maps_of). Beastmaster shows it from half of the armour's strength down.",
   "No fur shows through any armour, and the place of a rider on the back is free of horns and spikes. The wolves have the wilds pack's mouth, painted into a free square of each armour texture. The bears' front paws are the wilds pack's, on this pack's own copy of the skeleton, the clips and the graph (ea208f32-8667-464d-be49-3918f7d9f946), as it can be there without the other.",
   "A pack of its own, so that an armour set is a small download. mods/beastmaster/species_wilds.lua and species.lua name its templates (armoured, worn).",
+  "Better armour steadies the beast (template_set, HitReactionBehavior): hide, no stagger from a light hit; bone, nor from a medium one; metal, a heavy hit staggers as long as a medium one did. Worn armour is one step weaker. The sequence and the overlay are the game's.",
   "The wolves wear the wilds pack's detailed body (detailed/wolf/armour: its coat pressed in under the plates) and its five coats' pictures with their relief; the white one brings the normal and material maps the other coats use. The armour and mouth pictures stay. Their eyes do not close."
  ],
  "creatures": [
@@ -43,6 +44,12 @@
      "material_guid": "f89b2b24-f3cf-46a1-ae20-600e18f6a940"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -77,6 +84,12 @@
      "texture_of": "wolf_white_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -111,6 +124,12 @@
      "texture_of": "wolf_white_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -145,6 +164,12 @@
      "texture_of": "wolf_white_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -189,6 +214,12 @@
      "material_guid": "3d398b1f-2a93-521f-9ecd-f8ebee850354"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -226,6 +257,12 @@
      "texture_of": "bear_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -263,6 +300,12 @@
      "texture_of": "bear_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -300,6 +343,12 @@
      "texture_of": "bear_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -337,6 +386,12 @@
      "texture_of": "bear_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -367,6 +422,12 @@
      "texture_of": "bear_hide"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -395,6 +456,14 @@
      "material_guid": "0c70b241-b9d7-54ef-b616-407d9de31dbd"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -421,6 +490,14 @@
      "texture_of": "wolf_white_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -447,6 +524,14 @@
      "texture_of": "wolf_white_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -473,6 +558,14 @@
      "texture_of": "wolf_white_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -506,6 +599,14 @@
      "material_guid": "c974d821-09e0-5527-97ba-c1af4f0b71dd"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -536,6 +637,14 @@
      "texture_of": "bear_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -566,6 +675,14 @@
      "texture_of": "bear_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -596,6 +713,14 @@
      "texture_of": "bear_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -626,6 +751,14 @@
      "texture_of": "bear_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -657,6 +790,14 @@
      "texture_of": "bear_bone"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -685,6 +826,16 @@
      "material_guid": "e0c9fe50-6766-5570-a794-c6342e22475a"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -711,6 +862,16 @@
      "texture_of": "wolf_white_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -737,6 +898,16 @@
      "texture_of": "wolf_white_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -763,6 +934,16 @@
      "texture_of": "wolf_white_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -796,6 +977,16 @@
      "material_guid": "b23cb830-29a2-575c-8e6d-2e2eb4f78c98"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -826,6 +1017,16 @@
      "texture_of": "bear_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -856,6 +1057,16 @@
      "texture_of": "bear_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -886,6 +1097,16 @@
      "texture_of": "bear_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -916,6 +1137,16 @@
      "texture_of": "bear_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -947,6 +1178,16 @@
      "texture_of": "bear_metal"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitReactionOverlay": "00000000-0000-0000-0000-000000000000",
+     "hitReactionHeavy.hitSequence": "068c2b50-ca02-45d9-b918-5c16fd06e04b"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1269,6 +1510,12 @@
      "material_guid": "15dd7a5b-bea3-4727-811a-899cc19b54cc"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1295,6 +1542,12 @@
      "texture_of": "wolf_white_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1321,6 +1574,12 @@
      "texture_of": "wolf_white_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1347,6 +1606,12 @@
      "texture_of": "wolf_white_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1381,6 +1646,12 @@
      "material_guid": "ae11c4f4-cf55-421c-a299-5eaf9897a376"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1411,6 +1682,12 @@
      "texture_of": "bear_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1441,6 +1718,12 @@
      "texture_of": "bear_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1471,6 +1754,12 @@
      "texture_of": "bear_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1501,6 +1790,12 @@
      "texture_of": "bear_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1531,6 +1826,12 @@
      "texture_of": "bear_bone_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1561,6 +1862,14 @@
      "material_guid": "b09b6dfb-753e-441c-9251-5a52d7d8ca07"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1587,6 +1896,14 @@
      "texture_of": "wolf_white_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1613,6 +1930,14 @@
      "texture_of": "wolf_white_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1639,6 +1964,14 @@
      "texture_of": "wolf_white_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1673,6 +2006,14 @@
      "material_guid": "35ae51c7-a037-47d4-8dea-32391308c128"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1703,6 +2044,14 @@
      "texture_of": "bear_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1733,6 +2082,14 @@
      "texture_of": "bear_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1763,6 +2120,14 @@
      "texture_of": "bear_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1793,6 +2158,14 @@
      "texture_of": "bear_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",
@@ -1823,6 +2196,14 @@
      "texture_of": "bear_metal_worn"
     }
    ],
+   "template_set": {
+    "HitReactionBehavior": {
+     "hitReactionLight.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionLight.hitSequence": "00000000-0000-0000-0000-000000000000",
+     "hitReactionMedium.hitReactionOverlay": "a6a6ee90-df38-40ee-8e58-fd144e6aef84",
+     "hitReactionMedium.hitSequence": "00000000-0000-0000-0000-000000000000"
+    }
+   },
    "template_add": [
     {
      "type": "ScaleComponent",

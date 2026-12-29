@@ -38,6 +38,8 @@ class BeastBitesTests(unittest.TestCase):
 
 
 COPIES = [
+    "29e7531b-00ba-4775-9e19-a60df72d7ca8",
+    "1a7db237-d6ac-4f93-a83b-e84a4e4862f1",
     "0fb09c9e-d79c-418d-96ff-7968621b3e52",
     "c73412ac-fba6-40c4-9727-b3d951b7c0fa",
     "ce64ad9f-0c85-443c-bddb-de686fa7f950",

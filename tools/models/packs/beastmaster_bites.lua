@@ -1,10 +1,11 @@
--- The boar and the Shroud Boar bite foes on two legs too: a content script of the wilds pack (make_mod.py
+-- The boar, the Shroud Boar and the wolf bite foes on two legs too: a content script of the wilds pack (make_mod.py
 -- "content_scripts"). The aurochs is made from the boar and has the boar's attacks.
 --
 -- The game drops an attack whose target is higher or lower than the attack's maxVerticalRange. Both bites of a boar have
 -- 0.5 m; a Scavenger is aimed at by its pelvis, 0.5 to 1.1 m over a boar's feet (measured in the game), a Vukah too (0.76 m as
 -- it stands), so a boar beside one picks a bite and drops it, again and again. An animal or a skeleton is aimed at by its
--- feet.
+-- feet. A wolf's bites have 1.0 m: on a slope, or with the foe a step higher, it is the same. Foxes, hyenas, jackals and
+-- snakes have the wolf's attacks.
 --
 -- Each bite stays as it is for a player as the target, and only for that; a copy with a limit of REACH_M is for every other
 -- target. So a wild boar is to a player what it was. The game's own arsenals tell the two apart with the same constraint
@@ -17,6 +18,9 @@ local REACH_M = 1.5
 local PLAYER = "keen::enemy01::IsPlayerTargetConstrain"
 
 local BITES = {  -- arsenal -> its bites: the game's attack -> our copy
+	["3455f88c-a026-41f3-823e-c63c7a7112a4"] = { name = "wolf", bites = {
+		["1768f0a1-e567-4e0e-9e33-39fd7ec68972"] = "29e7531b-00ba-4775-9e19-a60df72d7ca8",
+		["30feadfa-7153-4db2-a996-aee4a766a236"] = "1a7db237-d6ac-4f93-a83b-e84a4e4862f1" } },
 	["4446add4-219f-4cee-8ba4-9ea2e9a3db49"] = { name = "boar", bites = {
 		["f92a77db-b8ee-459a-88aa-ba4fd5a98c83"] = "0fb09c9e-d79c-418d-96ff-7968621b3e52",
 		["09ec3167-f34d-4352-939e-e44426a66f62"] = "c73412ac-fba6-40c4-9727-b3d951b7c0fa" } },

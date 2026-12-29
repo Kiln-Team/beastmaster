@@ -456,6 +456,9 @@ seconds after a fight, once it has healed. The setting **Show beast armour** tur
 | Bone | 25 % of its health | 20 Bones | 6 |
 | Metal | 35 % of its health | 10 Iron Bars | 3 |
 
+With armour pack 1.4.0 or newer, armour you can see on a wolf or a bear also steadies it: in hide a light hit no longer interrupts it,
+in bone a medium one doesn't either, and in metal a heavy hit staggers it only briefly. Worn armour steadies it like the next one down.
+
 The settings **Beasts can be happy (treats)** and **Beasts can wear armour** turn each off.
 
 ## The wheel

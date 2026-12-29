@@ -219,6 +219,19 @@ class Textures(unittest.TestCase):
             for c in others:
                 self.assertEqual(cs[f"{first}_{c}"].get("maps_of"), first)
 
+    def test_better_armour_steadies_the_beast(self):
+        """Hide: a light hit no longer interrupts it. Bone: nor a medium one. Metal: a heavy one only as long as a medium
+        one did. Worn armour steadies it like the next one down."""
+        overlay = ("a6a6ee90-df38-40ee-8e58-fd144e6aef84", "00000000-0000-0000-0000-000000000000")  # flinches, goes on
+        short = ("00000000-0000-0000-0000-000000000000", "068c2b50-ca02-45d9-b918-5c16fd06e04b")  # the game's stagger
+        want = [{}, {"Light": overlay}, {"Light": overlay, "Medium": overlay}, {"Light": overlay, "Medium": overlay, "Heavy": short}]
+        for c in json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"]:
+            name = c["name"].removesuffix("_worn")
+            tier = ("hide", "bone", "metal").index(name.rsplit("_", 1)[1]) + 1 - c["name"].endswith("_worn")
+            fields = {f"hitReaction{hit}.{field}": v for hit, both in want[tier].items()
+                      for field, v in zip(("hitReactionOverlay", "hitSequence"), both)}
+            self.assertEqual(c.get("template_set", {}).get("HitReactionBehavior", {}), fields, c["name"])
+
     def test_a_worn_body_is_the_whole_one_with_new_colours_only(self):
         pack = json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"]
         whole = {c["name"]: c for c in pack if not c["name"].endswith("_worn")}
@@ -227,7 +240,7 @@ class Textures(unittest.TestCase):
         painted = set()
         for name, w in worn.items():
             c = whole[name]
-            for k in set(c) - {"name", "template_name", "model_guid", "template_guid", "texture", "texture_of", "more_textures", "own_proportions"}:
+            for k in set(c) - {"name", "template_name", "model_guid", "template_guid", "texture", "texture_of", "more_textures", "own_proportions", "template_set"}:
                 self.assertEqual(w[k], c[k], name)  # the same mesh, skeleton and scale: make_mod writes the mesh once
             self.assertNotIn("texture", w, name)
             self.assertEqual(w["texture_of"], c.get("texture_of", name))

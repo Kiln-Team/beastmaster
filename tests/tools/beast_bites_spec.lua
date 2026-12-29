@@ -2,6 +2,7 @@
 -- lua beast_bites_spec.lua <path of the script>. A stand-in for EML's game data: a value put into a list is copied.
 local script = assert(arg[1], "usage: lua beast_bites_spec.lua <beastmaster_bites.lua>")
 
+local CAT = "40a7a246-1c1c-4361-8ec6-7e87e981c562"
 local BOAR, SHROUD, WOLF = "4446add4-219f-4cee-8ba4-9ea2e9a3db49", "fbb47f73-efb0-4c4b-9072-b41c1d0314be", "3455f88c-a026-41f3-823e-c63c7a7112a4"
 local PLAYER = "keen::enemy01::IsPlayerTargetConstrain"
 local BITE, CHARGE = "f92a77db-b8ee-459a-88aa-ba4fd5a98c83", "09ec3167-f34d-4352-939e-e44426a66f62"
@@ -32,10 +33,11 @@ end
 
 local function data()
 	return {
-		{ guid = WOLF, attacks = list{ attack("wolf-1", 1), attack("wolf-2", 1) } },
+		{ guid = WOLF, attacks = list{ attack("1768f0a1-e567-4e0e-9e33-39fd7ec68972", 1), attack("30feadfa-7153-4db2-a996-aee4a766a236", 1) } },
 		{ guid = BOAR, attacks = list{ attack(BITE, 0.5), attack(CHARGE, 0.5) } },
 		{ guid = SHROUD, attacks = list{ attack("9433ef87-0000-4000-8000-000000000000", 0, { type = PLAYER, value = { isPlayer = true } }),
 			attack("eed7e80d-d04f-472d-a1d3-7033382192aa", 0.5), attack("e5cab2b3-0d73-4e45-8b18-906a3f3b31a0", 0.5) } },
+		{ guid = CAT, attacks = list{ attack("cat-1", 1), attack("cat-2", 1) } },
 	}
 end
 
@@ -108,8 +110,20 @@ end)
 test("other arsenals stay", function()
 	local a = data()
 	run(a)
-	eq(#a[1].attacks, 2, "attacks")
-	eq(meant_for(a[1].attacks[1]), nil, "the wolf's bite")
+	eq(#a[4].attacks, 2, "attacks")
+	eq(meant_for(a[4].attacks[1]), nil, "the sabretooth's bite")
+end)
+
+test("a wolf's bites reach 1.5 m up on others, 1.0 m on a player as before", function()
+	local a = data()
+	run(a)
+	local bites = a[1].attacks
+	eq(#bites, 4, "attacks")
+	for i = 1, 2 do
+		eq(meant_for(bites[i]) .. meant_for(bites[i + 2]), "playerother", "whom for")
+		eq(bites[i].description.maxVerticalRange, 1, "the game's limit")
+		eq(bites[i + 2].description.maxVerticalRange, 1.5, "the copy's limit")
+	end
 end)
 
 test("a second run and a bite the game gave more reach change nothing", function()
