@@ -24715,3 +24715,23 @@ TEST_CASE("follow: the whistle puts no beast beside an owner who climbs or swims
     b.reply("beastmaster.whistle");
     CHECK(teleports_of(b.r.fake, 1234) == 1u);
 }
+
+TEST_CASE("fights: beasts on defending join in at their owner's second hit on a hostile foe") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    bool goes = true;
+    float gap = 2;
+    int second = 70;
+    SUBCASE("two hits") {}
+    SUBCASE("one swing") { goes = false; gap = 0; }
+    SUBCASE("too long between") { goes = false; gap = 10; }
+    SUBCASE("two foes") { creature(b, 71, 3, 6, kSkeletonFoe); goes = false; second = 71; }
+    SUBCASE("wildlife") { component<ecs::Faction>(b.r.fake, 70).faction = static_cast<emf::gen::FactionType>(kWildlifeAnimal); goes = false; }
+    deliver(b.r.fake, "HitEvent", hit(1, 70, -5));
+    b.steps(1);
+    CHECK(ordered(b, 1234) != 70u);
+    if (gap > 0) b.seconds(gap);
+    deliver(b.r.fake, "HitEvent", hit(1, second, -5));
+    b.steps(1);
+    CHECK((ordered(b, 1234) == static_cast<uint32_t>(second)) == goes);
+}

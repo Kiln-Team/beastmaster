@@ -71,6 +71,7 @@ local REFUSALS = 3      -- a pack beast's call-back refused this many checks in 
 -- creatures guard. Seen in game (2026-12-23): a beast told to guard a Base_Door_Collision walked back to where it was
 -- called, its AI's home; so the post is written as its home too (homeZonePosition), as a finished move order does.
 M.POST_MARK = "6d71f70d-602c-4d55-9de2-73e5b84133b5"
+local JOIN_S, JOIN_GAP_S = 8, 0.3  -- on defending: a second hit of the owner on one foe within this many s, no sooner than this, calls them
 local ASSIST_LEFT_S = 8  -- on assist: how long a foe the player left does not call the beasts back
 local HURT_S = 10        -- a beast told to Stay or on assist fights back this long after something hit it
 local REST_SAVE_S, KILL_SAVE_S = 30, 1   -- the rests left, and the points from kills, are saved this often
@@ -227,6 +228,7 @@ function P:reset()
 	self.moved = {}      -- entity id -> when it was last teleported back
 	self.no_way = {}     -- entity id -> {since, again}: since when it finds no way to its owner, when to help it again
 	self.no_reach = {}   -- entity id -> {foe, since}: since when it finds no way to the foe of its order
+	self.joins = {}      -- account -> {foe -> when the player last hit it} (P:join)
 	self.left_foes = {}  -- foe -> until when no beast is sent there by itself: one found no way
 	self.credited = {}   -- foe -> until when its killing blow counts as an owner's
 	self.strays = {}     -- entity id -> checks in a row it guarded someone else
@@ -545,6 +547,12 @@ function P:tidy(now)
 	end
 	for foe, until_s in pairs(self.left_foes) do
 		if now >= until_s then self.left_foes[foe] = nil end
+	end
+	for account, hit in pairs(self.joins) do
+		for foe, at in pairs(hit) do
+			if now - at > JOIN_S then hit[foe] = nil end
+		end
+		if next(hit) == nil then self.joins[account] = nil end
 	end
 	for foe, until_s in pairs(self.credited) do
 		if now >= until_s then self.credited[foe] = nil end
@@ -1167,6 +1175,27 @@ function P:defend(world, source, target)
 	end
 end
 
+-- Defending: a hostile foe its player hits a second time, their beasts on defending go for too; not wildlife, nor one the game
+-- keeps pacified. One in a fight stays with it.
+function P:join(world, source, target, change)
+	if (change or 0) >= 0 or not source or source == 0 or source == target or self.ids[target] or self:was_credited(world, target) then return end
+	local account = world:get("PlayerState", source) and world:account(source)
+	if not (account and self:any_in(account, "defending")) or world:get("PlayerState", target) then return end
+	local now, f = self.env.now(world), world:get("Faction", target)
+	if self.quiet:is(account) or now < (self.heel[account] or 0) or not (f and HOSTILE[f.faction]) or M.pacified(world, target)
+		or self:spared(world, target, now) or now < (self.left_foes[target] or 0) or not M.fightable(world, target) then return end
+	local hit = self.joins[account] or {}
+	self.joins[account] = hit
+	local before = hit[target]
+	if before and now - before < JOIN_GAP_S then return end  -- the same swing
+	hit[target] = now
+	if not before or now - before > JOIN_S then return end
+	local x, y, z = world:position(source)
+	local fx, fy, fz = world:position(target)
+	if not (x and fx) or (x - fx) ^ 2 + (y - fy) ^ 2 + (z - fz) ^ 2 > DEFEND_M ^ 2 or not self:in_chase(world, source, target) then return end
+	self:attack(world, account, target, "defend", "defending")
+end
+
 -- beastmaster.attack: every beast of `account` that is out goes for `target` at once, for SENT_S or until it dies.
 -- `hunting` (aggressive mode): a beast with an order keeps it (the player's Attack, or the foe it hunts already).
 -- `hunting` "trial" (trials.lua): the same, and the order holds as the player's own does (whatever the mode, on a creature
@@ -1337,6 +1366,7 @@ function P:on_hit(world, source, target, change)
 	end
 	if not self:was_credited(world, target) then self.quiet:on_hit(world, source, target) end
 	self:assist(world, source, target)
+	self:join(world, source, target, change)
 	if (change or 0) <= 0 then self:defend(world, source, target) end
 	if not (self.ids[source] or self.ids[target]) then return end
 	if self.ids[source] then self.fought[source] = now end

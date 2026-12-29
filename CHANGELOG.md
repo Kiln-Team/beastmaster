@@ -5,6 +5,7 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 
 ## 1.44.0
 
+- On Defending your beasts join in when you hit the same enemy twice. Before, they stood and watched until something hit you or them.
 - On Assist your beasts stay with one foe when your swing strikes several. Before, they ran from one to the next at every swing.
 - On Assist they no longer run back and forth when you shoot at something far away: they wait until it is within 45 m of you.
 - A beast that comes back from a chase, or was just put beside you, obeys Attack and helps you at once, not 3 seconds later.
