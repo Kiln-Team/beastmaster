@@ -241,6 +241,7 @@ function P:reset()
 	self.base = {}       -- entity id -> {damage, wrote}: its template's damage multiplier, and the one written
 	self.fought = {}     -- entity id -> when it last hit or was hit (it heals HEAL_AFTER_S after that)
 	self.bosses = {}     -- those of `hits` that are bosses or mini-bosses
+	self.hit_foes = {}   -- those of `hits`: which creature it is (same_creature)
 	self.hits = {}       -- hostile creature id -> {beast entity id -> when it hit it} (loyalty for the kill)
 	self.provoked = {}   -- critter id -> until when it is fair game (it bit a player or a beast)
 	self.speeds = {}     -- entity id -> {base, wrote} by Movement entry: the game's values and Swiftness's (talents.lua)
@@ -1302,8 +1303,12 @@ function P:on_hit(world, source, target, change)
 	local f = self.ids[source] and world:get("Faction", target)
 	local apart = self.env.apart ~= nil and self.env.apart(target)  -- a trial's foe: no kill to anyone's name (trials.lua)
 	if f and HOSTILE[f.faction] and not apart and not world:get("PlayerState", target) then
-		local by = self.hits[target] or {}
-		self.hits[target] = by
+		local by, foe = self.hits[target], self.hit_foes[target]
+		if not (by and foe and same_creature(world, target, foe)) then  -- the first hit on this creature
+			by, foe = {}, {}
+			same_creature(world, target, foe)  -- its SpawnTime is noted
+			self.hits[target], self.hit_foes[target], self.bosses[target] = by, foe, nil
+		end
 		-- a boss: asked while it is there, once a second at most (one may get its bar in the fight)
 		if not self.bosses[target] and now - (by[source] or -math.huge) >= 1 then self.bosses[target] = M.boss(world, target) or nil end
 		by[source] = now
@@ -1397,8 +1402,10 @@ local function fell_text(say, b, back)
 end
 
 function P:on_died(id, world)
-	local hitters, boss = self.hits[id], self.bosses[id]
-	self.hits[id], self.bosses[id] = nil, nil
+	local hitters, boss, foe = self.hits[id], self.bosses[id], self.hit_foes[id]
+	self.hits[id], self.bosses[id], self.hit_foes[id] = nil, nil, nil
+	-- the foe they hit went without dying, and this is a new creature on its id: nobody's kill
+	if hitters and world and foe and not same_creature(world, id, foe) then hitters = nil end
 	self.provoked[id] = nil  -- the game gives the id out again: a new creature on it has bitten nobody
 	if hitters and world then
 		local now = self.env.now(world)
@@ -1950,7 +1957,7 @@ function P:step(world)
 		for entity, at in pairs(hitters) do
 			if now - at > KILL_HIT_S then hitters[entity] = nil end
 		end
-		if next(hitters) == nil then self.hits[target], self.bosses[target] = nil, nil end
+		if next(hitters) == nil then self.hits[target], self.bosses[target], self.hit_foes[target] = nil, nil, nil end
 	end
 	for id, until_s in pairs(self.provoked) do
 		if now >= until_s then self.provoked[id] = nil end

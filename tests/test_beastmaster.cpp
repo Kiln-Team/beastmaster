@@ -1482,6 +1482,23 @@ TEST_CASE("loyalty: a hostile foe the beast hit in the last 30 s dies: a point; 
     CHECK(b.saved().find("y 0x00000000000000aa 1 Wolf") != std::string::npos);
 }
 
+TEST_CASE("loyalty: a foe that went without dying leaves nothing on its id: the death of a new creature there is no beast's kill") {
+    for (const bool hit_again : {false, true}) {
+        CAPTURE(hit_again);
+        BeastRig b;
+        wolf_out(b);
+        creature(b, 70, 0, 10, kSkeletonFoe);
+        component<ecs::SpawnTime>(b.r.fake, 70).spawnTime.value = kSpawnNs;
+        deliver(b.r.fake, "HitEvent", hit_event(1234, 70));
+        b.seconds(1);
+        live_of<ecs::SpawnTime>(b, 70).spawnTime.value = kSpawnNs + 5000000000LL;  // another creature now
+        if (hit_again) deliver(b.r.fake, "HitEvent", hit_event(1234, 70));
+        deliver(b.r.fake, "EntityDiedEvent", died_event(70));
+        b.seconds(1);
+        CHECK((b.saved().find("y 0x00000000000000aa 1 Wolf") != std::string::npos) == hit_again);
+    }
+}
+
 TEST_CASE("loyalty: the tenth point brings loyalty 2: the owner hears it, the beast is stronger at once and stays so") {
     BeastRig b({{"beast_health", "100"}, {"beast_damage", "100"}, {"rest_s", "5"}});
     b.reply("beastmaster.give wolf");
