@@ -24601,3 +24601,17 @@ TEST_CASE("fights: a beast far from its owner keeps an order at a foe that is ne
     b.seconds(2);
     CHECK((ordered(b, 1234) == 70u) == beside);
 }
+
+TEST_CASE("fights: a beast left in the game's Combat state without a living foe goes for what hits its owner") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b, kCombatState);
+    creature(b, 71, 3, 3, kSkeletonFoe);
+    slot_of(b, 1234).targetEntityId.id = 71;
+    bool goes = true;
+    SUBCASE("none") { slot_of(b, 1234).targetEntityId.id = 0; }
+    SUBCASE("dead") { b.r.fake.attrs[{71, EMF_ATTR_HEALTH}] = 0; }
+    SUBCASE("alive") { goes = false; }
+    deliver(b.r.fake, "HitEvent", hit(70, 1, -5));
+    b.steps(1);
+    CHECK((ordered(b, 1234) == 70u) == goes);
+}
