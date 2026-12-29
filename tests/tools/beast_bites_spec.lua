@@ -69,7 +69,7 @@ local function meant_for(a)
 	return r
 end
 
-test("a boar's bites are as they were for a player, a copy of each reaches 1.5 m up on others", function()
+test("a boar's bites are as they were for a player, a copy of each reaches 2.4 m up on others", function()
 	local a = data()
 	run(a)
 	local bites = a[2].attacks
@@ -78,7 +78,7 @@ test("a boar's bites are as they were for a player, a copy of each reaches 1.5 m
 		eq(meant_for(bites[i]), "player", "the game's")
 		eq(bites[i].description.maxVerticalRange, 0.5, "the game's limit")
 		eq(meant_for(bites[i + 2]), "other", "the copy")
-		eq(bites[i + 2].description.maxVerticalRange, 1.5, "the copy's limit")
+		eq(bites[i + 2].description.maxVerticalRange, 2.4, "the copy's limit")
 		eq(bites[i + 2].description.maxRange, 2, "the copy's range")
 		eq(bites[i + 2].selectionConstrain[1].type, "distance", "the copy keeps the game's constraints")
 	end
@@ -114,7 +114,7 @@ test("other arsenals stay", function()
 	eq(meant_for(a[4].attacks[1]), nil, "the sabretooth's bite")
 end)
 
-test("a wolf's bites reach 1.5 m up on others, 1.0 m on a player as before", function()
+test("a wolf's bites reach 2.4 m up on others, 1.0 m on a player as before", function()
 	local a = data()
 	run(a)
 	local bites = a[1].attacks
@@ -122,13 +122,13 @@ test("a wolf's bites reach 1.5 m up on others, 1.0 m on a player as before", fun
 	for i = 1, 2 do
 		eq(meant_for(bites[i]) .. meant_for(bites[i + 2]), "playerother", "whom for")
 		eq(bites[i].description.maxVerticalRange, 1, "the game's limit")
-		eq(bites[i + 2].description.maxVerticalRange, 1.5, "the copy's limit")
+		eq(bites[i + 2].description.maxVerticalRange, 2.4, "the copy's limit")
 	end
 end)
 
 test("a second run and a bite the game gave more reach change nothing", function()
 	local a = data()
-	a[2].attacks[2].description.maxVerticalRange = 2
+	a[2].attacks[2].description.maxVerticalRange = 3
 	run(a) run(a)
 	eq(#a[2].attacks, 3, "attacks")
 	eq(meant_for(a[2].attacks[2]), nil, "the one with more reach")

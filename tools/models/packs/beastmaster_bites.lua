@@ -14,7 +14,7 @@
 -- The copies' GUIDs below are FIXED FOREVER.
 if not loader.features.patch then return end
 
-local REACH_M = 1.5
+local REACH_M = 2.4
 local PLAYER = "keen::enemy01::IsPlayerTargetConstrain"
 
 local BITES = {  -- arsenal -> its bites: the game's attack -> our copy
