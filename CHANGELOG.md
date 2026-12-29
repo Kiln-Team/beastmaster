@@ -20,6 +20,9 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - Lions have a new body: a full mane of separate locks, a sterner face, muscles under the skin. All four coats; lionesses and
   cubs are as they were.
 - Sunmane has the lion's new body, heavy ridged ram's horns and a mane that turns from ember red to gold.
+- Wolves have a new body: thick fur in separate locks, a real wolf's face, and paws with toes and claws. All five coats, the young
+  ones and wolves in armour. The armour plates are rounder and lie closer. Wolves no longer close their eyes when they sleep.
+- Stormcrest has the wolf's new body, with crystals along the back.
 - Aurochs: the horns grow out of the sides of the head, one on each side, and no longer curl round the ears.
 - Musk oxen, llamas and pack llamas: the fur has depth and looks crisper.
 

@@ -87,11 +87,13 @@ class Textures(unittest.TestCase):
         used = []
         for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]:
             if any(k in c["name"] for k in ("wolf", "hyena", "jackal", "stormcrest")):
-                # the models of mouths; bodies142: the wolves with a whole tail asleep, the young ones without the hanging belly;
+                # the models of mouths; the wolves: detailed/wolf (one body for five coats, one for their young, Stormcrest's);
                 # bodies143: the hyenas (made from bodies141, no hole at the armpit) and the jackals (grown from bodies140, a
                 # shin that does not open; young from bodies141, the tail on its bones), with lids
                 wolf = "wolf" in c["name"] or "stormcrest" in c["name"]
-                self.assertEqual(Path(c["glb"]).parent.name, "bodies142" if wolf else "bodies143", c["name"])
+                self.assertEqual("/detailed/wolf/" in c["glb"], wolf, c["name"])
+                if not wolf:
+                    self.assertEqual(Path(c["glb"]).parent.name, "bodies143", c["name"])
                 (inside,) = c["more_textures"]
                 self.assertEqual(inside["slot"], 1, c["name"])
                 self.assertEqual("albedo_dir" in inside, c["name"] == "wilds_wolf")  # the others wear the first wolf's
@@ -106,9 +108,23 @@ class Textures(unittest.TestCase):
         lynxes = [c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if "lynx" in c["name"]]
         self.assertEqual([c.get("closed") for c in lynxes], [1.0] * 10)
 
-    def test_the_young_wolves_have_the_whole_elbow_too(self):
-        young = [c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if Path(c["glb"]).name == "wolf_cub_lids.glb"]
-        self.assertEqual([Path(c["glb"]).parent.name for c in young], ["bodies142"] * 5)
+    def test_the_wolfs_five_coats_share_one_detailed_body_and_its_relief(self):
+        wolves = {c["name"]: c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if "wolf" in c["name"]}
+        self.assertEqual(len(wolves), 10)
+        for coat in ("", "_white", "_black", "_red", "_frost"):
+            grown, young = wolves["wilds_wolf" + coat], wolves["wilds_wolf_young" + coat]
+            self.assertTrue(grown["glb"].endswith("/detailed/wolf/fit/wolf_fit.glb"), coat)
+            self.assertTrue(grown["texture"]["albedo_dir"].endswith("/detailed/wolf/fit/tex/wolf_fit" + coat), coat)
+            self.assertEqual(grown["texture"].get("maps_of"), "wilds_wolf" if coat else None)
+            # the young body is grown from the same one: the same uv, so it wears the grown wolf's pictures
+            self.assertTrue(young["glb"].endswith("/detailed/wolf/cub/wolf_cub_fit.glb"), coat)
+            self.assertEqual(young["texture_of"], "wilds_wolf" + coat)
+
+    def test_stormcrest_wears_the_wolfs_new_body_with_a_relief_of_its_own(self):
+        c = next(c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["name"] == "wilds_legend_stormcrest")
+        self.assertTrue(c["glb"].endswith("/detailed/wolf/stormcrest/stormcrest_fit.glb"), c["glb"])
+        self.assertTrue(c["texture"]["albedo_dir"].endswith("/detailed/wolf/stormcrest/tex/stormcrest_fit"), c["texture"]["albedo_dir"])
+        self.assertNotIn("maps_of", c["texture"])  # its crystals have a place in all three pictures
 
     def test_every_young_animal_on_the_wolfs_skeleton_has_a_tail_on_its_bones(self):
         """In the older bodies the tail is shorter and its weights are the long tail's: the tip folds inside out."""
@@ -116,28 +132,27 @@ class Textures(unittest.TestCase):
                  if "young" in c["name"] and "wolf_01" in c["hierarchy"]}
         self.assertEqual(len(young), 18)
         self.assertEqual({p.parent.name + "/" + p.name for p in young.values()}, {
-            "bodies143/fox_cub_pale_lids.glb", "bodies141/fox_cub_lids.glb", "bodies142/wolf_cub_lids.glb", "bodies143/hyena_cub_lids.glb", "bodies143/jackal_cub_lids.glb"})
+            "bodies143/fox_cub_pale_lids.glb", "bodies141/fox_cub_lids.glb", "cub/wolf_cub_fit.glb", "bodies143/hyena_cub_lids.glb", "bodies143/jackal_cub_lids.glb"})
 
-    def test_every_body_with_the_wolfs_legs_has_the_shin_that_does_not_fold(self):
-        """bodies139b: the skin before the shin no longer turns under itself as the knee closes, asleep and in the walk; in bodies139 it does; bodies142 is made from it"""
+    def test_every_wolf_wears_the_detailed_body_also_young_and_in_armour(self):
+        """One of the older bodies among them would change shape as it puts its armour on or grows up."""
         used = {}
         for name in ("beastmaster_wilds", "beastmaster_armour"):
             for c in json.loads((PACKS / f"{name}.json").read_text(encoding="utf-8"))["creatures"]:
-                body = Path(c["glb"])
-                if body.stem.startswith("wolf") or body.stem.startswith("legend_stormcrest"):
-                    self.assertEqual(body.parent.name, "bodies142", c["name"])
-                    used[body.name] = used.get(body.name, 0) + 1
-        self.assertEqual(used, {"wolf_lids.glb": 5, "wolf_cub_lids.glb": 5, "legend_stormcrest_lids.glb": 1, "wolf_barding_2_lids.glb": 8,
-                                "wolf_bone_barding_lids.glb": 8, "wolf_metal_barding_lids.glb": 8})
+                if "wolf" in c["name"] or "stormcrest" in c["name"]:
+                    body = c["glb"].split("/detailed/wolf/")[-1]
+                    used[body] = used.get(body, 0) + 1
+        self.assertEqual(used, {"fit/wolf_fit.glb": 5, "cub/wolf_cub_fit.glb": 5, "stormcrest/stormcrest_fit.glb": 1,
+                                "armour/wolf_fit_hide.glb": 8, "armour/wolf_fit_bone.glb": 8, "armour/wolf_fit_metal.glb": 8})
 
-    def test_every_wolf_wears_the_skin_that_stays_whole_asleep_and_in_the_run(self):
-        """bodies142: in the older bodies the young wolf's belly hangs low on its front legs and swings with them, and the
-        grown wolf's tail has a hole on the inside of its bend, asleep."""
-        wolves = [Path(c["glb"]) for name in ("beastmaster_wilds", "beastmaster_armour")
-                  for c in json.loads((PACKS / f"{name}.json").read_text(encoding="utf-8"))["creatures"]
-                  if "wolf" in c["name"] or "stormcrest" in c["name"]]
-        self.assertEqual(len(wolves), 35)
-        self.assertEqual({p.parent.name for p in wolves}, {"bodies142"})
+    def test_the_armoured_wolves_coats_share_the_relief_of_the_white_one(self):
+        """The armour pack can be there without the wilds pack, so one of its own wolves brings the maps."""
+        wolves = {c["name"]: c for c in json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"]}
+        self.assertNotIn("maps_of", wolves["wolf_white_hide"]["texture"])
+        for coat in ("black", "red", "frost"):
+            self.assertEqual(wolves[f"wolf_{coat}_hide"]["texture"]["maps_of"], "wolf_white_hide", coat)
+        for coat in ("white", "black", "red", "frost"):
+            self.assertEqual(wolves[f"wolf_{coat}_hide"]["texture"]["size"], 1024, coat)
 
     def test_goat_ram_and_deer_can_close_their_eyes(self):
         lids = [Path(c["glb"]).name for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if c["glb"].endswith("_lids.glb")]
@@ -160,14 +175,6 @@ class Textures(unittest.TestCase):
                 used.setdefault(Path(c["glb"]).name, []).append("young" in c["name"])
         self.assertEqual(used, {"hyena_lids.glb": [False] * 4, "hyena_cub_lids.glb": [True] * 4, "jackal_lids.glb": [False] * 4, "jackal_cub_lids.glb": [True] * 4})
 
-    def test_every_wolf_can_close_its_eyes(self):
-        """All coats, young, Stormcrest and in armour: one model each, its lids reach over the eye of every coat's picture."""
-        wolves = {c["name"]: Path(c["glb"]).name for name in ("beastmaster_wilds", "beastmaster_armour")
-                  for c in json.loads((PACKS / f"{name}.json").read_text(encoding="utf-8"))["creatures"]
-                  if "wolf" in c["name"] or "stormcrest" in c["name"]}
-        self.assertEqual(len(wolves), 35)
-        self.assertEqual({n: g for n, g in wolves.items() if not g.endswith("_lids.glb")}, {})
-
     def test_every_fox_has_the_body_whose_fur_lies_flat_round_the_front_legs(self):
         """bodies141 (bodies143 is made from it): the older bodies turn the chest's and armpit's fur inside out when a front leg folds."""
         foxes = [c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if "fox" in c["name"]]
@@ -178,7 +185,7 @@ class Textures(unittest.TestCase):
         wolves = [c for c in json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"] if "wolf" in c["name"]]
         self.assertEqual(len(wolves), 24)
         for c in wolves:
-            self.assertEqual(Path(c["glb"]).parent.name, "bodies142", c["name"])
+            self.assertIn("/detailed/wolf/armour/", c["glb"], c["name"])
             for t in c["more_textures"]:
                 if "albedo_dir" in t and "maps_of" not in t:
                     self.assertIn("/mouths/tex/", t["albedo_dir"], c["name"])
@@ -242,7 +249,8 @@ class Textures(unittest.TestCase):
             for c in json.loads((PACKS / f"{name}.json").read_text(encoding="utf-8"))["creatures"]:
                 if "wolf" in c["name"] and "young" not in c["name"] and "texture" in c:
                     coat = c["name"].replace("wilds_", "").replace("_hide", "")
-                    coats.setdefault(coat, set()).add(c["texture"]["albedo_dir"])
+                    # the white one in armour: the same colours beside its own copy of the maps
+                    coats.setdefault(coat, set()).add(Path(c["texture"]["albedo_dir"]).name.removesuffix("_maps"))
         self.assertIn("wolf_white", coats)
         for coat, folders in coats.items():
             self.assertEqual(len(folders), 1, coat)

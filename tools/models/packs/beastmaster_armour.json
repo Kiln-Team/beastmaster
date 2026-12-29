@@ -13,12 +13,13 @@
   "Each creature is one of the wilds pack's (the same name without wilds_, and with _hide, _bone or _metal) with armour on: the plain body with the armour as a second material (more_textures), on the same skeleton, clips, graph and scale. beastmaster_bear_* is the bigger bear, 1.4 times the size. The coats of a body share its mesh and its armour's texture.",
   "_worn: the same mesh and coat with the armour's colours worn (512 px, taken from level 01 on); its normal and material maps are the whole armour's (maps_of). Beastmaster shows it from half of the armour's strength down.",
   "No fur shows through any armour, and the place of a rider on the back is free of horns and spikes. The wolves have the wilds pack's mouth, painted into a free square of each armour texture. The bears' front paws are the wilds pack's, on this pack's own copy of the skeleton, the clips and the graph (ea208f32-8667-464d-be49-3918f7d9f946), as it can be there without the other.",
-  "A pack of its own, so that an armour set is a small download. mods/beastmaster/species_wilds.lua and species.lua name its templates (armoured, worn)."
+  "A pack of its own, so that an armour set is a small download. mods/beastmaster/species_wilds.lua and species.lua name its templates (armoured, worn).",
+  "The wolves wear the wilds pack's detailed body (detailed/wolf/armour: its coat pressed in under the plates) and its five coats' pictures with their relief; the white one brings the normal and material maps the other coats use. The armour and mouth pictures stay. Their eyes do not close."
  ],
  "creatures": [
   {
    "name": "wolf_white_hide",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -27,7 +28,7 @@
    "model_guid": "75262c74-8b95-4521-bd8c-97e56719ed34",
    "template_guid": "3a9be7c7-409e-47db-82d4-f46b337bebd4",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_white", "size": 1024,
+    "albedo_dir": "../../../analysis/models/detailed/wolf/armour/tex/wolf_fit_white_maps", "size": 1024,
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -53,7 +54,7 @@
   },
   {
    "name": "wolf_black_hide",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -62,7 +63,9 @@
    "model_guid": "b6442533-97cf-5ea2-bcea-c59d0d3f32a7",
    "template_guid": "83a28572-6c57-5f40-a4fd-c5fb54cbe379",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_black",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_black",
+    "size": 1024,
+    "maps_of": "wolf_white_hide",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -85,7 +88,7 @@
   },
   {
    "name": "wolf_red_hide",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -94,7 +97,9 @@
    "model_guid": "c109d301-d946-5877-b322-3fba60f9ffbb",
    "template_guid": "29a98d25-5d07-588b-be45-c971789501bd",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_red",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_red",
+    "size": 1024,
+    "maps_of": "wolf_white_hide",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -117,7 +122,7 @@
   },
   {
    "name": "wolf_frost_hide",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -126,7 +131,9 @@
    "model_guid": "788626d0-cd77-5835-8195-77143846da93",
    "template_guid": "9b30a068-2b2c-5cab-8ec0-60f48b6ebf60",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_frost",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_frost",
+    "size": 1024,
+    "maps_of": "wolf_white_hide",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -371,7 +378,7 @@
   },
   {
    "name": "wolf_white_bone",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -400,7 +407,7 @@
   },
   {
    "name": "wolf_black_bone",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -426,7 +433,7 @@
   },
   {
    "name": "wolf_red_bone",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -452,7 +459,7 @@
   },
   {
    "name": "wolf_frost_bone",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -661,7 +668,7 @@
   },
   {
    "name": "wolf_white_metal",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -690,7 +697,7 @@
   },
   {
    "name": "wolf_black_metal",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -716,7 +723,7 @@
   },
   {
    "name": "wolf_red_metal",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -742,7 +749,7 @@
   },
   {
    "name": "wolf_frost_metal",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -951,7 +958,7 @@
   },
   {
    "name": "wolf_white_hide_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -981,7 +988,7 @@
   },
   {
    "name": "wolf_black_hide_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1007,7 +1014,7 @@
   },
   {
    "name": "wolf_red_hide_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1033,7 +1040,7 @@
   },
   {
    "name": "wolf_frost_hide_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_barding_2_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_hide.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1243,7 +1250,7 @@
   },
   {
    "name": "wolf_white_bone_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1273,7 +1280,7 @@
   },
   {
    "name": "wolf_black_bone_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1299,7 +1306,7 @@
   },
   {
    "name": "wolf_red_bone_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1325,7 +1332,7 @@
   },
   {
    "name": "wolf_frost_bone_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_bone_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_bone.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1535,7 +1542,7 @@
   },
   {
    "name": "wolf_white_metal_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1565,7 +1572,7 @@
   },
   {
    "name": "wolf_black_metal_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1591,7 +1598,7 @@
   },
   {
    "name": "wolf_red_metal_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -1617,7 +1624,7 @@
   },
   {
    "name": "wolf_frost_metal_worn",
-   "glb": "../../../analysis/models/bodies142/wolf_metal_barding_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/armour/wolf_fit_metal.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",

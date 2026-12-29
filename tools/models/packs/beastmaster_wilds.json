@@ -25,7 +25,8 @@
   "The content script beastmaster_harness.lua adds the Llama Harness, the Camel Saddle and the Mule Harness.",
   "Elbows and hocks: the wolf, its young, Stormcrest and the wolf in armour have the skin behind the elbow shaped and weighted anew, or it turns over as the leg moves; the hock bends over its whole length, or it stands out as a sharp edge in the sleep.",
   "Eyelids: goat, ram and deer have them on the game's lid bones; they shut in the sleep and in a blink and rest inside the head else. The elk has none: a fold of its cheek would lie over the lid.",
-  "The lynx has a short tail with a black tip. The elk's tail follows the pelvis by 0.6, or it stands up in the run."
+  "The lynx has a short tail with a black tip. The elk's tail follows the pelvis by 0.6, or it stands up in the run.",
+  "The wolf, its young and Stormcrest have bodies made from a detailed sculpt (detailed/wolf/fit, cub, stormcrest), thinned, bound to the game wolf's skeleton and with the sculpt's relief baked at 1024. The young one is grown from the same mesh, so it wears the grown wolf's pictures. Their eyes do not close."
  ],
  "content_scripts": [
   "beastmaster_harness.lua",
@@ -218,7 +219,7 @@
   },
   {
    "name": "wilds_wolf",
-   "glb": "../../../analysis/models/bodies142/wolf_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/fit/wolf_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -227,7 +228,7 @@
    "model_guid": "f011a875-9a60-4bae-b9f3-f7c092d68ed9",
    "template_guid": "3b56fae6-fc92-4a13-bedb-207c52973c07",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/wolf",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit", "size": 1024,
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -253,7 +254,7 @@
   },
   {
    "name": "wilds_wolf_white",
-   "glb": "../../../analysis/models/bodies142/wolf_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/fit/wolf_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -262,7 +263,7 @@
    "model_guid": "e9e5f173-9ea6-492d-b711-6b48385336c5",
    "template_guid": "856d751b-f604-4237-b14d-06833ad90ea2",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_white", "size": 1024,
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_white", "size": 1024, "maps_of": "wilds_wolf", "size": 1024,
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -285,7 +286,7 @@
   },
   {
    "name": "wilds_wolf_black",
-   "glb": "../../../analysis/models/bodies142/wolf_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/fit/wolf_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -294,7 +295,7 @@
    "model_guid": "43645e3b-7c17-4395-a183-faa07bb5f1d9",
    "template_guid": "53ae5a6f-8cbc-4294-813c-155894104aec",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_black",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_black", "size": 1024, "maps_of": "wilds_wolf",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -317,7 +318,7 @@
   },
   {
    "name": "wilds_wolf_red",
-   "glb": "../../../analysis/models/bodies142/wolf_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/fit/wolf_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -326,7 +327,7 @@
    "model_guid": "bde9dec5-ec62-430b-aa49-87fcf53a2318",
    "template_guid": "54f4bc35-24fe-4a9f-8456-98e5d1f60587",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_red",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_red", "size": 1024, "maps_of": "wilds_wolf",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -3031,7 +3032,7 @@
   },
   {
    "name": "wilds_wolf_young",
-   "glb": "../../../analysis/models/bodies142/wolf_cub_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/cub/wolf_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3057,7 +3058,7 @@
   },
   {
    "name": "wilds_wolf_young_white",
-   "glb": "../../../analysis/models/bodies142/wolf_cub_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/cub/wolf_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3083,7 +3084,7 @@
   },
   {
    "name": "wilds_wolf_young_black",
-   "glb": "../../../analysis/models/bodies142/wolf_cub_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/cub/wolf_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3109,7 +3110,7 @@
   },
   {
    "name": "wilds_wolf_young_red",
-   "glb": "../../../analysis/models/bodies142/wolf_cub_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/cub/wolf_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3854,7 +3855,7 @@
   },
   {
    "name": "wilds_wolf_frost",
-   "glb": "../../../analysis/models/bodies142/wolf_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/fit/wolf_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -3863,7 +3864,7 @@
    "model_guid": "8845c049-bd35-49fb-8554-9b7da68bfbd9",
    "template_guid": "35abf1cd-df97-4df5-a502-530a81d107dc",
    "texture": {
-    "albedo_dir": "../../../analysis/models/sharper/tex/wolf_frost",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_frost", "size": 1024, "maps_of": "wilds_wolf",
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
@@ -4200,7 +4201,7 @@
   },
   {
    "name": "wilds_wolf_young_frost",
-   "glb": "../../../analysis/models/bodies142/wolf_cub_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/cub/wolf_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4461,7 +4462,7 @@
   },
   {
    "name": "wilds_legend_stormcrest",
-   "glb": "../../../analysis/models/bodies142/legend_stormcrest_lids.glb",
+   "glb": "../../../analysis/models/detailed/wolf/stormcrest/stormcrest_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_wolf_01.hierarchy.json",
    "source_model_guid": "91e2d4cc-01c9-4203-a92e-b08769364522",
    "source_model_json": "../../../analysis/model_survey/dump/char_enemy_wolf_01.json",
@@ -4470,7 +4471,7 @@
    "model_guid": "f2e05c9a-1f0d-48c1-af44-8c2b3c38e8bb",
    "template_guid": "1fd9169d-3877-4526-9144-9a0e97260dbc",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/legend_stormcrest",
+    "albedo_dir": "../../../analysis/models/detailed/wolf/stormcrest/tex/stormcrest_fit", "size": 1024,
     "blocks": true,
     "slot": 0,
     "flat_size": 64,
