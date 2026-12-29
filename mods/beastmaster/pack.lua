@@ -1154,7 +1154,7 @@ function P:defend(world, source, target)
 		or self:spared(world, source, now) or not M.fightable(world, source) then return end
 	local x, y, z = world:position(source)
 	local px, py, pz = world:position(target)
-	if not (x and px) or (x - px) ^ 2 + (y - py) ^ 2 + (z - pz) ^ 2 > DEFEND_M ^ 2 then return end
+	if not (x and px) or (x - px) ^ 2 + (y - py) ^ 2 + (z - pz) ^ 2 > DEFEND_M ^ 2 or not self:in_chase(world, target, source) then return end
 	for _, mode in ipairs({ "defending", "aggressive" }) do
 		if self:any_in(account, mode) then self:attack(world, account, source, "defend", mode) end
 	end
@@ -1181,10 +1181,12 @@ function P:attack(world, account, target, hunting, mode)
 			and not self.posts[b]  -- one told to Stay or Guard keeps its spot
 			and not (mode and self.env.mode(account, b) ~= mode)
 			and not (hunting and self.orders[b.entity])
+			and not (hunting == true and now < (self.recall[b.entity] or 0))  -- a hunt waits until it came back
 			and not (hunting == "defend" and go_for.fighting(world, b.entity)) then
 			if n == 0 then self.idle:stop(world, account) end  -- every beast of theirs gets up
 			self.sidestep:stop(b.entity)
-			if heeled then self.recall[b.entity] = nil end
+			-- on its way back from a chase, or whistled back: what its owner needs now comes first
+			if heeled or not hunting or hunting == "defend" then self.recall[b.entity] = nil end
 			self.hunts[b.entity] = (hunting == true or hunting == "defend") or nil
 			self:send(world, b.entity, target, now)
 			n = n + 1

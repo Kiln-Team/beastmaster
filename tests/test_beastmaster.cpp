@@ -24555,3 +24555,36 @@ TEST_CASE("fights: on assist no beast is sent at a foe so far from its owner tha
     b.steps(1);
     CHECK(ordered(b, 1234) == 70u);
 }
+
+TEST_CASE("fights: a beast that just gave up a chase goes at once for what its owner sends it at, hits or is hit by") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    place(b.r.fake, 1234, 0, 10, 50);  // it dropped a chase and runs back
+    b.seconds(1);
+    place(b.r.fake, 1234, 0, 10, 20);
+    SUBCASE("Attack") { b.reply("beastmaster.attack"); }
+    SUBCASE("its owner is hit") { deliver(b.r.fake, "HitEvent", hit(70, 1, -5)); }
+    SUBCASE("its owner hits, on assist") {
+        b.reply("beastmaster.mode assist");
+        deliver(b.r.fake, "HitEvent", hit_event(1, 70));
+    }
+    b.steps(12);
+    CHECK(ordered(b, 1234) == 70u);
+    CHECK(alarmed_at(b, 1234, 70));
+}
+
+TEST_CASE("fights: an aggressive beast that gives up a chase is sent at nothing new until it is on its way back") {
+    BeastRig b(kNatures);
+    wolf_and_foe(b);
+    place(b.r.fake, 70, 0, 10, 24);
+    place(b.r.fake, 1234, 0, 10, 50);
+    b.reply("beastmaster.mode aggressive");
+    b.seconds(1);
+    place(b.r.fake, 1234, 0, 10, 44);
+    for (int i = 0; i < 10; ++i) {  // on, off, on: it stood and turned
+        a_tenth(b);
+        CHECK(ordered(b, 1234) == 0u);
+    }
+    b.seconds(4);
+    CHECK(ordered(b, 1234) == 70u);
+}
