@@ -1179,8 +1179,11 @@ TEST_CASE("beastmaster: a passive beast is calm again as soon as Attack's order 
         REQUIRE(still_fighting(b, 1234));  // sent: left to fight
         if (how == 0) b.r.fake.attrs[{70, EMF_ATTR_HEALTH}] = 0;  // it died
         if (how == 1) component<ecs::Faction>(b.r.fake, 70).faction = static_cast<emf::gen::FactionType>(kPlayerAlly);
-        if (how == 2) place(b.r.fake, 1234, 0, 10, 50);  // chased beyond 45 m: it drops the chase and runs back
-        b.seconds(1);                                    // the order ends at the check
+        if (how == 2) {  // chased beyond 45 m, the foe as far away: it drops the chase and runs back
+            place(b.r.fake, 70, 0, 10, 55);
+            place(b.r.fake, 1234, 0, 10, 50);
+        }
+        b.seconds(1);  // the order ends at the check
         if (how == 2) {
             place(b.r.fake, 1234, 0, 10, 5);  // back beside its owner
             b.seconds(4);                     // the 3 s of coming back are over
