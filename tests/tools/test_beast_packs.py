@@ -57,7 +57,8 @@ class Textures(unittest.TestCase):
     def test_the_aurochs_wears_the_body_whose_legs_stand_on_the_boars_bones(self):
         beasts = json.loads((PACKS / "beastmaster_beasts.json").read_text(encoding="utf-8"))["creatures"]
         aurochs = next(c for c in beasts if c["name"] == "beastmaster_aurochs")
-        self.assertTrue(aurochs["glb"].endswith("/aurochs2/aurochs_2.glb"), aurochs["glb"])
+        # bodies144: made from aurochs2/aurochs_2.glb, its legs untouched, with horns that grow out of the head
+        self.assertTrue(aurochs["glb"].endswith("/bodies144/aurochs.glb"), aurochs["glb"])
         self.assertTrue(aurochs["texture"]["albedo_dir"].endswith("/aurochs2/tex"), aurochs["texture"]["albedo_dir"])
         self.assertEqual((aurochs["model_guid"][-2:], aurochs["template_guid"][-2:], aurochs["texture"]["material_guid"][-2:]), ("01", "02", "03"))
 
