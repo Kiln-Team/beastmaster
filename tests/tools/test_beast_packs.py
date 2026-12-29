@@ -94,7 +94,7 @@ class Textures(unittest.TestCase):
                  if "young" in c["name"] and "wolf_01" in c["hierarchy"]}
         self.assertEqual(len(young), 18)
         self.assertEqual({p.parent.name + "/" + p.name for p in young.values()}, {
-            "bodies141/fox_cub.glb", "bodies141/fox_cub_lids.glb", "bodies142/wolf_cub_lids.glb", "bodies141/hyena_cub_tail.glb", "bodies141/jackal_cub.glb"})
+            "bodies143/fox_cub_pale_lids.glb", "bodies141/fox_cub_lids.glb", "bodies142/wolf_cub_lids.glb", "bodies141/hyena_cub_tail.glb", "bodies141/jackal_cub.glb"})
 
     def test_every_body_with_the_wolfs_legs_has_the_shin_that_does_not_fold(self):
         """bodies139b: the skin before the shin no longer turns under itself as the knee closes, asleep and in the walk; in bodies139 it does; bodies142 is made from it"""
@@ -122,13 +122,13 @@ class Textures(unittest.TestCase):
         hoofed = [n for n in lids if not n.startswith(("fox", "wolf", "legend_stormcrest"))]
         self.assertEqual({n: hoofed.count(n) for n in hoofed}, {"goat_lids.glb": 4, "ram_lids.glb": 4, "deer_lids.glb": 4})
 
-    def test_red_and_shadow_foxes_can_close_their_eyes(self):
-        """Red and shadow, grown and young: their one model has lids; the other coats' eyes sit elsewhere in the picture."""
+    def test_every_fox_can_close_its_eyes(self):
+        """Two lids: the red and the shadow fox have their eye at the same place in the picture; the arctic, silver and sand
+        fox have it elsewhere, and one wider lid reaches over all three."""
         foxes = {c["name"]: Path(c["glb"]).name for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if "fox" in c["name"]}
-        self.assertEqual({n: g for n, g in foxes.items() if "_lids" in g}, {
-            "wilds_fox": "fox_lids.glb", "wilds_fox_shadow": "fox_lids.glb",
-            "wilds_fox_young": "fox_cub_lids.glb", "wilds_fox_young_shadow": "fox_cub_lids.glb"})
-        self.assertEqual({g for n, g in foxes.items() if "_lids" not in g}, {"fox.glb", "fox_cub.glb"})
+        want = {"wilds_fox" + coat: "fox_lids.glb" for coat in ("", "_shadow")} | {"wilds_fox_" + coat: "fox_pale_lids.glb" for coat in ("arctic", "silver", "sand")}
+        want |= {"wilds_fox_young" + n[len("wilds_fox"):]: g.replace("fox_", "fox_cub_") for n, g in want.items()}
+        self.assertEqual(foxes, want)
 
     def test_every_wolf_can_close_its_eyes(self):
         """All coats, young, Stormcrest and in armour: one model each, its lids reach over the eye of every coat's picture."""
@@ -139,10 +139,10 @@ class Textures(unittest.TestCase):
         self.assertEqual({n: g for n, g in wolves.items() if not g.endswith("_lids.glb")}, {})
 
     def test_every_fox_has_the_body_whose_fur_lies_flat_round_the_front_legs(self):
-        """bodies141: the older bodies turn the chest's and armpit's fur inside out when a front leg folds."""
+        """bodies141 (bodies143 is made from it): the older bodies turn the chest's and armpit's fur inside out when a front leg folds."""
         foxes = [c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"] if "fox" in c["name"]]
         self.assertEqual(len(foxes), 10)
-        self.assertEqual({Path(c["glb"]).parent.name for c in foxes}, {"bodies141"})
+        self.assertEqual({Path(c["glb"]).parent.name for c in foxes}, {"bodies141", "bodies143"})
 
     def test_a_wolf_in_armour_has_the_mouth_too_model_and_texture_together(self):
         wolves = [c for c in json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"] if "wolf" in c["name"]]
@@ -236,7 +236,7 @@ class Textures(unittest.TestCase):
             self.assertEqual(folder == "bodies142b" and camel, c["name"] == "wilds_camel", c["name"])
             bear = "bear" in c["name"] or "mossback" in c["name"]
             cat = folder == "bodies139" and Path(c["glb"]).stem in ("lioness", "lioness_cub", "lynx", "lynx_cub")
-            self.assertEqual((folder in ("mouths2", "cat_paws") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox", "fox_cub", "lizard")) and not bear, kind is not None, c["name"])
+            self.assertEqual((folder in ("mouths2", "cat_paws") or cat or Path(c["glb"]).stem in ("fox_lids", "fox_cub_lids", "fox_pale_lids", "fox_cub_pale_lids", "lizard")) and not bear, kind is not None, c["name"])
             if kind == "lizard":  # one material: the mouth is in the lizard's own picture, in every coat
                 self.assertNotIn("more_textures", c)
                 self.assertRegex(c["texture"]["albedo_dir"], "/mouths2/tex/lizard$|/sharper/tex/lizard_[a-z]+$")
