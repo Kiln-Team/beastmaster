@@ -115,6 +115,19 @@ class Fit(unittest.TestCase):
         w = osk.world(om.fit(posed({}, (0, -.2, 0)), REF, BIND, PARENTS, motion), PARENTS)
         self.assertAlmostEqual(w[1][1][1], .8, places=6)
 
+    def test_a_long_muzzle_stays_over_the_ground_and_turns_no_further_than_it_must(self):
+        points = [(0, 1.2, 1.1), (.05, 1.25, 1.1)]
+        motion = {"legs": [], "head": {"joint": 10, "points": points}}
+
+        def low(pose, m):
+            q, p, _ = osk.world(om.fit(pose, REF, BIND, PARENTS, m), PARENTS)[10]
+            return min(om.add(p, osk.qrot(q, om.sub(x, OWN[10])))[1] for x in points)
+        down = posed({10: about_x(.8)}, (0, -.9, 0))
+        self.assertLess(low(down, {"legs": []}), -.1)
+        self.assertAlmostEqual(low(down, motion), 0.0, places=5)
+        up = posed({10: about_x(.3)})  # nothing under the ground: nothing changes
+        self.assertEqual(om.fit(up, REF, BIND, PARENTS, motion), om.fit(up, REF, BIND, PARENTS, {"legs": []}))
+
     def test_a_leg_that_lies_folds_outwards_and_a_standing_one_does_not(self):
         plain, lying = {"legs": [leg()]}, {"legs": [leg(lying=[1, 0, 0])]}
         for down in (0.0, -.15):  # the shoulder still over 3/4 of its height

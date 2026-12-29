@@ -26,6 +26,9 @@ the hooves go where the game creature's feet go, and the legs between body and h
   }],
   "body": 1, "touch": [[5, [x, y, z]], ...]    optional: points of the creature's trunk (joint, place standing) that stay
                                over the ground when it lies down: joint "body" is raised as far as they need
+  "head": {"joint": 18, "points": [[x, y, z], ...]}    optional: points of the creature's head (places standing) that stay
+                               over the ground: a longer muzzle than the game creature's would sink in where that one
+                               lays its head down. The joint turns up as far as the points need
 }
 
 The game creature may stand with one foot before the other. Given its standing pose (`stand`), a clip that starts or
@@ -219,6 +222,32 @@ def leg_pose(leg, turn, place, stand, pose_w, ref_w, trunk, shift=(0.0, 0.0), ah
     return miss
 
 
+def over_ground(points, most=math.radians(60)):
+    """The least turn that brings every point (seen from the joint; the joint's own height comes with each) over the
+    ground: about the level axis across the way to their middle. points: [(offset, height of the joint)]."""
+    if min(o[1] + h for o, h in points) >= 0:
+        return ONE
+    m = middle([o for o, _ in points])
+    if math.hypot(m[0], m[2]) < 1e-6:
+        return ONE
+    axis = unit((-m[2], 0.0, m[0]))
+
+    def turned(rad):
+        k = math.sin(rad / 2)
+        return axis[0] * k, 0.0, axis[2] * k, math.cos(rad / 2)
+
+    def low(rad):
+        return min(osk.qrot(turned(rad), o)[1] + h for o, h in points)
+
+    lo, hi = 0.0, most
+    if low(hi) < 0:
+        return turned(hi)
+    for _ in range(30):
+        mid = (lo + hi) / 2
+        lo, hi = (mid, hi) if low(mid) < 0 else (lo, mid)
+    return turned(hi)
+
+
 def fit(pose, ref, bind, parents, motion, misses=None, still=None):
     """A clip's pose for the creature standing as `bind`; ref: the game creature standing. misses: a list that gets
     how far each hoof stayed from its place. still: what still_feet found for the clip."""
@@ -234,7 +263,7 @@ def fit(pose, ref, bind, parents, motion, misses=None, still=None):
             solved[j] = True
     turn, place, out = [None] * n, [None] * n, [None] * n
     # the trunk's turns do not depend on places: how deep its lowest point would be tells how far to raise it
-    body, raised = motion.get("body"), 0.0
+    body, raised, head = motion.get("body"), 0.0, motion.get("head")
     todo = {leg["lead"] if leg.get("lead") is not None else leg["bones"][0]: k for k, leg in enumerate(motion["legs"])}
 
     def put(j):
@@ -256,6 +285,9 @@ def fit(pose, ref, bind, parents, motion, misses=None, still=None):
             p = parents[j]
             turn[j] = osk.qmul(turn[p], part(osk.qmul(osk.qconj(away[p]), away[j]), gain.get(j, 1.0)))
         place[j] = put(j)
+        if head and j == head["joint"]:
+            at = [(osk.qrot(turn[j], sub(x, wt[j][1])), place[j][1]) for x in head["points"]]
+            turn[j] = osk.qmul(over_ground(at), turn[j])
 
     if motion.get("touch"):
         need = set()
