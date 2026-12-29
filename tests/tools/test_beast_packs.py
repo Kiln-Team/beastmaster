@@ -168,6 +168,16 @@ class Textures(unittest.TestCase):
         for c in bears:  # cat_paws/bear_*.glb: those of mouths, with paws that roll
             self.assertEqual(Path(c["glb"]).name, f"bear_{c['name'].removesuffix('_worn').rsplit('_', 1)[1]}.glb", c["name"])
 
+    def test_every_bear_has_the_relief_of_its_fur(self):
+        """bear_relief holds the first bear's colours with a normal and a material map; the other coats share those maps."""
+        relief = "../../../analysis/models/wilds/tex/bear_relief"
+        for pack, first, coats in (("bear", "beastmaster_bear", 1), ("wilds", "wilds_bear", 5), ("armour", "bear_hide", 5)):
+            own = {c["name"]: c["texture"] for c in json.loads((PACKS / f"beastmaster_{pack}.json").read_text(encoding="utf-8"))["creatures"]
+                   if "bear" in c["name"] and "texture" in c}
+            self.assertEqual(len(own), coats, pack)
+            self.assertEqual(own.pop(first)["albedo_dir"], relief, pack)
+            self.assertEqual({n: t.get("maps_of") for n, t in own.items()}, dict.fromkeys(own, first), pack)
+
     def test_a_worn_body_is_the_whole_one_with_new_colours_only(self):
         pack = json.loads((PACKS / "beastmaster_armour.json").read_text(encoding="utf-8"))["creatures"]
         whole = {c["name"]: c for c in pack if not c["name"].endswith("_worn")}

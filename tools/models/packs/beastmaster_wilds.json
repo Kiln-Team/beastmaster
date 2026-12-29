@@ -366,7 +366,7 @@
    "model_guid": "cc614235-c979-4abc-8a95-520900197e80",
    "template_guid": "ebb758bf-64b9-4b77-ad45-931e2dcfa78c",
    "texture": {
-    "albedo_dir": "../../../analysis/models/wilds/tex/bear",
+    "albedo_dir": "../../../analysis/models/wilds/tex/bear_relief",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -398,6 +398,7 @@
    "template_guid": "797eac81-cf61-413b-8ae4-81297aac0ae6",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/bear_black",
+    "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -429,6 +430,7 @@
    "template_guid": "8027e2cc-db55-4242-9977-a0dcf5fabbb6",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/bear_snow",
+    "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -460,6 +462,7 @@
    "template_guid": "ffa09987-f202-43c0-915c-cbcee5fe02c8",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/bear_cinnamon",
+    "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
@@ -3939,6 +3942,7 @@
    "template_guid": "7773ad89-5e94-4f3e-ad0e-5aa124c91a1a",
    "texture": {
     "albedo_dir": "../../../analysis/models/sharper/tex/bear_honey",
+    "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
     "flat_size": 64,
