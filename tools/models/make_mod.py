@@ -55,13 +55,8 @@ io.read_to_string, about a third of the size of Lua text):
                                                       #   or "rest" (a creature made in the game's rest pose)
           "clips": "<clips>/sabretooth_*.json",       #   every game clip the graph plays (EML dumps <owner>_<guid>.json)
           "graph": "<guid>", "graph_guid": "...",     #   the game's animation graph and its copy's GUID
-          "paws": true,                               #   optional: front paws that roll (paw_motion.py; checked by
-                                                      #   paw_check.py), with "sidecar": "game" for no other change
-          "lids": {                                   #   optional: eyes that shut in the sleep (lid_motion.py): the
-            "joints": {"30": {"move": [0, 0, 0.01]}}, #   way ("move", metres) and turn ("turn", degrees, "about" a
-            "clips": {"<clip guid>": [[1.8, 0], [2.3, 1]]}}  # place) of still lid joints, and how far they are shut
-        },                                            #   at which second of which clip; with "sidecar": "game" only
-                                                      #   these clips are copied, the others stay the game's;
+          "paws": true                                #   optional: front paws that roll (paw_motion.py; checked by
+        },                                            #   paw_check.py), with "sidecar": "game" for no other change;
                                                       #   also "speeds" (as in clip_speeds) and "stand_clip" (see there);
                                                       #   {"of": "<earlier creature>", "graph_guid", "speeds"}: that
                                                       #   one's skeleton and clips, stored once (colour versions)
