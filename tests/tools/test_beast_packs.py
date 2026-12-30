@@ -57,7 +57,7 @@ class Textures(unittest.TestCase):
                     fit = next((k for k in ("bear", "lioness", "panther") if c["name"] in detailed_names(k)), None)
                     if fit:
                         self.assertTrue(c["glb"].endswith(f"/detailed/{fit}/{fit_folder(fit)}/{fit}_fit.glb"), c["name"])
-                    self.assertEqual(Path(c["glb"]).parent.name, fit_folder(fit) if fit else "cub" if c["name"].startswith("wilds_bear_young") else "cub2" if c["name"].startswith("wilds_lioness_young") else "armour" if name == "beastmaster_armour" else "bodies139" if remade else "fromsculpt" if detailed else "sunmane" if c["name"] == "wilds_legend_sunmane" else "cat_paws", c["name"])
+                    self.assertEqual(Path(c["glb"]).parent.name, fit_folder(fit) if fit else "cub" if c["name"].startswith("wilds_bear_young") else "cub3" if c["name"].startswith("wilds_lioness_young") else "armour" if name == "beastmaster_armour" else "bodies139" if remade else "fromsculpt" if detailed else "sunmane" if c["name"] == "wilds_legend_sunmane" else "cat_paws", c["name"])
                     self.assertEqual(Path(c["glb"]).stem == "lion_fit", detailed, c["name"])
                     self.assertIn("own_proportions", c, c["name"])
                     used.append(c["name"])
@@ -241,18 +241,21 @@ class Textures(unittest.TestCase):
                 self.assertEqual(c["texture"].get("maps_of"), first if coat else None, name)
                 self.assertEqual([t["slot"] for t in c["more_textures"]], [0], name)  # the mouth
 
-    def test_the_young_of_bear_and_lioness_have_a_body_and_pictures_of_their_own(self):
+    def test_the_young_bear_has_a_body_and_pictures_of_its_own_the_young_lioness_wears_the_grown_ones(self):
         cs = {c["name"]: c for c in json.loads((PACKS / "beastmaster_wilds.json").read_text(encoding="utf-8"))["creatures"]}
-        for animal in ("bear", "lioness"):
+        for animal, folder in (("bear", "cub"), ("lioness", "cub3")):
             first = f"wilds_{animal}_young"
-            folder = "cub" if animal == "bear" else "cub2"
             for coat in (n[len(f"wilds_{animal}"):] for n in detailed_names(animal) if n.startswith("wilds_")):
                 c = cs[first + coat]
                 self.assertTrue(c["glb"].endswith(f"/detailed/{animal}/{folder}/{animal}_cub_fit.glb"), c["name"])
-                self.assertNotIn("texture_of", c)
-                self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/{animal}/{folder}/tex/{animal}_cub{coat}"), c["name"])
-                self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 1), c["name"])
-                self.assertEqual(c["texture"].get("maps_of"), first if coat else None, c["name"])
+                if animal == "bear":
+                    self.assertNotIn("texture_of", c)
+                    self.assertTrue(c["texture"]["albedo_dir"].endswith(f"/detailed/{animal}/{folder}/tex/{animal}_cub{coat}"), c["name"])
+                    self.assertEqual((c["texture"]["size"], c["texture"]["slot"]), (1024, 1), c["name"])
+                    self.assertEqual(c["texture"].get("maps_of"), first if coat else None, c["name"])
+                else:
+                    self.assertNotIn("texture", c)
+                    self.assertEqual(c["texture_of"], "wilds_lioness" + coat)
                 self.assertEqual([t["slot"] for t in c["more_textures"]], [0], c["name"])  # the mouth
             self.assertEqual(sum(n.startswith(first) for n in cs), 5 if animal == "bear" else 4)
 

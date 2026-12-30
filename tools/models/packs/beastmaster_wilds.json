@@ -3900,10 +3900,7 @@
    "template_name": "Wilds_Lioness_Young",
    "model_guid": "b7b7f6b7-7e90-4e3f-8eb1-44e66b47ac38",
    "template_guid": "e8d0c034-1e4d-4b7b-833c-7d179e83bfb3",
-   "texture": {
-    "slot": 1,
-    "texture_of": "wilds_lioness"
-   },
+   "texture_of": "wilds_lioness",
    "more_textures": [
     {
      "slot": 0,
@@ -3934,10 +3931,7 @@
    "template_name": "Wilds_Lioness_White_Young",
    "model_guid": "de2495bd-b974-45ce-957a-a937e52e1cf3",
    "template_guid": "dde40571-302f-4dd6-99d5-e5629cb13ac3",
-   "texture": {
-    "slot": 1,
-    "texture_of": "wilds_lioness_white"
-   },
+   "texture_of": "wilds_lioness_white",
    "more_textures": [
     {
      "slot": 0,
@@ -3968,10 +3962,7 @@
    "template_name": "Wilds_Lioness_Dark_Young",
    "model_guid": "12125099-aff0-4393-b3f5-84227e4e4aed",
    "template_guid": "ffec7ca9-3ef8-4daf-b0eb-d1da16bee866",
-   "texture": {
-    "slot": 1,
-    "texture_of": "wilds_lioness_dark"
-   },
+   "texture_of": "wilds_lioness_dark",
    "more_textures": [
     {
      "slot": 0,
@@ -4606,10 +4597,7 @@
    "template_name": "Wilds_Lioness_Silver_Young",
    "model_guid": "b299f040-63cf-4603-aa23-d132ac736acf",
    "template_guid": "eb1c90a9-15aa-46ef-ae39-224437734493",
-   "texture": {
-    "slot": 1,
-    "texture_of": "wilds_lioness_silver"
-   },
+   "texture_of": "wilds_lioness_silver",
    "more_textures": [
     {
      "slot": 0,
