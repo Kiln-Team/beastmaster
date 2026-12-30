@@ -103,10 +103,10 @@ name another of your beasts has.
 **They stay close.** A beast that chases something more than 45 m from you drops the chase and runs back, unless you sent it at a foe near you. One more than
 60 m away for 3 seconds, or 120 m away at once, is brought to you. One that the game took out of the world (after a long
 glide or a fast travel) comes back beside you by itself.
-When you run or sprint, a beast more than 10 m behind runs a little faster than you do until it is near, and then at your
-pace: up to half again its usual run, so a wolf keeps up with a sprint and a snake falls back more slowly than before.
+When you run or sprint, a beast sets off after you from 6 m on, runs a little faster than you do until it is near, and then
+at your pace, about 5 m behind: up to 1.7 times its usual run, so a wolf keeps up with a sprint, and a snake nearly.
 Behind a player who walks, a slow beast (a snake, or one that is Stubborn) runs as fast as a wolf from 12 m on, until it is
-within 8 m. A beast on a stroll of its own ends it when you are more than 12 m away (10 m when you run), and follows you.
+within 8 m. A beast on a stroll of its own ends it when you are more than 12 m away (6 m when you run), and follows you.
 One that finds no way to you for 5 seconds (you stand on a roof or a rock) is put beside you. While you climb or swim no beast
 is put beside you, not by the whistle either; a far one comes as soon as you stand again.
 
@@ -216,6 +216,9 @@ another one or comes back to you. It does not leave what you send it at with Att
 **Peaceful creatures.** In every mode your beasts leave alone creatures the game keeps peaceful toward you, such as the
 Vukah after the game's Vukah Language skill, or wild beasts near you after its Elf skill. A creature you hit loses its peace
 and is a foe again. To send your beasts at a peaceful one, look right at it and use Attack.
+
+Goats, deer, hares and other wildlife, and farm animals, they leave alone too, unless one hurts you or a beast (then for 30
+seconds). Attack on one works, and on Assist they go for one you hit.
 
 **Rats.** Your beasts leave the rats of houses and ruins alone, unless one bites you or a beast (then for 30 seconds).
 Attack on a rat still works. The setting **Beasts leave small critters (rats) alone unless one bites** turns this off.

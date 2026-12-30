@@ -87,11 +87,12 @@ local FRESH_S = 5        -- a called beast without health this long after its sp
 local CATCH_M, CAUGHT_M = 12, 8  -- a beast that follows from farther than the first catches up until within the second,
 local CATCH_RUN = 6      -- at a run of at least this many m/s (the game's wolves run 6),
 local CATCH_MOST = 2     -- at most this many times the game's own speed
--- Behind an owner who runs (OWNER_RUNS m/s and more: a player runs 5 and sprints 8, the game's wolves run 6) it starts from
--- RUN_M on, at KEEP_UP times their speed, and from CAUGHT_M to BESIDE_M at their speed, so that it is not fast and slow by turns.
--- For that at most LOOKS_RIGHT times the game's run (as fast as the game itself lets it run on a path).
-local OWNER_RUNS, RUN_M, BESIDE_M = 4, 10, 5
-local KEEP_UP, LOOKS_RIGHT = 1.15, 1.5
+-- Behind an owner who runs (OWNER_RUNS m/s and more: a player runs 5 and sprints 8, the game's wolves run 6) it sets off from
+-- RUN_M on (the game alone: from 10 m), and goes at their speed at NEAR_M, up to KEEP_UP times it at CAUGHT_M and farther, so
+-- that it closes up without being fast and slow by turns; within BESIDE_M at its own.
+-- For that at most LOOKS_RIGHT times the game's run (the game itself lets it run 1.5 times on a path).
+local OWNER_RUNS, RUN_M, NEAR_M, BESIDE_M = 4, 6, 5, 4
+local KEEP_UP, LOOKS_RIGHT = 1.25, 1.7
 local PACE_S, PACE_MOST = 0.25, 20  -- an owner's speed is read this often; faster than the second: a teleport
 local LOOK_S = 0.5       -- a beast that stands while its owner runs off is told to look after them this often
 local NO_WAY_S = 5         -- a beast that finds no way to its owner this long is brought beside them,
@@ -316,14 +317,19 @@ end
 -- Small critters (the rats of houses and ruins): the animation graphs they run (template data on the server world; the
 -- game's data lists this one for Enemy_Wildbeast_Rat_hook and Enemy_Wildbeast_Rat_Coldheights_Variation_hook).
 local CRITTER_GRAPHS = { ["57a2f080-1f1e-4d18-8170-2d80b756fe56"] = true }
-local PROVOKED_S = 30  -- s: a critter that bit a player or a beast is fair game this long
+local PROVOKED_S = 30  -- s: a critter or a peaceful animal that bit a player or a beast is fair game this long
+local PEACEFUL = { [5] = true, [12] = true }  -- Wildlife and FarmAnimal: goats, deer, hares; a player's animals
 
--- What beasts leave alone (P:spared): "critter", a small one (a rat), until it bites or Attack sends them; "theirs", a wild
+-- What beasts leave alone (P:spared): "critter", a small one (a rat), and "peaceful", one of PEACEFUL (a beast's own senses
+-- pick it: seen, a lion on defending went for every goat), until it bites or Attack sends them; "theirs", a wild
 -- animal of another mod that no beast can hurt (riders.lua), always. Nil: anything else.
 local function left_alone(world, id)
 	local ok, g = pcall(world.template, world, "AnimationGraphResourceComponent2", id)
 	local graph = ok and g and g.animationGraph and tostring(g.animationGraph):lower()
-	return graph and (riders.GRAPHS[graph] and "theirs" or CRITTER_GRAPHS[graph] and "critter") or nil
+	local kind = graph and (riders.GRAPHS[graph] and "theirs" or CRITTER_GRAPHS[graph] and "critter")
+	if kind then return kind end
+	local f = world:get("Faction", id)
+	return f and PEACEFUL[f.faction] and "peaceful" or nil
 end
 
 -- Whether creature `id` is one no beast is ever sent at (riders.lua).
@@ -675,21 +681,23 @@ end
 -- Whether beast `id`, `d` m from its owner (P:behind) who goes at `v` m/s, catches up with them (kept in self.catching: the
 -- m/s it should run): it follows them (the game's guard state, and nothing but its owner guarded: so not in a fight, on a
 -- stroll, standing, or on another mod's move) from farther than CATCH_M, until it is within CAUGHT_M; behind one who runs
--- from RUN_M until within BESIDE_M.
+-- whenever it is farther than BESIDE_M.
 function P:catch_up(world, id, owner, d, v)
 	local on, goal = false, nil
 	local runs = owner ~= nil and v >= OWNER_RUNS
-	if owner and d > (self.catching[id] and (runs and BESIDE_M or CAUGHT_M) or runs and RUN_M or CATCH_M) then
+	if owner and d > (runs and BESIDE_M or self.catching[id] and CAUGHT_M or CATCH_M) then
 		local ai = world:get("DynamicEnemy01BehaviorState", id)
 		on = ai ~= nil and ai.state == GUARDS and ai.guardEntityId == owner
-		goal = d <= CAUGHT_M and v or math.max(CATCH_RUN, runs and v * KEEP_UP or 0)
+		local closes = math.max(0, math.min(1, (d - NEAR_M) / (CAUGHT_M - NEAR_M)))
+		goal = runs and v * (1 + (KEEP_UP - 1) * closes) or CATCH_RUN
 	end
 	self.catching[id] = on and goal or nil
 	return on
 end
 
--- A beast that stands while its owner runs off (`d` m away, at `v` m/s) looks after them at once: the game does so from about
--- 10 m on, but at times of its own (seen: 1.5 s late, 8 m farther). Not in or just after a fight, nor one at home.
+-- A beast that stands while its owner runs off (`d` m away, at `v` m/s) sets off after them at once: the game does so from
+-- 10 m on (guardSetup.startDistance), at times of its own (seen: 1.5 s late, 8 m farther). Written as the game's own change
+-- of state; its next look is due at once too. Not in or just after a fight, nor one at home.
 function P:look_after(world, id, owner, d, v, now)
 	if v < OWNER_RUNS or d <= RUN_M or now < (self.look_up[id] or 0) or now - (self.fought[id] or -math.huge) < CALM_S
 		or self.env.at_home and self.env.at_home(id) then return end
@@ -697,6 +705,7 @@ function P:look_after(world, id, owner, d, v, now)
 	if not ai or ai.state ~= AI_IDLE or ai.guardEntityId ~= owner then return end
 	self.look_up[id] = now + LOOK_S
 	ai.nextCheckGuardTime = 0
+	ai.state = GUARDS
 end
 
 -- The time of beast `id`'s next stroll back as the game had it, unless the game set one since.
@@ -1421,9 +1430,10 @@ function P:on_hit(world, source, target, change)
 	self.threat:on_hit(world, source, target)
 	self.idle:on_hit(world, source, target)
 	local now = self.env.now(world)
-	-- a critter that bites a player or one of the beasts is fair game for PROVOKED_S
-	if source and source ~= 0 and (self.ids[target] or world:get("PlayerState", target)) and left_alone(world, source) == "critter" then
-		self.provoked[source] = now + PROVOKED_S
+	-- a critter or a peaceful animal that bites a player or one of the beasts is fair game for PROVOKED_S
+	if source and source ~= 0 and (self.ids[target] or world:get("PlayerState", target)) then
+		local kind = left_alone(world, source)
+		if kind == "critter" or kind == "peaceful" then self.provoked[source] = now + PROVOKED_S end
 	end
 	if not self:was_credited(world, target) then self.quiet:on_hit(world, source, target) end
 	self:assist(world, source, target)
@@ -1473,12 +1483,13 @@ function P:strike(world, e, id, target, amount)
 	end
 end
 
--- What beasts leave alone by themselves now: a critter (the setting spare_critters, and it did not bite a player or a beast
--- lately), an animal of another mod that no beast can hurt (riders.lua), and an animal somebody feeds or tames.
+-- What beasts leave alone by themselves now: a critter (the setting spare_critters) or a peaceful animal that did not bite a
+-- player or a beast lately, an animal of another mod that no beast can hurt (riders.lua), and an animal somebody feeds or tames.
 function P:spared(world, id, now)
 	if self.env.taming and self.env.taming(id) then return true end
 	local kind = left_alone(world, id)
-	return kind == "theirs" or kind == "critter" and self.env.setting("spare_critters") ~= false and now >= (self.provoked[id] or 0)
+	return kind == "theirs" or (kind == "peaceful" or kind == "critter" and self.env.setting("spare_critters") ~= false)
+		and now >= (self.provoked[id] or 0)
 end
 
 -- `e`'s beast helped to beat a foe (`boss`: a boss or a mini-boss): for its deeds (deeds.lua). `owner`: their entity as of the

@@ -11416,6 +11416,51 @@ TEST_CASE("critters: a beast's own fight against a rat is cleared every step; on
     CHECK(still_fighting(b, 1234));
 }
 
+// The owner on a server, 2026-12-30: their lion on defending went for every goat.
+TEST_CASE("peaceful animals: a beast's own fight against wildlife or a farm animal is cleared in every mode; one that bit is fought for 30 s") {
+    for (const int faction : {kWildlifeAnimal, kFarmAnimal}) {
+        for (const char* mode : {"defending", "aggressive"}) {
+            CAPTURE(faction);
+            CAPTURE(mode);
+            BeastRig b;
+            wolf_out(b);
+            creature(b, 72, 0, 3, faction);
+            b.reply(std::string("beastmaster.mode ") + mode);
+            b.r.fake.settings["beastmaster.spare_critters"] = "false";  // that setting is for rats
+            fighting(b, 1234, 72);  // its own senses picked the goat
+            b.seconds(1);
+            CHECK_FALSE(still_fighting(b, 1234));
+            deliver(b.r.fake, "HitEvent", hit_event(72, 1234));  // it butts the beast
+            fighting(b, 1234, 72);
+            b.seconds(1);
+            CHECK(still_fighting(b, 1234));
+            b.seconds(31);
+            fighting(b, 1234, 72);
+            b.seconds(1);
+            CHECK_FALSE(still_fighting(b, 1234));
+        }
+    }
+}
+
+TEST_CASE("peaceful animals: Attack on one is the player's call, and what they hit on Assist too") {
+    BeastRig b;
+    wolf_out(b);
+    creature(b, 72, 0, 10, kWildlifeAnimal);
+    armed(b, 1234);
+    SUBCASE("Attack") {
+        b.look(1, 0, 10.5, 0, 0);
+        CHECK(b.reply("beastmaster.attack") == "Your beasts attack (1).");
+    }
+    SUBCASE("Assist") {
+        b.reply("beastmaster.mode assist");
+        deliver(b.r.fake, "HitEvent", hit_event(1, 72));
+    }
+    fighting(b, 1234, 72);
+    b.seconds(2);
+    CHECK(ordered(b, 1234) == 72u);
+    CHECK(still_fighting(b, 1234));
+}
+
 // ---- our animals in the wild (replace.lua, the wilds pack) ----
 namespace {
 constexpr const char* kSabreGraph = "9c1b120e-4901-495c-9cc0-5de134fbe140";
@@ -24875,34 +24920,36 @@ TEST_CASE("keep up: behind a sprinting owner a beast runs a little faster than t
     BeastRig b(kNatures);
     slow_out(b, "calm", 6.0f);
     owner_goes(b, 7, 12, 15);
-    CHECK(speed_of(b, 1234) == doctest::Approx(7 * 1.15 / 6).epsilon(0.02));
+    CHECK(speed_of(b, 1234) == doctest::Approx(7 * 1.25 / 6).epsilon(0.02));
     CHECK(run_from(b, 1234) == doctest::Approx(6 * 0.967));  // the run's limit as it was
-    owner_goes(b, 7, 6, 11);  // sooner than behind one who walks (12 m)
-    CHECK(speed_of(b, 1234) == doctest::Approx(7 * 1.15 / 6).epsilon(0.02));
-    owner_goes(b, 7, 6, 7);  // near: no faster and slower by turns
+    owner_goes(b, 7, 6, 8);
+    CHECK(speed_of(b, 1234) == doctest::Approx(7 * 1.25 / 6).epsilon(0.02));
+    owner_goes(b, 7, 6, 6.5);  // nearer: less and less faster than they are
+    CHECK(speed_of(b, 1234) == doctest::Approx(7 * 1.125 / 6).epsilon(0.02));
+    owner_goes(b, 7, 6, 4.8);  // near: no faster and slower by turns
     CHECK(speed_of(b, 1234) == doctest::Approx(7.0 / 6).epsilon(0.02));
-    owner_goes(b, 7, 6, 4);
+    owner_goes(b, 7, 6, 3.5);
     CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
 }
 
-TEST_CASE("keep up: never more than half again the game's run, a slow kind 6 m/s as before, a Swift one a little more") {
+TEST_CASE("keep up: never more than 1.7 times the game's run, a slow kind 6 m/s as before, a Swift one a little more") {
     SUBCASE("a wolf behind a sprint") {
         BeastRig b(kNatures);
         slow_out(b, "calm", 6.0f);
         owner_goes(b, 8, 12, 15);
-        CHECK(speed_of(b, 1234) == doctest::Approx(1.5));
+        CHECK(speed_of(b, 1234) == doctest::Approx(8 * 1.25 / 6).epsilon(0.02));
     }
     SUBCASE("a mount as fast as anything") {
         BeastRig b(kNatures);
         slow_out(b, "calm", 6.0f);
         owner_goes(b, 14, 12, 15);
-        CHECK(speed_of(b, 1234) == doctest::Approx(1.5));
+        CHECK(speed_of(b, 1234) == doctest::Approx(1.7));
     }
     SUBCASE("a snake") {
         BeastRig b(kNatures);
         slow_out(b);
         owner_goes(b, 8, 12, 15);
-        CHECK(speed_of(b, 1234) == doctest::Approx(1.5));  // 6.75 m/s
+        CHECK(speed_of(b, 1234) == doctest::Approx(1.7));  // 7.65 m/s
     }
     SUBCASE("slower than that") {
         BeastRig b(kNatures);
@@ -24914,7 +24961,7 @@ TEST_CASE("keep up: never more than half again the game's run, a slow kind 6 m/s
         BeastRig b(kNatures);
         slow_out(b, "swift", 6.0f);
         owner_goes(b, 8, 12, 15);
-        CHECK(speed_of(b, 1234) == doctest::Approx(8 * 1.15 / 6).epsilon(0.02));
+        CHECK(speed_of(b, 1234) == doctest::Approx(8 * 1.25 / 6).epsilon(0.02));
     }
 }
 
@@ -24922,7 +24969,7 @@ TEST_CASE("keep up: once the owner stands the beast is on its usual run within 8
     BeastRig b(kNatures);
     slow_out(b, "calm", 6.0f);
     owner_goes(b, 8, 12, 20);
-    REQUIRE(speed_of(b, 1234) == doctest::Approx(1.5));
+    REQUIRE(speed_of(b, 1234) == doctest::Approx(8 * 1.25 / 6).epsilon(0.02));
     owner_goes(b, 0, 10, 7);
     CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
     owner_goes(b, 0, 10, 20);  // behind one who stands: a run is enough
@@ -24942,23 +24989,24 @@ TEST_CASE("keep up: not in a fight, on Stay, with an order, nor held still; a pa
     CHECK(speed_of(b, 1234) == doctest::Approx(1.0));
     b.reply("beastmaster.mode passive");
     owner_goes(b, 8, 12, 20);
-    CHECK(speed_of(b, 1234) == doctest::Approx(1.5));
+    CHECK(speed_of(b, 1234) == doctest::Approx(8 * 1.25 / 6).epsilon(0.02));
     live_of<ecs::Movement>(b, 1234).dataStorage[1] = 0.0f;
     a_tenth(b);
     CHECK(speed_of(b, 1234) == 0.0f);
 }
 
-TEST_CASE("keep up: a beast that stands or strolls while its owner runs off is told to look at once, from 10 m on") {
+TEST_CASE("keep up: a beast that stands or strolls while its owner runs off sets off at once, from 6 m on") {
     BeastRig b(kNatures);
     stroller_out(b);
     SUBCASE("standing") {
         strolls_from(b, 1234, 3);
         in_state(b, 1234, kIdleState);
-        owner_goes(b, 8, 12, 9, 0, true);
+        owner_goes(b, 8, 12, 5.5, 0, true);
         CHECK(ai_of(b, 1234).nextCheckGuardTime.value == kNextStroll);
-        owner_goes(b, 8, 6, 11, 0, true);
-        CHECK(ai_of(b, 1234).nextCheckGuardTime.value == 0);
         CHECK(state_of(b, 1234) == kIdleState);
+        owner_goes(b, 8, 6, 7, 0, true);
+        CHECK(ai_of(b, 1234).nextCheckGuardTime.value == 0);
+        CHECK(state_of(b, 1234) == kGuardState);
     }
     SUBCASE("standing beside one who walks: as the game has it") {
         strolls_from(b, 1234, 3);
@@ -24968,7 +25016,7 @@ TEST_CASE("keep up: a beast that stands or strolls while its owner runs off is t
     }
     SUBCASE("on a stroll") {
         strolls_from(b, 1234, 3);
-        owner_goes(b, 8, 12, 11, 0, true);
-        CHECK(state_of(b, 1234) == kIdleState);
+        owner_goes(b, 8, 12, 7, 0, true);
+        CHECK(state_of(b, 1234) == kGuardState);
     }
 }
