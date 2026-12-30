@@ -1,5 +1,19 @@
 -- Beastmaster: tame wild beasts, keep them in a collection, call them to fight beside you.
 -- Tests: tests/test_beastmaster.cpp.
+-- Reads all the mod's files at once, before anything runs. The first look at each costs milliseconds on a busy PC (a virus
+-- scanner), and the host ends a start that runs over a second: it counts at most 50 ms between two of its looks, one every
+-- 500 instructions, so files read in one short loop cost next to nothing there. One by one they once ended the mod's start.
+do
+	local FILES = [[
+		abilities added aim aside bag beast_line beasts_window beside breeding care census client countdown deeds
+		effects fight finds first_tame forecast game_clock game_screen go_for grounds guide health home idle journal
+		kiln_screen known left limits live look loyalty markers milestones missing modes mounted nature notes orders
+		pace pack pack_kind perf petting quiet rare remote replace riders rings roster save_pace sharing side sidestep
+		slots species species_check species_wilds stable tactics talents tame teams text threat tips together track
+		training trial_day trials wanted welcome where whistle wild wire words ]]
+	local preload, read, dir = package.preload, loadfile, emf.dir .. "/"
+	for name in FILES:gmatch("%S+") do preload[name] = read(dir .. name .. ".lua") end  -- a file with a fault: require names it
+end
 local species = require("species")
 local roster = require("roster")
 local modes = require("modes")

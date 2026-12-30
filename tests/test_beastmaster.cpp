@@ -116,6 +116,32 @@ constexpr uint32_t kDogBait = 0x4d0a0001;
 constexpr uint32_t kLeanMeat = 0x4d0a0002;  // the wolves' bait
 }  // namespace
 
+// Kiln's host counts at most 50 ms between two looks (one every 500 instructions) and ends a call past 1000 ms. The first
+// opening of a file takes milliseconds, on a busy PC tens of them: 83 files opened by one require after the other ended
+// the mod's start (seen in a lab on 2026-12-30).
+TEST_CASE("beastmaster: the start reads every file in one loop at the top; no require opens one later, which a busy PC makes slow") {
+    BeastRig b({});
+    const std::wstring file = b.folder + L"\\main.lua";
+    const std::string shipped = slurp(file);
+    std::ofstream(std::filesystem::path(file), std::ios::binary)
+        << "local find = package.searchers[2] package.searchers[2] = function(name) "
+           "if name ~= 'species_extra' then emf.log('opened late: ' .. name) end return find(name) end " << shipped;
+    b.host->check_reload_now();
+    CHECK(b.host->status(b.id) == "running");
+    CHECK_FALSE(logged("opened late"));
+    // the list at the top of main.lua has every file of the mod: one left out is opened later, on its own
+    const std::string dir = std::string(EMF_SOURCE_DIR) + "/mods/beastmaster/";
+    const std::string main = slurp(std::filesystem::path(dir + "main.lua").wstring());
+    const size_t from = main.find("local FILES = [["), to = main.find("]]", from);
+    REQUIRE(from != std::string::npos);
+    std::istringstream words(main.substr(from + 16, to - from - 16));
+    std::set<std::string> listed, there;
+    for (std::string w; words >> w;) listed.insert(w);
+    for (const auto& e : std::filesystem::directory_iterator(dir))
+        if (e.path().extension() == ".lua" && e.path().stem() != "main") there.insert(e.path().stem().string());
+    CHECK(listed == there);
+}
+
 TEST_CASE("beastmaster: the roster names beasts uniquely, holds 8 per player, and comes back from the world's data") {
     BeastRig b;
     for (int i = 1; i <= 8; ++i) CHECK(b.reply("beastmaster.give wolf").find("added") != std::string::npos);
