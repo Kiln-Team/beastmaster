@@ -69,8 +69,9 @@ function T:walk(world, e, now, trip, x, y, z, past)
 	if past and d > 0.1 then x, z = x + dx / d * PAST_M, z + dz / d * PAST_M end
 	local leg = { limit = now + 5 + d }
 	self.home:wake(world, e)
-	leg.move = emf.enemy_move(world, e.id, { x, y, z }, { allies = true, peaceful = "all", seconds = 5 + d, stuck = 3 },
-		function(_, _, status) leg.ended = status end)
+	-- No function for the end: Kiln runs it at once when the move is cancelled inside a callback, and the world of that
+	-- callback can then not be used any more (a pet on a trip paused the whole mod, 1.44.1). upkeep asks enemy_moving.
+	leg.move = emf.enemy_move(world, e.id, { x, y, z }, { allies = true, peaceful = "all", seconds = 5 + d, stuck = 3 })
 	if not leg.move then return false end
 	trip.leg, trip.state = leg, "walk"
 	e.trip, e.faced = trip, true
@@ -203,6 +204,11 @@ function T:upkeep(world, e, h, now)
 	local t = e.trip
 	if not t then return false end
 	if t.state == "walk" then
+		local leg = t.leg
+		if not leg.ended and leg.move then
+			local moving = emf.enemy_moving and emf.enemy_moving(world, e.id)
+			if moving ~= leg.move then leg.ended = (moving or e.ordered) and "cancelled" or "over" end
+		end
 		if not t.leg.ended and now < t.leg.limit then return true end
 		if t.leg.ended == "cancelled" then  -- another mod's move, or an order
 			e.trip = nil

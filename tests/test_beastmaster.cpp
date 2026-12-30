@@ -13018,6 +13018,14 @@ TEST_CASE("speed: a step in a busy world stays small, and in a huge one no slowe
 }
 
 // ---- the same in time (tools/beastmaster_speed.py runs it for several versions of the mod, EMF_MODS) ----
+// Move `i` of the fake (0-based) is over: arrived, as EMF says it (cancelled ones had their answer already).
+void arrive(Fake& f, size_t i) {
+    const uint32_t id = static_cast<uint32_t>(i + 1);
+    auto it = f.moving.find(f.moves[i].o.enemy);
+    if (it != f.moving.end() && it->second == id) f.moving.erase(it);
+    if (f.moves[i].cb) f.moves[i].cb(kServer, id, EMF_MOVE_ARRIVED, f.moves[i].user);
+}
+
 namespace {
 // One player or eight, each with four beasts and a pack llama out. Not `fight`: they stand at the base; `fight`: three
 // monsters by each player hit them and their beasts and are hit, one dies every two seconds and another comes.
@@ -13143,7 +13151,7 @@ struct TimedWorld : BusyWorld {
         }
         f.net_sent.clear(), f.markers_sent.clear(), f.markers_unsent.clear(), f.replies.clear(), f.notes.clear(), f.tells.clear();
         f.attr_adds.clear();
-        for (; moved < f.moves.size(); ++moved) f.moves[moved].cb(kServer, static_cast<uint32_t>(moved + 1), EMF_MOVE_ARRIVED, f.moves[moved].user);
+        for (; moved < f.moves.size(); ++moved) arrive(f, moved);
     }
     void step(int n) {
         for (int i = 0; i < n; ++i) one([](auto&& go) { go(); });
@@ -13686,7 +13694,7 @@ TEST_CASE("speed: nothing is kept for creatures, beasts and players that are gon
     uint64_t guest = 0x1000;
     size_t moved = 0;
     auto second = [&] {
-        for (; moved < f.moves.size(); ++moved) f.moves[moved].cb(kServer, static_cast<uint32_t>(moved + 1), EMF_MOVE_ARRIVED, f.moves[moved].user);
+        for (; moved < f.moves.size(); ++moved) arrive(f, moved);
         f.tick += 60;
         b.host->tick(kServer);
         b.host->tick(kClient);
@@ -17822,6 +17830,7 @@ TEST_CASE("way: a beast in front of its owner who wants to walk goes behind them
     CHECK(b.r.fake.moves[0].points[0].z < -4);  // well behind: it stops about 3 m short
     CHECK(teleports_of(b.r.fake, 1234) == 0u);
     place(b.r.fake, 1234, 0, 10, -2);  // it went
+    b.r.fake.moving.erase(1234);       // and its move is over
     tenths(b, 25);
     CHECK(teleports_of(b.r.fake, 1234) == 0u);
     place(b.r.fake, 1234, 0, 10, 1.2);  // in the way again, 3 s after
@@ -20551,7 +20560,9 @@ void walked(BeastRig& b, uint32_t id, double x, double z, uint32_t status = EMF_
     REQUIRE_FALSE(w.empty());
     place(b.r.fake, id, x, 10, z);
     const auto m = b.r.fake.moves[w.back()];
-    m.cb(kServer, static_cast<uint32_t>(w.back() + 1), status, m.user);
+    auto it = b.r.fake.moving.find(id);
+    if (it != b.r.fake.moving.end() && it->second == w.back() + 1) b.r.fake.moving.erase(it);  // the move is over
+    if (m.cb) m.cb(kServer, static_cast<uint32_t>(w.back() + 1), status, m.user);
     b.seconds(1);
 }
 // Player 1 stands at (x, z) in the base of the flame altar 900 (0, 0), looks along +x and says `what`.
@@ -20890,6 +20901,28 @@ TEST_CASE("together: a pet keeps one that came to its owner; a hit there ends th
     b.seconds(1);
     CHECK(awake(b, first));
     CHECK(orders_of(b, first).size() == 1);
+}
+
+TEST_CASE("together: a pet while it walks to its owner stops the walk and the mod goes on (a player's report on 1.43)") {
+    BeastRig b;
+    with_offers(b.r.api);
+    home_three(b);
+    place(b.r.fake, 1, 200, 10, 0);
+    b.seconds(400);
+    homes_ready(b, 6);
+    place(b.r.fake, 1, 10, 10, 11);
+    b.seconds(4);
+    const uint32_t first = 1237;
+    REQUIRE(walks_of(b, first).size() == 1);
+    const size_t cancels = b.r.fake.move_cancels.size();
+    pet(b, 1, first);  // on the way: the fake, as EMF, runs a cancelled move's function at once
+    CHECK(b.r.fake.move_cancels.size() == cancels + 1);
+    CHECK(logged(b.r.fake, "can only be used") == 0u);
+    b.seconds(2);
+    CHECK(logged(b.r.fake, "can only be used") == 0u);
+    CHECK(logged(b.r.fake, "paused") == 0u);
+    CHECK(asleep(b, first));  // it settles with them
+    CHECK(says(b.reply("beastmaster.home"), "Fang"));  // the mod still answers
 }
 
 TEST_CASE("together: the nearest beast that is up greets a player who comes near, whoever's it is, once in 3 min") {

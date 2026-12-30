@@ -468,10 +468,20 @@ uint32_t f_enemy_move(EmfWorld*, EmfMoveOrder* o, EmfMoveCallback cb, void* user
         return 0;
     }
     g->moves.push_back({*o, {o->points, o->points + o->count}, cb, user});
+    g->moving[o->enemy] = static_cast<uint32_t>(g->moves.size());  // as EMF: enemy_moving gives it until it ends
     return static_cast<uint32_t>(g->moves.size());
 }
 bool f_enemy_move_cancel(uint32_t id) {
     g->move_cancels.push_back(id);
+    for (auto it = g->moving.begin(); it != g->moving.end(); ++it)
+        if (it->second == id) { g->moving.erase(it); break; }
+    if (id >= 1 && id <= g->moves.size() && g->moves[id - 1].cb) {
+        // as EMF inside a server callback: the move's function runs at once (and the caller's world is no longer valid)
+        Fake::Move& m = g->moves[id - 1];
+        const EmfMoveCallback cb = m.cb;
+        m.cb = nullptr;
+        cb(reinterpret_cast<EmfWorld*>(0x10000), id, EMF_MOVE_CANCELLED, m.user);  // kServer
+    }
     return id >= 1 && id <= g->moves.size();
 }
 uint32_t f_villager_move(EmfWorld*, EmfMoveOrder* o, EmfMoveCallback cb, void* user) {

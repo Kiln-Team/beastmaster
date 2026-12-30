@@ -3,6 +3,12 @@
 What every version changed for players is on the [Nexus page](https://www.nexusmods.com/enshrouded/mods/412); what older versions
 did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-changed-when).
 
+## 1.44.1
+
+- Petting a beast while it walks over to you no longer stops the whole mod. Before, the error "a world can only be used inside the
+  callback that received it" could appear, and stables, Training Grounds and Breeding Dens no longer opened until the game was
+  started again.
+
 ## 1.44.0
 
 - Beasts keep up when you run or sprint: they set off once you are 6 m away and stay about 5 m behind you. Before, they stood until
