@@ -32,7 +32,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/armour/tex/wolf_fit_white_maps", "size": 1024,
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "0678f8c8-fb9a-413f-b374-05867a6fb6e2"
    },
    "more_textures": [
@@ -40,7 +40,7 @@
      "albedo_dir": "../../../analysis/models/mouths/tex/hide_wolf_2",
      "blocks": true,
      "slot": 1,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "f89b2b24-f3cf-46a1-ae20-600e18f6a940"
     }
    ],
@@ -75,7 +75,7 @@
     "maps_of": "wolf_white_hide",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "42de36fe-9df4-57bb-81ce-c1c41f6ca2e5"
    },
    "more_textures": [
@@ -115,7 +115,7 @@
     "maps_of": "wolf_white_hide",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "e6af5dca-34db-57ab-9b61-eaabc74a8bc3"
    },
    "more_textures": [
@@ -155,7 +155,7 @@
     "maps_of": "wolf_white_hide",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "886d73b7-d14d-51f3-8e85-305843d851cb"
    },
    "more_textures": [
@@ -202,7 +202,7 @@
     "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "3f702bb8-a6fe-5dd6-b829-f7ddbf9981f2"
    },
    "more_textures": [
@@ -210,7 +210,7 @@
      "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/hide_bear",
      "blocks": true,
      "slot": 0,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "3d398b1f-2a93-521f-9ecd-f8ebee850354"
     }
    ],
@@ -248,7 +248,7 @@
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "4728a645-4070-5ea0-bed3-0353bfbb53f2"
    },
    "more_textures": [
@@ -291,7 +291,7 @@
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "e54d3b34-a005-57ba-8529-9f8d594c0613"
    },
    "more_textures": [
@@ -334,7 +334,7 @@
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "44eae947-98e5-5dc8-a5e5-b905357254ec"
    },
    "more_textures": [
@@ -377,7 +377,7 @@
     "maps_of": "bear_hide",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "b6578a05-15d1-5f46-a2b3-9e52baf9922a"
    },
    "more_textures": [
@@ -452,7 +452,7 @@
      "albedo_dir": "../../../analysis/models/mouths/tex/bone_wolf",
      "blocks": true,
      "slot": 1,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "0c70b241-b9d7-54ef-b616-407d9de31dbd"
     }
    ],
@@ -595,7 +595,7 @@
      "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/bone_bear",
      "blocks": true,
      "slot": 0,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "c974d821-09e0-5527-97ba-c1af4f0b71dd"
     }
    ],
@@ -822,7 +822,7 @@
      "albedo_dir": "../../../analysis/models/detailed/wolf/armour/tex/metal_wolf_iron",
      "blocks": true,
      "slot": 1,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "e0c9fe50-6766-5570-a794-c6342e22475a"
     }
    ],
@@ -973,7 +973,7 @@
      "albedo_dir": "../../../analysis/models/detailed/bear/armour/tex/metal_bear_iron",
      "blocks": true,
      "slot": 0,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "b23cb830-29a2-575c-8e6d-2e2eb4f78c98"
     }
    ],

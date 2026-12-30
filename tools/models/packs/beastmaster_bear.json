@@ -41,11 +41,11 @@
     "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "b3a7c2e1-5f4d-4c8b-9e21-7a0d4b6e2f03"
    },
    "more_textures": [
-    {"albedo_dir": "../../../analysis/models/mouths/tex/mouth", "blocks": true, "slot": 0, "flat_size": 64,
+    {"albedo_dir": "../../../analysis/models/mouths/tex/mouth", "blocks": true, "slot": 0, "flat_size": 256,
      "material_guid": "fd80a096-84a9-40f3-bd54-53f3268baddd"}
    ],
    "template_add": [

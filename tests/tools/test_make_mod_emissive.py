@@ -264,7 +264,7 @@ class EmissiveMaps(unittest.TestCase):
 
     def test_a_texture_without_the_emissive_keys_is_listed_as_before(self):
         d, _, src = self.folders(("albedo_mip00.png", "normal_mip00.png"))
-        self.assertEqual(self.entry(d, src), ({"slot": 0, "material_guid": "mat-ours", "flat_size": 128,
+        self.assertEqual(self.entry(d, src), ({"slot": 0, "material_guid": "mat-ours", "flat_size": 256,
                                                "maps": ["normal"]}, False))
         d, _, src = self.folders(("albedo_mip00.png",))
         c = {"name": "bear", "texture": {"albedo_dir": "tex", "slot": 0, "flat_size": 64}}
@@ -301,7 +301,7 @@ class EmissiveMaps(unittest.TestCase):
         lin[:4] = [4.0, 1.0, 0.25]
         np.save(os.path.join(d, "glow.npy"), lin)
         entry, _ = self.entry(d, src, emissive_float="glow.npy", emissive_size=8, emissive_donor=DONOR)
-        self.assertEqual(entry, {"slot": 0, "material_guid": "mat-ours", "flat_size": 128, "maps": ["emissive"],
+        self.assertEqual(entry, {"slot": 0, "material_guid": "mat-ours", "flat_size": 256, "maps": ["emissive"],
                                  "emissive_donor": DONOR})
         with open(os.path.join(src, "bear_emissive.lua"), encoding="ascii") as f:
             text = f.read()

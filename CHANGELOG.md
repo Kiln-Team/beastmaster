@@ -21,6 +21,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - Wolves, foxes, hyenas, jackals and snakes bite foes that stand a step higher or on a slope. Before, they could give up the bite.
 - Armour steadies wolves (with the new armour pack): in hide a light hit no longer interrupts them, in bone a medium one
   doesn't either, and in metal a heavy hit staggers them only briefly. Worn armour is one step weaker.
+- Fixed: with other packs of new gear or creatures beside Beastmaster the game could crash before the main menu. The game has room for
+  128 shapes of texture; the animals and armour took two of the last 19, now none.
 - Fixed: on a slow or busy PC the mod could stay off after the start of the game or server ("the script ran longer than 1000 ms"
   in the log). It reads its files faster now.
 - Lions have a new body: a full mane of separate locks, a sterner face, muscles under the skin. All four coats.

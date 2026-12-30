@@ -48,7 +48,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/fox",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "744ba414-f277-4879-a304-2b678339a118"
    },
    "more_textures": [
@@ -56,7 +56,7 @@
      "albedo_dir": "../../../analysis/models/mouths/tex/mouth",
      "blocks": true,
      "slot": 1,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "6b4974a0-c589-4550-8351-8d5e8f5e5223"
     }
    ],
@@ -96,7 +96,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/fox_arctic",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "d9df1150-badf-4ce7-bbe6-51a797b1154e"
    },
    "more_textures": [
@@ -141,7 +141,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/fox_silver",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "59d2223c-bd12-446d-a37c-8f6d8e42becd"
    },
    "more_textures": [
@@ -186,7 +186,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/fox_sand",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "5941309c-6662-40e1-8c22-786f18a7dffd"
    },
    "more_textures": [
@@ -231,7 +231,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit", "size": 1024,
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "31846248-78fa-400c-8385-0b47e9ffc9c5"
    },
    "more_textures": [
@@ -239,7 +239,7 @@
      "albedo_dir": "../../../analysis/models/mouths/tex/mouth",
      "blocks": true,
      "slot": 1,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "d2557662-7b41-45f4-a70a-b6357083d2dc"
     }
    ],
@@ -266,7 +266,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_white", "size": 1024, "maps_of": "wilds_wolf", "size": 1024,
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "9f379d82-e862-4884-bb12-6cd1478520de"
    },
    "more_textures": [
@@ -298,7 +298,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_black", "size": 1024, "maps_of": "wilds_wolf",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "1b1b1022-781f-4da4-8515-f1168389a132"
    },
    "more_textures": [
@@ -330,7 +330,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_red", "size": 1024, "maps_of": "wilds_wolf",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "9e86a9ba-2f4d-4b0b-9174-c5f3911f387c"
    },
    "more_textures": [
@@ -372,11 +372,11 @@
     "albedo_dir": "../../../analysis/models/detailed/bear/fit/tex/bear_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "281a3d94-d10a-4d94-a873-25a9fc1bc974"
    },
    "more_textures": [
-    {"albedo_dir": "../../../analysis/models/mouths/tex/mouth", "blocks": true, "slot": 0, "flat_size": 64,
+    {"albedo_dir": "../../../analysis/models/mouths/tex/mouth", "blocks": true, "slot": 0, "flat_size": 256,
      "material_guid": "40fe03fb-a774-4533-8011-5361c3581afd"}
    ],
    "template_add": [
@@ -408,7 +408,7 @@
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "b3138076-b486-432a-b322-a4465d899bb0"
    },
    "more_textures": [
@@ -443,7 +443,7 @@
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "5d051c6e-737e-46a6-b903-7747aaf350ff"
    },
    "more_textures": [
@@ -478,7 +478,7 @@
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "a093d16f-de12-47ef-adba-80de95160eb0"
    },
    "more_textures": [
@@ -518,7 +518,7 @@
     "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "87ae73f6-87bb-4eca-9720-3f44e70025d1"
    },
    "more_textures": [
@@ -526,7 +526,7 @@
      "albedo_dir": "../../../analysis/models/mouths/tex/mouth",
      "blocks": true,
      "slot": 0,
-     "flat_size": 64,
+     "flat_size": 256,
      "material_guid": "485ee37c-2b71-435d-bb4e-967a7923d664"
     }
    ],
@@ -560,7 +560,7 @@
     "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "bda6e8a3-1c49-4101-a39a-94b9625b418e"
    },
    "more_textures": [
@@ -599,7 +599,7 @@
     "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "b950175c-f6f9-4674-a130-8bc7663c0db5"
    },
    "more_textures": [
@@ -638,7 +638,7 @@
     "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "784e96af-0b16-4dca-9e95-4571f8a7e0ab"
    },
    "more_textures": [
@@ -677,7 +677,7 @@
     "maps_of": "wilds_panther",
      "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "eb723fb2-e214-466b-aa04-1dda78f86271"
    },
    "more_textures": [
@@ -718,7 +718,7 @@
     "albedo_dir": "../../../analysis/models/mouths2/tex/lynx",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "510c4fb9-0579-4abf-9350-38deb4b4ee96"
    },
    "more_textures": [
@@ -767,7 +767,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/lynx_snow",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "cc7d5c81-24b7-40d2-a3b0-5dc3824aaf62"
    },
    "more_textures": [
@@ -816,7 +816,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/lynx_dark",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "5813f340-2399-495f-9651-e15ad4de5a3c"
    },
    "more_textures": [
@@ -865,7 +865,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/lynx_red",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "b877228f-2e9b-401d-be56-918ce7659bc8"
    },
    "more_textures": [
@@ -905,7 +905,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/goat",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "c4fc7daa-69ff-4233-949d-43d92a79d9ab"
    },
    "template_add": [
@@ -931,7 +931,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/goat_black",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "a61920ef-cb0b-4cce-9c76-bade8eefb505"
    },
    "template_add": [
@@ -957,7 +957,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/goat_piebald",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "aa1a843b-3479-4269-b2a8-d9f1458e652c"
    },
    "template_add": [
@@ -983,7 +983,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/goat_chamois",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "5aaa7284-cc31-4053-b7e8-d1b88dadbf61"
    },
    "template_add": [
@@ -1009,7 +1009,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/ram",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "9a3af707-4a85-45f0-bfc0-0253c0b4e559"
    },
    "template_add": [
@@ -1035,7 +1035,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ram_black",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "d8258d47-d647-4391-890b-022053b1a2e9"
    },
    "template_add": [
@@ -1061,7 +1061,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ram_golden",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "d5611d52-cd63-492c-bd2a-248c490fb2c3"
    },
    "template_add": [
@@ -1087,7 +1087,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ram_mouflon",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "50062204-2191-44c8-8630-fd3f4023dfca"
    },
    "template_add": [
@@ -1113,7 +1113,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/deer",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "1cb8507d-a544-4a6e-8418-b2488283744a"
    },
    "template_add": [
@@ -1139,7 +1139,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/deer_white",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "0fbe70c0-d764-4ae8-9b62-bcc3cb3c7269"
    },
    "template_add": [
@@ -1165,7 +1165,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/deer_dark",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "a68830ee-af02-4918-80ed-c03f73cd19ed"
    },
    "template_add": [
@@ -1191,7 +1191,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/deer_fallow",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "58c8b023-442c-42cb-b887-4a81a252dec0"
    },
    "template_add": [
@@ -1217,7 +1217,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/elk",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "f0238b34-fa71-4a42-a807-d91cda11976e"
    },
    "template_add": [
@@ -1254,7 +1254,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/elk_white",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "00e6ef33-5249-4f6a-8488-651418853e4d"
    },
    "template_add": [
@@ -1291,7 +1291,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/elk_dark",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "62d4bcb9-4bff-491e-876f-e9f4721c0f61"
    },
    "template_add": [
@@ -1328,7 +1328,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/elk_grey",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "cfe19d91-f443-4354-b869-0302329f3b9c"
    },
    "template_add": [
@@ -1365,7 +1365,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/ox",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "573f55ba-138a-4397-89e3-d1b9b84f2630"
    },
    "template_add": [
@@ -1391,7 +1391,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ox_white",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "9718d68f-462c-4f1e-a7ae-9ee3f7d4cb38"
    },
    "template_add": [
@@ -1417,7 +1417,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ox_black",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "6f71bafa-dbe7-4251-a149-910966d90d18"
    },
    "template_add": [
@@ -1443,7 +1443,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ox_red",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "a0e4161c-8b41-422e-b0b2-50d940df794d"
    },
    "template_add": [
@@ -1469,7 +1469,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/llama_relief",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "2b6169a8-197f-42ea-aac2-66cc07f5d2d0"
    },
    "template_add": [
@@ -1500,7 +1500,7 @@
     "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "958fe361-c77a-4e8f-b129-38c83803e24a"
    },
    "more_textures": [
@@ -1537,7 +1537,7 @@
     "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit_white", "size": 1024, "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "2c8771a9-c173-42b3-aa82-5dc99e091ee3"
    },
    "more_textures": [
@@ -1574,7 +1574,7 @@
     "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit_dark", "size": 1024, "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "0c32dfd2-657e-4c5e-8f8b-d237391d182a"
    },
    "more_textures": [
@@ -1611,7 +1611,7 @@
     "albedo_dir": "../../../analysis/models/detailed/lioness/fit2/tex/lioness_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "fd5682d1-39c9-4777-9764-f9fdef3b61ac"
    },
    "more_textures": [
@@ -1649,7 +1649,7 @@
     "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "4774ff86-d3eb-4959-96b8-855f7540447c"
    },
    "more_textures": [
@@ -1687,7 +1687,7 @@
     "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "8f67f4d2-221a-4403-b192-3364805288d8"
    },
    "more_textures": [
@@ -1719,7 +1719,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/hyena",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "3d7b6b07-87f9-44ce-a099-e652806fe043"
    },
    "more_textures": [
@@ -1751,7 +1751,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/hyena_brown",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "2a605ccf-dc1e-4296-a2fe-5bae969b5501"
    },
    "more_textures": [
@@ -1783,7 +1783,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/hyena_pale",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "d6cba37a-ed70-44ff-836c-63437d96cf20"
    },
    "more_textures": [
@@ -1815,7 +1815,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/jackal",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "7452229b-76d5-42bd-acb3-0233956cd97e"
    },
    "more_textures": [
@@ -1860,7 +1860,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/jackal_dark",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "43bdf8d8-0f67-45d0-b6d6-f8e5e6fce2a9"
    },
    "more_textures": [
@@ -1905,7 +1905,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/jackal_silver",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "80889d23-c2b9-4867-aede-86703bf12c01"
    },
    "more_textures": [
@@ -1950,7 +1950,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/ibex",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "f2debf27-69ce-4d0a-8cd8-ee138ad617bb"
    },
    "template_add": [
@@ -1976,7 +1976,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ibex_white",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "8663694e-2eaa-4cc9-a187-f594487e2f4b"
    },
    "template_add": [
@@ -2002,7 +2002,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/ibex_dark",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "738783eb-020e-4c70-978c-17128ec660b0"
    },
    "template_add": [
@@ -2029,7 +2029,7 @@
     "size": 1024,
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "f603a20b-a525-400d-a4cb-11c12ddd2108"
    },
    "template_add": [
@@ -2057,7 +2057,7 @@
     "maps_of": "wilds_bison",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "f609db01-6d21-4d28-8991-53d157b7def8"
    },
    "template_add": [
@@ -2085,7 +2085,7 @@
     "maps_of": "wilds_bison",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "f143900e-5549-4dcf-bb7c-a8baa77b04f5"
    },
    "template_add": [
@@ -2112,7 +2112,7 @@
     "size": 1024,
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "2d185541-36cc-4645-8ef5-235622138b07"
    },
    "template_add": [
@@ -2140,7 +2140,7 @@
     "maps_of": "wilds_muskox",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "d1c82aba-27c8-4c34-abee-4576eefb1d75"
    },
    "template_add": [
@@ -2168,7 +2168,7 @@
     "maps_of": "wilds_muskox",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "f44ebafe-dfdf-463b-b30d-6ee743ac96d9"
    },
    "template_add": [
@@ -2194,7 +2194,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/antelope",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "1b2fee69-2bac-4e39-ae33-da3ef106b62f"
    },
    "template_add": [
@@ -2225,7 +2225,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/antelope_sable",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "7cdc9677-0dbe-484d-b0a9-f3f5d02caeb6"
    },
    "template_add": [
@@ -2256,7 +2256,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/antelope_white",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "7bc274c8-238f-49d0-bee9-dfb1fd18c85e"
    },
    "template_add": [
@@ -2288,7 +2288,7 @@
     "albedo_dir": "../../../analysis/models/mule4/tex/wild_mule",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "375396c5-d3a1-4eb4-aa33-dde3456fedc1"
    },
    "template_add": [
@@ -2325,7 +2325,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/wild_mule_grey",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "7df6884c-9ba5-4e76-9af1-e1eb0243fdda"
    },
    "template_add": [
@@ -2364,7 +2364,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/wild_mule_black",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "89d69581-c0d6-4afd-aea5-678c4c3ca35e"
    },
    "template_add": [
@@ -2402,7 +2402,7 @@
     "albedo_dir": "../../../analysis/models/mouths2/tex/lizard",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "4153bf50-3f3d-4a96-afab-4d5610435500"
    },
    "template_add": [
@@ -2441,7 +2441,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/lizard_green",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "77d3130e-be6f-434f-8894-0ab2cfc548d5"
    },
    "template_add": [
@@ -2480,7 +2480,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/lizard_sand",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "481050ce-5814-4e52-bd6f-2f8e5223e391"
    },
    "template_add": [
@@ -2519,7 +2519,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/lizard_black",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "573f2d3c-e9d5-4b44-bd7f-cd97e3bf9faa"
    },
    "template_add": [
@@ -2558,7 +2558,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/camel",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "b2fc418e-d855-4498-bb86-44aaee09acf0"
    },
    "template_add": [
@@ -2679,7 +2679,7 @@
     "albedo_dir": "../../../analysis/models/mule3/tex/mule",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "2d79721b-c02e-48b6-875a-f074d5e2dd67"
    },
    "template_add": [
@@ -2799,7 +2799,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/packllama_relief",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "620a8528-ed47-4ef6-9617-23d4e9011234"
    },
    "template_add": [
@@ -3075,7 +3075,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub", "size": 1024,
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "4c232ba9-1cfe-4017-aeb4-08081207a9f3"
    },
    "more_textures": [
@@ -3107,7 +3107,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_white", "size": 1024, "maps_of": "wilds_wolf_young",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "5af42671-5e91-43d2-a12d-2dd80f92b01f"
    },
    "more_textures": [
@@ -3139,7 +3139,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_black", "size": 1024, "maps_of": "wilds_wolf_young",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "530bfeb2-431e-4301-a20e-4c2efdc0d375"
    },
    "more_textures": [
@@ -3171,7 +3171,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_red", "size": 1024, "maps_of": "wilds_wolf_young",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "975326df-3d8d-43c0-ae7e-d4a1e5bce97d"
    },
    "more_textures": [
@@ -3208,7 +3208,7 @@
     "albedo_dir": "../../../analysis/models/detailed/bear/cub/tex/bear_cub", "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "9f8a4aff-e88f-4d18-8405-d0b0f5674ff8"
    },
    "more_textures": [
@@ -3243,7 +3243,7 @@
     "maps_of": "wilds_bear_young",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "11f5111d-4b98-42db-8c09-8d2c615115bf"
    },
    "more_textures": [
@@ -3278,7 +3278,7 @@
     "maps_of": "wilds_bear_young",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "db1381ce-548e-47eb-ae8d-6efbfe3b6ffd"
    },
    "more_textures": [
@@ -3313,7 +3313,7 @@
     "maps_of": "wilds_bear_young",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "50e1de74-86d3-4ad9-a851-d39cefcdaabe"
    },
    "more_textures": [
@@ -3347,7 +3347,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/panther",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "d87bbf3a-927a-431c-b786-bcb0117396f6"
    },
    "more_textures": [
@@ -3384,7 +3384,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/panther_black",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "e8157a6f-da2d-4425-a3c3-8c01d7f98fc2"
    },
    "more_textures": [
@@ -3421,7 +3421,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/panther_golden",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "4b77df2f-3df1-4b7a-85f5-860865e30f9d"
    },
    "more_textures": [
@@ -3458,7 +3458,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/panther_snow",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "17fe9ce3-42b4-440f-bde2-4b3d1ebd2d81"
    },
    "more_textures": [
@@ -3496,7 +3496,7 @@
      "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "60fdf0ec-8246-4cb9-90ff-2fbae41e618b"
    },
    "more_textures": [
@@ -3992,7 +3992,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/fit/tex/wolf_fit_frost", "size": 1024, "maps_of": "wilds_wolf",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "15b242aa-cc52-45d9-8173-00a830e45339"
    },
    "more_textures": [
@@ -4024,7 +4024,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/fox_shadow",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "8fc26a30-a60d-44d6-9e87-ab219781d42e"
    },
    "more_textures": [
@@ -4075,7 +4075,7 @@
     "maps_of": "wilds_bear",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "5cfdc849-1b1b-4473-8153-0396fffbe652"
    },
    "more_textures": [
@@ -4111,7 +4111,7 @@
     "maps_of": "wilds_panther",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "008925ad-54bd-4606-ac49-644a920893a3"
    },
    "more_textures": [
@@ -4152,7 +4152,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/lynx_gold",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "ab4b0d78-820c-49d0-a0c6-f2b988317e5e"
    },
    "more_textures": [
@@ -4192,7 +4192,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/hyena_ink",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "4092bc6a-f54a-48e4-ad60-9d7fecbced9f"
    },
    "more_textures": [
@@ -4224,7 +4224,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/jackal_copper",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "2d84c05c-8eaa-462f-bca4-68173f82739a"
    },
    "more_textures": [
@@ -4274,7 +4274,7 @@
     "albedo_dir": "../../../analysis/models/lionhd/fromsculpt/tex/lion_fit_silver", "size": 1024, "maps_of": "wilds_lion",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "71bfaa5a-2771-41a9-955a-0fc77ea489ec"
    },
    "more_textures": [
@@ -4312,7 +4312,7 @@
     "maps_of": "wilds_lioness",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "eae4f08d-5071-4993-b227-2bdf06ad33d4"
    },
    "more_textures": [
@@ -4344,7 +4344,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/cub/tex/wolf_cub_frost", "size": 1024, "maps_of": "wilds_wolf_young",
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "7495617e-acd1-471d-ac5b-e359d6c39c60"
    },
    "more_textures": [
@@ -4421,7 +4421,7 @@
     "maps_of": "wilds_bear_young",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "6e9c3324-90a0-4a22-8661-47d3cad9adc3"
    },
    "more_textures": [
@@ -4455,7 +4455,7 @@
     "albedo_dir": "../../../analysis/models/sharper/tex/panther_smoke",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "0f5f26b1-865a-478d-8b48-d7b048122254"
    },
    "more_textures": [
@@ -4627,7 +4627,7 @@
     "albedo_dir": "../../../analysis/models/detailed/wolf/stormcrest/tex/stormcrest_fit", "size": 1024,
     "blocks": true,
     "slot": 0,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "09a8057c-1863-486d-b4ac-2ef5db053079"
    },
    "more_textures": [
@@ -4663,7 +4663,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/legend_mossback_relief",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "d32f1fb6-d894-4d03-a092-bf03bf750bf1"
    },
    "template_add": [
@@ -4704,7 +4704,7 @@
     "albedo_dir": "../../../analysis/models/lionhd/sunmane/tex/sunmane_fit", "size": 1024,
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "a708072e-0921-4866-bb5e-0a95d751330e"
    },
    "more_textures": [
@@ -4751,7 +4751,7 @@
     "albedo_dir": "../../../analysis/models/wilds/tex/legend_thornveil",
     "blocks": true,
     "slot": 1,
-    "flat_size": 64,
+    "flat_size": 256,
     "material_guid": "9beb2752-bdd7-41e7-80ed-5cfe5d3f557d"
    },
    "more_textures": [

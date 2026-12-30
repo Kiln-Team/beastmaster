@@ -25,7 +25,7 @@ io.read_to_string, about a third of the size of Lua text):
         "template_name": "Beast_Wolf",
         "model_guid": "...", "template_guid": "...",  # FIXED forever once shared (saves refer to them)
         "faction": "PlayerAlly",                      # optional: another Faction
-        "texture": {"albedo_dir": "tex/wolf", "slot": 0, "flat_size": 128},  # optional: our albedo (albedo_mipNN.png)
+        "texture": {"albedo_dir": "tex/wolf", "slot": 0, "flat_size": 256},  # optional: our albedo (albedo_mipNN.png)
         "texture_of": "wolf",                         # or: wears the texture of that earlier creature of the pack
                                                       #   and, where the folder has them, normal_mipNN.png,
                                                       #   material_mipNN.png (blender/material_maps.py) and
@@ -259,7 +259,9 @@ local function write_texture(tex, levels)
 	local chain, tail = buffer.create(), buffer.create()
 	local starts, sizes, total = {}, {}, 0
 	for i, img in ipairs(levels) do
-		local enc = image.encode_texture(at_least_4x4(img), tex.format):to_string()
+		local flat = type(img) == "table" and img.flat  -- one colour: the same block all over
+		local enc = image.encode_texture(flat or at_least_4x4(img), tex.format):to_string()
+		if flat then enc = enc:rep(math.max(1, img.width // 4) * math.max(1, img.height // 4)) end
 		starts[i], sizes[i] = total, #enc
 		total = total + #enc
 		chain:write_string(enc)
@@ -288,14 +290,15 @@ local function average_color(tex)
 	return img:get_pixel(0, 0)
 end
 
+-- The game's streamed texture table has room for 128 different shapes (size, format, levels) and the game itself
+-- fills 109; past 128 it crashes before the main menu. 256 is the smallest size it has in every format: no new shape.
 local function flat_levels(size, r, g, b, a)
-	local levels, w = {}, size
+	local levels, w, one = {}, size, image.create(4, 4)
+	for y = 0, 3 do
+		for x = 0, 3 do one:set_pixel(x, y, r, g, b, a) end
+	end
 	while true do
-		local img = image.create(w, w)
-		for y = 0, w - 1 do
-			for x = 0, w - 1 do img:set_pixel(x, y, r, g, b, a) end
-		end
-		table.insert(levels, img)
+		table.insert(levels, { width = w, height = w, flat = one })
 		if w == 1 then break end
 		w = w // 2
 	end
@@ -1828,7 +1831,7 @@ def texture_entry(c, src, path, groups, creatures=(), owner=None):
     entry = {"slot": int(t.get("slot", 1)), "material_guid": t["material_guid"]}
     if shared:
         return dict(entry, maps_of=shared), changed
-    entry["flat_size"] = int(t.get("flat_size", 128))
+    entry["flat_size"] = int(t.get("flat_size", 256))
     if maps:
         entry["maps"] = maps
     if donor is not None:

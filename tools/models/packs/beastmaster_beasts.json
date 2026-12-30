@@ -36,7 +36,7 @@
         "blocks": true,
         "slot": 1,
         "material_guid": "d5f2b8e3-7c4a-4e9f-8b21-6a3c8d4e0f03",
-        "flat_size": 128
+        "flat_size": 256
       },
       "template_add": [
         {

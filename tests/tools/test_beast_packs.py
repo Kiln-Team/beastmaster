@@ -1,6 +1,7 @@
 """The packs ship their textures as finished blocks: PNG levels would be encoded on every player's PC each
 time the mods are applied (about 1.3 s a texture, minutes for all of them), and take twice the download."""
 import json
+import re
 import math
 import sys
 import unittest
@@ -29,6 +30,13 @@ def detailed_names(animal):
 
 
 class Textures(unittest.TestCase):
+    def test_flat_maps_have_a_size_the_game_has_in_every_format(self):
+        """The game holds 128 texture shapes (size, format, levels) and fills 109 itself; past 128 it crashes before the main
+        menu. 64 is no size of its BC6H and BC7_unorm textures, 256 is one of every format."""
+        for f in sorted(PACKS.glob("*.json")):
+            sizes = {int(n) for n in re.findall(r'"flat_size": *(\d+)', f.read_text(encoding="utf-8"))}
+            self.assertLessEqual(sizes, {256}, f.name)
+
     def test_every_texture_is_written_as_blocks(self):
         for name in ("beastmaster_armour", "beastmaster_bear", "beastmaster_beasts", "beastmaster_wilds"):
             pack = json.loads((PACKS / f"{name}.json").read_text(encoding="utf-8"))
