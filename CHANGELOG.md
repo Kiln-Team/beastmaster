@@ -28,7 +28,8 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
   tiger among them.
 - Bears have a new body: long rough fur, a heavy head and front paws with strong claws. All five coats, the bear of the
   bear pack, and all three armours laid on the new body.
-- Bear cubs and lion cubs have bodies of their own: a round head, big dark eyes, short soft fur.
+- Bear cubs have a body of their own: a round head, big dark eyes, short soft fur. Lion cubs have thick legs, a shorter
+  muzzle and larger eyes, on the new lioness's body and in all her coats.
 - Bison have a new body: deep curls on the hump, head and front legs, a sharp face and horns with pale tips. All three coats.
 - Musk oxen have a new body: long curling locks, a sharp face and broad horns with dark tips. All three coats.
 - Sunmane has the lion's new body, heavy ridged ram's horns and a mane that turns from ember red to gold.

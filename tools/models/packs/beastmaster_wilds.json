@@ -17,7 +17,7 @@
   "The animals: made with Meshy from pictures of the game animal's body in its rest pose, then fitted straight onto that animal's skeleton (blender/fit_to_game_skeleton.py --keep-uvs --material <slot>), so the game's own clips and graph play. Fox, wolf, hyena and jackal stand on the wolf; bear, panther, lynx, lion and lioness on the sabretooth; goat, ram, deer, elk, ibex and llama on the goat; wild ox, bison and musk ox on the yak; antelope and mule on the wild cat-deer; the pack camel and the pack mule on the cat-deer companion; the monitor lizard on the crocodile.",
   "Coats: a coat is the same model with another texture, 1024 px. The coats that are only born are recoloured from the pack's own.",
   "The lion (four coats): a dense sculpt made with Meshy from pictures of the lion, laid on the old lion's joints, brought down to about 60,000 triangles with colour, normal and material baked at 1024; the coats share its normal and material (maps_of).",
-  "The young: the grown model reshaped by blender/young.py with every joint left in place, so it plays the same clips and wears the same texture (texture_of). Bear, panther, lynx and lioness: paw=1.15 leg=1.3 muzzle=0.6; the others the script's defaults. Beastmaster sets their size as they grow.",
+  "The young: the grown model reshaped by blender/young.py with every joint left in place, so it plays the same clips and wears the same texture (texture_of). The lioness's: analysis/models/detailed/lioness/cub3/cub.py. Bear, panther and lynx: paw=1.15 leg=1.3 muzzle=0.6; the others the script's defaults. Beastmaster sets their size as they grow.",
   "Front paws (bears, cats, their young and the three legends on the sabretooth): made anew from the animal's own hind paws, because the sabretooth's front toes hang at rest, and bound to forearm, hand and toes. paw_motion.py makes them roll. One skeleton copy, set of clips and graph for all cats (the first panther owns it), one for all bears (the brown bear).",
   "Mouths: mouth.py cuts the lips open and builds lips, gums, palate, tongue and teeth; mouth_texture.py paints them, one 256 px picture shared by all (more_textures). The jaw of a short muzzle turns with a part of its bone only, or the teeth come through the snout.",
   "Pace: a small body on a bigger animal's skeleton slides over its steps, a big one treads on the spot. So Movement (2, 3, 6, 8 walk; 4, 5, 9 run) meets the feet halfway, and clip_speeds plays the walk and the run of the small ones faster in a graph copy (GUIDs b7e4d1a6-2c93-4f58-9d07-5e1c8a30f6a1 to a7; species_wilds.lua names those of the fighting ones as `also`).",
@@ -3887,7 +3887,7 @@
   },
   {
    "name": "wilds_lioness_young",
-   "glb": "../../../analysis/models/detailed/lioness/cub2/lioness_cub_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub3/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3901,11 +3901,8 @@
    "model_guid": "b7b7f6b7-7e90-4e3f-8eb1-44e66b47ac38",
    "template_guid": "e8d0c034-1e4d-4b7b-833c-7d179e83bfb3",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/cub2/tex/lioness_cub", "size": 1024,
-    "blocks": true,
     "slot": 1,
-    "flat_size": 64,
-    "material_guid": "7f0e2706-4310-4fe0-b610-62de107ad6bd"
+    "texture_of": "wilds_lioness"
    },
    "more_textures": [
     {
@@ -3924,7 +3921,7 @@
   },
   {
    "name": "wilds_lioness_young_white",
-   "glb": "../../../analysis/models/detailed/lioness/cub2/lioness_cub_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub3/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3938,12 +3935,8 @@
    "model_guid": "de2495bd-b974-45ce-957a-a937e52e1cf3",
    "template_guid": "dde40571-302f-4dd6-99d5-e5629cb13ac3",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/cub2/tex/lioness_cub_white", "size": 1024,
-    "maps_of": "wilds_lioness_young",
-    "blocks": true,
     "slot": 1,
-    "flat_size": 64,
-    "material_guid": "3adf89e3-3abf-43e3-9563-f67999c14c8a"
+    "texture_of": "wilds_lioness_white"
    },
    "more_textures": [
     {
@@ -3962,7 +3955,7 @@
   },
   {
    "name": "wilds_lioness_young_dark",
-   "glb": "../../../analysis/models/detailed/lioness/cub2/lioness_cub_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub3/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -3976,12 +3969,8 @@
    "model_guid": "12125099-aff0-4393-b3f5-84227e4e4aed",
    "template_guid": "ffec7ca9-3ef8-4daf-b0eb-d1da16bee866",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/cub2/tex/lioness_cub_dark", "size": 1024,
-    "maps_of": "wilds_lioness_young",
-    "blocks": true,
     "slot": 1,
-    "flat_size": 64,
-    "material_guid": "3c693675-dbc3-4110-945e-8bfbfeab7cb6"
+    "texture_of": "wilds_lioness_dark"
    },
    "more_textures": [
     {
@@ -4604,7 +4593,7 @@
   },
   {
    "name": "wilds_lioness_young_silver",
-   "glb": "../../../analysis/models/detailed/lioness/cub2/lioness_cub_fit.glb",
+   "glb": "../../../analysis/models/detailed/lioness/cub3/lioness_cub_fit.glb",
    "hierarchy": "../../../analysis/model_survey/dump/char_enemy_sabretooth_01.hierarchy.json",
    "closed": 1.0,
    "own_proportions": {
@@ -4618,12 +4607,8 @@
    "model_guid": "b299f040-63cf-4603-aa23-d132ac736acf",
    "template_guid": "eb1c90a9-15aa-46ef-ae39-224437734493",
    "texture": {
-    "albedo_dir": "../../../analysis/models/detailed/lioness/cub2/tex/lioness_cub_silver", "size": 1024,
-    "maps_of": "wilds_lioness_young",
-    "blocks": true,
     "slot": 1,
-    "flat_size": 64,
-    "material_guid": "99346fa3-4f8a-4f6e-9a47-632be4338022"
+    "texture_of": "wilds_lioness_silver"
    },
    "more_textures": [
     {
