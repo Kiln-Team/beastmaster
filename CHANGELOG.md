@@ -19,7 +19,7 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - Boars, Shroud Boars and aurochs bite Scavengers and other foes on two legs. Before, they stood beside them and hardly ever bit.
   Wild boars are to you what they were.
 - Wolves, foxes, hyenas, jackals and snakes bite foes that stand a step higher or on a slope. Before, they could give up the bite.
-- Armour steadies wolves and bears (with the new armour pack): in hide a light hit no longer interrupts them, in bone a medium one
+- Armour steadies wolves (with the new armour pack): in hide a light hit no longer interrupts them, in bone a medium one
   doesn't either, and in metal a heavy hit staggers them only briefly. Worn armour is one step weaker.
 - Lions have a new body: a full mane of separate locks, a sterner face, muscles under the skin. All four coats.
 - Lionesses have a new body: a lean, strong build, a broad face, and front paws with toes that stand flat and fold as they walk.
