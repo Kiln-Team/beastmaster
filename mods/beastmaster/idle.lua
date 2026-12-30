@@ -3,7 +3,7 @@
 --   Idling starts when the player has moved less than STILL_M for idle_s seconds, with the setting idle on, no hit to
 --   or from them or one of their beasts for QUIET_S, no monster held for them by the threat share, and not building
 --   (nor their beasts aside). A beast takes part while it guards its owner, has no Attack order on (nor comes back from
---   a chase), is within NEAR_M of them and its AI idles, roams or guards (TAKING_PART; Sleep while a scene holds it); one
+--   a chase), has come within JOIN_M of them (one on its way back lies down beside them, not on the way) and its AI idles, roams or guards (TAKING_PART; Sleep while a scene holds it); one
 --   that meets that later joins, one that stops meeting it (farther than NEAR_M, the game moved its AI on: a fall,
 --   water) drops out alone and may join again. Idling ends at once, for every beast of that player, when they are
 --   WAKE_M from where it began, on a hit (in the event), a monster held, building, the setting off, Attack, a dismiss
@@ -76,7 +76,8 @@ local CHECK_AHEAD_NS = 1000000000000000000  -- nextSleepCheckTime this far after
 local NS = 1000000000
 local STILL_M = 1  -- the player moved less than this from where their stillness began: still
 local WAKE_M = 2   -- idling ends when the player is this far from where it began
-local NEAR_M = 15  -- a beast takes part within this of its owner; a fire or a villager within this of a beast
+local JOIN_M = 8   -- a beast joins within this of its owner (pack.lua's CAUGHT_M; free ones stroll 2 to 12 m from them)
+local NEAR_M = 15  -- and takes part until it is farther than this; a fire or a villager within this of a beast
 local QUIET_S = 10 -- no hit to or from the player or one of their beasts for this long before idling
 local SCENE_MIN_S, SCENE_MAX_S = 30, 60  -- a scene lasts this long, then the beast picks again
 local NIGHT_FROM, NIGHT_TO = 18, 6  -- the game's night: its clock's night start and day start (hours)
@@ -565,25 +566,25 @@ function I:run_petted(world, id, player, owner)
 	if sc.hold then self:lie(world, id, sc, now) end
 end
 
--- Whether beast `id` is within NEAR_M of `owner`.
-local function near(world, id, owner)
+-- Whether beast `id` is within `m` of `owner`.
+local function near(world, id, owner, m)
 	local x, y, z = world:position(id)
 	local ox, oy, oz = world:position(owner)
-	return x ~= nil and ox ~= nil and dist(x, y, z, ox, oy, oz) <= NEAR_M
+	return x ~= nil and ox ~= nil and dist(x, y, z, ox, oy, oz) <= m
 end
 
 -- Whether beast `id` may join its owner's idling: it guards them, no order or chase on it, its AI idles, roams or guards,
--- within NEAR_M.
+-- within JOIN_M.
 function I:eligible(world, id, owner)
 	if self.env.busy(world, id) then return false end
 	local ai = world:get("DynamicEnemy01BehaviorState", id)
-	return ai ~= nil and ai.guardEntityId == owner and TAKING_PART[ai.state] == true and near(world, id, owner)
+	return ai ~= nil and ai.guardEntityId == owner and TAKING_PART[ai.state] == true and near(world, id, owner, JOIN_M)
 end
 
 -- Whether beast `id` (in scene `sc`) stays in the idling: within NEAR_M, and its AI asleep while held, else idling,
 -- roaming or guarding.
 local function stays_in(world, id, sc, owner)
-	if not near(world, id, owner) then return false end
+	if not near(world, id, owner, NEAR_M) then return false end
 	local ai = world:get("DynamicEnemy01BehaviorState", id)
 	if not ai then return false end
 	if sc.held then return ai.state == SLEEP end
@@ -725,7 +726,7 @@ function I:text(world, account)
 		parts[#parts + 1] = string.format("%s %s (%s%s, %d s)", e.beast.name, SAYS[sc.scene] or sc.scene, how,
 			sc.turned and ", turned" or "", math.max(0, math.ceil(sc.until_s - now)))
 	end
-	if #parts == 0 then return "Your beasts idle: none of them takes part now (each within 15 m of you, following you)." end
+	if #parts == 0 then return "Your beasts idle: none of them takes part now (each within 8 m of you, following you)." end
 	return "Your beasts idle: " .. table.concat(parts, ", ")
 end
 

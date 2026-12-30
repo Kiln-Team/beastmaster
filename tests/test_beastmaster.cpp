@@ -7328,7 +7328,7 @@ TEST_CASE("idle: a turn the game refuses is skipped; the beast still stays put")
     CHECK(b.host->status("beastmaster") == "running");
 }
 
-TEST_CASE("idle: a beast that comes within 15 m of its owner while they idle gets a scene too") {
+TEST_CASE("idle: a beast that comes within 8 m of its owner while they idle gets a scene too") {
     RollRig b({{"call_cooldown_s", "0"}});
     b.roll(0.0);
     b.reply("beastmaster.give wolf");
@@ -7341,6 +7341,24 @@ TEST_CASE("idle: a beast that comes within 15 m of its owner while they idle get
     place(b.r.fake, 1235, 0, 10, -5);  // it comes back to its owner
     a_tenth(b);
     CHECK(asleep(b, 1235));
+    CHECK(asleep(b, 1234));
+}
+
+TEST_CASE("idle: a beast on its way back to an owner who stands still lies down beside them, not where it is at 14 m") {
+    RollRig b;
+    b.roll(0.0);
+    b.reply("beastmaster.give wolf");
+    roaming(b, "Wolf", 1234, 0, 14);
+    b.seconds(12);
+    CHECK(awake(b, 1234));
+    place(b.r.fake, 1234, 0, 10, 9);
+    a_tenth(b);
+    CHECK(awake(b, 1234));
+    place(b.r.fake, 1234, 0, 10, 7);
+    a_tenth(b);
+    REQUIRE(asleep(b, 1234));
+    place(b.r.fake, 1, 0, 10, -1.5);  // 8.5 m from it now, no 2 m from where they stood: it sleeps on
+    b.seconds(1);
     CHECK(asleep(b, 1234));
 }
 

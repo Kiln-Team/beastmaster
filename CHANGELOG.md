@@ -15,6 +15,7 @@ did differently is at the end of [MODDING.md](mods/beastmaster/MODDING.md#what-c
 - A beast whose foe just fell goes at once for the next one that hits you.
 - A beast that finds no way to a foe, such as an archer on a rock, leaves it after 3 seconds and helps where it can.
 - No beast is brought back beside you while you swim or climb. It comes as soon as you stand.
+- A beast on its way back to you no longer lies down 15 m away when you stand still: it comes to you first.
 - Boars, Shroud Boars and aurochs bite Scavengers and other foes on two legs. Before, they stood beside them and hardly ever bit.
   Wild boars are to you what they were.
 - Wolves, foxes, hyenas, jackals and snakes bite foes that stand a step higher or on a slope. Before, they could give up the bite.
